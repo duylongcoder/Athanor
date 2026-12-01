@@ -36,7 +36,7 @@ aliases: []
 [[ContentDb]], [[Journal]], [[Profile]], [[ProfileData]], [[Settings]]
 
 ## Used by
-[[AtlasBuilder]], [[GoldenShots]], [[ProgressManager]], [[RunManager]], [[SaveManager]], [[TutorialRules]], [[ViewCapture]]
+[[AtlasBuilder]], [[GoldenShots]], [[JournalShots]], [[ProgressManager]], [[RunManager]], [[SaveManager]], [[SettingsScrollTool]], [[StarShots]], [[TutorialRules]], [[ViewCapture]]
 
 ## Tested by
 [[PauseTests]], [[SaveTests]], [[SettingsHapticsTests]], [[TutorialFlowTests]]

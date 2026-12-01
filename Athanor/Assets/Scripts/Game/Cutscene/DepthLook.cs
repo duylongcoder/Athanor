@@ -18,6 +18,21 @@ namespace Athanor.Game
         public static int View(int depth) => Mathf.Clamp(depth, 1, Authored);
 
         /// <summary>
+        /// Which of the five window pictures (1..5) a run shows at a depth: a stable hash of the run seed and the depth, so the same
+        /// run always shows the same picture and different runs differ. Two consecutive depths may show the same one; any depth counts.
+        /// The lighting (<see cref="View"/>, DepthMood) still follows the depth number, so picture and light need not match.
+        /// </summary>
+        public static int WindowView(int runSeed, int depth)
+        {
+            unchecked
+            {
+                uint h = (uint)runSeed * 0x9E3779B1u + (uint)depth * 0x85EBCA6Bu;   // murmur3 finaliser: no Random state, no clock
+                h ^= h >> 16; h *= 0x85EBCA6Bu; h ^= h >> 13; h *= 0xC2B2AE35u; h ^= h >> 16;
+                return (int)(h % Authored) + 1;
+            }
+        }
+
+        /// <summary>
         /// Whether a run starts with the depth 1 line (depth 1 never goes through the descent cutscene). Not in the first-run
         /// tutorial nor in How to play, whose scripted start must not be held up.
         /// </summary>

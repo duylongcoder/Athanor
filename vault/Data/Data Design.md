@@ -35,7 +35,7 @@ The rules read plain `[Serializable]` classes in `ContentData.cs` ([[ContentData
 | `maxRi` | cap on a tile's Reaction Index | 13 |
 | `firstReactionMult` | multiplier on the first reaction of a trial | 2 |
 | `aspectDepths[]` | depths (1-based) at which the run offers an aspect | 1, 3, 5 |
-| `potencyByTier[]` | base potency by material tier (index = tier) | 0, 20, 60, 180, 500, 1500 |
+| `potencyByTier[]` | base potency by material tier (index = tier) | 0, 16, 23, 33, 48, 69, 99, 144, 207, 299, 483, 690, 1500 (tiers 0 to 12; tier 12 = WorldSeed) |
 
 `ContentDb.ValidateRules` throws when the block is missing or out of range; the rules read it (`ContentDb.Rules`) and there is no code fallback.
 

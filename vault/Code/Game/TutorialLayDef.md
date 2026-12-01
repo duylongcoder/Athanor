@@ -12,12 +12,12 @@ aliases: []
 # TutorialLayDef
 
 `public struct TutorialLayDef`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Tutorial/TutorialTypes.cs:101-105`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Tutorial/TutorialTypes.cs:107-111`
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public Athanor.Gameplay.MaterialDefinition material` | 103 |  |
+| field | `public Athanor.Gameplay.MaterialDefinition material` | 109 |  |
 
 ## Uses
 [[MaterialDefinition]]

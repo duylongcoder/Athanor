@@ -75,7 +75,7 @@ namespace Athanor.Game
             if (wired) proceed.Clicked -= Proceed;
         }
 
-        void PickOption(int index) { if (choosing && index < count) picked = index; }
+        void PickOption(int index) { if (choosing && index < count) { picked = index; Sfx.Play(Cue.ChoicePick); } }
         void Proceed() => closing = true;
 
         /// <summary>Shows the run's current event, takes the option the player picks and shows what it did. Ends when Continue is pressed.</summary>

@@ -14,6 +14,13 @@ namespace Athanor.Game
         public static Rect Grow(Rect r, Vector4 m) =>
             new Rect(r.x - m.x, r.y - m.y, r.width + m.x + m.z, r.height + m.y + m.w);
 
+        /// <summary>The bench tile a Slot region stands for (0-8), or -1 for any other region.</summary>
+        public static int SlotOf(TutorialRegion r) => r <= TutorialRegion.Slot8 ? (int)r : -1;
+
+        /// <summary>True for a region whose rect is stored on its hole; false for the slots and the views, which follow the game.</summary>
+        public static bool IsFixed(TutorialRegion r) => SlotOf(r) < 0 && r != TutorialRegion.Redraw && r != TutorialRegion.EventHub
+            && (r < TutorialRegion.JournalCell || r > TutorialRegion.JournalHints);
+
         /// <summary>The art-pixel rect (top-left, size) of an area whose world centre is given and whose size is in pixels.</summary>
         public static Rect ArtRect(Vector2 worldCentre, Vector2 size)
         {
@@ -24,26 +31,25 @@ namespace Athanor.Game
         }
     }
 
-    /// <summary>What a tutorial area lights.</summary>
-    public enum AreaKind { Fixed, ScriptTile, View }
+    /// <summary>
+    /// A named lit region. Each has its own TutorialHole object under the Tutorial's Holes object (the hole's <c>region</c> field says which).
+    /// Slot0..Slot8 are the bench tiles (Slot index = tile index); the rect of Redraw, Journal* and EventHub comes from the view at run time;
+    /// every other region is a fixed rect stored on its hole.
+    /// </summary>
+    public enum TutorialRegion
+    {
+        Slot0, Slot1, Slot2, Slot3, Slot4, Slot5, Slot6, Slot7, Slot8,
+        FullBench, Hand, Catalyst, IgniteRow, IgniteButton,
+        Offer, JournalButton, Redraw, JournalCell, JournalRecipes, JournalIndex, JournalHints, EventHub,
+    }
 
-    /// <summary>A named game view an area can follow (the rect comes from the view at run time).</summary>
-    public enum ViewRef { Bench, Redraw, JournalCell, JournalRecipes, JournalIndex, JournalHints, EventHub }
-
-    /// <summary>Which scripted hand's tiles a ScriptTile area follows.</summary>
-    public enum ScriptTrial { Reaction, Miss, Chain, Catalyst }
-
-    /// <summary>One lit window of a step. Fixed uses rect; ScriptTile and View follow the game at run time.</summary>
+    /// <summary>What one lit window of a step is: which region, and whether clicks in it reach the game.</summary>
     [Serializable]
     public sealed class TutorialAreaDef
     {
         public string name = "";
-        public AreaKind kind = AreaKind.Fixed;
-        [Hint("Fixed: art pixels, top-left origin (x, y, width, height).")] public Rect rect;
-        [Hint("ScriptTile: the scripted hand.")] public ScriptTrial trial = ScriptTrial.Reaction;
-        [Hint("ScriptTile: index in the hand's lay; -1 = all of its tiles.")] public int slot;
-        [Hint("View: the view to follow.")] public ViewRef view = ViewRef.Bench;
-        [Hint("View JournalCell: the material shown in the Journal.")] public string cellId = "";
+        [Hint("The region to light. Its TutorialHole object is the one that opens.")] public TutorialRegion region = TutorialRegion.FullBench;
+        [Hint("JournalCell: the material shown in the Journal.")] public string cellId = "";
         [Hint("Pixels added on left, top, right, bottom.")] public Vector4 margin;
         [Hint("Clicks in this window reach the game. Off = highlight only.")] public bool clicksPass;
     }

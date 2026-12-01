@@ -34,7 +34,7 @@ aliases: []
 [[RarityColors]]
 
 ## Used by
-[[Art]], [[CatalystChoiceView]], [[EditorGlobals]], [[GameManager]], [[GoalsView]], [[HudView]], [[JournalView]], [[RarityStars]], [[ReactionCutscene]], [[TileView]], [[TitleView]], [[UiButton]], [[Wording]]
+[[Art]], [[CatalystChoiceView]], [[DevPanel]], [[EditorGlobals]], [[GameManager]], [[GoalsView]], [[HudView]], [[JournalView]], [[RarityStars]], [[ReactionCutscene]], [[TileView]], [[TitleView]], [[UiButton]], [[Wording]]
 
 ## Tested by
-[[LayoutPinTests]], [[StaticResetTests]]
+[[LayoutPinTests]], [[SettingsScrollViewTests]], [[StaticResetTests]]

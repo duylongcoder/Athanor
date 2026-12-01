@@ -3,16 +3,16 @@ generated: true
 type: material
 id: bronze
 kind: Metal
-tier: 2
+tier: 4
 reactivity: 4
 rarity: -
 locked: false
 aliases: [Bronze]
-tags: [content/material, kind/Metal, tier/2]
+tags: [content/material, kind/Metal, tier/4]
 ---
 
 # Bronze
-`bronze` · **Metal** · tier 2 · reaction index 4 · glow `#ffa63a`
+`bronze` · **Metal** · tier 4 · reaction index 4 · glow `#ffa63a`
 
 ## Made by
 - [[mat.copper_filings|Copper Filings]] + [[mat.sky_iron|Sky Iron]] → [[mat.bronze|Bronze]] _(heat ≥ 10)_

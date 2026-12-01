@@ -15,7 +15,7 @@ MonoBehaviour:
   id: star_shard
   displayName: Star Shard
   kind: 2
-  tier: 3
+  tier: 9
   reactivity: 6
   glow: {r: 1, g: 0.9647059, b: 0.72156864, a: 1}
   hasGlow: 1

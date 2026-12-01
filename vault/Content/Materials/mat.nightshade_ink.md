@@ -3,16 +3,16 @@ generated: true
 type: material
 id: nightshade_ink
 kind: Potion
-tier: 2
+tier: 5
 reactivity: 8
 rarity: -
 locked: false
 aliases: [Nightshade Ink]
-tags: [content/material, kind/Potion, tier/2]
+tags: [content/material, kind/Potion, tier/5]
 ---
 
 # Nightshade Ink
-`nightshade_ink` · **Potion** · tier 2 · reaction index 8 · glow `#c486f4`
+`nightshade_ink` · **Potion** · tier 5 · reaction index 8 · glow `#c486f4`
 
 ## Made by
 - [[mat.dusk_cap|Dusk Cap]] + [[mat.quicksilver|Quicksilver]] → [[mat.nightshade_ink|Nightshade Ink]] _(heat ≥ 10)_

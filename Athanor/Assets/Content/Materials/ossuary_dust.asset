@@ -15,7 +15,7 @@ MonoBehaviour:
   id: ossuary_dust
   displayName: Ossuary Dust
   kind: 3
-  tier: 2
+  tier: 5
   reactivity: 6
   glow: {r: 0.8784314, g: 0.9647059, b: 1, a: 1}
   hasGlow: 1

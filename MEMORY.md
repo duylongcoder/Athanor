@@ -48,6 +48,14 @@ Other state: `production/session-state/active.md` is stale (2026-11-18, Phase 6 
 
 ## Change log
 
+### 2026-12-01 (sound in game, four effect sheets redrawn; uncommitted)
+- Plan `docs/superpowers/plans/2026-11-29-athanor-sound-design.md`; decisions `docs/ATHANOR.md` § 4 2026-11-30 and 2026-12-01 (sound in scope, ceiling 14,000,000 B, Settings scroll view, pause rows, `DepthCleared` pulse in `Descend()`, intro music by scene index, sheets redrawn with beanfx).
+- Code: `Support/Sfx.cs`, `SoundPlan.cs`, `SfxPlayer.cs`, `LoopPlayer.cs`, `SoundDirector.cs`, `AmbienceSpots.cs`, `Ui/ScrollRows.cs`; call sites in `IgniteSequence`, `ReactionCutscene`, `GameManager`, `BenchView`, views; `Editor/Shared/SfxLibraryBuilder.cs`, `Editor/SettingsScrollTool.cs`, `Editor/FlipbookImporter.cs` (reads `meta.beanfx`).
+- Assets: 38 WAVs in `Athanor/Assets/Audio` from `tools/sound` (SFX via vendored beanfx `sfx.py`, music/beds via `synth.mjs`); `Art/Fx/Sheets` poof, collect-burst, implosion, holy-pillar from `tools/fx/*.py`.
+- Tests: EditMode 867/870, PlayMode 22/23. Failing: goldens `title.settings`, `pause.menu` (intended, awaiting owner approval), `TutorialStepsBakeTests.EveryStep_Rects_EqualTheBaseline` and `TutorialTraceTests.Tutorial_AutoDriven_MatchesBaseline` (owner's in-progress tutorial work). Lint 2 left, both `TutorialStepsBakeTests:81,91`.
+- Build 13,786,984 B (ceiling 14,000,000); audio 2,306.6 KiB at Unity's Vorbis floor. Sign-off `production/qa/sound-signoff-2026-12-01.md`.
+- Graphify rebuilt: 3496 nodes, 12461 edges, 128 communities.
+
 ### 2026-11-26 (tutorial: a dark step always blocks clicks)
 - `58c5eb4b` feat(tutorial): `TutorialManager.Blocks(step)` = `dark || lockPad`; `lockPad` and `readPad` switch on it, so the dim never lets a click through outside the `TutorialHole` windows.
   No current step changes (all 28 dark steps already had `lockPad` on; 2.7 and 5.3 are the only light steps). `TutorialFlowTests` gained 2 `Blocks_*` tests; the `lockPad` hint in `TutorialTypes.cs` was reworded.

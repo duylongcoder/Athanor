@@ -134,7 +134,7 @@ namespace Athanor.Tests
             "humstone+starmetal_ore|14|star_shard", "cinnabar+lifewater|14|red_tincture", "storm_glass+unicorn_horn|14|aurora_dust",
             "basilisk_eye+nightshade_ink|14|seer_s_orb", "gold_ingot+quicksilver|14|sun_amalgam", "phoenix_feather+red_tincture|22|everflame",
             "aurora_dust+star_shard|22|heaven_s_ash", "seer_s_orb+sun_amalgam|22|living_gold", "red_tincture+star_shard|22|azoth",
-            "azoth+living_gold|30|worldseed", "everflame+heaven_s_ash|30|worldseed", "bone_ash+ember_coal+moondust|0|hearth_glass",
+            "azoth+living_gold|30|worldseed_flowing", "everflame+heaven_s_ash|30|worldseed_burning", "bone_ash+ember_coal+moondust|0|hearth_glass",
             "deep_tear+sunbloom+wyrm_fang|0|wyrm_ichor", "bone_ash+ember_coal+iron_ore+moondust|0|forge_slag",
             "bone_ash+deep_tear+glowmoss+moondust+sunbloom|0|primal_bloom", "ember_coal+sky_iron+steam_wisp|10|thunder_ingot",
             "deep_tear+dusk_cap+glowmoss+mandrake|10|witch_salve", "dragon_scale+pixie_wing+wyrm_fang|10|chimera_hide",
@@ -143,7 +143,7 @@ namespace Athanor.Tests
             "ember_coal+phoenix_feather+sun_amalgam+sunbloom|22|chrysopoeia", "deep_tear+lifewater+void_pearl|22|azoth",
             "dragon_blood+ember_coal+phoenix_feather+sulfur|22|everflame", "aurora_dust+bone_ash+frost_salt+moonpetal|22|heaven_s_ash",
             "hearth_glass+steam_wisp|10|storm_glass", "humstone+thunder_ingot|14|star_shard", "chimera_hide+gold_ingot|14|phoenix_feather",
-            "titan_alloy+void_pearl|22|living_gold", "chrysopoeia+philosopher_s_salt|30|worldseed", "forge_slag+wyrm_ichor|10|cinnabar",
+            "titan_alloy+void_pearl|22|living_gold", "chrysopoeia+philosopher_s_salt|30|worldseed_keeping", "forge_slag+wyrm_ichor|10|cinnabar",
             "primal_bloom+verdant_tonic|10|lifewater", "basilisk_eye+witch_salve|14|seer_s_orb", "dream_spore+titan_alloy|22|chrysopoeia",
         };
 
@@ -781,10 +781,15 @@ namespace Athanor.Tests
             Assert.AreEqual(20, Score(db, PQ, new[] { 1, 0 }, null, 1, 1, doubled), "the hub is on tile 1");
             var heavy = new BenchRules(); heavy.Heavy[0] = true;
             Assert.AreEqual(40, Score(db, PQ, At0, null, 1, 1, heavy)); Assert.AreEqual(60, Score(db, PQ, At0, null, 2, 1, heavy));
-            var attuned = new BenchRules(); attuned.AttunedKind[0] = "Ore";       // p is an Ore
-            Assert.AreEqual(60, Score(db, PQ, At0, null, 1, 1, attuned));
-            attuned.AttunedKind[0] = "Beast";
-            Assert.AreEqual(20, Score(db, PQ, At0, null, 1, 1, attuned));
+            var attuned = new BenchRules(); attuned.AttunedKind[0] = "Ore"; attuned.AttunedTiers[0] = 3;   // p is an Ore
+            Assert.AreEqual(500, Score(db, PQ, At0, null, 1, 1, attuned), "tier 1 + 3 = tier 4");
+            attuned.AttunedTiers[0] = 1;
+            Assert.AreEqual(60, Score(db, PQ, At0, null, 1, 1, attuned), "the bonus is the aspect's amount");
+            attuned.AttunedTiers[0] = 9;
+            Assert.AreEqual(1500, Score(db, PQ, At0, null, 1, 1, attuned), "clamped to the last entry of the table");
+            attuned.AttunedTiers[0] = 3; attuned.AttunedKind[0] = "Beast";
+            Assert.AreEqual(20, Score(db, PQ, At0, null, 1, 1, attuned), "another kind: unchanged");
+            Assert.AreEqual(20, Score(db, PQ, At0, null, 1, 1, new BenchRules()), "no attuned tile: unchanged");
         }
 
         [Test] public void Score_SeedTile_PaysOnlyWhenEmptyAndTouched()
@@ -1008,12 +1013,12 @@ namespace Athanor.Tests
         {
             for (int seed = 1; seed <= 30; seed++)
             {
-                var r = WithOnly(AspectEffects.Attuned, null, "Tile", 0, seed);
+                var r = WithOnly(AspectEffects.Attuned, null, "Tile", 3, seed);
                 string kind = r.Aspects[0].Kind;
                 Assert.IsTrue(Enum.TryParse(kind, out Kind _), kind);
                 Assert.AreEqual(kind, r.Rules.AttunedKind[TileOf(r)]);
-                // a is an Ore and b a Potion: either kind makes x score as tier 2 (60, doubled the first time)
-                Assert.AreEqual(kind == "Ore" || kind == "Potion" ? 120 : 40, FireAB(r, TileOf(r)).Gained, kind);
+                // a is an Ore and b a Potion: either kind makes x (tier 1) score as tier 4 (500, doubled the first time); the aspect's amount is the tiers added
+                Assert.AreEqual(kind == "Ore" || kind == "Potion" ? 1000 : 40, FireAB(r, TileOf(r)).Gained, kind);
             }
         }
 

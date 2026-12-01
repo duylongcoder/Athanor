@@ -12,13 +12,13 @@ aliases: []
 # CatalystTrialDef
 
 `public sealed class CatalystTrialDef`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Tutorial/TutorialTypes.cs:123-127`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Tutorial/TutorialTypes.cs:129-133`
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public Athanor.Gameplay.CatalystDefinition catalyst` | 125 |  |
-| field | `public TutorialTrialDef trial = new TutorialTrialDef()` | 126 |  |
+| field | `public Athanor.Gameplay.CatalystDefinition catalyst` | 131 |  |
+| field | `public TutorialTrialDef trial = new TutorialTrialDef()` | 132 |  |
 
 ## Uses
 [[CatalystDefinition]], [[TutorialTrialDef]]

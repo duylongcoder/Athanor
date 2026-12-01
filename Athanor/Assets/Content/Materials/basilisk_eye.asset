@@ -15,7 +15,7 @@ MonoBehaviour:
   id: basilisk_eye
   displayName: Basilisk Eye
   kind: 6
-  tier: 2
+  tier: 4
   reactivity: 6
   glow: {r: 0.5411765, g: 0.8156863, b: 0.2901961, a: 1}
   hasGlow: 1

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: blue_vitriol
   displayName: Blue Vitriol
   kind: 2
-  tier: 2
+  tier: 4
   reactivity: 5
   glow: {r: 0.4862745, g: 0.7529412, b: 0.972549, a: 1}
   hasGlow: 1

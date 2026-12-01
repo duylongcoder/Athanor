@@ -15,7 +15,7 @@ MonoBehaviour:
   id: spark_quartz
   displayName: Spark Quartz
   kind: 2
-  tier: 1
+  tier: 3
   reactivity: 8
   glow: {r: 1, g: 0.9647059, b: 0.72156864, a: 1}
   hasGlow: 1

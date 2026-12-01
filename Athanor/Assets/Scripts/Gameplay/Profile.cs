@@ -26,6 +26,7 @@ namespace Athanor.Gameplay
         public string LastLore;
         readonly HashSet<string> completed = new HashSet<string>();
         readonly HashSet<string> starters = new HashSet<string>(), catalysts = new HashSet<string>();
+        readonly List<string> planted = new List<string>();
         readonly List<RewardLogData> rewards = new List<RewardLogData>();
 
         public Profile(int rewardSeed = 1) { RewardSeed = rewardSeed; }
@@ -34,6 +35,10 @@ namespace Athanor.Gameplay
         public IReadOnlyCollection<string> UnlockedStarters => starters;
         public IReadOnlyCollection<string> UnlockedCatalysts => catalysts;
         public IReadOnlyList<RewardLogData> Rewards => rewards;
+        /// <summary>The WorldSeeds made so far, in the order they were first made. Only WorldSeed ids ever get in.</summary>
+        public IReadOnlyList<string> Planted => planted;
+        /// <summary>At least one WorldSeed was made: the seed page of the Journal is unlocked.</summary>
+        public bool PlantedAny => planted.Count > 0;
         public bool IsComplete(string goalId) => completed.Contains(goalId);
         public bool HasUnlocked(string id) => starters.Contains(id) || catalysts.Contains(id);
         /// <summary>The item a completed goal gave, or null.</summary>
@@ -67,6 +72,7 @@ namespace Athanor.Gameplay
             if (run.Phase != RunPhase.Won) return;
             RunsWon++;
             if (run.RedrawsUsed == 0) WonNoRedraw++;
+            if (run.MadeSeed != null && !planted.Contains(run.MadeSeed)) planted.Add(run.MadeSeed);   // MadeSeed is only ever a WorldSeed
         }
 
         // ---- goals --------------------------------------------------------------------------------
@@ -83,8 +89,8 @@ namespace Athanor.Gameplay
                 case StatIds.ChainLongest: return ChainLongest;
                 case StatIds.ComboLargest: return ComboLargest;
                 case StatIds.BestIgnite: return BestIgnite;
-                case StatIds.JournalEntries: return journal == null ? 0 : journal.KnownPairs.Count;
-                case StatIds.JournalComplete: return journal != null && db.Recipes.All(r => journal.IsKnown(r.items)) ? 1 : 0;
+                case StatIds.JournalEntries: return journal == null ? 0 : JournalPages.RecipesFound(db, journal); // like the Journal: seed recipes are not counted (decision 2026-11-28)
+                case StatIds.JournalComplete: return journal != null && db.Recipes.All(r => JournalPages.MakesSeed(db, r) || journal.IsKnown(r.items)) ? 1 : 0;
                 default: return 0;
             }
         }
@@ -124,7 +130,7 @@ namespace Athanor.Gameplay
             rewardSeed = RewardSeed, runsStarted = RunsStarted, runsWon = RunsWon, wonNoRedraw = WonNoRedraw, depthReached = DepthReached,
             ignites = Ignites, chainLongest = ChainLongest, comboLargest = ComboLargest, bestIgnite = BestIgnite,
             completed = completed.ToArray(), unlockedStarters = starters.ToArray(), unlockedCatalysts = catalysts.ToArray(),
-            rewards = rewards.ToArray(), lastLore = LastLore,
+            rewards = rewards.ToArray(), lastLore = LastLore, planted = planted.ToArray(),
         };
 
         /// <summary>Never throws: anything malformed or no longer in the content is skipped. db may be null (nothing is checked).</summary>
@@ -144,6 +150,8 @@ namespace Athanor.Gameplay
                 if (!string.IsNullOrEmpty(id) && (db == null || (db.Has(id) && db.Material(id).tier == 0))) p.starters.Add(id);
             foreach (var id in d.unlockedCatalysts ?? new string[0])
                 if (!string.IsNullOrEmpty(id) && (db == null || db.Catalyst(id) != null)) p.catalysts.Add(id);
+            foreach (var id in d.planted ?? new string[0])
+                if (!string.IsNullOrEmpty(id) && !p.planted.Contains(id) && (db == null || (db.Has(id) && Rarities.RarityOf(db.Material(id)) == Rarities.WorldSeed))) p.planted.Add(id);
             foreach (var r in d.rewards ?? new RewardLogData[0])
                 if (r != null && !string.IsNullOrEmpty(r.goal) && p.completed.Contains(r.goal)) p.rewards.Add(r);
             return p;

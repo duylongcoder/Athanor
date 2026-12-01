@@ -22,6 +22,8 @@ namespace Athanor.Game
         [SerializeField] Look look;
         bool over, down;
         int shownLook = -1;     // what Update last wrote: sprite, tint and label height
+        /// <summary>The cue a click plays (null or empty: none, when the handler's own action already has one).</summary>
+        public string ClickCue { get; set; } = Cue.UiClick;
         /// <summary>Raised on a click while the button is enabled.</summary>
         public event Action Clicked;
         /// <summary>The button's label, for text that carries an argument.</summary>
@@ -35,7 +37,7 @@ namespace Athanor.Game
         public void Bind()
         {
             var c = GetComponent<Clickable>();
-            c.onClick = () => { if (!disabled) Clicked?.Invoke(); };
+            c.onClick = () => { if (disabled) return; if (!string.IsNullOrEmpty(ClickCue)) Sfx.Play(ClickCue); Clicked?.Invoke(); };
             c.onEnter = () => over = !disabled;
             c.onExit = () => { over = false; down = false; };
             c.onDown = () => down = !disabled;

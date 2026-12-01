@@ -15,7 +15,7 @@ MonoBehaviour:
   id: dream_spore
   displayName: Dream Spore
   kind: 5
-  tier: 3
+  tier: 7
   reactivity: 7
   glow: {r: 0.972549, g: 0.5647059, b: 0.72156864, a: 1}
   hasGlow: 1

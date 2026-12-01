@@ -123,7 +123,7 @@ namespace Athanor.Gameplay
             var rules = ctx.Rules ?? BenchRules.None;
             int hub = tiles[0], tier = db.Material(recipe.result).tier, items = recipe.items.Length;
             int baseTier = tier;
-            if (rules.AttunedKind[hub] != null && recipe.items.Any(i => db.KindOf(i).ToString() == rules.AttunedKind[hub])) baseTier++;
+            if (rules.AttunedKind[hub] != null && recipe.items.Any(i => db.KindOf(i).ToString() == rules.AttunedKind[hub])) baseTier += rules.AttunedTiers[hub];
             double p = db.BasePotency(baseTier) * (items - 1);
             if (firstThisRun) p *= db.Rules.firstReactionMult;
             int step = chain + (rules.Heavy[hub] ? 1 : 0);

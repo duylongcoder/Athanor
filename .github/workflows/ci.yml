@@ -178,7 +178,7 @@ jobs:
           (cd "$REL" && python3 -m http.server 8080 >/dev/null 2>&1 &)
           sleep 2
           CHROME_BIN="$(command -v google-chrome || command -v chromium)" node tools/web/loadsmoke.mjs http://127.0.0.1:8080/ web-evidence/release
-        env: { WEB_BUDGET_BYTES: '11824672' }   # Phase 5 ceiling (devlog phase-5-prep.md, Gate G1): 5a+5b together
+        env: { WEB_BUDGET_BYTES: '14000000' }   # raised for audio (owner 2026-12-01, docs/ATHANOR.md § 4 D3 revised); was 12,873,248
       - name: Full headless web test on the development build
         run: |
           set -euo pipefail

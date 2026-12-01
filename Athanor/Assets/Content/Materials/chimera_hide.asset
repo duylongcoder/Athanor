@@ -15,7 +15,7 @@ MonoBehaviour:
   id: chimera_hide
   displayName: Chimera Hide
   kind: 6
-  tier: 2
+  tier: 4
   reactivity: 7
   glow: {r: 0.93333334, g: 0.41568628, b: 0.23529412, a: 1}
   hasGlow: 1

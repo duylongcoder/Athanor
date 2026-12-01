@@ -22,6 +22,9 @@ aliases: []
 | method | `internal static void Track(Action clear)` | 15 |  |
 | method | `public static void ResetStatics()` | 18 |  |
 
+## Uses
+[[Track]]
+
 ## Used by
 [[Singleton]]
 

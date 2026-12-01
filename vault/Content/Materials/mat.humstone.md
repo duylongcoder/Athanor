@@ -3,16 +3,16 @@ generated: true
 type: material
 id: humstone
 kind: Crystal
-tier: 2
+tier: 4
 reactivity: 5
 rarity: -
 locked: false
 aliases: [Humstone]
-tags: [content/material, kind/Crystal, tier/2]
+tags: [content/material, kind/Crystal, tier/4]
 ---
 
 # Humstone
-`humstone` · **Crystal** · tier 2 · reaction index 5 · glow `#c486f4`
+`humstone` · **Crystal** · tier 4 · reaction index 5 · glow `#c486f4`
 
 ## Made by
 - [[mat.frost_salt|Frost Salt]] + [[mat.moonpetal|Moonpetal]] → [[mat.humstone|Humstone]] _(heat ≥ 10)_

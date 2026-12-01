@@ -37,7 +37,7 @@ namespace Athanor.Gameplay
         public bool CanMake(string id) => tier.TryGetValue(id, out int t) && (t == 0 || route.ContainsKey(id));
         /// <summary>Reactions it takes to make one from starting materials.</summary>
         public int CostOf(string id) => cost.TryGetValue(id, out int c) ? c : 0;
-        public bool KnowsTheWay => route.ContainsKey(db.Ultimate);
+        public bool KnowsTheWay => goal != null;
         /// <summary>How many of a material the last plan wanted in all, as an end or as an ingredient.</summary>
         public int Demand(string id) => Count(demand, id);
 
@@ -46,6 +46,7 @@ namespace Athanor.Gameplay
         readonly Dictionary<string, RecipeData> route = new Dictionary<string, RecipeData>();   // the recipe this player uses for each material
         readonly Dictionary<string, int> tier = new Dictionary<string, int>();
         readonly List<string> byTierDown;
+        readonly string goal;       // the cheapest world seed this player knows the way to (null: none)
 
         public AutoPlayer(ContentDb db)
         {
@@ -57,6 +58,7 @@ namespace Athanor.Gameplay
                     int c = 1 + r.items.Sum(i => cost[i]);
                     if (!route.ContainsKey(m.id) || c < cost[m.id]) { route[m.id] = r; cost[m.id] = c; }
                 }
+            goal = route.Keys.Where(db.IsUltimate).OrderBy(id => cost[id]).FirstOrDefault();
             byTierDown = db.Materials.OrderByDescending(m => m.tier).Select(m => m.id).ToList();
         }
 
@@ -194,18 +196,18 @@ namespace Athanor.Gameplay
         void ComputeNeeds()
         {
             need.Clear(); demand.Clear();
-            if (Wanted != null && Wanted.Count > 0 && !route.ContainsKey(db.Ultimate))
+            if (Wanted != null && Wanted.Count > 0 && goal == null)
             {
                 foreach (var w in Wanted) demand[w.Key] = w.Value;
             }
-            else if (SeekFrontier && !route.ContainsKey(db.Ultimate))
+            else if (SeekFrontier && goal == null)
             {
                 // no known way to the last substance yet: want one of each of the highest things this player can make
                 int top = 0;
                 foreach (var m in route.Keys) if (tier[m] > top) top = tier[m];
                 foreach (var m in route.Keys) if (tier[m] >= top - 1) demand[m] = 1;
             }
-            else demand[db.Ultimate] = 1;
+            else demand[goal ?? db.Ultimate] = 1;
             foreach (var m in byTierDown)
             {
                 int want = Count(demand, m);
@@ -373,7 +375,7 @@ namespace Athanor.Gameplay
                 string key = db.KeyOf(step.Recipe);
                 bool first = !run.HasFired(step.Recipe) && firedLocal.Add(key);
                 gain += IgniteResolver.Score(db, step.Recipe, step.Tiles, first, false, chain, cats, ctx);
-                if (step.Recipe.result == db.Ultimate) won = true;
+                if (db.IsUltimate(step.Recipe.result)) won = true;
             }
             // what the chain leaves standing is kept: worth the reactions it took, if it is wanted
             int kept = 0;

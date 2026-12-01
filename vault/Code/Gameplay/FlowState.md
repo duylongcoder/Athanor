@@ -21,7 +21,7 @@ aliases: []
 [[Bench]], [[Journal]]
 
 ## Used by
-[[GameManager]], [[ScreenFlow]], [[TutorialManager]]
+[[GameManager]], [[ScreenFlow]], [[SoundDirector]], [[SoundPlan]], [[TutorialManager]]
 
 ## Tested by
-[[ManagerBootTests]], [[ScreenFlowTests]]
+[[LoopPlayerTests]], [[ManagerBootTests]], [[ScreenFlowTests]], [[SoundPlanTests]]

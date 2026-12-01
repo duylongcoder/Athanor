@@ -15,7 +15,7 @@ MonoBehaviour:
   id: lye
   displayName: Lye
   kind: 4
-  tier: 2
+  tier: 5
   reactivity: 7
   glow: {r: 0.65882355, g: 1, b: 0.95686275, a: 1}
   hasGlow: 1

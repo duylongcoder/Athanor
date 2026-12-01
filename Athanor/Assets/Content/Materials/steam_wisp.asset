@@ -15,7 +15,7 @@ MonoBehaviour:
   id: steam_wisp
   displayName: Steam Wisp
   kind: 6
-  tier: 1
+  tier: 3
   reactivity: 8
   glow: {r: 0.65882355, g: 1, b: 0.95686275, a: 1}
   hasGlow: 1

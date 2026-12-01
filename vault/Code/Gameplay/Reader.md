@@ -12,10 +12,10 @@ aliases: []
 # Reader
 
 `sealed class Reader`
-- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/Settings.cs:62-150` · Nested in [[Settings]]
+- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/Settings.cs:65-154` · Nested in [[Settings]]
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| ctor | `public Reader(string text)` | 65 |  |
-| method | `public bool ReadObject(Settings s)` | 70 |  |
+| ctor | `public Reader(string text)` | 68 |  |
+| method | `public bool ReadObject(Settings s)` | 73 |  |

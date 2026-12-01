@@ -7,7 +7,7 @@ namespace Athanor.Game
     [Serializable]
     public struct RarityColors
     {
-        public Color common, uncommon, rare, legendary;
+        public Color common, uncommon, rare, epic, legendary, mythic;
     }
 
     /// <summary>

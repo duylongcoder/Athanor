@@ -15,7 +15,7 @@ MonoBehaviour:
   id: starmetal_ore
   displayName: Starmetal Ore
   kind: 0
-  tier: 2
+  tier: 5
   reactivity: 4
   glow: {r: 0.4862745, g: 0.7529412, b: 0.972549, a: 1}
   hasGlow: 1

@@ -23,7 +23,7 @@ tags: [moc/content]
 | [[cat.wide_crucible|Wide Crucible]] | `ComboBonus` | - | 1.5 | Uncommon |  | Reactions of three or more materials score half again. |
 | [[cat.quick_hands|Quick Hands]] | `PairBonus` | - | 1.5 | Uncommon |  | Reactions of two materials score half again. |
 | [[cat.grain_of_gold|Grain of Gold]] | `FlatPerReaction` | - | 30 | Uncommon |  | Every reaction gains 30 potency. |
-| [[cat.tier_seeker|Tier Seeker]] | `TierDouble` | - | 3 | Uncommon | 🔒 | Reactions that make a tier 3 or higher result score double. |
+| [[cat.tier_seeker|Tier Seeker]] | `TierDouble` | - | 7 | Uncommon | 🔒 | Reactions that make a tier 7 or higher result score double. |
 | [[cat.hearth_habit|Hearth Habit]] | `StarterDouble` | - | 2 | Uncommon | 🔒 | Reactions using two or more starting materials score double. |
 | [[cat.second_wind|Second Wind]] | `ExtraRedraw` | - | 1 | Uncommon | 🔒 | One more redraw at every depth. |
 | [[cat.warm_bench|Warm Bench]] | `HeatPlus` | - | 1 | Rare | 🔒 | Every material counts one more Reaction Index for the heat round a hub. |

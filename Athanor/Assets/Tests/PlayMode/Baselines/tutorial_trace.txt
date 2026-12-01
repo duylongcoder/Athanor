@@ -5,13 +5,13 @@
 [tut] Put Deep Tear next to it. Neighbours react. (holes 2)
 [tut] Changed your mind? Click a placed material to take it back. (holes 3)
 [tut] Ignite. (holes 1)
-[ignite] d1 +40 =40 Playing steam_wisp
-[tut] New: Steam Wisp. The number is its potency, your score. | Base 20 / First time this run x2 / Chain step x1 / 40 (holes 1)
+[ignite] d1 +66 =66 Playing steam_wisp
+[tut] New: Steam Wisp. The number is its potency, your score. | Base 33 / First time this run x2 / Chain step x1 / 66 (holes 1)
 [tut] Potency: what you made, times one less than the materials used, doubled the first time, times the chain step. (holes 1)
 [tut] What you make is kept on the rack, ready for later. (holes 1)
 [tut] Not every pair reacts. Try Glowmoss beside Iron Ore. (holes 3)
 [tut] Ignite. (holes 1)
-[ignite] d1 +0 =40 Playing 
+[ignite] d1 +0 =66 Playing 
 [tut] Nothing reacted. The trial is spent, the materials come back. But a hint was left on Glowmoss's page. (holes 0)
 [tut] Open the Journal. (holes 1)
 [tut] Every reaction you find is written here, kept across runs. Steam Wisp is in it already. (holes 2)
@@ -21,12 +21,12 @@
 [tut] One reaction can set off the next. Lay Iron Ore, Ember Coal, Moondust in a row. (holes 4)
 [tut] Highest Reaction Index goes first. That is Ember Coal, 9. (holes 1)
 [tut] Ignite. (holes 1)
-[ignite] d1 +280 =320 DepthCleared sky_iron,starmetal_ore
-[tut] Step 1 | Base 20 / First time this run x2 / Chain step x1 / 40 (holes 1)
-[tut] Step 2 | Base 60 / First time this run x2 / Chain step x2 / 240 (holes 1)
+[ignite] d1 +322 =388 DepthCleared sky_iron,starmetal_ore
+[tut] Step 1 | Base 23 / First time this run x2 / Chain step x1 / 46 (holes 1)
+[tut] Step 2 | Base 69 / First time this run x2 / Chain step x2 / 276 (holes 1)
 [tut] Sky Iron was new, and it touched Moondust. Hot enough now, so they reacted too. That is a chain. (holes 0)
-[tut] Step 2 counts twice. Step 3 would count three times. Long chains are where the potency is. | 20 x2 x1 = 40 / 60 x2 x2 = 240 (holes 1)
-[tut] Without Moondust the chain stops at step 1: 40, not 280. | 40 (holes 1)
+[tut] Step 2 counts twice. Step 3 would count three times. Long chains are where the potency is. | 23 x2 x1 = 46 / 69 x2 x2 = 276 (holes 1)
+[tut] Without Moondust the chain stops at step 1: 46, not 322. | 46 (holes 3)
 [descent] 2
 [choice] 1
 [tut] Depth cleared. Pick a catalyst. It helps all run long. (holes 0)
@@ -35,7 +35,7 @@
 [start] ready
 [tut] See the difference? That is your catalyst. (holes 3)
 [tut] See the difference? That is your catalyst. (holes 1)
-[ignite] d2 +80 =80 Playing sulfur
-[tut] See the difference? That is your catalyst. | Base 20 / First time this run x2 / Chain step x1 / Bellows x2 / 80 (holes 1)
+[ignite] d2 +132 =132 Playing sulfur
+[tut] See the difference? That is your catalyst. | Base 33 / First time this run x2 / Chain step x1 / Bellows x2 / 132 (holes 1)
 [tut] That is all there is to teach. Nothing is labelled from here. Mix, watch, remember. (holes 0)
-[shown] 40 40 240 80
+[shown] 66 46 276 132

@@ -34,6 +34,17 @@ namespace Athanor.Game
         public FlowState State => flow.State;
         /// <summary>The screen state machine GameManager drives.</summary>
         public ScreenFlow Flow => flow;
+        /// <summary>True while the pause menu is open (the sound ducks).</summary>
+        public bool Paused => pause != null && pause.IsOpen;
+        /// <summary>The depth the sound follows: on a descent the new depth, which the run only reaches at the catalyst choice.</summary>
+        public int SoundDepth => descentTo > 0 ? descentTo : Run != null ? Run.Depth : 1;
+        /// <summary>Whether the Journal or Goals screen now up was opened in a run (they keep the depth music) and not from the Title or the run summary.</summary>
+        public bool SoundInRun => State == FlowState.Journal ? flow.JournalFrom != FlowState.Title : State != FlowState.Goals && Run != null;
+        /// <summary>The intro panel on screen (1..7; 0 before the first and outside the intro): the intro music follows it.</summary>
+        public int IntroScene => story != null ? story.IntroScene : 0;
+        /// <summary>The window picture now showing (1..5; 0 the night sky): the ambience spots follow it.</summary>
+        public int WindowPicture => window != null ? window.Picture : 0;
+        int descentTo;
         readonly ScreenFlow flow = new ScreenFlow();
         /// <summary>The run summary (a prefab in Main.unity).</summary>
         [SerializeField] RunOverView runOver;
@@ -51,13 +62,26 @@ namespace Athanor.Game
             Dev.Hook(AutoHook + (Auto ? "on" : "off"));
         }
 
-        // ---- development keys (tools/web/mainhd2d.mjs): F6 mood, F7 shake, F8 effects, F10 tile faces; editor and development builds only
+        // ---- development keys (tools/web/mainhd2d.mjs): F6 mood, F7 shake, F8 effects, F10 tile faces, F11 clears the depth (cheat); editor and development builds only
 
         /// <summary>The depth mood after <paramref name="mood"/> in the F6 cycle 1..5.</summary>
         public static int NextMood(int mood) => mood % 5 + 1;
         public static string MoodLine(int mood) => "[dev] mood " + mood;
         public static string EffectsLine(bool on) => "[dev] effects " + (on ? "on" : "off");
         int devMood;
+        DevPanel devPanel;
+
+        /// <summary>A dev-mode cheat (the panel under the Catalysts, or F11): the run applies it, the bench shows the result.</summary>
+        void OnCheat(DevCheat cheat)
+        {
+            if (Run == null || Bench == null || !Run.Cheat(cheat)) return;
+            Bench.Refresh();
+            Bench.Hud.SetPotency(Run.Potency);
+            Dev.Hook("[dev] cheat " + cheat + " " + Run.Potency + "/" + Run.Target + " trials " + Run.TrialsLeft + " redraws " + Run.RedrawsLeft);
+        }
+
+        /// <summary>The cheat panel shows while dev mode is on and the bench is the player's.</summary>
+        bool DevPanelShown() => Dev.Available && Settings.devMode && State == FlowState.Bench && Run != null && Run.Phase == RunPhase.Playing && Bench.InputEnabled && !pause.IsOpen;
 
         void DevKeys(Keyboard kb)
         {
@@ -71,6 +95,7 @@ namespace Athanor.Game
                 if (window != null) window.Soft = on;
                 Dev.Hook(EffectsLine(on));
             }
+            if (kb.f11Key.wasPressedThisFrame) OnCheat(DevCheat.ClearDepth);
             if (kb.f10Key.wasPressedThisFrame && Bench != null)
                 for (int i = 0; i < Athanor.Gameplay.Bench.TileCount; i++)
                 {
@@ -145,6 +170,7 @@ namespace Athanor.Game
         void ToastGoals(List<GoalReward> done)
         {
             if (tut != null) { if (!sandbox) heldGoals.AddRange(done); return; }
+            if (done.Count > 0) Sfx.Play(Cue.GoalToast);
             toast.Add(done, Db);
         }
 
@@ -171,6 +197,9 @@ namespace Athanor.Game
             Art.Palette = palette;
             RenderSettings.skybox = null;                  // a 2D game: no skybox material to keep in the build
             gameObject.AddComponent<AudioMuteHook>();
+            Sfx.Volume = Settings.sfx;
+            var sound = GetComponent<SoundDirector>();
+            if (sound != null) sound.SetVolumes(() => Settings.music, () => Settings.sfx);       // the bed follows the SFX setting (decision D6)
 #if UNITY_WEBGL && !UNITY_EDITOR
             Application.targetFrameRate = -1; QualitySettings.vSyncCount = 0;      // the browser paces frames
 #else
@@ -192,6 +221,7 @@ namespace Athanor.Game
             reaction.Bind(new[] { workshop, Bench.gameObject }, fx);
             ignite.Bind(Bench, reaction, fx, flow);
             story.Bind(fx);
+            story.BindRig(depthStage != null ? depthStage.rig : null);
             window.Bind();
             if (depthStage != null) { depthStage.window = window; if (depthStage.effects != null) depthStage.effects.window = window; window.Soft = depthStage.effects == null || depthStage.effects.effectsOn; }
             title.Bind(Settings, fx);
@@ -215,15 +245,21 @@ namespace Athanor.Game
             pause.Opened += OnPauseOpened;
             pause.Closed += OnPauseClosed;
             pause.QuitConfirmed += AbandonRun;
-            pause.VibrationChanged += SaveSettings;
+            pause.SettingsChanged += SaveSettings;
             Bench.Hud.PauseClicked += OpenPause;
+            if (Dev.Available)
+            {
+                devPanel = DevPanel.Create(Bench.Hud.transform);
+                devPanel.CanShow = DevPanelShown;
+                devPanel.Picked += OnCheat;
+            }
             Bench.gameObject.SetActive(false);
             fx.Screen.SetBlack(1);
         }
 
         void SaveSettings() => SaveManager.Instance.StoreSettings();
 
-        void OnRedraw() { if (State == FlowState.Bench && Run.Redraw()) Bench.Refresh(true); }
+        void OnRedraw() { if (State == FlowState.Bench && Run.Redraw()) { Sfx.Play(Cue.BenchRedraw); Bench.Refresh(true); } }
 
         void OnPauseOpened() => Bench.InputEnabled = false;
         void OnPauseClosed() { if (State == FlowState.Bench) Bench.InputEnabled = true; }
@@ -241,8 +277,9 @@ namespace Athanor.Game
             if (goalsView != null) goalsView.Closed -= CloseGoals;
             if (journalView != null) journalView.Closed -= CloseJournal;
             if (title != null) { title.SettingsClosed -= SaveSettings; title.JournalClicked -= OpenJournal; title.GoalsClicked -= OpenGoals; title.ResetConfirmed -= ResetProgress; }
-            if (pause != null) { pause.Opened -= OnPauseOpened; pause.Closed -= OnPauseClosed; pause.QuitConfirmed -= AbandonRun; pause.VibrationChanged -= SaveSettings; }
+            if (pause != null) { pause.Opened -= OnPauseOpened; pause.Closed -= OnPauseClosed; pause.QuitConfirmed -= AbandonRun; pause.SettingsChanged -= SaveSettings; }
             if (Bench != null && Bench.Hud != null) Bench.Hud.PauseClicked -= OpenPause;
+            if (devPanel != null) devPanel.Picked -= OnCheat;
             if (Bench != null) { Bench.IgniteRequested -= Ignite; Bench.RedrawRequested -= OnRedraw; Bench.JournalRequested -= OpenJournal; }
             Time.timeScale = 1f;
         }
@@ -290,7 +327,7 @@ namespace Athanor.Game
             flow.Enter(FlowState.Title);
             Bench.gameObject.SetActive(false);
             Mood(1, false);
-            title.Open(Journal.KnownPairs.Count, Db.Recipes.Count, Profile.Completed.Count, Db.Goals.Count);
+            title.Open(JournalPages.RecipesFound(Db, Journal), JournalPages.RecipeTotal(Db), Profile.Completed.Count, Db.Goals.Count);
             // a journal kept from before there were goals pays out the journal goals at once
             CheckGoals(false);
             yield return fx.Screen.FadeIn(runTiming.titleFadeIn);
@@ -328,6 +365,7 @@ namespace Athanor.Game
             var unlocks = Progress.RefreshUnlocks();
             var options = tutorialRun ? tutorial.Sequence.Options(unlocks) : RunOptions.Full(unlocks);
             options.LastLore = Profile.LastLore;
+            descentTo = 0;
             Runs.Begin(options, tutorialRun ? tutorial.Sequence.seed : Runs.NextSeed());
             if (tutorialRun) { Run.Deal(tutorial.Sequence.Trial(0).Hand); tut = tutorial; } else tut = null;
             runEnded = false; abandoned = false;
@@ -340,7 +378,6 @@ namespace Athanor.Game
             Bench.Refresh(true);
             Bench.InputEnabled = false;
             flow.Enter(FlowState.Descent);
-            Haptics.Pulse(Haptics.DepthCleared);
             yield return fx.Screen.FadeIn(runTiming.runFadeIn);
             if (DepthLook.ShowsRunIntro(Run.Depth, tut != null, sandbox))
             {
@@ -410,7 +447,7 @@ namespace Athanor.Game
             if (done.Count == 0) return;
             if (inRun) goalsThisRun.AddRange(done);
             ToastGoals(done);
-            if (State == FlowState.Title) title.Progress(Journal.KnownPairs.Count, Db.Recipes.Count, Profile.Completed.Count, Db.Goals.Count);
+            if (State == FlowState.Title) title.Progress(JournalPages.RecipesFound(Db, Journal), JournalPages.RecipeTotal(Db), Profile.Completed.Count, Db.Goals.Count);
         }
 
         void OpenJournal()
@@ -418,7 +455,7 @@ namespace Athanor.Game
             if (!flow.OpenJournal(title.Asking)) return;
             if (flow.JournalFrom == FlowState.Bench) Bench.InputEnabled = false;
             // on the title what counts is what the profile has now; in a run, what the run was started with
-            journalView.Open(Journal, flow.JournalFrom == FlowState.Title ? Unlocks.For(Db, Profile).IsOpen : (System.Func<string, bool>)Progress.RunUnlocks.IsOpen);
+            journalView.Open(Journal, flow.JournalFrom == FlowState.Title ? Unlocks.For(Db, Profile).IsOpen : (System.Func<string, bool>)Progress.RunUnlocks.IsOpen, Profile.Planted);
         }
 
         void OpenGoals()
@@ -440,7 +477,7 @@ namespace Athanor.Game
             Progress.ResetProgress();
             toast.Clear();
             CheckGoals(false);           // the journal still counts toward the journal goals
-            title.Progress(Journal.KnownPairs.Count, Db.Recipes.Count, Profile.Completed.Count, Db.Goals.Count);
+            title.Progress(JournalPages.RecipesFound(Db, Journal), JournalPages.RecipeTotal(Db), Profile.Completed.Count, Db.Goals.Count);
         }
 
         /// <summary>A pause may open only while the bench is the player's: not in a cutscene, an offer, the descent or the same frame Esc closed a screen.</summary>
@@ -473,8 +510,8 @@ namespace Athanor.Game
         {
             if (window == null) return;
             if (depthStage != null) depthStage.ShowMood(depth, DepthLook.ThemedWindow(inRun, tut != null, sandbox));
-            // the view through the window changes with the depth, inside a normal run only; the title and the tutorials keep the night sky
-            if (DepthLook.ThemedWindow(inRun, tut != null, sandbox)) window.Show(depth); else window.ShowNight();
+            // the picture through the window is drawn per run and depth (the light follows the depth), inside a normal run only; the title and the tutorials keep the night sky
+            if (DepthLook.ThemedWindow(inRun, tut != null, sandbox)) window.Show(DepthLook.WindowView(Runs.LastSeed, depth)); else window.ShowNight();
         }
 
         // ---- Ignite ------------------------------------------------------------------------------
@@ -483,6 +520,7 @@ namespace Athanor.Game
         public void Ignite()
         {
             if (!flow.StartIgnite(Run != null && Run.CanIgnite)) return;
+            Sfx.Play(Cue.BenchIgnite);
             StartCoroutine(Resolve());
         }
 
@@ -526,9 +564,13 @@ namespace Athanor.Game
             flow.Enter(FlowState.Descent);
             yield return Anim.Wait(runTiming.descendWait);   // let the potency counter finish
             int next = Run.Depth + 1;
+            descentTo = next;
             flow.InCutscene = true;
+            Sfx.Play(Cue.RunDescend); Haptics.Pulse(Haptics.DepthCleared);
             Dev.Hook("[descent] " + next);       // development builds only: tools/web/descents.mjs waits for it
-            yield return story.Descent(next, Loc.DepthName(Db, next), depthStage != null ? depthStage.Look(next).accent : Color.white, () => Mood(next));
+            yield return story.Descent(next, Loc.DepthName(Db, next), depthStage != null ? depthStage.Look(next).accent : Color.white,
+                () => { if (window != null) window.ShowNight(); }, () => Mood(next),
+                () => Bench.Hud.Show(Run, Db, Journal, false, atDepth: next));       // the run advances at the catalyst choice; the HUD shows the arrival already
             flow.InCutscene = false;
             flow.Enter(FlowState.CatalystChoice);
             Dev.Hook("[choice] " + Run.Depth);      // development builds only: tools/web evidence scripts wait for it
@@ -539,6 +581,7 @@ namespace Athanor.Game
             yield return choice.Choose(offer, id => picked = id, autoPick ? runTiming.autoChoiceWait : -1);
             string pickedName = offer.First(c => c.id == picked).name;
             Run.ChooseCatalyst(picked);
+            descentTo = 0;
             if (tut != null) { tut.OfferTaken(); tut.AfterChoose(picked, pickedName); }
             Profile.DepthBegan(Run.Depth);
             CheckGoals();
@@ -556,7 +599,7 @@ namespace Athanor.Game
                 flow.Enter(FlowState.Ending);
                 yield return Anim.Wait(runTiming.endingWait);
                 flow.InCutscene = true;
-                yield return story.Ending(Db.Material(Db.Ultimate));
+                yield return story.Ending(Db.Material(RunOverView.EndingSeed(Run.MadeSeed, Db)));
                 flow.InCutscene = false;
             }
             else
@@ -565,6 +608,7 @@ namespace Athanor.Game
                 yield return Anim.Wait(runTiming.lossWait);
             }
             Haptics.Pulse(Haptics.RunEnded);
+            Sfx.Play(won ? Cue.RunWin : Cue.RunLose);
             ToastGoals(earned);
             flow.Enter(FlowState.RunOver);
             Dev.Hook("[runover] " + (won ? "won" : "lost"));
@@ -576,6 +620,7 @@ namespace Athanor.Game
 
         void Update()
         {
+            Sfx.Volume = Settings.sfx;       // the next cue uses the setting as it is now (also while Time.timeScale is 0)
             if (depthStage != null)
             {
                 depthStage.SwayOn = Settings.sway;

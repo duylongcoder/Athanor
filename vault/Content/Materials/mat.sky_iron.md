@@ -3,16 +3,16 @@ generated: true
 type: material
 id: sky_iron
 kind: Metal
-tier: 1
+tier: 2
 reactivity: 3
 rarity: -
 locked: false
 aliases: [Sky Iron]
-tags: [content/material, kind/Metal, tier/1]
+tags: [content/material, kind/Metal, tier/2]
 ---
 
 # Sky Iron
-`sky_iron` · **Metal** · tier 1 · reaction index 3 · glow ``
+`sky_iron` · **Metal** · tier 2 · reaction index 3 · glow ``
 
 ## Made by
 - [[mat.ember_coal|Ember Coal]] + [[mat.iron_ore|Iron Ore]] → [[mat.sky_iron|Sky Iron]]

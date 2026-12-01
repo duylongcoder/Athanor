@@ -15,7 +15,7 @@ MonoBehaviour:
   id: grave_lantern
   displayName: Grave Lantern
   kind: 2
-  tier: 3
+  tier: 7
   reactivity: 4
   glow: {r: 0.5411765, g: 0.8156863, b: 0.2901961, a: 1}
   hasGlow: 1

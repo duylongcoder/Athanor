@@ -15,7 +15,7 @@ MonoBehaviour:
   id: sun_amalgam
   displayName: Sun Amalgam
   kind: 1
-  tier: 3
+  tier: 9
   reactivity: 5
   glow: {r: 0.972549, g: 0.8235294, b: 0.3137255, a: 1}
   hasGlow: 1

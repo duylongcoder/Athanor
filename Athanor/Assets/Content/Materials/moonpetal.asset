@@ -15,7 +15,7 @@ MonoBehaviour:
   id: moonpetal
   displayName: Moonpetal
   kind: 5
-  tier: 1
+  tier: 2
   reactivity: 4
   glow: {r: 0.4862745, g: 0.7529412, b: 0.972549, a: 1}
   hasGlow: 1

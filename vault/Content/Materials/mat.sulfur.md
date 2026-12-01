@@ -3,16 +3,16 @@ generated: true
 type: material
 id: sulfur
 kind: Powder
-tier: 1
+tier: 3
 reactivity: 9
 rarity: -
 locked: false
 aliases: [Sulfur]
-tags: [content/material, kind/Powder, tier/1]
+tags: [content/material, kind/Powder, tier/3]
 ---
 
 # Sulfur
-`sulfur` · **Powder** · tier 1 · reaction index 9 · glow ``
+`sulfur` · **Powder** · tier 3 · reaction index 9 · glow ``
 
 ## Made by
 - [[mat.ember_coal|Ember Coal]] + [[mat.bone_ash|Bone Ash]] → [[mat.sulfur|Sulfur]]

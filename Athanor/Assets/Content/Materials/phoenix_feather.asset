@@ -15,7 +15,7 @@ MonoBehaviour:
   id: phoenix_feather
   displayName: Phoenix Feather
   kind: 6
-  tier: 3
+  tier: 8
   reactivity: 10
   glow: {r: 1, g: 0.6509804, b: 0.22745098, a: 1}
   hasGlow: 1

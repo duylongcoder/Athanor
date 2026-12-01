@@ -73,7 +73,7 @@ namespace Athanor.Gameplay
                     case AspectEffects.Doubled: r.HubMult[t] *= 2; break;
                     case AspectEffects.Volatile: r.HubMult[t] *= 3; break;
                     case AspectEffects.Heated: r.RiBonus[t] += (int)a.Data.amount; break;
-                    case AspectEffects.Attuned: r.AttunedKind[t] = a.Kind; break;
+                    case AspectEffects.Attuned: r.AttunedKind[t] = a.Kind; r.AttunedTiers[t] = (int)a.Data.amount; break;
                     case AspectEffects.Seed: r.SeedBonus[t] = (int)a.Data.amount; break;
                     case AspectEffects.Heavy: r.Heavy[t] = true; break;
                     case AspectEffects.Cold: r.Blocked[t] = true; break;
@@ -270,7 +270,7 @@ namespace Athanor.Gameplay
                 foreach (var r in db.Recipes)
                     if (!have.Contains(r.result) && r.items.All(have.Contains)) { have.Add(r.result); grew = true; }
             }
-            return reachable = db.Materials.Where(m => m.tier > 0 && m.id != db.Ultimate && have.Contains(m.id)).Select(m => m.id).ToList();
+            return reachable = db.Materials.Where(m => m.tier > 0 && !db.IsUltimate(m.id) && have.Contains(m.id)).Select(m => m.id).ToList();
         }
 
         /// <summary>Held catalysts that could be traded up, each with the open, unheld catalysts one rarity above it.</summary>

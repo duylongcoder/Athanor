@@ -15,7 +15,7 @@ MonoBehaviour:
   id: everflame
   displayName: Everflame
   kind: 4
-  tier: 4
+  tier: 10
   reactivity: 9
   glow: {r: 1, g: 0.6509804, b: 0.22745098, a: 1}
   hasGlow: 1

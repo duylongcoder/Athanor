@@ -15,7 +15,7 @@ MonoBehaviour:
   id: verdigris
   displayName: Verdigris
   kind: 3
-  tier: 1
+  tier: 3
   reactivity: 6
   glow: {r: 0.5411765, g: 0.8156863, b: 0.2901961, a: 1}
   hasGlow: 1

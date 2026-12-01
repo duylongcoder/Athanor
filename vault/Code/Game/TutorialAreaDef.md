@@ -12,18 +12,17 @@ aliases: []
 # TutorialAreaDef
 
 `public sealed class TutorialAreaDef`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Tutorial/TutorialTypes.cs:38-49`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Tutorial/TutorialTypes.cs:48-55`
 
-> One lit window of a step. Fixed uses rect; ScriptTile and View follow the game at run time.
+> What one lit window of a step is: which region, and whether clicks in it reach the game.
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public string name =` | 40 |  |
-| field | `public AreaKind kind = AreaKind.Fixed` | 41 |  |
+| field | `public string name =` | 50 |  |
 
 ## Uses
-[[AreaKind]], [[Bench]], [[ScriptTrial]], [[ViewRef]]
+[[TutorialRegion]]
 
 ## Used by
 [[TutorialManager]], [[TutorialStepDef]]

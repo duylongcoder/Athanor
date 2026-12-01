@@ -15,7 +15,7 @@ MonoBehaviour:
   id: storm_philter
   displayName: Storm Philter
   kind: 4
-  tier: 4
+  tier: 11
   reactivity: 8
   glow: {r: 0.4862745, g: 0.7529412, b: 0.972549, a: 1}
   hasGlow: 1

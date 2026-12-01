@@ -22,6 +22,8 @@ namespace Athanor.Gameplay
         public bool haptics = true;
         /// <summary>The idle camera sway of the HD-2D bench (owner gate G2 #5). On by default; the shake is not affected.</summary>
         public bool sway = true;
+        /// <summary>Dev mode: shows the cheat menu on the bench. Off by default; the Settings row exists only in the editor and development builds.</summary>
+        public bool devMode;
         /// <summary>"" (not chosen: use the system language), "en" or "vi".</summary>
         public string language = "";
 
@@ -37,13 +39,14 @@ namespace Athanor.Gameplay
         /// <summary>Flat JSON object, same shape JsonUtility writes.</summary>
         public string ToJson()
         {
-            var c = new Settings { version = version, music = music, sfx = sfx, haptics = haptics, sway = sway, language = language }.Clamp();
+            var c = new Settings { version = version, music = music, sfx = sfx, haptics = haptics, sway = sway, devMode = devMode, language = language }.Clamp();
             var sb = new StringBuilder();
             sb.Append("{\"version\":").Append(c.version.ToString(CultureInfo.InvariantCulture));
             sb.Append(",\"music\":").Append(c.music.ToString(CultureInfo.InvariantCulture));
             sb.Append(",\"sfx\":").Append(c.sfx.ToString(CultureInfo.InvariantCulture));
             sb.Append(",\"haptics\":").Append(c.haptics ? "true" : "false");
             sb.Append(",\"sway\":").Append(c.sway ? "true" : "false");
+            sb.Append(",\"devMode\":").Append(c.devMode ? "true" : "false");
             sb.Append(",\"language\":\"").Append(c.language).Append("\"}");
             return sb.ToString();
         }
@@ -92,7 +95,7 @@ namespace Athanor.Gameplay
                     var v = ReadString();
                     if (v == null) return false;
                     if (key == "language") s.language = v;
-                    else if (key == "version" || key == "music" || key == "sfx" || key == "haptics" || key == "sway") return false;
+                    else if (key == "version" || key == "music" || key == "sfx" || key == "haptics" || key == "sway" || key == "devMode") return false;
                     return true;
                 }
                 if (c == 't' || c == 'f')
@@ -103,6 +106,7 @@ namespace Athanor.Gameplay
                     i += word.Length;
                     if (key == "haptics") s.haptics = b;
                     else if (key == "sway") s.sway = b;
+                    else if (key == "devMode") s.devMode = b;
                     else if (key == "version" || key == "music" || key == "sfx" || key == "language") return false;
                     return true;
                 }
@@ -116,7 +120,7 @@ namespace Athanor.Gameplay
                     case "version": s.version = n; break;
                     case "music": s.music = n; break;
                     case "sfx": s.sfx = n; break;
-                    case "haptics": case "sway": case "language": return false;
+                    case "haptics": case "sway": case "devMode": case "language": return false;
                 }
                 return true;
             }

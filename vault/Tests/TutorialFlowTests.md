@@ -22,6 +22,6 @@ count: 12
 - `MarkDone_AfterSkip_SetsTutorialDone`
 - `AnswerSkipQuestion_Skip_MarksDoneAndStartsTheRunWithoutAReplay`
 - `AnswerSkipQuestion_PlayIt_ReplaysInTheSandboxAndLeavesTheSaveAlone`
-- `ScriptedTrials_Shown_Equal40_0_40_240`
+- `ScriptedTrials_Shown_Equal66_0_46_276`
 - `HowToPlay_ThrowawayJournalAndProfile_LeavesStorageByteIdentical`
 - `ChooseEventOption_EmptiesEventOptions_SoViewsMustKeepTheChosenOption`

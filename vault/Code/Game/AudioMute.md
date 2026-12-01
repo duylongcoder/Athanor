@@ -29,7 +29,7 @@ aliases: []
 | method | `public static void Reset()` | 26 |  |
 
 ## Used by
-[[AudioMuteHook]]
+[[AudioMuteHook]], [[Sfx]]
 
 ## Tested by
-[[SettingsHapticsTests]], [[StaticResetTests]]
+[[SettingsHapticsTests]], [[SfxPlayerTests]], [[SfxTests]], [[StaticResetTests]]

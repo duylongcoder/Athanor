@@ -15,7 +15,7 @@ MonoBehaviour:
   id: quicksilver
   displayName: Quicksilver
   kind: 1
-  tier: 1
+  tier: 2
   reactivity: 6
   glow: {r: 1, g: 1, b: 1, a: 1}
   hasGlow: 0

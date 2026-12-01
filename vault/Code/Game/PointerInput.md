@@ -38,7 +38,7 @@ aliases: []
 [[Bench]], [[Clickable]], [[DepthRig]], [[Px]]
 
 ## Used by
-[[BenchView]], [[Clickable]], [[Cutscene]], [[GameManager]]
+[[BenchView]], [[Clickable]], [[Cutscene]], [[GameManager]], [[SoundDirector]], [[TitleView]]
 
 ## Tested by
 [[HotPathTests]], [[MainDepthTests]], [[StaticResetTests]]

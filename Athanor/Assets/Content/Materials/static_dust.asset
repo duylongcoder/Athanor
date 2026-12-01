@@ -15,7 +15,7 @@ MonoBehaviour:
   id: static_dust
   displayName: Static Dust
   kind: 3
-  tier: 1
+  tier: 3
   reactivity: 9
   glow: {r: 1, g: 0.9647059, b: 0.72156864, a: 1}
   hasGlow: 1

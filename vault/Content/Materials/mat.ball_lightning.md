@@ -3,16 +3,16 @@ generated: true
 type: material
 id: ball_lightning
 kind: Potion
-tier: 3
+tier: 7
 reactivity: 10
 rarity: -
 locked: false
 aliases: [Ball Lightning]
-tags: [content/material, kind/Potion, tier/3]
+tags: [content/material, kind/Potion, tier/7]
 ---
 
 # Ball Lightning
-`ball_lightning` · **Potion** · tier 3 · reaction index 10 · glow `#fff6b8`
+`ball_lightning` · **Potion** · tier 7 · reaction index 10 · glow `#fff6b8`
 
 ## Made by
 - [[mat.quickfire|Quickfire]] + [[mat.thunderstone|Thunderstone]] → [[mat.ball_lightning|Ball Lightning]] _(heat ≥ 14)_

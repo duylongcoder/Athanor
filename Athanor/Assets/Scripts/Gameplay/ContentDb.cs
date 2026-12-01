@@ -30,6 +30,9 @@ namespace Athanor.Gameplay
                 if (!Enum.TryParse(m.kind, out Kind k)) throw new ArgumentException("unknown kind " + m.kind + " on " + m.id);
                 if (m.reactivity < MinReactivity || m.reactivity > MaxReactivity)
                     throw new ArgumentException("reactivity of " + m.id + " must be " + MinReactivity + " to " + MaxReactivity);
+                if (m.tier < 0 || m.tier > Rarities.MaxTier) throw new ArgumentException("tier of " + m.id + " must be 0 to " + Rarities.MaxTier);
+                if (m.starter && m.tier != 0) throw new ArgumentException("only a tier 0 material is a starter: " + m.id);
+                if (m.tier == 0) m.starter = true;   // tier 0 is the starter; the flag is set here for content that predates it
                 materials[m.id] = m; kinds[m.id] = k; partners[m.id] = new List<string>(); containing[m.id] = new List<RecipeData>();
                 if (m.tier == 0) starters.Add(m);
             }
@@ -84,6 +87,7 @@ namespace Athanor.Gameplay
                     if (!string.IsNullOrEmpty(m.rarity) || m.locked) throw new ArgumentException("only a starting material has a rarity or a lock: " + m.id);
                     continue;
                 }
+                if (!m.locked && !string.IsNullOrEmpty(m.rarity)) throw new ArgumentException("a starter has no rarity; only a locked one names its reward bucket: " + m.id);
                 int rank = Array.IndexOf(Rarities.All, Rarities.Of(m.rarity));
                 if (rank < 0 || rank > 2) throw new ArgumentException("starter rarity must be Common, Uncommon or Rare: " + m.id);
                 if (m.locked && rank == 0) throw new ArgumentException("a Common item cannot be locked: " + m.id);
@@ -221,6 +225,8 @@ namespace Athanor.Gameplay
         }
         public CatalystData Catalyst(string id) => Catalysts.FirstOrDefault(c => c.id == id);
         public string Ultimate => data.ultimate;
+        /// <summary>Making this material wins the run: any WorldSeed (by rarity), or the one id the content names (the small test fixtures, whose tiers stop short of a WorldSeed).</summary>
+        public bool IsUltimate(string id) => id != null && materials.TryGetValue(id, out var m) && (id == data.ultimate || Rarities.RarityOf(m) == Rarities.WorldSeed);
 
         public MaterialData Material(string id) => materials[id];
         public bool Has(string id) => id != null && materials.ContainsKey(id);

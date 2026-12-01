@@ -28,7 +28,7 @@ aliases: []
 | method | `public void Tick(float deltaTime)` | 127 | One frame of the option rows: a row's sprite, tint and label height are written only when its look (pressed, pointed at) changes. |
 
 ## Uses
-[[Art]], [[Clickable]], [[Dev]], [[FxRefs]], [[Label]], [[Lang]], [[Loc]], [[Motion]], [[RunState]], [[UiButton]], [[Wording]]
+[[Art]], [[Clickable]], [[Cue]], [[Dev]], [[Fade]], [[FxRefs]], [[Label]], [[Lang]], [[Loc]], [[Motion]], [[RunState]], [[Sfx]], [[UiButton]], [[Wording]]
 
 ## Used by
 [[GameManager]], [[GoldenShots]]

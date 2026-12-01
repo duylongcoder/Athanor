@@ -12,7 +12,7 @@ aliases: []
 # HudView
 
 `public sealed class HudView` : `MonoBehaviour`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Bench/HudView.cs:8-339`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Bench/HudView.cs:8-346`
 
 > The panels round the bench: depth and potency, catalysts, trials and redraws, the last-reaction note, journal and Ignite.
 
@@ -38,17 +38,17 @@ aliases: []
 | method | `public static bool CanRedraw(RunState run)` | 119 | The Redraw button is live: a redraw is left and the bench is being played (not an offer, not a cleared depth). |
 | method | `public static string Number(long n)` | 120 |  |
 | method | `public void Bind()` | 125 | Hooks the hit boxes to the hover and click handlers. Once per instance: the pointer calls them, nothing else does. |
-| method | `public void Show(RunState run, ContentDb db, Journal journal, bool inputEnabled, bool keepRedraw = false)` | 165 | Everything except the potency number, which is animated separately. keepRedraw leaves the Redraw button and its counter as they are: GameManager.Resolve passes it while an Ignite plays out, so they do not show the outcome early. |
-| method | `public void SetPotency(long value, bool instant = false)` | 213 |  |
-| method | `public void Note(ReactionEvent e, ContentDb db)` | 216 | Writes one reaction on the note: what went in, what came of it and its potency. |
-| method | `public void Hint(HintData h, ContentDb db)` | 240 |  |
-| method | `public static string HintLine(HintData h, ContentDb db, bool withName = true)` | 247 | "Ember Coal stirs near a potion.", or for a recipe the bench was too dull for, "Ember Coal needs heat 14." |
-| method | `public void Bump()` | 255 | A short kick of the potency number when points land on it. |
-| method | `public void ClearNote()` | 257 |  |
-| method | `public void Tick(float deltaTime)` | 266 | One frame of the HUD. Idle frames build no string and look up no sprite: the potency text is formatted only when the rounded number changes, the Ignite sprite and the two labels move only when the button's look changes, the bar is laid out only when its width changes. Only the Ignite glow, a continuous pulse, is written every frame (and only while lit). |
+| method | `public void Show(RunState run, ContentDb db, Journal journal, bool inputEnabled, bool keepRedraw = false, int atDepth = 0)` | 167 | Everything except the potency number, which is animated separately. keepRedraw leaves the Redraw button and its counter as they are: GameManager.Resolve passes it while an Ignite plays out, so they do not show the outcome early. atDepth names the next depth while the run still stands on the cleared one (the descent shows the bench arrived, before the catalyst is chosen): its number, name and target, no leftovers of the old depth's event, potency 0; the rest is the run's as it is. |
+| method | `public void SetPotency(long value, bool instant = false)` | 220 |  |
+| method | `public void Note(ReactionEvent e, ContentDb db)` | 223 | Writes one reaction on the note: what went in, what came of it and its potency. |
+| method | `public void Hint(HintData h, ContentDb db)` | 247 |  |
+| method | `public static string HintLine(HintData h, ContentDb db, bool withName = true)` | 254 | "Ember Coal stirs near a potion.", or for a recipe the bench was too dull for, "Ember Coal needs heat 14." |
+| method | `public void Bump()` | 262 | A short kick of the potency number when points land on it. |
+| method | `public void ClearNote()` | 264 |  |
+| method | `public void Tick(float deltaTime)` | 273 | One frame of the HUD. Idle frames build no string and look up no sprite: the potency text is formatted only when the rounded number changes, the Ignite sprite and the two labels move only when the button's look changes, the bar is laid out only when its width changes. Only the Ignite glow, a continuous pulse, is written every frame (and only while lit). |
 
 ## Uses
-[[Art]], [[Clickable]], [[ContentDb]], [[Journal]], [[Label]], [[Loc]], [[Palette]], [[Px]], [[ReactionEvent]], [[Row]], [[RunPhase]], [[RunState]]
+[[Art]], [[Clickable]], [[ContentDb]], [[Journal]], [[JournalPages]], [[Label]], [[Loc]], [[Palette]], [[Px]], [[ReactionEvent]], [[RunPhase]], [[RunState]]
 
 ## Used by
 [[BenchView]], [[GoldenShots]], [[IgniteSequence]], [[JournalView]], [[ReactionCutscene]], [[TutorialManager]]

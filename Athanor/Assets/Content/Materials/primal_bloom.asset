@@ -15,7 +15,7 @@ MonoBehaviour:
   id: primal_bloom
   displayName: Primal Bloom
   kind: 5
-  tier: 1
+  tier: 2
   reactivity: 10
   glow: {r: 0.972549, g: 0.5647059, b: 0.72156864, a: 1}
   hasGlow: 1

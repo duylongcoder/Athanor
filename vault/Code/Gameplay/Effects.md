@@ -12,15 +12,15 @@ aliases: []
 # Effects
 
 `public static class Effects`
-- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/ContentData.cs:98-114`
+- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/ContentData.cs:115-131`
 
 > The catalyst effect names used in the content assets.
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public const string KindDouble = "KindDouble", CentreTwice = "CentreTwice", FirstTriple = "FirstTriple", Diagonals = "Diagonals", ExtraTrial = "ExtraT` | 100 |  |
-| property | `public static readonly string[] All =` | 108 |  |
+| field | `public const string KindDouble = "KindDouble", CentreTwice = "CentreTwice", FirstTriple = "FirstTriple", Diagonals = "Diagonals", ExtraTrial = "ExtraT` | 117 |  |
+| property | `public static readonly string[] All =` | 125 |  |
 
 ## Used by
 [[AutoPlayer]], [[ContentDb]], [[IgniteResolver]], [[RunState]]

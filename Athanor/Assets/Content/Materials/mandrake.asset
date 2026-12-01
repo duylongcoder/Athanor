@@ -15,7 +15,7 @@ MonoBehaviour:
   id: mandrake
   displayName: Mandrake
   kind: 5
-  tier: 1
+  tier: 2
   reactivity: 3
   glow: {r: 1, g: 1, b: 1, a: 1}
   hasGlow: 0

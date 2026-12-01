@@ -235,5 +235,115 @@ namespace Athanor.Tests
             CollectionAssert.Contains(all, Rarities.Mythic);
             CollectionAssert.Contains(all, Rarities.WorldSeed);
         }
+
+        // ── Release 1: rarity follows tier; a starter has none ──
+
+        [TestCase(0, "Common"), TestCase(1, "Common"), TestCase(2, "Uncommon"), TestCase(3, "Uncommon"), TestCase(4, "Rare"), TestCase(5, "Rare"),
+         TestCase(6, "Epic"), TestCase(7, "Epic"), TestCase(8, "Legendary"), TestCase(9, "Legendary"), TestCase(10, "Mythic"), TestCase(11, "Mythic"),
+         TestCase(12, "WorldSeed")]
+        public void RarityOf_Tier_FollowsTheTable(int tier, string want) => Assert.AreEqual(want, Rarities.RarityOf(tier));
+
+        [TestCase(-1), TestCase(13)]
+        public void RarityOf_TierOutsideZeroToTwelve_Throws(int tier) => Assert.Throws<ArgumentOutOfRangeException>(() => Rarities.RarityOf(tier));
+
+        [Test]
+        public void RarityOf_Starter_IsEmptyWhateverTheTier()
+        {
+            // Arrange
+            var starter = new MaterialData { id = "s", tier = 0, starter = true };
+            var made = new MaterialData { id = "m", tier = 5 };
+
+            // Act & Assert
+            Assert.AreEqual("", Rarities.RarityOf(starter));
+            Assert.AreEqual("Rare", Rarities.RarityOf(made));
+        }
+
+        [Test]
+        public void Constructor_TierZeroMaterials_AreFlaggedAsStarters()
+        {
+            // Arrange
+            var d = TestContent.Tiny();
+
+            // Act
+            var db = new ContentDb(d);
+
+            // Assert
+            Assert.IsTrue(db.Starters.All(m => m.starter));
+            Assert.IsTrue(db.Materials.Where(m => m.tier > 0).All(m => !m.starter));
+        }
+
+        [Test]
+        public void Validation_StarterAboveTierZero_IsRejected()
+        {
+            // Arrange
+            var d = TestContent.Tiny(); d.materials[4].starter = true;
+
+            // Act & Assert
+            Assert.Throws<ArgumentException>(() => new ContentDb(d));
+        }
+
+        [Test]
+        public void Validation_UnlockedStarterWithARarity_IsRejected()
+        {
+            // Arrange
+            var d = TestContent.Tiny(); d.materials[0].rarity = "Uncommon";
+
+            // Act & Assert
+            Assert.Throws<ArgumentException>(() => new ContentDb(d));
+        }
+
+        [Test]
+        public void Validation_TierOutsideZeroToTwelve_IsRejected()
+        {
+            // Arrange
+            var high = TestContent.Tiny(); high.materials[5].tier = 13;
+            var low = TestContent.Tiny(); low.materials[5].tier = -1;
+
+            // Act & Assert
+            Assert.Throws<ArgumentException>(() => new ContentDb(high));
+            Assert.Throws<ArgumentException>(() => new ContentDb(low));
+        }
+
+        [Test]
+        public void Validation_WorldSeedTier_OnlyTwelveIsWorldSeed()
+        {
+            // Arrange — tier 12 needs a potency for every tier up to it
+            var d = TestContent.Tiny(); d.materials[5].tier = 12;
+            d.rules.potencyByTier = Enumerable.Range(0, 13).Select(t => (long)t).ToArray();
+            var wrong = TestContent.Tiny(); wrong.materials[5].rarity = Rarities.WorldSeed;
+
+            // Act & Assert
+            Assert.DoesNotThrow(() => new ContentDb(d));
+            Assert.AreEqual(Rarities.WorldSeed, Rarities.RarityOf(new ContentDb(d).Material("y")));
+            Assert.Throws<ArgumentException>(() => new ContentDb(wrong), "a made material cannot be given the WorldSeed rarity by hand");
+        }
+
+        [Test]
+        public void RealContent_TierZeroAndStarterFlag_GoTogether()
+        {
+            // Arrange & Act
+            var raw = TestContent.Load().materials;
+
+            // Assert — read before ContentDb, which would set the flag itself
+            Assert.IsTrue(raw.Where(m => m.tier == 0).All(m => m.starter), "a tier 0 asset without starter: true");
+            Assert.IsTrue(raw.Where(m => m.tier > 0).All(m => !m.starter));
+        }
+
+        [Test]
+        public void RealContent_ThreeWorldSeeds_AtTierTwelve_EachMadeByExactlyOneRecipe()
+        {
+            // Arrange & Act
+            var data = TestContent.Load();
+            var seeds = data.materials.Where(m => Rarities.RarityOf(m.tier) == Rarities.WorldSeed).ToList();
+
+            // Assert
+            Assert.AreEqual(Rarities.WorldSeed, Rarities.RarityOf(12));
+            Assert.AreEqual(3, seeds.Count, "exactly three WorldSeed materials");
+            Assert.AreEqual(new[] { "worldseed_burning", "worldseed_flowing", "worldseed_keeping" }, seeds.Select(m => m.id).OrderBy(i => i).ToArray());
+            Assert.IsTrue(seeds.All(m => m.tier == 12));
+            foreach (var s in seeds) Assert.AreEqual(1, data.recipes.Count(r => r.result == s.id), "recipes making " + s.id);
+            Assert.IsTrue(data.recipes.All(r => data.materials.Any(m => m.id == r.result)), "a recipe points at a removed material");
+            Assert.IsTrue(seeds.Any(m => m.id == data.ultimate), "ultimate must name a WorldSeed");
+        }
     }
 }

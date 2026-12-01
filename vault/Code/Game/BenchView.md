@@ -12,7 +12,7 @@ aliases: []
 # BenchView
 
 `public sealed class BenchView` : `MonoBehaviour`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Bench/BenchView.cs:14-440`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Bench/BenchView.cs:14-442`
 
 > The main screen: nine tiles, the hand of cards, the rack of discoveries and the HUD. Materials are placed by dragging them onto a tile, or by clicking one and then a tile; clicking a placed one takes it back.
 
@@ -36,13 +36,13 @@ aliases: []
 | method | `public IEnumerator FloatText(string text, Vector3 from, Color color, float seconds, bool small = false)` | 207 | A number that rises from a point and fades. |
 | method | `public static string PlaceLine(int tile)` | 257 | Development-build log lines of a card put on / taken off a tile (tools/web/mainhd2d.mjs waits for them). |
 | method | `public static string UnplaceLine(int tile)` | 258 |  |
-| method | `public void Tick(float deltaTime)` | 289 | One frame of the bench: the pointer's picks, the hover marks and the tooltip. A frame where nothing changed builds no string: the tooltip is made when the pointer settles on something (or the run, the language or the journal changes), and the selection is redrawn only when it changes. |
+| method | `public void Tick(float deltaTime)` | 291 | One frame of the bench: the pointer's picks, the hover marks and the tooltip. A frame where nothing changed builds no string: the tooltip is made when the pointer settles on something (or the run, the language or the journal changes), and the selection is redrawn only when it changes. |
 
 ## Uses
-[[Align]], [[Art]], [[Bench]], [[CardView]], [[ChainPlanner]], [[ContentDb]], [[Dev]], [[FontKind]], [[FxRefs]], [[HudView]], [[Journal]], [[Kind]], [[Label]], [[LinkView]], [[Loc]], [[Motion]], [[PointerInput]], [[Px]], [[Rarities]], [[RunState]], [[Spawn]], [[TileView]], [[Tooltip]], [[Wording]]
+[[Align]], [[Art]], [[Bench]], [[CardView]], [[ChainPlanner]], [[ContentDb]], [[Cue]], [[Dev]], [[Fade]], [[FontKind]], [[FxRefs]], [[HudView]], [[Journal]], [[Kind]], [[Label]], [[LinkView]], [[Loc]], [[Motion]], [[PointerInput]], [[Px]], [[RunState]], [[Sfx]], [[Spawn]], [[TileView]], [[Tooltip]], [[Wording]]
 
 ## Used by
-[[DepthStage]], [[GameManager]], [[GoldenShots]], [[IgniteSequence]]
+[[DepthStage]], [[GameManager]], [[GoldenShots]], [[IgniteSequence]], [[SimpleCutscene]]
 
 ## Tested by
-[[DepthClickTests]], [[HotPathTests]], [[LayoutPinTests]], [[MainDepthTests]], [[MainDevHookTests]], [[PrefabBakeTests]]
+[[DepthClickTests]], [[DescentTimelineTests]], [[HotPathTests]], [[LayoutPinTests]], [[MainDepthTests]], [[MainDevHookTests]], [[PrefabBakeTests]]

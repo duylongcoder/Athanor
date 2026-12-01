@@ -15,7 +15,7 @@ MonoBehaviour:
   id: salt_of_ages
   displayName: Salt of Ages
   kind: 3
-  tier: 3
+  tier: 8
   reactivity: 5
   glow: {r: 0.8784314, g: 0.9647059, b: 1, a: 1}
   hasGlow: 1

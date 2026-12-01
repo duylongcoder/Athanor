@@ -1080,7 +1080,7 @@
   }
  ],
  "meta": {
-  "app": "https://github.com/patch-gg/pixelfx",
+  "app": "beanfx",
   "version": "1",
   "image": "poof.png",
   "format": "RGBA8888",
@@ -1097,9 +1097,57 @@
     "direction": "forward"
    }
   ],
+  "beanfx": {
+   "name": "poof",
+   "fps": 30,
+   "loop": false,
+   "end": "remove",
+   "frames": 49,
+   "rows": 1,
+   "frameSize": [
+    91,
+    76
+   ],
+   "pivot": [
+    43,
+    65
+   ],
+   "columns": 7,
+   "blend_light": "add",
+   "light_gain": 1.0,
+   "act": {
+    "windup": 0.0,
+    "hits": [
+     {
+      "frame": 3,
+      "t": 0.1,
+      "freeze": 0.05,
+      "shake": 1,
+      "push": 1,
+      "react": "flinch",
+      "weight": "light",
+      "shake_time": 0.07,
+      "flash": 0.03,
+      "sound": "hit_light"
+     }
+    ]
+   },
+   "view": "side",
+   "directions": 1,
+   "facing": "east",
+   "mirror": true,
+   "mirror_pivot": [
+    48,
+    65
+   ],
+   "glow": "medium",
+   "sheet": "poof.png",
+   "light": "poof_light.png",
+   "color": "poof_color.png"
+  },
   "pixelfx": {
-   "id": "spawn/poof",
-   "name": "Poof",
+   "id": "athanor/poof",
+   "name": "poof",
    "fps": 30,
    "loop": false,
    "frames": 49,

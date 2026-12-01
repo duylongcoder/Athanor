@@ -16,6 +16,7 @@ MonoBehaviour:
   displayName: Moondust
   kind: 3
   tier: 0
+  starter: 1
   reactivity: 7
   glow: {r: 0.4862745, g: 0.7529412, b: 0.972549, a: 1}
   hasGlow: 1

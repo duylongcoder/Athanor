@@ -12,7 +12,7 @@ aliases: []
 # ReactionCutscene
 
 `public sealed class ReactionCutscene` : `Cutscene`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Cutscene/ReactionCutscene.cs:15-320`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Cutscene/ReactionCutscene.cs:15-326`
 
 > The full discovery sequence: two materials spiral into the cauldron, the rune circle lights, a flash, and the new material rises on a column of light with its name and potency. Everything is a function of the clock T, so skipping is just moving the clock forward.
 
@@ -30,7 +30,7 @@ aliases: []
 | method | `public override IEnumerator Play()` | 180 |  |
 
 ## Uses
-[[Anim]], [[Art]], [[BurstSpec]], [[ContentDb]], [[Cutscene]], [[Fx]], [[FxRefs]], [[HudView]], [[Label]], [[Loc]], [[Palette]], [[Px]], [[ReactionEvent]], [[Sparks]], [[Spawn]]
+[[Anim]], [[Art]], [[BurstSpec]], [[ContentDb]], [[Cue]], [[Cutscene]], [[Fx]], [[FxRefs]], [[HudView]], [[Label]], [[Loc]], [[Palette]], [[Px]], [[ReactionEvent]], [[Sfx]], [[Sparks]], [[Spawn]]
 
 ## Used by
 [[GameManager]], [[IgniteSequence]]

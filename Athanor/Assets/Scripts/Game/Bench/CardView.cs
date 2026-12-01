@@ -51,7 +51,8 @@ namespace Athanor.Game
             line2.gameObject.SetActive(b != null);
             if (b != null) { line2.Text = b; line2.Lines = 2; }
             kind.Text = Loc.Upper(Loc.Kind(m.kind)); kind.Color = Px.Hex(KindColors.Of(m.kind));
-            stars.Show(m.rarity);
+            var rarity = Rarities.RarityOf(m);      // a starter has none: no star
+            if (rarity == "") stars.Show(0, Color.white); else stars.Show(rarity);
             shownOrder = -1; SetOrder(order);       // -1: apply the order whatever the card showed before
             shownAlpha = float.NaN;                 // the label colours were just reset: Tick writes the alpha again
         }

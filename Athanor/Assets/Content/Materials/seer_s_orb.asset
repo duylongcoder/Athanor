@@ -15,7 +15,7 @@ MonoBehaviour:
   id: seer_s_orb
   displayName: Seer's Orb
   kind: 2
-  tier: 3
+  tier: 8
   reactivity: 2
   glow: {r: 0.76862746, g: 0.5254902, b: 0.95686275, a: 1}
   hasGlow: 1

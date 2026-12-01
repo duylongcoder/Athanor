@@ -33,7 +33,7 @@ aliases: []
 [[Anim]], [[Art]], [[BurstSpec]], [[Clickable]], [[ContentDb]], [[FxRefs]], [[GoalReward]], [[Label]], [[Loc]], [[Px]], [[Sparks]], [[Wording]]
 
 ## Used by
-[[GameManager]], [[GoldenShots]]
+[[Cue]], [[GameManager]], [[GoldenShots]]
 
 ## Tested by
 [[LayoutPinTests]], [[PrefabBakeTests]]

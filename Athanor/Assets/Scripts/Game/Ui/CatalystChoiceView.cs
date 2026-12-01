@@ -91,7 +91,7 @@ namespace Athanor.Game
             }
         }
 
-        void PickCard(int index) { if (open) picked = cards[index].id; }
+        void PickCard(int index) { if (open) { picked = cards[index].id; Sfx.Play(Cue.ChoicePick); } }
 
         /// <summary>The catalysts offered after a depth.</summary>
         public IEnumerator Choose(IReadOnlyList<CatalystData> offer, Action<string> done, float autoAfter = -1)

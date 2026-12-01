@@ -261,6 +261,7 @@ namespace Athanor.Game
         {
             if (!run.Place(hand, tile)) return false;
             Dev.Hook(PlaceLine(tile));
+            Sfx.Play(Cue.BenchPlace);
             return true;
         }
 
@@ -268,6 +269,7 @@ namespace Athanor.Game
         {
             if (!run.Unplace(tile)) return false;
             Dev.Hook(UnplaceLine(tile));
+            Sfx.Play(Cue.BenchRemove);
             return true;
         }
 
@@ -427,7 +429,7 @@ namespace Athanor.Game
                         foreach (var s in slots) if (s.handIndex == over.handIndex) anchor = s.pos;
                         foreach (var c in cards) if (c.handIndex == over.handIndex) anchor = c.home + layout.cardTipLift;   // above the card
                         clear = 16;
-                        if (m.tier == 0) rarity = Rarities.Of(m.rarity);
+                        // a starter has no rarity, so no rarity row in its tip
                     }
                     break;
                 }

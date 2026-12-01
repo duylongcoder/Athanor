@@ -3,16 +3,16 @@ generated: true
 type: material
 id: lifewater
 kind: Potion
-tier: 2
+tier: 5
 reactivity: 1
 rarity: -
 locked: false
 aliases: [Lifewater]
-tags: [content/material, kind/Potion, tier/2]
+tags: [content/material, kind/Potion, tier/5]
 ---
 
 # Lifewater
-`lifewater` · **Potion** · tier 2 · reaction index 1 · glow `#8ad04a`
+`lifewater` · **Potion** · tier 5 · reaction index 1 · glow `#8ad04a`
 
 ## Made by
 - [[mat.mandrake|Mandrake]] + [[mat.verdant_tonic|Verdant Tonic]] → [[mat.lifewater|Lifewater]] _(heat ≥ 10)_

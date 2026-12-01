@@ -35,6 +35,9 @@ namespace Athanor.Game
             cam = camera.transform; camHome = cam.position;
         }
 
+        /// <summary>How far the camera is slid from home, whole pixels; the descent's UI slide. Written here because <see cref="Tick"/> puts the camera at home plus this every frame.</summary>
+        public Vector2 Slide;
+
         public void Flash(float peak, float seconds) { flashPeak = peak; flashLeft = flashTime = seconds; }
         public void Shake(float pixels, float seconds) { shakeSize = pixels; shakeLeft = shakeTime = seconds; }
 
@@ -67,7 +70,7 @@ namespace Athanor.Game
             }
             bool onWorld = world != null && !rig.Flat;
             if (world != null) world.external = onWorld ? (Vector2)offset : Vector2.zero;
-            cam.position = camHome + (onWorld ? Vector3.zero : offset);
+            cam.position = camHome + (Vector3)Slide + (onWorld ? Vector3.zero : offset);
         }
     }
 }

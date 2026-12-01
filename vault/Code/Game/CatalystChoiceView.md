@@ -31,7 +31,7 @@ aliases: []
 | method | `public IEnumerator Choose(string title, string line, IReadOnlyList<ChoiceCard> offer, Action<string> done, float autoAfter = -1)` | 123 | Shows the cards and waits for a pick. autoAfter >= 0 takes the first card after that many seconds (scripted play). |
 
 ## Uses
-[[Art]], [[AspectEffects]], [[AspectInstance]], [[Bench]], [[BurstSpec]], [[ChoiceCard]], [[Clickable]], [[Dev]], [[FxRefs]], [[Label]], [[Loc]], [[Motion]], [[Palette]], [[Px]], [[Rarities]], [[RarityStars]], [[Sparks]], [[Wording]]
+[[Art]], [[AspectEffects]], [[AspectInstance]], [[Bench]], [[BurstSpec]], [[ChoiceCard]], [[Clickable]], [[Cue]], [[Dev]], [[Fade]], [[FxRefs]], [[Label]], [[Loc]], [[Motion]], [[Palette]], [[Px]], [[Rarities]], [[RarityStars]], [[Sfx]], [[Sparks]], [[Wording]]
 
 ## Used by
 [[GameManager]], [[GoldenShots]]

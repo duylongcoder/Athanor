@@ -67,11 +67,31 @@ namespace Athanor.Tests
         }
 
         [Test]
-        public void FixedAreas_OfEveryStep_HavePositiveSize()
+        public void EveryStep_Areas_HaveAHoleAndEveryFixedRegionHasASize()
         {
             foreach (var id in AllStepIds)
                 foreach (var a in tutorial.Step(id).areas)
-                    if (a.kind == AreaKind.Fixed) Assert.IsTrue(a.rect.width > 0 && a.rect.height > 0, id + " " + a.name);
+                {
+                    var hole = tutorial.HoleOf(a.region);   // throws when the Holes object lacks one
+                    if (TutorialRect.IsFixed(a.region)) Assert.IsTrue(hole.FixedRect.width > 0 && hole.FixedRect.height > 0, id + " " + a.region);
+                }
+        }
+
+        [Test]
+        public void HoleOf_EveryRegion_IsNamedAfterIt()
+        {
+            foreach (TutorialRegion r in System.Enum.GetValues(typeof(TutorialRegion)))
+            {
+                var hole = tutorial.HoleOf(r);
+                Assert.AreEqual(r.ToString(), hole.name, "the hole object is named after its region");
+            }
+        }
+
+        [Test]
+        public void SlotOf_BenchRegion_IsItsTileIndex()
+        {
+            for (int i = 0; i < 9; i++) Assert.AreEqual(i, TutorialRect.SlotOf((TutorialRegion)i));
+            Assert.AreEqual(-1, TutorialRect.SlotOf(TutorialRegion.FullBench));
         }
 
         [Test]

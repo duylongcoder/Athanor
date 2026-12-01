@@ -3,16 +3,16 @@ generated: true
 type: material
 id: green_bronze
 kind: Metal
-tier: 3
+tier: 7
 reactivity: 7
 rarity: -
 locked: false
 aliases: [Green Bronze]
-tags: [content/material, kind/Metal, tier/3]
+tags: [content/material, kind/Metal, tier/7]
 ---
 
 # Green Bronze
-`green_bronze` · **Metal** · tier 3 · reaction index 7 · glow `#8ad04a`
+`green_bronze` · **Metal** · tier 7 · reaction index 7 · glow `#8ad04a`
 
 ## Made by
 - [[mat.bronze|Bronze]] + [[mat.primal_bloom|Primal Bloom]] → [[mat.green_bronze|Green Bronze]] _(heat ≥ 14)_

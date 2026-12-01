@@ -25,7 +25,7 @@ aliases: []
 [[Art]], [[ArtLibrary]], [[Loc]], [[Palette]], [[SparkMesh]]
 
 ## Used by
-[[GoldenShots]]
+[[GoldenShots]], [[JournalShots]], [[SettingsScrollTool]], [[StarShots]]
 
 ## Tested by
-[[LocTests]], [[NoteTextTests]], [[StaticResetTests]]
+[[IntroPanelTests]], [[LocTests]], [[NoteTextTests]], [[StaticResetTests]]

@@ -34,7 +34,7 @@ aliases: []
 | method | `public static IEnumerator ToYieldInstruction(this Tween tween)` | 87 | For yield return tween.ToYieldInstruction(): waits until the tween is done or stopped. |
 
 ## Uses
-[[Anim]], [[Label]], [[Px]]
+[[Anim]], [[Fade]], [[Label]], [[Px]]
 
 ## Used by
 [[BenchView]], [[CatalystChoiceView]], [[EventView]], [[GameManager]], [[IgniteSequence]], [[RunOverView]], [[ScreenFx]], [[SimpleCutscene]], [[TileView]]

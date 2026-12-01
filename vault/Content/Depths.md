@@ -14,5 +14,5 @@ tags: [moc/content]
 | 4 | The Root of Stone | 37500 |
 | 5 | The Quiet Below | ultimate |
 
-Ultimate substance: [[mat.worldseed|Worldseed]]
+Ultimate substance: [[mat.worldseed_flowing|Flowing Worldseed]]
 

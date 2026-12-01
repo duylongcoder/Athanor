@@ -3,16 +3,16 @@ generated: true
 type: material
 id: witch_salve
 kind: Potion
-tier: 2
+tier: 6
 reactivity: 3
 rarity: -
 locked: false
 aliases: [Witch Salve]
-tags: [content/material, kind/Potion, tier/2]
+tags: [content/material, kind/Potion, tier/6]
 ---
 
 # Witch Salve
-`witch_salve` · **Potion** · tier 2 · reaction index 3 · glow `#c486f4`
+`witch_salve` · **Potion** · tier 6 · reaction index 3 · glow `#c486f4`
 
 ## Made by
 - [[mat.mandrake|Mandrake]] + [[mat.dusk_cap|Dusk Cap]] + [[mat.deep_tear|Deep Tear]] + [[mat.glowmoss|Glowmoss]] → [[mat.witch_salve|Witch Salve]] _(heat ≥ 10)_

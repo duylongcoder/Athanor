@@ -192,7 +192,12 @@ namespace Athanor.Game
                 if (Skipped)
                 {
                     ClearSkip();
-                    if (T < closing.settled) { T = closing.settled; burst = true; } else break;
+                    if (T < closing.settled)
+                    {
+                        if (!burst) Sfx.Play(Cue.DiscoverStinger);      // the skip jumps over the implosion that would have played it
+                        T = closing.settled; burst = true;
+                    }
+                    else break;
                 }
                 float before = T;
                 T += Time.deltaTime * (T < gathering.end ? gatherSpeed : 1);
@@ -204,6 +209,7 @@ namespace Athanor.Game
                     var spark = bursting.burst; spark.color = Mul(colRes, spark.color);
                     spark.Play(fx.Sparks, rim);
                     Fx.Spawn("implosion", rim, room.transform, bursting.implosionOrder);
+                    Sfx.Play(Cue.DiscoverStinger);      // same frame as the implosion: its hit lands at the sheet's peak
                     Fx.Spawn("holy-pillar", rim, room.transform, O + 6);
                 }
                 Emit(before, T);

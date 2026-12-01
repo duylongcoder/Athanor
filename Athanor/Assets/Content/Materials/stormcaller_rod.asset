@@ -15,7 +15,7 @@ MonoBehaviour:
   id: stormcaller_rod
   displayName: Stormcaller Rod
   kind: 1
-  tier: 3
+  tier: 9
   reactivity: 9
   glow: {r: 0.4862745, g: 0.7529412, b: 0.972549, a: 1}
   hasGlow: 1

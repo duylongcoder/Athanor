@@ -15,7 +15,7 @@ MonoBehaviour:
   id: ball_lightning
   displayName: Ball Lightning
   kind: 4
-  tier: 3
+  tier: 7
   reactivity: 10
   glow: {r: 1, g: 0.9647059, b: 0.72156864, a: 1}
   hasGlow: 1

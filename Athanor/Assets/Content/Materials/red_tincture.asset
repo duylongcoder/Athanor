@@ -15,7 +15,7 @@ MonoBehaviour:
   id: red_tincture
   displayName: Red Tincture
   kind: 4
-  tier: 3
+  tier: 8
   reactivity: 3
   glow: {r: 0.93333334, g: 0.41568628, b: 0.23529412, a: 1}
   hasGlow: 1

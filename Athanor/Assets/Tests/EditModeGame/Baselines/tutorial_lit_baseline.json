@@ -24,10 +24,10 @@
         },
         {
           "serializedVersion": "2",
-          "x": 280.0,
-          "y": 170.0,
-          "width": 80.0,
-          "height": 40.0
+          "x": 284.0,
+          "y": 164.0,
+          "width": 72.0,
+          "height": 44.0
         }
       ]
     },
@@ -43,10 +43,10 @@
         },
         {
           "serializedVersion": "2",
-          "x": 360.0,
-          "y": 170.0,
-          "width": 60.0,
-          "height": 40.0
+          "x": 361.0,
+          "y": 164.0,
+          "width": 72.0,
+          "height": 44.0
         }
       ]
     },
@@ -270,7 +270,21 @@
           "serializedVersion": "2",
           "x": 207.0,
           "y": 164.0,
-          "width": 226.0,
+          "width": 72.0,
+          "height": 44.0
+        },
+        {
+          "serializedVersion": "2",
+          "x": 284.0,
+          "y": 164.0,
+          "width": 72.0,
+          "height": 44.0
+        },
+        {
+          "serializedVersion": "2",
+          "x": 361.0,
+          "y": 164.0,
+          "width": 72.0,
           "height": 44.0
         }
       ]
@@ -304,7 +318,7 @@
       "lit": [
         {
           "serializedVersion": "2",
-          "x": 52.0,
+          "x": 133.0,
           "y": 74.0,
           "width": 27.0,
           "height": 27.0
@@ -335,7 +349,7 @@
       "lit": [
         {
           "serializedVersion": "2",
-          "x": 106.0,
+          "x": 160.0,
           "y": 74.0,
           "width": 27.0,
           "height": 27.0

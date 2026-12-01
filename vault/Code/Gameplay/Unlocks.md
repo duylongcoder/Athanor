@@ -12,19 +12,19 @@ aliases: []
 # Unlocks
 
 `public sealed class Unlocks`
-- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/Profile.cs:154-203`
+- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/Profile.cs:162-211`
 
 > Which starting materials and catalysts a run may use.
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| method | `public bool IsOpen(string id)` | 159 |  |
-| property | `public int Count` | 160 |  |
-| method | `public static Unlocks Fresh(ContentDb db)` | 163 | Everything that is not locked in the content. |
-| method | `public static Unlocks All(ContentDb db)` | 171 |  |
-| method | `public static Unlocks For(ContentDb db, Profile profile)` | 180 | What is open by default plus what this profile has won. |
-| method | `public static Unlocks Half(ContentDb db, int seed)` | 190 | Fresh, plus the first half (by id, shuffled by seed) of every locked bucket. For balance runs. |
+| method | `public bool IsOpen(string id)` | 167 |  |
+| property | `public int Count` | 168 |  |
+| method | `public static Unlocks Fresh(ContentDb db)` | 171 | Everything that is not locked in the content. |
+| method | `public static Unlocks All(ContentDb db)` | 179 |  |
+| method | `public static Unlocks For(ContentDb db, Profile profile)` | 188 | What is open by default plus what this profile has won. |
+| method | `public static Unlocks Half(ContentDb db, int seed)` | 198 | Fresh, plus the first half (by id, shuffled by seed) of every locked bucket. For balance runs. |
 
 ## Uses
 [[ContentDb]], [[Profile]], [[Rarities]], [[Rng]]

@@ -3,16 +3,16 @@ generated: true
 type: material
 id: ossuary_dust
 kind: Powder
-tier: 2
+tier: 5
 reactivity: 6
 rarity: -
 locked: false
 aliases: [Ossuary Dust]
-tags: [content/material, kind/Powder, tier/2]
+tags: [content/material, kind/Powder, tier/5]
 ---
 
 # Ossuary Dust
-`ossuary_dust` · **Powder** · tier 2 · reaction index 6 · glow `#e0f6ff`
+`ossuary_dust` · **Powder** · tier 5 · reaction index 6 · glow `#e0f6ff`
 
 ## Made by
 - [[mat.marrow|Marrow]] + [[mat.bone_ash|Bone Ash]] + [[mat.carapace|Carapace]] → [[mat.ossuary_dust|Ossuary Dust]] _(heat ≥ 10)_

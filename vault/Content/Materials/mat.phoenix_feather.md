@@ -3,16 +3,16 @@ generated: true
 type: material
 id: phoenix_feather
 kind: Beast
-tier: 3
+tier: 8
 reactivity: 10
 rarity: -
 locked: false
 aliases: [Phoenix Feather]
-tags: [content/material, kind/Beast, tier/3]
+tags: [content/material, kind/Beast, tier/8]
 ---
 
 # Phoenix Feather
-`phoenix_feather` · **Beast** · tier 3 · reaction index 10 · glow `#ffa63a`
+`phoenix_feather` · **Beast** · tier 8 · reaction index 10 · glow `#ffa63a`
 
 ## Made by
 - [[mat.gold_ingot|Gold Ingot]] + [[mat.dragon_blood|Dragon Blood]] → [[mat.phoenix_feather|Phoenix Feather]] _(heat ≥ 14)_

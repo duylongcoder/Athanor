@@ -3,16 +3,16 @@ generated: true
 type: material
 id: quicksilver
 kind: Metal
-tier: 1
+tier: 2
 reactivity: 6
 rarity: -
 locked: false
 aliases: [Quicksilver]
-tags: [content/material, kind/Metal, tier/1]
+tags: [content/material, kind/Metal, tier/2]
 ---
 
 # Quicksilver
-`quicksilver` · **Metal** · tier 1 · reaction index 6 · glow ``
+`quicksilver` · **Metal** · tier 2 · reaction index 6 · glow ``
 
 ## Made by
 - [[mat.iron_ore|Iron Ore]] + [[mat.moondust|Moondust]] → [[mat.quicksilver|Quicksilver]]

@@ -21,7 +21,7 @@ namespace Athanor.EditorShared
     const string Views = "Assets/Prefabs/Views/";
     static readonly string[] Shots =
     {
-        "title", "title.settings", "title.askskip", "bench.tutorial", "bench.crowded", "journal.fresh", "journal.known", "goals.fresh",
+        "title", "title.settings", "title.askskip", "bench.tutorial", "bench.crowded", "bench.dev", "journal.fresh", "journal.known", "goals.fresh",
         "choice.three", "event.options", "event.outcome", "runover.won", "runover.lost", "pause.menu", "pause.quit", "toast.one",
     };
 
@@ -79,6 +79,7 @@ namespace Athanor.EditorShared
             case "title.askskip": return Title(t => t.AskSkip(_ => { }));
             case "bench.tutorial": return BenchTutorial();
             case "bench.crowded": return BenchCrowded();
+            case "bench.dev": return BenchDev();
             case "journal.fresh": return JournalShot(new Journal());
             case "journal.known": return JournalShot(KnownJournal());
             case "goals.fresh": return Goals();
@@ -187,6 +188,14 @@ namespace Athanor.EditorShared
         Set(run, "riShift", 2); Set(run, "handDelta", -1); Set(run, "tripleFirst", true);
         typeof(RunState).GetMethod("RebuildRules", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(run, null);
         return BenchWith(run, new Journal(), db);
+    }
+
+    /// <summary>The crowded bench with the dev-mode cheat menu open under the Catalysts.</summary>
+    static GameObject BenchDev()
+    {
+        var go = BenchCrowded();
+        DevPanel.Create(go.GetComponent<BenchView>().Hud.transform).OpenNow();
+        return go;
     }
 
     static Journal KnownJournal()

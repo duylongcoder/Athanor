@@ -3,16 +3,16 @@ generated: true
 type: material
 id: moonpetal
 kind: Plant
-tier: 1
+tier: 2
 reactivity: 4
 rarity: -
 locked: false
 aliases: [Moonpetal]
-tags: [content/material, kind/Plant, tier/1]
+tags: [content/material, kind/Plant, tier/2]
 ---
 
 # Moonpetal
-`moonpetal` · **Plant** · tier 1 · reaction index 4 · glow `#7cc0f8`
+`moonpetal` · **Plant** · tier 2 · reaction index 4 · glow `#7cc0f8`
 
 ## Made by
 - [[mat.glowmoss|Glowmoss]] + [[mat.moondust|Moondust]] → [[mat.moonpetal|Moonpetal]]

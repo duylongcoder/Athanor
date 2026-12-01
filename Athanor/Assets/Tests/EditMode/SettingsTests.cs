@@ -31,6 +31,21 @@ namespace Athanor.Tests
         }
 
         [Test]
+        public void DevMode_IsOffByDefault_AndRoundTrips()
+        {
+            Assert.IsFalse(new Settings().devMode);
+            Assert.IsTrue(Settings.FromJson(new Settings { devMode = true }.ToJson()).devMode);
+            Assert.IsFalse(Settings.FromJson("{\"version\":1,\"music\":5}").devMode);   // old saves
+        }
+
+        [Test]
+        public void FromJson_DevModeAsNumber_IsUnreadable_GivesDefaults()
+        {
+            Assert.IsFalse(Settings.FromJson("{\"devMode\":1,\"music\":3}").devMode);
+            Assert.AreEqual(7, Settings.FromJson("{\"devMode\":1,\"music\":3}").music);
+        }
+
+        [Test]
         public void FromJson_OldSettingsWithoutSway_KeepsSwayOn()
         {
             var back = Settings.FromJson("{\"version\":1,\"music\":5,\"sfx\":5,\"haptics\":false,\"language\":\"en\"}");

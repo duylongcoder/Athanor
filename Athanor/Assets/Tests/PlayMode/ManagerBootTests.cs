@@ -9,6 +9,10 @@ namespace Athanor.Tests
     /// <summary>Main.unity boots with its managers in place and in order.</summary>
     public class ManagerBootTests
     {
+        // Runs after every test, passed or failed: a failed assert must not leave Main.unity loaded for the next test.
+        [UnityTearDown]
+        public IEnumerator UnloadMain() { yield return MainScene.Unload(); }
+
         [UnityTest]
         public IEnumerator Load_MainScene_EveryDataManagerIsUp()
         {
@@ -20,7 +24,7 @@ namespace Athanor.Tests
                 yield return MainScene.Load();
                 // Assert
                 Assert.IsTrue(ContentManager.Exists && SaveManager.Exists && LocalizationManager.Exists, "a manager is missing from Main.unity › Managers");
-                Assert.AreEqual(81, ContentManager.Instance.Db.Materials.Count);
+                Assert.AreEqual(ContentManager.Instance.Database.materials.Count, ContentManager.Instance.Db.Materials.Count, "the manager indexed every material of the ContentDatabase asset");
                 Assert.AreEqual("en", SaveManager.Instance.Settings.language);
                 Assert.AreSame(ContentManager.Instance.Db, GameManager.Instance.Db);
             }

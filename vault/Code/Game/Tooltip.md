@@ -28,7 +28,7 @@ aliases: []
 [[Art]], [[Label]], [[Px]], [[RarityStars]], [[Wording]]
 
 ## Used by
-[[AspectDefinition]], [[BenchView]], [[CatalystDefinition]], [[ContentManager]], [[EventDefinition]], [[EventEffectDef]], [[EventOutcomeDef]], [[GameRules]], [[GoalDefinition]], [[LocalizationManager]], [[MaterialDefinition]], [[RecipeDefinition]], [[RunManager]], [[TutorialManager]]
+[[AspectDefinition]], [[BenchView]], [[CatalystDefinition]], [[ContentManager]], [[EventDefinition]], [[EventEffectDef]], [[EventOutcomeDef]], [[GameRules]], [[GoalDefinition]], [[LocalizationManager]], [[MaterialDefinition]], [[RecipeDefinition]], [[RunManager]], [[StarShots]], [[TutorialManager]]
 
 ## Tested by
 [[HotPathTests]], [[LayoutPinTests]], [[PrefabBakeTests]]
