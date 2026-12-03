@@ -34,3 +34,8 @@ Voice: plain modern Vietnamese, "bạn" for the player, short clauses. Font: SVN
 | Seed / Worldseed (planted) | hạt (giống) | tab HẠT GIỐNG, "Hạt đã gieo", "Gieo hạt"; one root "hạt" everywhere |
 | Journal Prev / Next buttons | LÙI / TỚI | 34 px button, 30 px interior; TRƯỚC (32 px) did not fit |
 | Sound effects / Music (Settings rows) | Âm thanh / Nhạc | ui.settings.sfx / .music; sfx 8 chars, 48 px of the ~106 px label slot (labelX 188 to cellX 300). Alternative that also fits: "Hiệu ứng âm thanh" (102 px, tight). Keys `.sound`, `.ambience` ("Âm nền") exist but no view uses them |
+| Effects (Settings row) | Hiệu ứng | ui.settings.effects (D09); depth effects on/off; sfx stays "Âm thanh", so no clash |
+| Run code | Mã chuyến | ui.run.code (D07) |
+| Run of the week / Play it (weekly) | Chuyến của tuần / Chơi chuyến này | ui.title.weekly_* (D08) |
+| Level (title progress) | CẤP | ui.title.progress (D08) |
+| Leave (pause, keeps the run) | Rời đi | ui.pause.* (D06) |

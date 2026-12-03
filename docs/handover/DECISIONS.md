@@ -82,3 +82,11 @@ Mỗi mục gồm bối cảnh, phương án, lý do và cách đảo ngược. 
 - **Chọn (a)**, đúng khuyến nghị Q8(a): vẫn là khám phá và một lần Ignite điểm lớn, không phải đường tới seed; (b) cần content, icon, cân bằng mới (ngoài phạm vi, giữ làm ứng viên); (c) là luật người chơi không thấy, trái "luật cứng, đọc được". `ContentTests.EveryDiscovery_ExceptKnownDeadEnds_IsUsedOrIsAWorldSeed` giữ đúng 4 món này và kiểm mỗi món vẫn có công thức tạo ra.
 - **Không làm:** tên riêng cho từng seed trên màn hình (Q9) giữ như hiện có trong content; vết tích sau ending (Q10) không làm.
 - **Đảo ngược:** xoá 3 key `story.ending.2.worldseed_*` (en + vi): ending quay lại dòng chung. Vật liệu cụt: thêm công thức dùng chúng, rồi bỏ khỏi danh sách trong `ContentTests`.
+
+## D11 (2026-12-03): G3 khép lại; `LineBox` không mở rộng khi chưa có mock
+- **Bối cảnh:** B27 = phần G3 còn treo ở ATHANOR.md §7 mục 3: art intro 7 cảnh, dùng `LineBox` rộng hơn, rà tiếng Việt, công tắc giảm hiệu ứng (đã xong ở B26, D09).
+- **Art intro:** đã có đủ 7 khung (`cellar_stair` + 6 `intro_*` ở `Assets/Art/Background`, sinh bởi `tools/art/export-intro.mjs`), `IntroPanels.All` dùng cả 7, có `IntroPanelTests` và `IntroTests`. Không cần làm thêm.
+- **Rà tiếng Việt:** quét toàn bộ `vi.json` theo glossary (NFC, không gạch U+2013, thuật ngữ). Chỉ một chỗ lệch: `story.ending.1` "hạt mầm", mà glossary quy định gốc "hạt" ở mọi nơi, và §4 chỉ giữ "hạt mầm" tới khi làm lại ending (đã làm ở D10). Sửa thành "hạt giống". Glossary thêm các thuật ngữ mới: Hiệu ứng, Mã chuyến, Chuyến của tuần, CẤP, Rời đi. Phủ glyph Crux đã có test (`LocTests.ViJsonCharacters_AllInCruxAtlas_NoneMissing`).
+- **`LineBox`, phương án:** (a) bật cho mọi banner Crux tiếng Việt cỡ lớn; (b) giữ như hiện có (chỉ tên tầng ở Descent, khớp mock SPEC (f)), để lệch 2–7 px là khoảng hở đã chấp nhận (§7 mục 6).
+- **Chọn (b).** `LineBox` canh theo mock; các banner khác không có mock để so, đổi là đoán bằng mắt và làm lệch golden. Việc này nằm trong checklist kiểm tay của owner (xem banner tiếng Việt ở tổng kết, ending, Descent).
+- **Đảo ngược:** "hạt mầm" lại ở `story.ending.1`; `LineBox` bật trên label nào cũng chỉ là 1 cờ serialized.
