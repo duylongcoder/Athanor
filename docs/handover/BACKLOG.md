@@ -40,10 +40,10 @@ Mốc ban đầu (2026-12-03): EditMode 858/870 (lỗi 12), PlayMode 22/23 (lỗ
 
 | ID | Việc | Phụ thuộc | Tiêu chí hoàn thành | Trạng thái |
 |---|---|---|---|---|
-| B20 | Release 2: đường mục tiêu tới depth 100 và tên depth 6–100 | B10 | Luật trong Gameplay + content; thua ở depth 100 khi chưa có WorldSeed; balance report | BLOCKED (D12: đường mục tiêu 6–100 và luật checkpoint chưa có, phụ thuộc đường dược lực owner đang chỉnh, §7 mục 13; đề xuất ở D12) |
-| B21 | Release 2: checkpoint 10/30/60 | B20, B11 | Luật + màn chọn; test | BLOCKED (D12: đường mục tiêu 6–100 và luật checkpoint chưa có, phụ thuộc đường dược lực owner đang chỉnh, §7 mục 13; đề xuất ở D12) |
-| B22 | Release 2: bench 5×5 từ depth 11 và camera top-down khi chọn nguyên liệu | B20 | Luật bench kích thước động + UI; golden shot | BLOCKED (D12: đường mục tiêu 6–100 và luật checkpoint chưa có, phụ thuộc đường dược lực owner đang chỉnh, §7 mục 13; đề xuất ở D12) |
-| B23 | Release 2: rải event trên 100 depth | B20 | Mọi depth có pool event hợp lệ; test | BLOCKED (D12: đường mục tiêu 6–100 và luật checkpoint chưa có, phụ thuộc đường dược lực owner đang chỉnh, §7 mục 13; đề xuất ở D12) |
+| B20 | Release 2: đường mục tiêu tới depth 100 và tên depth 6–100 | B10 | Luật trong Gameplay + content; thua ở depth 100 khi chưa có WorldSeed; balance report | TODO (D18) |
+| B21 | Release 2: checkpoint 10/30/60 | B20, B11 | Luật + màn chọn; test | TODO (D18) |
+| B22 | Release 2: bench 5×5 từ depth 11 và camera top-down khi chọn nguyên liệu | B20 | Luật bench kích thước động + UI; golden shot | TODO (D18) |
+| B23 | Release 2: rải event trên 100 depth | B20 | Mọi depth có pool event hợp lệ; test | TODO (D18) |
 | B24 | Ending và 4 vật liệu tier 4 cụt đường | | Lời ending theo từng seed (en + vi); không còn vật liệu cụt ngoài chủ đích; test. Xong (D10): dòng 2 riêng mỗi seed (`story.ending.2.<seed>`, `SimpleCutscene.EndingLines`), 4 món cụt giữ làm đích điểm có chủ đích; `EndingLinesTests`, `ContentTests`; ATHANOR.md §4, §7.1, §8 cập nhật. Cảnh ending chưa chụp (xem checklist thủ công) | DONE |
 | B25 | Kiểm lại `tier_seeker`, event GiveDiscovery, phân tích `newcomer` theo 12 tier | | Ngưỡng đúng thang mới; test; trích số balance. Xong: ngưỡng `tier_seeker` và mọi event GiveDiscovery đã đúng thang 12 tier (không cần sửa content), có test giữ (`TierScaleTests`); `Sim` đã đếm theo dải rarity (thang 12 tier). Số balance: xem B31 | DONE |
 | B26 | Công tắc giảm hiệu ứng (tilt-shift, fog) trong Settings | | Setting lưu được; test; chuỗi en + vi. Xong (D09): `Settings.effects` (mặc định Bật, save cũ giữ Bật), dòng "Effects / Hiệu ứng" gọi `DepthSwitch.Set`, F8 đổi chính setting; `SettingsTests`, `SettingsScrollViewTests.EffectsRow_*`; EditMode 933/933; ảnh `production/qa/evidence/b26-effects/` | DONE |
@@ -51,17 +51,21 @@ Mốc ban đầu (2026-12-03): EditMode 858/870 (lỗi 12), PlayMode 22/23 (lỗ
 | B28 | Xoá 4 file `tools/web/depth*` của prototype đã bỏ | | File không còn; không tham chiếu treo | DONE |
 | B29 | `UnassignedReferenceException` TMP font trong build log | | Tìm nguyên nhân; sửa hoặc ghi rõ. Xong: 5 font TMP `Assets/Art/Fonts/TMP/*_Bitmap.asset` (dynamic, `m_AtlasTextures` trống, 0 tham chiếu, thêm nhầm ở `3bcd3c40`) làm `TMP_EditorResourceManager` ném lỗi khi Editor thoát; đã xoá. `Logs/Editor.log` sau batch: 0 `UnassignedReferenceException` (trước: 1 mỗi lần thoát); EditMode 933/933 | DONE |
 | B30 | Version và release notes | B11, B12 | `project.yaml`, `bundleVersion`, `CHANGELOG.md` khớp. Xong: cả ba là 0.5.0, mục changelog 0.5.0 gộp Phase 5a, dòng dung lượng là số đo B31 (D14) | DONE |
-| B31 | 6 balance report + dung lượng release build sau DOTween/âm thanh | B10–B25 | Số liệu mới trong docs; build ≤ 14.000.000 B. 6 report exit 0, số ở `production/qa/evidence/b31-balance/SUMMARY.md` (fresh 141/200 = 70%, mốc 66%; NEWCOMER win 2%, depth 3.22). Build **14.024.549 B, vượt trần 24.549 B** do VFX và intro mới (`b074c95d`); chờ owner chọn (D13) | BLOCKED |
+| B31 | 6 balance report + dung lượng release build sau DOTween/âm thanh | B10–B25 | Số liệu mới trong docs; build ≤ 14.000.000 B. 6 report exit 0 (`production/qa/evidence/b31-balance/SUMMARY.md`). Giai đoạn 2 (D13 cập nhật): đo trên máy owner **13.800.621 B**, dưới trần 199.379 B; 14.024.549 B là số đo trên Linux (khác nền tảng, không phải do content) | DONE |
 | B32 | Web checks (`webtest`, `autoplay`, `loadsmoke`, `mainhd2d`, `descents`) và evidence | B31 | Chạy exit 0, ảnh giữ lại. Cập nhật `tools/web/webtest.mjs`: sau B11/B13, Begin có thể hiện hộp hỏi (run đang dở, chuyến của tuần); bấm nút trái (Chuyến mới) khi thấy hook `[title] ask`. Xong: cả 5 check exit 0, 0 lỗi console (`production/qa/evidence/b32-web/SUMMARY.md`); `webtest.mjs` có `begin()` và số tutorial theo baseline 12 tier; mã chuyến ở tổng kết dời khỏi lửa nến (test fail trước); ảnh tiêu biểu trong git (D15) | DONE |
 | B33 | Docs: `ATHANOR.md`, `MEMORY.md`, `RULES.md`, vault, graphify, plan cũ | tất cả | Docs khớp code; vault không còn diff | DONE (RULES.md không đổi vì không có luật mới; plan cũ của template refactor giữ tới bước (g) của owner) |
-| B34 | (thấy ở B32) Tay 8 lá (đặc tính "+2 lá mỗi tay"): tên và nhóm của lá dưới tràn sang lá kế bên | | Lá sau che chữ của lá trước, hoặc chữ được cắt theo khung lá; golden có tay 8 lá. Ảnh: `production/qa/evidence/b32-web/webtest/e16_pause_menu_vi.png`. Khoảng cách lá thu lại đúng thiết kế (`handMaxPitch`, `BenchView.cs:148`); chọn cách hiện chữ (cắt, chữ nhỏ hơn, hiện khi trỏ) là quyết định về hình, cần ui-ux-designer và mắt owner | BLOCKED |
+| B34 | (thấy ở B32) Tay 8 lá: tên và nhóm của lá tràn sang lá kế bên | | Lá sau che chữ của lá trước; golden có tay 8 lá. Xong (D17): chữ dừng trong viền lá (`CardView.TextInset`), phần dài bị lá sau che; `HandFanTests` đỏ 4/6 trước khi sửa; golden `bench.hand8`; EditMode 941/941 | DONE |
+
+## Giai đoạn 2 (2026-12-03)
+
+Bắt đầu từ `f7e148f0` trên máy owner (Mac). Baseline: EditMode 925/934 (9 golden chung chưa ghi lại, sửa ở `caaa04b1`), PlayMode 25/25. Quyết định: D16–D18.
 
 ## Cần con người
 
 | ID | Việc | Lý do | Trạng thái |
 |---|---|---|---|
-| H01 | Nghe duyệt toàn bộ âm thanh | CLI không nghe được | BLOCKED |
-| H02 | Playtest depth 1–5 trên desktop và điện thoại (audio unlock, rung, kéo cuộn) | Cần thiết bị thật | BLOCKED |
+| H01 | Nghe duyệt toàn bộ âm thanh | CLI không nghe được. Owner: mở build dev, nghe mix, các cue khi pause/thoát (checklist mục 7) | BLOCKED |
+| H02 | Playtest trên desktop và điện thoại (audio unlock, rung, kéo cuộn), nay gồm một run dài qua depth 11 | Cần thiết bị thật | BLOCKED |
 | H03 | Đo GC bench đứng yên trong Editor Profiler; xem cutscene; Play/Stop/Play | Cần Editor tương tác (test EditMode đã đo một phần) | BLOCKED |
 | H04 | Đăng itch.io (tiêu đề trang, ảnh, tag) | Cần tài khoản; là hành động công bố ra ngoài | BLOCKED |
-| H05 | `git push`, mở PR, CI trên GitHub (cần secret Unity), xoá nhánh remote | Không được tự push; máy không có `gh` | BLOCKED |
+| H05 | `git push` nhánh `feature/handover-completion`, mở PR, CI trên GitHub (cần secret Unity), job `release-gate` trên Linux (xem rủi ro D13), xoá nhánh remote | Không được tự push | BLOCKED |

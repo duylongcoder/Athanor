@@ -131,3 +131,40 @@ Mỗi mục gồm bối cảnh, phương án, lý do và cách đảo ngược. 
 - **Phương án:** (a) commit hết; (b) commit một bộ chọn lọc, phần còn lại giữ trên đĩa và bỏ qua bằng `.gitignore` riêng của thư mục; (c) không commit ảnh nào.
 - **Chọn (b).** (a) làm repo nặng gấp 4 vì ảnh chạy lại được bất cứ lúc nào bằng lệnh trong `SUMMARY.md`; (c) không để lại gì cho người review trên máy khác. 23 ảnh (title, tutorial, settings, pause en/vi, quit, resume, tổng kết trước/sau sửa, descent, HD2D) cùng mọi `console.txt`/`report.json` vào git.
 - **Đảo ngược:** xoá `production/qa/evidence/b32-web/.gitignore` rồi `git add` thư mục đó.
+
+---
+
+# Giai đoạn 2 (2026-12-03)
+
+## D16 (2026-12-03): mục 4 của bản bàn giao giai đoạn 2 để trống, nên mọi mục được tự quyết theo mục 2
+- **Bối cảnh:** các ô quyết định của owner (D12, D13, B34, D14, kết quả kiểm tay, golden) vẫn là chỗ giữ chỗ `⟦…⟧`. Bản bàn giao quy định: ô trống thì chọn phương án gần định hướng nhất và ghi lại ở đây. D12, D13, D14 vì vậy là **"tự quyết (giai đoạn 2)"**, không phải "owner đã chốt".
+- **Điểm xuất phát:** `f7e148f0` không nằm trên `feature/phase7-unity-conversion` mà ở `origin/feature/handover-completion` (đã push, trái với ghi chú "chưa push"). Đã tạo nhánh local theo dõi nhánh đó; cây sạch.
+- **Máy:** giai đoạn 2 chạy trên máy Mac của owner (Metal, Apple). Baseline: EditMode 925/934, 9 lỗi đều là golden chung chưa ghi lại sau giai đoạn 1; PlayMode 25/25. Golden chung đã được ghi lại trên máy này (mục 8 của checklist, `caaa04b1`), xem từng ảnh; EditMode 934/934.
+- **Đảo ngược:** owner điền mục 4 và chỉ ra quyết định nào cần làm lại.
+
+## D13 (cập nhật, tự quyết giai đoạn 2): không nâng trần; con số vượt trần là do đo khác máy
+- **Phát hiện:** release build trên máy owner = **13.800.621 B** (data 6.293.835, wasm 7.376.888, framework 74.558, loader 48.779, index 6.561), dưới trần 14.000.000 B **199.379 B**. Mốc 13.786.984 B (2026-12-01, sound sign-off) cũng đo trên máy này: `b074c95d` chỉ thêm +8.777 B data, không phải +233.440 B. Con số 14.024.549 B của giai đoạn 1 đo trên Linux, và chênh với Mac (+224.663 B data) là khác biệt theo nền tảng build, không phải do thay đổi nội dung. Build report Mac xác nhận texture đã import bản mới (`holy-pillar` 1536×1380, 8,1 MB thô).
+- **Đã thử để giảm (giữ nguyên hành vi):** tắt `alphaIsTransparency` trên 245 texture lọc Point (mọi shader nhân alpha, không lấy mẫu lân cận nên không đổi hình). Build ra giống từng byte, không lợi gì, đã hoàn tác. Code đã ở mức tối đa (OptimizeSize, stripping High, DiskSizeLTO). Texture logo splash (2,7 MB thô) là của engine, splash đã tắt.
+- **Chọn:** giữ trần 14.000.000 B; đo trên máy tham chiếu (máy owner, nơi trần được đặt và đo các lần trước). B31 DONE.
+- **Rủi ro:** job `release-gate` của CI chạy trên Linux có thể đo lớn hơn khoảng 225 KB, tức vượt trần. Nếu job đó đỏ khi gắn tag, owner chọn: đo cổng trên Mac, hoặc nâng trần riêng cho Linux kèm lý do, hoặc nén FX (D13 cũ, phương án b).
+- **Đảo ngược:** như D13 cũ.
+
+## D17 (tự quyết giai đoạn 2): tay 8 lá, lá sau che chữ của lá trước (B34)
+- **Phân tích:** lá đứng sau đã che phần chữ lá trước ở mép phải (thứ tự vẽ đúng). Lỗi thật: chữ của lá được trượt sang trái tới mép lá `−1 px` để vừa phần đang lộ, nên chữ nằm đè lên lá kế bên trái (lá này vẽ trên lá kia). Tái hiện bằng golden mới `bench.hand8`.
+- **Phương án:** (a) chữ nhỏ hơn (font pixel chỉ đẹp ở cỡ gốc); (b) xếp 2 hàng (không có chỗ dọc); (c) rút gọn tên (mất thông tin, phải dịch lại); (d) chữ dừng trong viền lá, phần dài hơn bị lá sau che; trỏ hoặc chọn lá thì lá lên trước và hiện đủ (đã có sẵn).
+- **Chọn (d):** sửa 1 dòng, không đổi asset hay chuỗi, đúng tiêu chí B34. `CardView.TextInset = 2`. Test `HandFanTests` (tay 6/7/8, en/vi) đỏ 4/6 trước khi sửa.
+- **Đảo ngược:** đổi lại `Mathf.Floor(W/2 − TextInset − widest/2)` thành `W/2 + 1 − widest/2` trong `CardView.Fan`.
+
+## D14 (cập nhật, tự quyết giai đoạn 2): 0.6.0 khi Release 2 vào; 1.0.0 khi owner xong H01–H04
+- **Chọn:** giữ 0.5.0 trong lúc làm; khi B20–B23 xong thì lên **0.6.0** (thêm tính năng, chưa qua playtest thật). 1.0.0 khi owner đã nghe duyệt âm thanh (H01), playtest trên thiết bị (H02), xem trong Editor (H03) và đăng trang (H04).
+- **Đảo ngược:** đổi `project.yaml`, `bundleVersion`, mục `CHANGELOG.md`.
+
+## D18 (tự quyết giai đoạn 2): Release 2, chế độ dài tới depth 100
+Theo các đề xuất ở D12 (owner đã quyết từ 2026-11-27: thắng bằng WorldSeed ở mọi depth, depth 100 chưa có seed thì thua, bench 5×5 từ depth 11, camera nhìn thẳng xuống khi chọn nguyên liệu, tên tầng 6–100 do lore-writer viết, checkpoint 10/30/60). Phần chưa có thiết kế được chọn như sau.
+1. **Độ sâu và mục tiêu (B20):** `GameRules.depthNames` đủ 100 tên nên `FinalDepth` = 100. `depthTargets` giữ 4 số của 4 tầng đầu (×5); từ depth 5 trở đi `target(d) = target(4) · g^(d−4)` với `g = GameRules.targetGrowth`, làm tròn, bão hoà trong `long` (thêm hard rule: mục tiêu luôn ≥ mục tiêu tầng trước, không tràn). `g` chọn bằng report `depths` (mới) với bot thông thạo chơi không có công thức WorldSeed (đo sức build, vì bot có seed sẽ thắng sớm và không đi sâu). Tiêu chí: tới depth 30 khoảng 50%, tới depth 60 khoảng 15% (đề xuất D12). Depth 100 là tầng cuối: không mục tiêu, `trialsFinalDepth` lượt.
+2. **Catalyst tối đa 6 (hard rule H9):** HUD có 6 ô (4 từ qua tầng, 2 từ shrine). Run 100 tầng sẽ vượt. Giữ đủ 6 thì sau khi qua tầng không mời chọn nữa (đường "offer rỗng" có sẵn), và các lựa chọn event cho thêm catalyst bị ẩn (đúng luật "lựa chọn không trả được thì không hiện"). Phương án đổi (bỏ món cũ lấy món mới) cần màn mới, để owner quyết sau.
+3. **Tên tầng 6–100:** 95 tên (en + vi), mỗi tầng một tên cố định theo số tầng (dễ nhớ, chia sẻ được), viết theo giọng §8. Không có dòng intro riêng (code sẵn: chỉ 5 tầng đầu có).
+4. **Event (B23):** event hiện có `maxDepth` 5 được mở tới 100; event chỉ dành cho tầng đầu (`maxDepth` 2–4) giữ nguyên. Test: mọi depth 1–100 có ít nhất 1 event lấy được.
+5. **Checkpoint 10/30/60 (B21):** lúc bắt đầu depth 10, 30, 60 (sau chọn catalyst), run được chụp làm mốc: bản `RunSave` (seed + bộ mở khoá + Journal đầu + danh sách nước đi) lưu riêng trong `Save`. Giữ mốc sâu nhất từng tới (bằng nhau thì lấy mới hơn). Bấm Begin khi có mốc (sau các hộp "chuyến dở" và "chuyến của tuần") thì hỏi bằng hộp 2 nút sẵn có: [Từ đầu] / [Từ tầng n]. Chọn mốc thì run phát lại tới đó (cùng catalyst, aspect, event như lúc tới mốc); kiến thức Journal là của người chơi. Không có mốc cho tutorial, sandbox, và run do tutorial bàn giao. Mốc hỏng (content đổi) thì bị bỏ, kèm cảnh báo trong log, như save run.
+6. **Bench 5×5 và camera (B22):** làm sau cùng. Luật trước (kích thước bench theo depth trong `Gameplay`, test trước), rồi tới view.
+- **Đảo ngược:** `depthNames` về 5 tên và bỏ `targetGrowth` thì run về 5 tầng; bỏ khối mốc trong `ShowTitle`.
