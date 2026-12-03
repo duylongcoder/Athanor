@@ -12,7 +12,7 @@ aliases: []
 # SimpleCutscene
 
 `public sealed class SimpleCutscene` : `Cutscene`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Cutscene/SimpleCutscene.cs:14-544`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Cutscene/SimpleCutscene.cs:14-557`
 
 > The short story beats built from text and a few effects: the intro, the descent between depths, and the ending. A click finishes the line being written, then moves on.
 
@@ -37,6 +37,8 @@ aliases: []
 | method | `public DescentTimeline Timeline(bool hasIntro)` | 366 | The beats of Descent as seconds, from the serialized timings (the depth has a line under its name or not). |
 | method | `public IEnumerator DepthIntro(string key)` | 372 | The depth's line over the bench at the start of a run (depth 1 has no descent): fades in, holds, fades out, about 2.2 s at most; a click shortens the hold. Leaves the bench as it was; the caller keeps its input off meanwhile. |
 | method | `public IEnumerator Ending(MaterialData ultimate)` | 388 | The ultimate substance over the cauldron. Stays on screen afterwards (the summary goes on top) until Close. |
+| method | `public static string SeedLineKey(string seedId)` | 416 | The key of a WorldSeed's own second ending line (DECISIONS D09). |
+| method | `public static string[] EndingLines(string seedId)` | 422 | The three ending lines for the seed a win made (DECISIONS D09): lines 1 and 3 are shared, line 2 is the seed's own, else the shared line 2 (a fixture's ultimate). |
 
 ## Uses
 [[Anim]], [[Art]], [[Bench]], [[BenchView]], [[BurstSpec]], [[Cutscene]], [[DepthLook]], [[DepthRig]], [[DescentTimeline]], [[Fade]], [[FxRefs]], [[IntroPanels]], [[IntroTimeline]], [[Label]], [[Loc]], [[Motion]], [[Px]], [[SparkMesh]], [[Sparks]]
@@ -45,4 +47,4 @@ aliases: []
 [[DescentTimeline]], [[GameManager]], [[IntroSceneTool]], [[IntroTimeline]]
 
 ## Tested by
-[[DescentTimelineTests]], [[IntroPanelTests]], [[LayoutPinTests]], [[SceneBakeTests]]
+[[DescentTimelineTests]], [[EndingLinesTests]], [[IntroPanelTests]], [[LayoutPinTests]], [[SceneBakeTests]]

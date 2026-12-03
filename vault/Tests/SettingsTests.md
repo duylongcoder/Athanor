@@ -3,11 +3,11 @@ generated: true
 type: test
 file: Athanor/Assets/Tests/EditMode/SettingsTests.cs
 tags: [test]
-count: 13
+count: 15
 ---
 
 # SettingsTests
-`Athanor/Assets/Tests/EditMode/SettingsTests.cs` — 13 tests
+`Athanor/Assets/Tests/EditMode/SettingsTests.cs` — 15 tests
 
 ## Covers
 [[Settings]]
@@ -16,6 +16,8 @@ count: 13
 - `New_NoArguments_HasDefaultValues`
 - `New_NoArguments_SwayIsOn`
 - `ToJson_ThenFromJson_RoundTripsSwayOff`
+- `Effects_OnByDefault_RoundTripsOffAndOldSavesKeepThemOn`
+- `FromJson_EffectsAsNumber_IsUnreadable_GivesDefaults`
 - `DevMode_IsOffByDefault_AndRoundTrips`
 - `FromJson_DevModeAsNumber_IsUnreadable_GivesDefaults`
 - `FromJson_OldSettingsWithoutSway_KeepsSwayOn`

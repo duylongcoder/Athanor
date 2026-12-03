@@ -29,4 +29,4 @@ aliases: []
 [[Profile]], [[Save]], [[Sim]]
 
 ## Tested by
-[[LoreTests]], [[Phase3Tests]], [[RulesTests]], [[RunStateTests]], [[SaveTests]]
+[[LoreTests]], [[Phase3Tests]], [[RulesTests]], [[RunStateTests]], [[SaveTests]], [[WeeklyRunTests]]

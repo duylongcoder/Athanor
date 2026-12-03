@@ -18,7 +18,7 @@ aliases: []
 `Playing`, `DepthCleared`, `Lost`, `Won`, `AspectOffer`, `EventOffer`
 
 ## Used by
-[[AutoPlayer]], [[BalanceReports]], [[GameManager]], [[GoldenShots]], [[HudView]], [[IgniteOutcome]], [[Newcomer]], [[Profile]], [[RunState]], [[Sim]], [[TutorialManager]]
+[[AutoPlayer]], [[BalanceReports]], [[GameManager]], [[GoldenShots]], [[HudView]], [[IgniteOutcome]], [[Newcomer]], [[Profile]], [[RunInvariants]], [[RunSave]], [[RunState]], [[Sim]], [[TutorialManager]]
 
 ## Tested by
-[[HudTests]], [[LoreTests]], [[Phase3Tests]], [[PrefabBakeTests]], [[RarityReportTests]], [[RarityTests]], [[RulesTests]], [[RunStateTests]], [[TutorialFlowTests]], [[TutorialTests]]
+[[HudTests]], [[LoreTests]], [[Phase3Tests]], [[PrefabBakeTests]], [[RarityReportTests]], [[RarityTests]], [[RulesTests]], [[RunInvariantsTests]], [[RunSaveTests]], [[RunStateTests]], [[SeedCodeTests]], [[TutorialFlowTests]], [[TutorialTests]]

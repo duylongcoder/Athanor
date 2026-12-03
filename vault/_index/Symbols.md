@@ -78,8 +78,13 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | LinkPair | LinkPair | Gameplay | struct | Athanor/Assets/Scripts/Gameplay/LinkPair.cs | 7 | Named pair for bench link coordinates — used as an alternative to value tuples so Unity serialization is reliable. |
 | GoalReward | GoalReward | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Profile.cs | 8 | A goal that has just been completed, and the locked item it gave (null when its pool was empty). |
 | Profile | Profile | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Profile.cs | 18 | What the player keeps between runs besides the journal: counters, completed goals and the locked starters and catalysts won from them. |
-| Unlocks | Unlocks | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Profile.cs | 162 | Which starting materials and catalysts a run may use. |
-| RunOptions | RunOptions | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Profile.cs | 214 | Switches for a run. The default is a Phase 2 run: no aspects, no events, and (with no Unlocks) only what the content leaves open. |
+| Unlocks | Unlocks | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Profile.cs | 164 | Which starting materials and catalysts a run may use. |
+| RunOptions | RunOptions | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Profile.cs | 226 | Switches for a run. The default is a Phase 2 run: no aspects, no events, and (with no Unlocks) only what the content leaves open. |
+| RunInvariants | RunInvariants | Gameplay | class | Athanor/Assets/Scripts/Gameplay/RunInvariants.cs | 10 | The hard rules of a run. Catalysts, aspects and events may be mixed freely, in any number; what keeps the game sound is that these hold after every move, whatever was mixed. They are checked here (and |
+| RunAction | RunAction | Gameplay | struct | Athanor/Assets/Scripts/Gameplay/RunSave.cs | 12 | One recorded move. a and b are its numbers (hand index and tile, option index, cheat), id its content id or the dealt ids. |
+| RunSaveData | RunSaveData | Gameplay | class | Athanor/Assets/Scripts/Gameplay/RunSave.cs | 24 | A run put down to be picked up later: its seed, its options, the journal as the run found it, and every move made. Plain fields only, so the Game layer can store it as JSON. |
+| RunSave | RunSave | Gameplay | class | Athanor/Assets/Scripts/Gameplay/RunSave.cs | 41 | Puts a run down and picks it up again by replaying its moves on the same seed (hard rule H7: the same seed and the same moves make the same run). Nothing of the run's inner state is stored, so a save  |
+| RunActionKind | RunActionKind | Gameplay | enum | Athanor/Assets/Scripts/Gameplay/RunSave.cs | 8 |  |
 | AspectInstance | AspectInstance | Gameplay | class | Athanor/Assets/Scripts/Gameplay/RunStart.cs | 8 | An aspect as held by a run (or as offered): where it sits and, for an attuned tile, which kind it favours. |
 | EventResult | EventResult | Gameplay | class | Athanor/Assets/Scripts/Gameplay/RunStart.cs | 16 | What taking an event option did, for the screen. |
 | EventNote | EventNote | Gameplay | class | Athanor/Assets/Scripts/Gameplay/RunStart.cs | 24 | One thing an event option did, as a lang key (note.*) and its arguments; the Game layer words it. |
@@ -92,12 +97,14 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | ScoreParts | ScoreParts | Gameplay | class | Athanor/Assets/Scripts/Gameplay/ScoreParts.cs | 7 | One reaction's potency split into the factors the tutorial names: Total = Base x Used x First x Step x Bonus. Bonus is everything else (catalysts, the hub's tile, events); 1 when nothing else applied. |
 | ScreenFlow | ScreenFlow | Gameplay | class | Athanor/Assets/Scripts/Gameplay/ScreenFlow.cs | 9 | The screen state machine: which screen is up and which moves are allowed. No Unity types. |
 | FlowState | FlowState | Gameplay | enum | Athanor/Assets/Scripts/Gameplay/ScreenFlow.cs | 6 |  |
+| SeedCode | SeedCode | Gameplay | class | Athanor/Assets/Scripts/Gameplay/SeedCode.cs | 14 | A run named for anyone to play: its seed and what it may use (the lockable starters and catalysts that were open), written as groups of four characters (Crockford base 32, e.g. "7KQ2-M9XA-0C4T"). The  |
 | Settings | Settings | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Settings.cs | 12 | Player settings: volumes, haptics and language. Unity-free; Game stores the JSON (PlayerPrefs, key athanor.settings.v1). Public fields so JsonUtility can read it too; ToJson/FromJson are hand-written  |
-| Reader | Reader | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Settings.cs | 65 |  |
+| Reader | Reader | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Settings.cs | 68 |  |
 | TutorialLay | TutorialLay | Gameplay | struct | Athanor/Assets/Scripts/Gameplay/Tutorial.cs | 11 | One material laid on one tile. This material goes on this tile, not just any lit tile: another arrangement of the same materials can break the chain (trial 3 then scores 40 and does not clear the dept |
 | TutorialTrial | TutorialTrial | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Tutorial.cs | 19 | One scripted trial: the hand dealt, where each material goes, and what the Ignite makes, in chain order. |
 | TutorialGate | TutorialGate | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Tutorial.cs | 27 | When the first run is the tutorial: only the TutorialDone flag decides, plus the skip question for an old save. |
 | TutorialPlan | TutorialPlan | Gameplay | enum | Athanor/Assets/Scripts/Gameplay/Tutorial.cs | 4 |  |
+| WeeklyRun | WeeklyRun | Gameplay | class | Athanor/Assets/Scripts/Gameplay/WeeklyRun.cs | 10 | The run of the week, the game's rotating event (DECISIONS D08): every Monday 00:00 UTC a new run, the same for every player, offline (the week comes from the device's clock). It is a run code (SeedCod |
 | BenchView | BenchView | Game | class | Athanor/Assets/Scripts/Game/Bench/BenchView.cs | 14 | The main screen: nine tiles, the hand of cards, the rack of discoveries and the HUD. Materials are placed by dragging them onto a tile, or by clicking one and then a tile; clicking a placed one takes  |
 | BenchView.Layout | BenchView.Layout | Game | struct | Athanor/Assets/Scripts/Game/Bench/BenchView.cs | 30 | Offsets and a colour of the bench, stored in Bench.prefab. |
 | TipKey | TipKey | Game | struct | Athanor/Assets/Scripts/Game/Bench/BenchView.cs | 76 |  |
@@ -112,8 +119,8 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | TileView | TileView | Game | class | Athanor/Assets/Scripts/Game/Bench/TileView.cs | 10 | One of the nine bench tiles: its hover highlight and, when occupied, the material standing on it. |
 | TileView.Layout | TileView.Layout | Game | struct | Athanor/Assets/Scripts/Game/Bench/TileView.cs | 33 | Colours and offsets of the tile, stored in Bench.prefab. |
 | GameManager | GameManager | Game | class | Athanor/Assets/Scripts/Game/Boot/GameManager.cs | 13 | Owns the run and moves the game between its screens. |
-| RunTiming | RunTiming | Game | struct | Athanor/Assets/Scripts/Game/Boot/GameManager.cs | 110 | Waits and shake of the descent and the end of a run, in seconds. |
-| TitleChoice | TitleChoice | Game | enum | Athanor/Assets/Scripts/Game/Boot/GameManager.cs | 163 |  |
+| RunTiming | RunTiming | Game | struct | Athanor/Assets/Scripts/Game/Boot/GameManager.cs | 108 | Waits and shake of the descent and the end of a run, in seconds. |
+| TitleChoice | TitleChoice | Game | enum | Athanor/Assets/Scripts/Game/Boot/GameManager.cs | 161 |  |
 | IgniteSequence | IgniteSequence | Game | class | Athanor/Assets/Scripts/Game/Boot/IgniteSequence.cs | 15 | The choreography of one Ignite: the chain of reactions (flash, draw-in, burst, points), the discovery beat and cutscene, the flight of what was made to the rack, the spent tiles and the final potency. |
 | IgniteSequence.Timing | IgniteSequence.Timing | Game | struct | Athanor/Assets/Scripts/Game/Boot/IgniteSequence.cs | 22 | Paces, waits and durations, in seconds unless the name says otherwise. |
 | IgniteSequence.Look | IgniteSequence.Look | Game | struct | Athanor/Assets/Scripts/Game/Boot/IgniteSequence.cs | 57 | Bursts, offsets, sizes and colours. |
@@ -135,7 +142,7 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | EndingBeat | EndingBeat | Game | struct | Athanor/Assets/Scripts/Game/Cutscene/SimpleCutscene.cs | 71 | The ending: the fades round the story, the hold after a line, the final flash and burst, the banner's place. |
 | SimpleCutscene.Look | SimpleCutscene.Look | Game | struct | Athanor/Assets/Scripts/Game/Cutscene/SimpleCutscene.cs | 81 | What Update draws each frame: the floating prize and its rays, the rune circle and its ring, the colours of the streams. |
 | LoopSpec | LoopSpec | Game | struct | Athanor/Assets/Scripts/Game/Cutscene/SimpleCutscene.cs | 99 | One looping stream: sort order, particles a second, life, where they are born (art x, y), their speed, gravity and chance to sparkle. |
-| Loop | Loop | Game | class | Athanor/Assets/Scripts/Game/Cutscene/SimpleCutscene.cs | 495 | A stream of glowing particles played as a loop instead of emitted: rate x life fixed slots, each reborn every life seconds at a hashed place and speed, so its position is a function of the clock. A sl |
+| Loop | Loop | Game | class | Athanor/Assets/Scripts/Game/Cutscene/SimpleCutscene.cs | 508 | A stream of glowing particles played as a loop instead of emitted: rate x life fixed slots, each reborn every life seconds at a hashed place and speed, so its position is a function of the clock. A sl |
 | WindowView | WindowView | Game | class | Athanor/Assets/Scripts/Game/Cutscene/WindowView.cs | 12 | The workshop window shows what the current depth "sees" and plays one tiny looping effect (docs/ATHANOR.md §8): 1 dust motes up a shaft, 2 drips down the glass, 3 a breathing amber glow, 4 roots creep |
 | WindowView.Timing | WindowView.Timing | Game | struct | Athanor/Assets/Scripts/Game/Cutscene/WindowView.cs | 18 | The periods of the effects, in seconds; Main.unity holds the values (see LayoutPinTests). |
 | WindowView.Layout | WindowView.Layout | Game | struct | Athanor/Assets/Scripts/Game/Cutscene/WindowView.cs | 32 | Where the effects sit, as offsets from the pane's centre (art pixels, y up), and the paths they follow. |
@@ -187,6 +194,7 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | Dev | Dev | Game | class | Athanor/Assets/Scripts/Game/Support/Dev.cs | 9 | Log lines that exist only as the hook of tools/web/webtest.mjs ([tut], [drive], [loc]). The calls, and the strings they build, are compiled out of a release build; a development build and the editor k |
 | Fonts | Fonts | Game | class | Athanor/Assets/Scripts/Game/Support/Fonts.cs | 10 | Which font a FontKind uses in the language showing, and the size and line box that go with it. |
 | FontKind | FontKind | Game | enum | Athanor/Assets/Scripts/Game/Support/Fonts.cs | 7 |  |
+| GameClock | GameClock | Game | class | Athanor/Assets/Scripts/Game/Support/GameClock.cs | 9 | The date the game reads (which week's run the title offers, WeeklyRun). The device's clock, UTC; a test sets a fixed one and calls Reset after. |
 | Haptics | Haptics | Game | class | Athanor/Assets/Scripts/Game/Support/Haptics.cs | 11 | Short vibration pulses for rare, meaningful moments (never clicks or Ignite). Only where the browser can vibrate (Android Chrome); Supported is false on desktop, iOS and in the editor, and the Setting |
 | KindColors | KindColors | Game | class | Athanor/Assets/Scripts/Game/Support/KindColors.cs | 4 | The label colour for each kind of material. |
 | Label | Label | Game | class | Athanor/Assets/Scripts/Game/Support/Label.cs | 11 | A line of pixel text with an optional one-pixel drop shadow. A label bound to a Lang key (Bind) rewrites itself when the language changes; every label swaps its font to the language's. |
@@ -245,8 +253,8 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | ScrollRows | ScrollRows | Game | class | Athanor/Assets/Scripts/Game/Ui/ScrollRows.cs | 10 | The numbers of a hand-built scroll list (the Settings rows): how far it scrolls, the wheel step, the bar's thumb and how a row is clipped to the viewport. Plain maths on whole art px, no scene, so a t |
 | ScrollDrag | ScrollDrag | Game | class | Athanor/Assets/Scripts/Game/Ui/ScrollRows.cs | 43 | One press-and-move on a scroll list: the content follows the pointer 1:1 from where it was pressed, and once the pointer is slop art px away on either axis the press is a drag for good (a release then |
 | TitleView | TitleView | Game | class | Athanor/Assets/Scripts/Game/Ui/TitleView.cs | 10 | The title, shown over the candlelit workshop. Runs after PointerInput, so a press and a release are seen in their own frame. |
-| TitleView.Layout | TitleView.Layout | Game | struct | Athanor/Assets/Scripts/Game/Ui/TitleView.cs | 61 | The title's positions and colours (art px, y down), stored in Title.prefab. |
-| TitleView.Timing | TitleView.Timing | Game | struct | Athanor/Assets/Scripts/Game/Ui/TitleView.cs | 79 | The title's motion: logo fade-in, the sub-title's delay and fade, the glow's colour, base, swing and speed. |
+| TitleView.Layout | TitleView.Layout | Game | struct | Athanor/Assets/Scripts/Game/Ui/TitleView.cs | 64 | The title's positions and colours (art px, y down), stored in Title.prefab. |
+| TitleView.Timing | TitleView.Timing | Game | struct | Athanor/Assets/Scripts/Game/Ui/TitleView.cs | 82 | The title's motion: logo fade-in, the sub-title's delay and fade, the glow's colour, base, swing and speed. |
 | Tooltip | Tooltip | Game | class | Athanor/Assets/Scripts/Game/Ui/Tooltip.cs | 10 | A small panel with a title and two lines of text that appears beside whatever the pointer rests on. A hand card's tip adds a row under the name with its stars and tier word, and the panel grows by tha |
 | Tooltip.Layout | Tooltip.Layout | Game | struct | Athanor/Assets/Scripts/Game/Ui/Tooltip.cs | 21 | The tooltip's inner offsets (px), stored in the Bench prefab. |
 | UiButton | UiButton | Game | class | Athanor/Assets/Scripts/Game/Ui/UiButton.cs | 7 | A 120x26 red button with a label: brightens under the pointer, sinks when pressed. |
@@ -301,13 +309,17 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | RarityTests | RarityTests | Tests | class | Athanor/Assets/Tests/EditMode/RarityTests.cs | 9 | Phase 5a-04: catalyst offers and event gifts draw by the optional the content assets "rarityWeights" (Common..WorldSeed). |
 | RoleSimTests | RoleSimTests | Tests | class | Athanor/Assets/Tests/EditMode/RoleSimTests.cs | 17 | Two simulated players on the full Phase 3 game (unlocks, aspects, events), each starting from an empty journal and a fresh profile and keeping both from run to run. Admin: knows every recipe and how a |
 | RulesTests | RulesTests | Tests | class | Athanor/Assets/Tests/EditMode/RulesTests.cs | 8 |  |
+| RunInvariantsTests | RunInvariantsTests | Tests | class | Athanor/Assets/Tests/EditMode/RunInvariantsTests.cs | 13 | The hard rules (RunInvariants) hold whatever is mixed: any stack of catalysts, any tile multipliers, any bench, and whole runs played by a player that picks at random. Every random choice comes from a |
+| RunSaveTests | RunSaveTests | Tests | class | Athanor/Assets/Tests/EditMode/RunSaveTests.cs | 12 | A run can be put down at any moment and picked up again: the save is the seed, the options, the journal as the run found it and every move made; picking it up replays the moves. The replayed run must  |
 | RunStateTests | RunStateTests | Tests | class | Athanor/Assets/Tests/EditMode/RunStateTests.cs | 9 |  |
 | SatchelTests | SatchelTests | Tests | class | Athanor/Assets/Tests/EditMode/SatchelTests.cs | 8 |  |
 | JournalTests | JournalTests | Tests | class | Athanor/Assets/Tests/EditMode/SatchelTests.cs | 45 |  |
 | ScreenFlowTests | ScreenFlowTests | Tests | class | Athanor/Assets/Tests/EditMode/ScreenFlowTests.cs | 6 |  |
+| SeedCodeTests | SeedCodeTests | Tests | class | Athanor/Assets/Tests/EditMode/SeedCodeTests.cs | 13 | A seed code names a run for anyone: the seed and what the run may use. It reads back exactly, refuses any one mistyped character, forgives case, dashes, spaces and look-alike letters, and comes from a |
 | SettingsTests | SettingsTests | Tests | class | Athanor/Assets/Tests/EditMode/SettingsTests.cs | 6 |  |
 | TestContent | TestContent | Tests | class | Athanor/Assets/Tests/EditMode/TestContent.cs | 6 | The real content, from Assets/Content. |
 | TierThresholdTests | TierThresholdTests | Tests | class | Athanor/Assets/Tests/EditMode/TierThresholdTests.cs | 13 | Release 1 re-tiered the 67 made materials from old tiers 1-4 to tiers 1-11. Content written as a tier number (the tier_seeker catalyst, the GiveDiscovery events) must match the same materials it match |
+| WeeklyRunTests | WeeklyRunTests | Tests | class | Athanor/Assets/Tests/EditMode/WeeklyRunTests.cs | 13 | The run of the week rotates every Monday 00:00 UTC; every player gets the same run that week (a run code with the open-by-default unlocks), and is asked about it once a week. The player's level is one |
 | AmbienceSpotsTests | AmbienceSpotsTests | Tests | class | Athanor/Assets/Tests/EditModeGame/AmbienceSpotsTests.cs | 8 |  |
 | AutoHookTests | AutoHookTests | Tests | class | Athanor/Assets/Tests/EditModeGame/AutoHookTests.cs | 12 | F9 (the scripted player) is a toggle, so tools/web/descents.mjs cannot know its state from its own key presses: a press at the wrong moment left the scripted player off after depth 2 and the run stood |
 | ChoiceHookTests | ChoiceHookTests | Tests | class | Athanor/Assets/Tests/EditModeGame/ChoiceHookTests.cs | 14 | The card chooser logs its development hook only once the cards take a click (the deal is over). tools/web/webtest.mjs and descents.mjs click a card after this line; a click before it was lost and the  |
@@ -316,6 +328,7 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | DepthLayerTests | DepthLayerTests | Tests | class | Athanor/Assets/Tests/EditModeGame/DepthLayerTests.cs | 12 | The HD-2D projection maths (HD-2D mockup SPEC, "Layer stack and projection"; removed in P6-22, see git history) and the rules that keep the depth art out of the shipped game. |
 | DepthLookTests | DepthLookTests | Tests | class | Athanor/Assets/Tests/EditModeGame/DepthLookTests.cs | 6 |  |
 | DescentTimelineTests | DescentTimelineTests | Tests | class | Athanor/Assets/Tests/EditModeGame/DescentTimelineTests.cs | 14 | The descent of Task 6b: the same total time as before, night before the new picture, and nothing left off-screen. The coroutine itself is not run here (EditMode has no frames); its beats are the timel |
+| EndingLinesTests | EndingLinesTests | Tests | class | Athanor/Assets/Tests/EditModeGame/EndingLinesTests.cs | 12 | The ending (DECISIONS D09): lines 1 and 3 are shared, line 2 is the made WorldSeed's own, in every language; a seed with no line of its own (a test fixture's ultimate) reads the shared line 2. |
 | GameTestSetup | GameTestSetup | Tests | class | Athanor/Assets/Tests/EditModeGame/GameTestSetup.cs | 7 | Once per run of the Game tests: the language files, art library and particle material the game would get from GameManager and Sparks. |
 | GoldenShotTests | GoldenShotTests | Tests | class | Athanor/Assets/Tests/EditModeGame/GoldenShotTests.cs | 8 | Every view, in both languages, still looks like the picture recorded in production/qa/evidence/phase7/baseline/golden. |
 | HotPathTests | HotPathTests | Tests | class | Athanor/Assets/Tests/EditModeGame/HotPathTests.cs | 12 | Idle frames allocate nothing: a component that has nothing to change this frame builds no string, looks up no sprite and makes no closure. |
@@ -339,6 +352,7 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | PrefabFixture | PrefabFixture | Tests | class | Athanor/Assets/Tests/EditModeGame/PrefabFixture.cs | 10 | A copy of a prefab for one test. Dispose calls Destroy automatically. |
 | RarityStarsTests | RarityStarsTests | Tests | class | Athanor/Assets/Tests/EditModeGame/RarityStarsTests.cs | 11 | Release 1 (owner 2026-11-28): Common 1, Uncommon 2, Rare 3, Epic 4, Legendary 5, Mythic 6 stars; none for a starter or the WorldSeed. |
 | RunOverDepthTests | RunOverDepthTests | Tests | class | Athanor/Assets/Tests/EditModeGame/RunOverDepthTests.cs | 16 | The run-over depth row (owner, phase-5-prep 2026-11-16): a won run says "Planted at depth n" on one line with no value; a lost run says "Depth reached" with "n of 5". The view is reused, so each path  |
+| RunSaveStoreTests | RunSaveStoreTests | Tests | class | Athanor/Assets/Tests/EditModeGame/RunSaveStoreTests.cs | 10 | A put-down run survives PlayerPrefs, a damaged one is dropped, and the title asks Continue or New run with the skip dialog. |
 | SaveTests | SaveTests | Tests | class | Athanor/Assets/Tests/EditModeGame/SaveTests.cs | 12 | The journal and the profile survive a round trip through PlayerPrefs, and a damaged save never stops the game. |
 | SceneBakeTests | SceneBakeTests | Tests | class | Athanor/Assets/Tests/EditModeGame/SceneBakeTests.cs | 12 | The scene objects of Main.unity that are not prefabs (Task 15): their serialized parts are all there, and Bind finishes them. |
 | ScrollRowsTests | ScrollRowsTests | Tests | class | Athanor/Assets/Tests/EditModeGame/ScrollRowsTests.cs | 7 | The Settings scroll list's maths (design/ux/settings-scroll.md section 1): range, wheel, drag, bar and clipping. |
@@ -353,6 +367,8 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | SparksTests | SparksTests | Tests | class | Athanor/Assets/Tests/EditModeGame/SparksTests.cs | 9 | Sparks on batched meshes: same motion and fade as the old SpriteRenderer pool, whole-pixel centres, HDR kept, no garbage. |
 | StaticResetTests | StaticResetTests | Tests | class | Athanor/Assets/Tests/EditModeGame/StaticResetTests.cs | 13 | With domain reload off, statics survive Stop and Play. Every allowlisted class has a ResetStatics that [RuntimeInitializeOnLoadMethod(SubsystemRegistration)] runs before the first scene loads; these t |
 | TestFx | TestFx | Tests | class | Athanor/Assets/Tests/EditModeGame/TestFx.cs | 10 | Effect players for a test that binds a view: a ScreenFx with its flash and fade sprites, and a Sparks. |
+| TierScaleTests | TierScaleTests | Tests | class | Athanor/Assets/Tests/EditModeGame/TierScaleTests.cs | 13 | The tier thresholds written into content follow the 12-tier scale of Release 1: a catalyst's card names the tier its rule uses, in every language, and an event that hands over a discovery always has s |
+| TitleWeeklyTests | TitleWeeklyTests | Tests | class | Athanor/Assets/Tests/EditModeGame/TitleWeeklyTests.cs | 8 | The title offers the run of the week with the two-answer dialog, and its progress line names the player's level. |
 | TutorialAreaTests | TutorialAreaTests | Tests | class | Athanor/Assets/Tests/EditModeGame/TutorialAreaTests.cs | 7 |  |
 | TutorialFlowTests | TutorialFlowTests | Tests | class | Athanor/Assets/Tests/EditModeGame/TutorialFlowTests.cs | 11 | The tutorial's decisions, its sandbox and the scores it shows (the numbers TutorialTests pins in Core). |
 | TutorialStepsBakeTests | TutorialStepsBakeTests | Tests | class | Athanor/Assets/Tests/EditModeGame/TutorialStepsBakeTests.cs | 17 | The tutorial steps are scene objects of Main.unity. The baseline (tutorial_lit_baseline.json) is what each step lit when the rects were numbers in TutorialTargets and lists in Drive (art pixels, befor |
@@ -364,11 +380,13 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | ManagerBootTests | ManagerBootTests | Tests | class | Athanor/Assets/Tests/PlayMode/ManagerBootTests.cs | 10 | Main.unity boots with its managers in place and in order. |
 | MainScene | MainScene | Tests | class | Athanor/Assets/Tests/PlayMode/PlayModeKit.cs | 16 | Main.unity loaded beside the test runner's scene. |
 | PrefsSnapshot | PrefsSnapshot | Tests | class | Athanor/Assets/Tests/PlayMode/PlayModeKit.cs | 37 | Takes the game's PlayerPrefs keys aside and gives the test a known start; Dispose puts the player's keys back. |
-| TraceRecorder | TraceRecorder | Tests | class | Athanor/Assets/Tests/PlayMode/PlayModeKit.cs | 65 | The gameplay lines of the dev hooks (Dev.Hook logs them), in order. |
-| Baseline | Baseline | Tests | class | Athanor/Assets/Tests/PlayMode/PlayModeKit.cs | 89 | Text baselines under Tests/PlayMode/Baselines. ATHANOR_RECORD=1 writes them instead of comparing. |
+| TraceRecorder | TraceRecorder | Tests | class | Athanor/Assets/Tests/PlayMode/PlayModeKit.cs | 72 | The gameplay lines of the dev hooks (Dev.Hook logs them), in order. |
+| Baseline | Baseline | Tests | class | Athanor/Assets/Tests/PlayMode/PlayModeKit.cs | 96 | Text baselines under Tests/PlayMode/Baselines. ATHANOR_RECORD=1 writes them instead of comparing. |
+| ResumeRunTests | ResumeRunTests | Tests | class | Athanor/Assets/Tests/PlayMode/ResumeRunTests.cs | 15 | Pause at any moment and lose nothing: a run played a little, the page closed (the scene unloaded), the game started again, Begin answered Continue: the same run is on the bench, laid tiles and all. No |
 | SfxTraceTests | SfxTraceTests | Tests | class | Athanor/Assets/Tests/PlayMode/SfxTraceTests.cs | 13 | Main.unity played by the scripted player on a fixed seed: which cues the call sites request, and in what order. |
 | SingletonTests | SingletonTests | Tests | class | Athanor/Assets/Tests/PlayMode/SingletonTests.cs | 9 |  |
 | TutorialTraceTests | TutorialTraceTests | Tests | class | Athanor/Assets/Tests/PlayMode/TutorialTraceTests.cs | 13 | The first-run tutorial auto-driven from Begin to line 5.5: its lines and popup scores equal the recorded run. |
+| WeeklyRunFlowTests | WeeklyRunFlowTests | Tests | class | Athanor/Assets/Tests/PlayMode/WeeklyRunFlowTests.cs | 14 | The run of the week: in a week not yet asked, Begin offers it; Play it starts the week's seed with the open-by-default unlocks; the week is then marked asked, so the next Begin goes straight to a fres |
 | WinReloadTests | WinReloadTests | Tests | class | Athanor/Assets/Tests/PlayMode/WinReloadTests.cs | 16 | Release 1 sign-off (written after the code): a real run is won by the scripted player through GameManager (Resolve, Profile.RunEnded, Save.StoreProfile), the profile is read back from PlayerPrefs the  |
 
 ## Members
@@ -724,14 +742,16 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | ResolveResult | field | Events | 38 | public List<ReactionEvent> Events = new List<ReactionEvent>() |
 | ResolveResult | field | Final | 39 | public string[] Final |
 | ResolveResult | field | Made | 40 | public bool[] Made |
-| IgniteResolver | method | Pairs | 46 | public static List<(int a, int b)> Pairs(Bench bench, bool diagonals) |
-| IgniteResolver | method | Pairs | 48 | public static List<(int a, int b)> Pairs(Bench bench, BenchRules rules) |
-| IgniteResolver | method | HasAnyPair | 61 | public static bool HasAnyPair(Bench bench, bool diagonals) |
-| IgniteResolver | method | HasAnyPair | 62 | public static bool HasAnyPair(Bench bench, BenchRules rules) |
-| IgniteResolver | method | Has | 64 | public static bool Has(IReadOnlyList<CatalystData> catalysts, string effect) |
-| IgniteResolver | method | Resolve | 71 | public static ResolveResult Resolve(Bench bench, ContentDb db, Journal journal, ISet<string> firedThisRun, IReadOnlyList<CatalystData> catalysts, ScoreContext context = null) |
-| IgniteResolver | method | Score | 116 | public static long Score(ContentDb db, RecipeData recipe, int[] tiles, bool firstThisRun, bool discovery, int chain, int emptyTiles, IReadOnlyList<CatalystData> catalysts) |
-| IgniteResolver | method | Score | 120 | public static long Score(ContentDb db, RecipeData recipe, int[] tiles, bool firstThisRun, bool discovery, int chain, IReadOnlyList<CatalystData> catalysts, ScoreContext ctx) |
+| IgniteResolver | field | MaxReactionPotency | 46 | public const long MaxReactionPotency = 1_000_000_000_000_000L |
+| IgniteResolver | method | Pairs | 49 | public static List<(int a, int b)> Pairs(Bench bench, bool diagonals) |
+| IgniteResolver | method | Pairs | 51 | public static List<(int a, int b)> Pairs(Bench bench, BenchRules rules) |
+| IgniteResolver | method | HasAnyPair | 64 | public static bool HasAnyPair(Bench bench, bool diagonals) |
+| IgniteResolver | method | HasAnyPair | 65 | public static bool HasAnyPair(Bench bench, BenchRules rules) |
+| IgniteResolver | method | Has | 67 | public static bool Has(IReadOnlyList<CatalystData> catalysts, string effect) |
+| IgniteResolver | method | Resolve | 74 | public static ResolveResult Resolve(Bench bench, ContentDb db, Journal journal, ISet<string> firedThisRun, IReadOnlyList<CatalystData> catalysts, ScoreContext context = null) |
+| IgniteResolver | method | Score | 119 | public static long Score(ContentDb db, RecipeData recipe, int[] tiles, bool firstThisRun, bool discovery, int chain, int emptyTiles, IReadOnlyList<CatalystData> catalysts) |
+| IgniteResolver | method | Score | 123 | public static long Score(ContentDb db, RecipeData recipe, int[] tiles, bool firstThisRun, bool discovery, int chain, IReadOnlyList<CatalystData> catalysts, ScoreContext ctx) |
+| IgniteResolver | method | Saturate | 163 | public static long Saturate(double p, long bonus) |
 | Journal | property | KnownPairs | 13 | public IReadOnlyCollection<string> KnownPairs |
 | Journal | property | Hints | 14 | public IReadOnlyList<HintData> Hints |
 | Journal | method | IsKnown | 16 | public bool IsKnown(string a, string b) |
@@ -810,34 +830,64 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | Profile | property | Planted | 39 | public IReadOnlyList<string> Planted |
 | Profile | property | PlantedAny | 41 | public bool PlantedAny |
 | Profile | method | IsComplete | 42 | public bool IsComplete(string goalId) |
-| Profile | method | HasUnlocked | 43 | public bool HasUnlocked(string id) |
-| Profile | method | RewardOf | 45 | public string RewardOf(string goalId) |
-| Profile | method | RunStarted | 49 | public void RunStarted() |
-| Profile | method | EventShown | 52 | public void EventShown(EventData e) |
-| Profile | method | DepthBegan | 54 | public void DepthBegan(int depth) |
-| Profile | method | IgniteResolved | 56 | public void IgniteResolved(IgniteOutcome outcome) |
-| Profile | method | RunEnded | 69 | public void RunEnded(RunState run) |
-| Profile | method | Stat | 80 | public long Stat(string id, ContentDb db, Journal journal) |
-| Profile | method | Progress | 99 | public long Progress(GoalData goal, ContentDb db, Journal journal) |
-| Profile | method | Evaluate | 106 | public List<GoalReward> Evaluate(ContentDb db, Journal journal) |
-| Profile | method | ToData | 128 | public ProfileData ToData() |
-| Profile | method | FromData | 137 | public static Profile FromData(ProfileData d, ContentDb db = null, int freshSeed = 1) |
-| Unlocks | method | IsOpen | 167 | public bool IsOpen(string id) |
-| Unlocks | property | Count | 168 | public int Count |
-| Unlocks | method | Fresh | 171 | public static Unlocks Fresh(ContentDb db) |
-| Unlocks | method | All | 179 | public static Unlocks All(ContentDb db) |
-| Unlocks | method | For | 188 | public static Unlocks For(ContentDb db, Profile profile) |
-| Unlocks | method | Half | 198 | public static Unlocks Half(ContentDb db, int seed) |
-| RunOptions | field | Unlocks | 216 | public Unlocks Unlocks |
-| RunOptions | field | Events | 217 | public bool Aspects, Events |
-| RunOptions | field | ForceEvent | 219 | public string ForceEvent |
-| RunOptions | field | ForceEventAt | 221 | public int ForceEventAt |
-| RunOptions | field | QuietBefore | 223 | public int QuietBefore |
-| RunOptions | field | FirstOffer | 225 | public string[] FirstOffer |
-| RunOptions | field | LastLore | 227 | public string LastLore |
-| RunOptions | field | PouchMode | 229 | public int PouchMode = 2 |
-| RunOptions | field | Legacy | 230 | public static readonly RunOptions Legacy = new RunOptions() |
-| RunOptions | method | Full | 231 | public static RunOptions Full(Unlocks unlocks) |
+| Profile | property | Level | 44 | public int Level |
+| Profile | method | HasUnlocked | 45 | public bool HasUnlocked(string id) |
+| Profile | method | RewardOf | 47 | public string RewardOf(string goalId) |
+| Profile | method | RunStarted | 51 | public void RunStarted() |
+| Profile | method | EventShown | 54 | public void EventShown(EventData e) |
+| Profile | method | DepthBegan | 56 | public void DepthBegan(int depth) |
+| Profile | method | IgniteResolved | 58 | public void IgniteResolved(IgniteOutcome outcome) |
+| Profile | method | RunEnded | 71 | public void RunEnded(RunState run) |
+| Profile | method | Stat | 82 | public long Stat(string id, ContentDb db, Journal journal) |
+| Profile | method | Progress | 101 | public long Progress(GoalData goal, ContentDb db, Journal journal) |
+| Profile | method | Evaluate | 108 | public List<GoalReward> Evaluate(ContentDb db, Journal journal) |
+| Profile | method | ToData | 130 | public ProfileData ToData() |
+| Profile | method | FromData | 139 | public static Profile FromData(ProfileData d, ContentDb db = null, int freshSeed = 1) |
+| Unlocks | method | IsOpen | 169 | public bool IsOpen(string id) |
+| Unlocks | property | Count | 170 | public int Count |
+| Unlocks | property | Ids | 172 | public IEnumerable<string> Ids |
+| Unlocks | method | Of | 175 | public static Unlocks Of(IEnumerable<string> ids) |
+| Unlocks | method | Fresh | 183 | public static Unlocks Fresh(ContentDb db) |
+| Unlocks | method | All | 191 | public static Unlocks All(ContentDb db) |
+| Unlocks | method | For | 200 | public static Unlocks For(ContentDb db, Profile profile) |
+| Unlocks | method | Half | 210 | public static Unlocks Half(ContentDb db, int seed) |
+| RunOptions | field | Unlocks | 228 | public Unlocks Unlocks |
+| RunOptions | field | Events | 229 | public bool Aspects, Events |
+| RunOptions | field | ForceEvent | 231 | public string ForceEvent |
+| RunOptions | field | ForceEventAt | 233 | public int ForceEventAt |
+| RunOptions | field | QuietBefore | 235 | public int QuietBefore |
+| RunOptions | field | FirstOffer | 237 | public string[] FirstOffer |
+| RunOptions | field | LastLore | 239 | public string LastLore |
+| RunOptions | field | PouchMode | 241 | public int PouchMode = 2 |
+| RunOptions | field | Legacy | 242 | public static readonly RunOptions Legacy = new RunOptions() |
+| RunOptions | method | Full | 243 | public static RunOptions Full(Unlocks unlocks) |
+| RunInvariants | field | MaxShutTiles | 13 | public const int MaxShutTiles = 3 |
+| RunInvariants | method | Check | 16 | public static string Check(RunState run, ContentDb db) |
+| RunInvariants | method | CheckIgnite | 33 | public static string CheckIgnite(IgniteOutcome o, int placed) |
+| RunAction | field | kind | 14 | public RunActionKind kind |
+| RunAction | field | b | 15 | public int a, b |
+| RunAction | field | id | 16 | public string id |
+| RunSaveData | field | version | 26 | public int version = RunSave.Version |
+| RunSaveData | field | seed | 27 | public int seed |
+| RunSaveData | field | events | 28 | public bool aspects, events |
+| RunSaveData | field | pouchMode | 29 | public int quietBefore, pouchMode |
+| RunSaveData | field | lastLore | 30 | public string lastLore |
+| RunSaveData | field | firstOffer | 31 | public string[] firstOffer = new string[0] |
+| RunSaveData | field | unlocks | 32 | public string[] unlocks = new string[0] |
+| RunSaveData | field | journal | 33 | public JournalData journal |
+| RunSaveData | field | actions | 34 | public RunAction[] actions = new RunAction[0] |
+| RunSave | field | Version | 44 | public const int Version = 1 |
+| RunSave | method | Capture | 46 | public static RunSaveData Capture(RunState run) |
+| RunSave | method | Restore | 62 | public static RunState Restore(ContentDb db, RunSaveData save, Journal live, out string why) |
+| RunActionKind | value | Place | 8 | Place |
+| RunActionKind | value | Unplace | 8 | Unplace |
+| RunActionKind | value | Redraw | 8 | Redraw |
+| RunActionKind | value | Deal | 8 | Deal |
+| RunActionKind | value | Ignite | 8 | Ignite |
+| RunActionKind | value | ChooseCatalyst | 8 | ChooseCatalyst |
+| RunActionKind | value | ChooseAspect | 8 | ChooseAspect |
+| RunActionKind | value | ChooseEvent | 8 | ChooseEvent |
+| RunActionKind | value | Cheat | 8 | Cheat |
 | AspectInstance | field | Data | 10 | public AspectData Data |
 | AspectInstance | field | Tiles | 11 | public int[] Tiles = new int[0] |
 | AspectInstance | field | Kind | 12 | public string Kind |
@@ -856,43 +906,48 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | RunState | property | RiShift | 57 | public int RiShift |
 | RunState | property | TripleFirst | 58 | public bool TripleFirst |
 | RunState | property | HandDelta | 60 | public int HandDelta |
-| RunState | method | ChooseAspect | 146 | public void ChooseAspect(string id) |
-| RunState | method | ChooseEventOption | 228 | public EventResult ChooseEventOption(int index) |
-| RunState | property | DepthBlocked | 410 | public IReadOnlyList<int> DepthBlocked |
-| RunState | property | DepthHeated | 411 | public IEnumerable<int> DepthHeated |
-| RunState | ctor | RunState | 37 | public RunState(ContentDb db, Journal journal, int seed, int startDepth = 1, RunOptions options = null) |
-| RunState | property | Depth | 54 | public int Depth |
-| RunState | property | Potency | 55 | public long Potency |
-| RunState | property | Target | 56 | public int Target |
-| RunState | property | TrialsLeft | 57 | public int TrialsLeft |
-| RunState | property | RedrawsLeft | 58 | public int RedrawsLeft |
-| RunState | property | DiscoveriesThisRun | 59 | public int DiscoveriesThisRun |
-| RunState | property | Phase | 60 | public RunPhase Phase |
-| RunState | property | MadeSeed | 62 | public string MadeSeed |
-| RunState | property | Bench | 63 | public Bench Bench |
-| RunState | property | Hand | 64 | public IReadOnlyList<string> Hand |
-| RunState | property | Catalysts | 65 | public IReadOnlyList<CatalystData> Catalysts |
-| RunState | property | CatalystOffer | 66 | public IReadOnlyList<CatalystData> CatalystOffer |
-| RunState | property | HandSize | 67 | public int HandSize |
-| RunState | property | Diagonals | 68 | public bool Diagonals |
-| RunState | property | CanIgnite | 69 | public bool CanIgnite |
-| RunState | property | RedrawsUsed | 71 | public int RedrawsUsed |
-| RunState | property | Options | 72 | public RunOptions Options |
-| RunState | method | IsOpen | 73 | public bool IsOpen(string id) |
-| RunState | method | Owned | 77 | public int Owned(string id) |
-| RunState | method | HasFired | 83 | public bool HasFired(string a, string b) |
-| RunState | method | HasFired | 84 | public bool HasFired(RecipeData recipe) |
-| RunState | property | SatchelSize | 85 | public int SatchelSize |
-| RunState | method | Cheat | 144 | public bool Cheat(DevCheat cheat) |
-| RunState | field | DevCheatAmount | 156 | public const int DevCheatAmount = 3 |
-| RunState | method | Place | 158 | public bool Place(int handIndex, int tile) |
-| RunState | method | Unplace | 167 | public bool Unplace(int tile) |
-| RunState | method | Redraw | 176 | public bool Redraw() |
-| RunState | method | Deal | 192 | public bool Deal(IReadOnlyList<string> ids) |
-| RunState | method | NewContext | 205 | public ScoreContext NewContext() |
-| RunState | method | Preview | 211 | public List<ReactionEvent> Preview(string[] tiles) |
-| RunState | method | Ignite | 219 | public IgniteOutcome Ignite() |
-| RunState | method | ChooseCatalyst | 304 | public void ChooseCatalyst(string id) |
+| RunState | method | ChooseAspect | 154 | public void ChooseAspect(string id) |
+| RunState | method | ChooseEventOption | 237 | public EventResult ChooseEventOption(int index) |
+| RunState | property | DepthBlocked | 421 | public IReadOnlyList<int> DepthBlocked |
+| RunState | property | DepthHeated | 422 | public IEnumerable<int> DepthHeated |
+| RunState | ctor | RunState | 38 | public RunState(ContentDb db, Journal journal, int seed, int startDepth = 1, RunOptions options = null) |
+| RunState | property | Seed | 58 | public int Seed |
+| RunState | property | StartJournal | 60 | public JournalData StartJournal |
+| RunState | property | Log | 62 | public IReadOnlyList<RunAction> Log |
+| RunState | property | OpenIds | 64 | public IEnumerable<string> OpenIds |
+| RunState | method | UseJournal | 67 | public void UseJournal(Journal live) |
+| RunState | property | Depth | 71 | public int Depth |
+| RunState | property | Potency | 72 | public long Potency |
+| RunState | property | Target | 73 | public int Target |
+| RunState | property | TrialsLeft | 74 | public int TrialsLeft |
+| RunState | property | RedrawsLeft | 75 | public int RedrawsLeft |
+| RunState | property | DiscoveriesThisRun | 76 | public int DiscoveriesThisRun |
+| RunState | property | Phase | 77 | public RunPhase Phase |
+| RunState | property | MadeSeed | 79 | public string MadeSeed |
+| RunState | property | Bench | 80 | public Bench Bench |
+| RunState | property | Hand | 81 | public IReadOnlyList<string> Hand |
+| RunState | property | Catalysts | 82 | public IReadOnlyList<CatalystData> Catalysts |
+| RunState | property | CatalystOffer | 83 | public IReadOnlyList<CatalystData> CatalystOffer |
+| RunState | property | HandSize | 84 | public int HandSize |
+| RunState | property | Diagonals | 85 | public bool Diagonals |
+| RunState | property | CanIgnite | 86 | public bool CanIgnite |
+| RunState | property | RedrawsUsed | 88 | public int RedrawsUsed |
+| RunState | property | Options | 89 | public RunOptions Options |
+| RunState | method | IsOpen | 90 | public bool IsOpen(string id) |
+| RunState | method | Owned | 94 | public int Owned(string id) |
+| RunState | method | HasFired | 100 | public bool HasFired(string a, string b) |
+| RunState | method | HasFired | 101 | public bool HasFired(RecipeData recipe) |
+| RunState | property | SatchelSize | 102 | public int SatchelSize |
+| RunState | method | Cheat | 161 | public bool Cheat(DevCheat cheat) |
+| RunState | field | DevCheatAmount | 174 | public const int DevCheatAmount = 3 |
+| RunState | method | Place | 176 | public bool Place(int handIndex, int tile) |
+| RunState | method | Unplace | 186 | public bool Unplace(int tile) |
+| RunState | method | Redraw | 196 | public bool Redraw() |
+| RunState | method | Deal | 213 | public bool Deal(IReadOnlyList<string> ids) |
+| RunState | method | NewContext | 227 | public ScoreContext NewContext() |
+| RunState | method | Preview | 233 | public List<ReactionEvent> Preview(string[] tiles) |
+| RunState | method | Ignite | 241 | public IgniteOutcome Ignite() |
+| RunState | method | ChooseCatalyst | 327 | public void ChooseCatalyst(string id) |
 | IgniteOutcome | field | Events | 14 | public List<ReactionEvent> Events |
 | IgniteOutcome | field | Gained | 15 | public long Gained |
 | IgniteOutcome | field | Dropped | 16 | public List<string> Dropped = new List<string>() |
@@ -952,19 +1007,27 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | FlowState | value | AspectChoice | 6 | AspectChoice |
 | FlowState | value | Event | 6 | Event |
 | FlowState | value | Goals | 6 | Goals |
+| SeedCode | field | Alphabet | 17 | public const string Alphabet = |
+| SeedCode | method | Lockable | 21 | public static IReadOnlyList<string> Lockable(ContentDb db) |
+| SeedCode | method | Length | 27 | public static int Length(ContentDb db) |
+| SeedCode | method | Of | 32 | public static string Of(ContentDb db, RunState run) |
+| SeedCode | method | Encode | 35 | public static string Encode(ContentDb db, int seed, Unlocks unlocks) |
+| SeedCode | method | TryDecode | 54 | public static bool TryDecode(ContentDb db, string code, out int seed, out Unlocks unlocks) |
+| SeedCode | method | FromUrl | 84 | public static string FromUrl(string url) |
 | Settings | field | MaxVolume | 14 | public const int MaxVolume = 10 |
 | Settings | field | version | 17 | public int version = 1 |
 | Settings | field | music | 19 | public int music = 7 |
 | Settings | field | sfx | 21 | public int sfx = 8 |
 | Settings | field | haptics | 22 | public bool haptics = true |
 | Settings | field | sway | 24 | public bool sway = true |
-| Settings | field | devMode | 26 | public bool devMode |
-| Settings | field | language | 28 | public string language = |
-| Settings | method | Clamp | 31 | public Settings Clamp() |
-| Settings | method | ToJson | 40 | public string ToJson() |
-| Settings | method | FromJson | 55 | public static Settings FromJson(string json) |
-| Reader | ctor | Reader | 68 | public Reader(string text) |
-| Reader | method | ReadObject | 73 | public bool ReadObject(Settings s) |
+| Settings | field | effects | 26 | public bool effects = true |
+| Settings | field | devMode | 28 | public bool devMode |
+| Settings | field | language | 30 | public string language = |
+| Settings | method | Clamp | 33 | public Settings Clamp() |
+| Settings | method | ToJson | 42 | public string ToJson() |
+| Settings | method | FromJson | 58 | public static Settings FromJson(string json) |
+| Reader | ctor | Reader | 71 | public Reader(string text) |
+| Reader | method | ReadObject | 76 | public bool ReadObject(Settings s) |
 | TutorialLay | field | Id | 13 | public readonly string Id |
 | TutorialLay | field | Tile | 14 | public readonly int Tile |
 | TutorialLay | ctor | TutorialLay | 15 | public TutorialLay(string id, int tile) |
@@ -976,6 +1039,12 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | TutorialPlan | value | None | 4 | None |
 | TutorialPlan | value | Run | 4 | Run |
 | TutorialPlan | value | AskSkip | 4 | AskSkip |
+| WeeklyRun | field | Epoch | 13 | public static readonly DateTime Epoch = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc) |
+| WeeklyRun | method | WeekOf | 16 | public static int WeekOf(DateTime utc) |
+| WeeklyRun | method | SeedOf | 19 | public static int SeedOf(int week) |
+| WeeklyRun | method | UnlocksOf | 29 | public static Unlocks UnlocksOf(ContentDb db) |
+| WeeklyRun | method | CodeOf | 32 | public static string CodeOf(ContentDb db, int week) |
+| WeeklyRun | method | ShouldAsk | 35 | public static bool ShouldAsk(int week, int lastAsked) |
 | BenchView | field | JournalRequested | 19 | public event Action IgniteRequested, RedrawRequested, JournalRequested |
 | BenchView | property | InputEnabled | 20 | public bool InputEnabled |
 | BenchView | property | Hud | 21 | public HudView Hud |
@@ -1132,18 +1201,20 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | GameManager | method | NextMood | 68 | public static int NextMood(int mood) |
 | GameManager | method | MoodLine | 69 | public static string MoodLine(int mood) |
 | GameManager | method | EffectsLine | 70 | public static string EffectsLine(bool on) |
-| GameManager | property | JournalView | 152 | public JournalView JournalView |
-| GameManager | method | OnAwake | 177 | protected override void OnAwake() |
-| GameManager | method | RequestJournal | 269 | public void RequestJournal() |
-| GameManager | method | OnDestroy | 271 | protected override void OnDestroy() |
-| GameManager | method | Ignite | 520 | public void Ignite() |
-| RunTiming | field | endingWait | 113 | public float descendWait, endingWait |
-| RunTiming | field | lossWait | 115 | public float lossShake, lossShakeSeconds, lossWait |
-| RunTiming | field | runFadeOut | 117 | public float titleFadeIn, titleFadeOut, runFadeIn, runFadeOut |
-| RunTiming | field | autoPace | 119 | public float autoChoiceWait, autoPace |
-| TitleChoice | value | Begin | 163 | Begin |
-| TitleChoice | value | HowToPlay | 163 | HowToPlay |
-| TitleChoice | value | Intro | 163 | Intro |
+| GameManager | property | JournalView | 150 | public JournalView JournalView |
+| GameManager | method | OnAwake | 178 | protected override void OnAwake() |
+| GameManager | method | RequestJournal | 271 | public void RequestJournal() |
+| GameManager | method | OnDestroy | 273 | protected override void OnDestroy() |
+| GameManager | method | Ignite | 580 | public void Ignite() |
+| RunTiming | field | endingWait | 111 | public float descendWait, endingWait |
+| RunTiming | field | lossWait | 113 | public float lossShake, lossShakeSeconds, lossWait |
+| RunTiming | field | runFadeOut | 115 | public float titleFadeIn, titleFadeOut, runFadeIn, runFadeOut |
+| RunTiming | field | autoPace | 117 | public float autoChoiceWait, autoPace |
+| TitleChoice | value | Begin | 161 | Begin |
+| TitleChoice | value | HowToPlay | 161 | HowToPlay |
+| TitleChoice | value | Intro | 161 | Intro |
+| TitleChoice | value | Continue | 161 | Continue |
+| TitleChoice | value | Weekly | 161 | Weekly |
 | IgniteSequence | method | IsBig | 93 | public static bool IsBig(int size, int chain, int bigSize, int bigChain) |
 | IgniteSequence | method | CrossedTarget | 96 | public static bool CrossedTarget(long before, long after, long target, bool finalDepth) |
 | IgniteSequence | property | Hurry | 110 | public bool Hurry |
@@ -1183,18 +1254,23 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | IgniteSequence.Look | field | targetBurst | 87 | public BurstSpec bigBurst, targetBurst |
 | IgniteSequence.Look | field | bigChain | 88 | public int bigSize, bigChain |
 | IgniteSequence.Look | field | targetFlash | 89 | public float targetFlash |
-| Save | field | Key | 10 | public const string Key = "athanor.journal.v1", IntroKey = "athanor.intro.v1", ProfileKey = "athanor.profile.v1", TutorialKey = "athanor.tutorial.v1", SettingsKey = |
-| Save | method | LoadJournal | 14 | public static Journal LoadJournal() |
-| Save | method | StoreJournal | 24 | public static void StoreJournal(Journal journal) |
-| Save | method | LoadProfile | 34 | public static Profile LoadProfile(ContentDb db) |
-| Save | method | StoreProfile | 45 | public static void StoreProfile(Profile profile) |
-| Save | method | ResetProfile | 52 | public static void ResetProfile() |
-| Save | method | LoadSettings | 59 | public static Settings LoadSettings() |
-| Save | method | StoreSettings | 64 | public static void StoreSettings(Settings settings) |
-| Save | property | IntroSeen | 76 | public static bool IntroSeen |
-| Save | method | SetIntroSeen | 77 | public static void SetIntroSeen(bool v) |
-| Save | property | TutorialDone | 80 | public static bool TutorialDone |
-| Save | method | SetTutorialDone | 81 | public static void SetTutorialDone(bool v) |
+| Save | field | Key | 10 | public const string Key = "athanor.journal.v1", IntroKey = "athanor.intro.v1", ProfileKey = "athanor.profile.v1", TutorialKey = "athanor.tutorial.v1", SettingsKey = "athanor.settings.v1", RunKey = "at |
+| Save | method | LoadJournal | 15 | public static Journal LoadJournal() |
+| Save | method | StoreJournal | 25 | public static void StoreJournal(Journal journal) |
+| Save | method | LoadProfile | 35 | public static Profile LoadProfile(ContentDb db) |
+| Save | method | StoreProfile | 46 | public static void StoreProfile(Profile profile) |
+| Save | method | ResetProfile | 53 | public static void ResetProfile() |
+| Save | method | LoadSettings | 60 | public static Settings LoadSettings() |
+| Save | method | StoreSettings | 65 | public static void StoreSettings(Settings settings) |
+| Save | property | HasRun | 78 | public static bool HasRun |
+| Save | method | LoadRun | 81 | public static RunSaveData LoadRun() |
+| Save | method | StoreRun | 90 | public static void StoreRun(RunSaveData run) |
+| Save | method | ClearRun | 97 | public static void ClearRun() |
+| Save | property | WeekAsked | 104 | public static int WeekAsked |
+| Save | property | IntroSeen | 110 | public static bool IntroSeen |
+| Save | method | SetIntroSeen | 111 | public static void SetIntroSeen(bool v) |
+| Save | property | TutorialDone | 114 | public static bool TutorialDone |
+| Save | method | SetTutorialDone | 115 | public static void SetTutorialDone(bool v) |
 | Cutscene | property | Skipped | 9 | protected bool Skipped |
 | Cutscene | property | Playing | 10 | protected bool Playing |
 | Cutscene | method | Play | 12 | public abstract IEnumerator Play() |
@@ -1270,6 +1346,8 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | SimpleCutscene | method | Timeline | 366 | public DescentTimeline Timeline(bool hasIntro) |
 | SimpleCutscene | method | DepthIntro | 372 | public IEnumerator DepthIntro(string key) |
 | SimpleCutscene | method | Ending | 388 | public IEnumerator Ending(MaterialData ultimate) |
+| SimpleCutscene | method | SeedLineKey | 416 | public static string SeedLineKey(string seedId) |
+| SimpleCutscene | method | EndingLines | 422 | public static string[] EndingLines(string seedId) |
 | IntroPage | field | fadeOut | 28 | public float fadeIn, lineFade, fadeOut |
 | IntroPage | field | finalHold | 30 | public float hold, lastHold, finalHold |
 | IntroPage | field | promptHold | 32 | public float promptHold |
@@ -1292,8 +1370,8 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | SimpleCutscene.Look | field | moteBright | 94 | public float streakBright, streakAlpha, moteBright |
 | LoopSpec | field | order | 101 | public int order |
 | LoopSpec | field | sparkle | 102 | public float rate, life, x0, x1, y0, y1, vx0, vx1, vy0, vy1, gravity, sparkle |
-| Loop | ctor | Loop | 502 | public Loop(Transform parent, string name, LoopSpec s) |
-| Loop | method | Draw | 512 | public void Draw(float t, float strength, Color color) |
+| Loop | ctor | Loop | 515 | public Loop(Transform parent, string name, LoopSpec s) |
+| Loop | method | Draw | 525 | public void Draw(float t, float strength, Color color) |
 | WindowView | method | Bind | 69 | public void Bind() |
 | WindowView | property | Soft | 78 | public bool Soft |
 | WindowView | property | Picture | 91 | public int Picture |
@@ -1518,9 +1596,11 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | RunManager | property | LastSeed | 18 | public int LastSeed |
 | RunManager | method | OnAwake | 21 | protected override void OnAwake() |
 | RunManager | method | NextSeed | 24 | public int NextSeed() |
-| RunManager | method | Begin | 31 | public RunState Begin(RunOptions options, int seed) |
-| RunManager | method | Settle | 38 | public IgniteOutcome Settle() |
-| RunManager | method | SettleIgnite | 41 | public static IgniteOutcome SettleIgnite(RunState run, Journal journal, bool sandbox) |
+| RunManager | method | TakePageCode | 36 | public bool TakePageCode(out int seed, out Unlocks unlocks) |
+| RunManager | method | Begin | 49 | public RunState Begin(RunOptions options, int seed) |
+| RunManager | method | Resume | 56 | public RunState Resume(RunSaveData save, out string why) |
+| RunManager | method | Settle | 65 | public IgniteOutcome Settle() |
+| RunManager | method | SettleIgnite | 68 | public static IgniteOutcome SettleIgnite(RunState run, Journal journal, bool sandbox) |
 | SaveManager | property | Settings | 10 | public Settings Settings |
 | SaveManager | method | OnAwake | 12 | protected override void OnAwake() |
 | SaveManager | method | StoreSettings | 18 | public void StoreSettings() |
@@ -1579,6 +1659,8 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | FontKind | value | Tiny | 7 | Tiny |
 | FontKind | value | Logo | 7 | Logo |
 | FontKind | value | Numeral | 7 | Numeral |
+| GameClock | field | UtcNow | 14 | public static Func<DateTime> UtcNow = Device |
+| GameClock | method | Reset | 17 | public static void Reset() |
 | Haptics | field | Discovery | 13 | public const int Discovery = 20, DepthCleared = 40, RunEnded = 60 |
 | Haptics | field | Enabled | 16 | public static bool Enabled = true |
 | Haptics | field | ForceSupported | 18 | public static bool? ForceSupported |
@@ -1594,14 +1676,15 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | Label | property | Lines | 23 | public int Lines |
 | Label | property | LineBox | 32 | public bool LineBox |
 | Label | method | ApplyBias | 35 | public void ApplyBias() |
-| Label | method | Bind | 59 | public void Bind(string textKey, params (string name, object value)[] textArgs) |
-| Label | method | SetKey | 62 | public void SetKey(string textKey, params (string name, object value)[] textArgs) |
-| Label | method | SetSize | 65 | public void SetSize(int points) |
-| Label | property | Text | 93 | public string Text |
-| Label | property | Color | 99 | public Color Color |
-| Label | property | Alpha | 101 | public float Alpha |
-| Label | property | Order | 110 | public int Order |
-| Label | property | Width | 115 | public float Width |
+| Label | property | Key | 59 | public string Key |
+| Label | method | Bind | 62 | public void Bind(string textKey, params (string name, object value)[] textArgs) |
+| Label | method | SetKey | 65 | public void SetKey(string textKey, params (string name, object value)[] textArgs) |
+| Label | method | SetSize | 68 | public void SetSize(int points) |
+| Label | property | Text | 96 | public string Text |
+| Label | property | Color | 102 | public Color Color |
+| Label | property | Alpha | 104 | public float Alpha |
+| Label | property | Order | 113 | public int Order |
+| Label | property | Width | 118 | public float Width |
 | Loc | field | English | 14 | public const string English = "en", Vietnamese = |
 | Loc | method | ResetStatics | 20 | public static void ResetStatics() |
 | Loc | field | Changed | 26 | public static event Action Changed |
@@ -1963,24 +2046,26 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | PauseMenu | field | SettingsChanged | 18 | public event Action SettingsChanged |
 | PauseMenu | field | Closed | 20 | public event Action Opened, Closed |
 | PauseMenu | field | CanOpen | 22 | public Func<bool> CanOpen |
-| PauseMenu | property | IsOpen | 24 | public bool IsOpen |
-| PauseMenu | property | Confirming | 25 | public bool Confirming |
-| PauseMenu | property | Layout | 30 | public struct Layout |
-| PauseMenu | method | Bind | 40 | public void Bind(Settings playerSettings) |
-| PauseMenu | method | Open | 78 | public bool Open() |
-| PauseMenu | method | Close | 90 | public void Close() |
-| PauseMenu | method | Toggle | 104 | public void Toggle() |
+| PauseMenu | field | RunCode | 24 | public Func<string> RunCode |
+| PauseMenu | property | IsOpen | 26 | public bool IsOpen |
+| PauseMenu | property | Confirming | 27 | public bool Confirming |
+| PauseMenu | property | Layout | 32 | public struct Layout |
+| PauseMenu | method | Bind | 43 | public void Bind(Settings playerSettings) |
+| PauseMenu | method | Open | 89 | public bool Open() |
+| PauseMenu | method | Close | 101 | public void Close() |
+| PauseMenu | method | Toggle | 115 | public void Toggle() |
 | RunOverView | property | Again | 13 | public bool Again |
 | RunOverView | field | GoalsClicked | 15 | public event System.Action GoalsClicked |
 | RunOverView | property | Timing | 19 | public struct Timing |
-| RunOverView | method | Bind | 32 | public void Bind() |
-| RunOverView | method | Pick | 55 | public void Pick(bool again) |
-| RunOverView | property | DepthName | 58 | public Label DepthName |
-| RunOverView | property | DepthValue | 60 | public Label DepthValue |
-| RunOverView | method | ShowDepth | 66 | public void ShowDepth(bool won, int depth, int finalDepth) |
-| RunOverView | method | EndingSeed | 75 | public static string EndingSeed(string madeSeed, ContentDb db) |
-| RunOverView | method | ReactionsText | 78 | public static string ReactionsText(Journal journal, ContentDb db) |
-| RunOverView | method | Show | 80 | public IEnumerator Show(bool won, RunState run, Journal journal, ContentDb db, System.Collections.Generic.IReadOnlyList<GoalReward> goals) |
+| RunOverView | method | Bind | 34 | public void Bind() |
+| RunOverView | method | Pick | 64 | public void Pick(bool again) |
+| RunOverView | property | DepthName | 67 | public Label DepthName |
+| RunOverView | property | DepthValue | 69 | public Label DepthValue |
+| RunOverView | method | ShowDepth | 75 | public void ShowDepth(bool won, int depth, int finalDepth) |
+| RunOverView | method | ShowCode | 84 | public void ShowCode(string code) |
+| RunOverView | method | EndingSeed | 91 | public static string EndingSeed(string madeSeed, ContentDb db) |
+| RunOverView | method | ReactionsText | 94 | public static string ReactionsText(Journal journal, ContentDb db) |
+| RunOverView | method | Show | 96 | public IEnumerator Show(bool won, RunState run, Journal journal, ContentDb db, System.Collections.Generic.IReadOnlyList<GoalReward> goals) |
 | ScrollRows | method | Max | 13 | public static int Max(int rows, int pitch, int pad, int viewH) |
 | ScrollRows | method | Clamp | 15 | public static int Clamp(int scroll, int max) |
 | ScrollRows | method | Wheel | 18 | public static int Wheel(int scroll, float wheelY, int step, int max) |
@@ -2000,25 +2085,27 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | TitleView | method | RequestBegin | 20 | public void RequestBegin() |
 | TitleView | field | SettingsClosed | 21 | public event Action JournalClicked, GoalsClicked, ResetConfirmed, SettingsClosed |
 | TitleView | property | Asking | 23 | public bool Asking |
-| TitleView | method | Bind | 96 | public void Bind(Settings playerSettings, FxRefs effects) |
-| TitleView | method | AskSkip | 179 | public void AskSkip(Action<bool> answer) |
-| TitleView | property | PanelBox | 200 | public struct PanelBox |
-| TitleView | method | StepSfx | 353 | public void StepSfx() |
-| TitleView | method | StepMusic | 362 | public void StepMusic() |
-| TitleView | property | Scroll | 374 | public int Scroll |
-| TitleView | method | ScrollTo | 377 | public void ScrollTo(int offset) |
-| TitleView | method | Open | 412 | public void Open(int known, int total, int goalsDone, int goals) |
-| TitleView | method | Progress | 423 | public void Progress(int known, int total, int goalsDone, int goals) |
-| TitleView | method | Close | 430 | public void Close() |
-| TitleView.Layout | field | outlineSpread | 64 | public float centerX, logoY, logoRise, outlineSpread |
-| TitleView.Layout | field | creditYVi | 66 | public float progressY, progressYVi, creditY, creditYVi |
-| TitleView.Layout | field | cellOver | 68 | public Color resetRest, resetOver, cellRest, cellOver |
-| TitleView.Layout | field | resetY | 70 | public float pitch, firstRow, dividerX, dividerW, dividerH, dividerY, resetY |
-| TitleView.Layout | field | fillSize | 72 | public float labelX, labelDy, valueDy, valueDx, boxInset, boxSize, fillInset, fillSize |
-| TitleView.Layout | field | pipStep | 75 | public float viewX, viewY, viewW, viewH, barX, barW, barMin, wheelStep, dragSlop, numberDx, pipStep |
-| TitleView.Timing | field | glowSpeed | 81 | public float fadeIn, subDelay, subFade, glowBase, glowSwing, glowSpeed |
-| TitleView.Timing | field | glow | 82 | public Color glow |
-| TitleView.Timing | field | emberFall | 84 | public float emberRate, emberY, emberSize, emberFall |
+| TitleView | method | Bind | 99 | public void Bind(Settings playerSettings, FxRefs effects) |
+| TitleView | method | AskSkip | 187 | public void AskSkip(Action<bool> answer) |
+| TitleView | method | AskWeekly | 195 | public void AskWeekly(string code, Action<bool> answer) |
+| TitleView | method | AskResume | 203 | public void AskResume(int depth, Action<bool> answer) |
+| TitleView | property | PanelBox | 229 | public struct PanelBox |
+| TitleView | method | StepSfx | 390 | public void StepSfx() |
+| TitleView | method | StepMusic | 399 | public void StepMusic() |
+| TitleView | property | Scroll | 411 | public int Scroll |
+| TitleView | method | ScrollTo | 414 | public void ScrollTo(int offset) |
+| TitleView | method | Open | 450 | public void Open(int known, int total, int goalsDone, int goals, int level = 1) |
+| TitleView | method | Progress | 461 | public void Progress(int known, int total, int goalsDone, int goals, int level = 1) |
+| TitleView | method | Close | 468 | public void Close() |
+| TitleView.Layout | field | outlineSpread | 67 | public float centerX, logoY, logoRise, outlineSpread |
+| TitleView.Layout | field | creditYVi | 69 | public float progressY, progressYVi, creditY, creditYVi |
+| TitleView.Layout | field | cellOver | 71 | public Color resetRest, resetOver, cellRest, cellOver |
+| TitleView.Layout | field | resetY | 73 | public float pitch, firstRow, dividerX, dividerW, dividerH, dividerY, resetY |
+| TitleView.Layout | field | fillSize | 75 | public float labelX, labelDy, valueDy, valueDx, boxInset, boxSize, fillInset, fillSize |
+| TitleView.Layout | field | pipStep | 78 | public float viewX, viewY, viewW, viewH, barX, barW, barMin, wheelStep, dragSlop, numberDx, pipStep |
+| TitleView.Timing | field | glowSpeed | 84 | public float fadeIn, subDelay, subFade, glowBase, glowSwing, glowSpeed |
+| TitleView.Timing | field | glow | 85 | public Color glow |
+| TitleView.Timing | field | emberFall | 87 | public float emberRate, emberY, emberSize, emberFall |
 | Tooltip | property | Size | 14 | public struct Size |
 | Tooltip | method | Bind | 40 | public void Bind() |
 | Tooltip | method | Show | 51 | public void Show(string heading, string text, Vector2 anchor, float clearance = 20, string rarity = null) |
@@ -2159,8 +2246,8 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | ContentEnumTests | method | GoalStat_EveryValue_MapsToItsStatId | 105 | public void GoalStat_EveryValue_MapsToItsStatId() |
 | ContentEnumTests | method | ContentNames_NoneValues_WriteEmptyStrings | 117 | public void ContentNames_NoneValues_WriteEmptyStrings() |
 | ContentSnapshotTests | method | Snapshot_File_EqualsTheAssets | 10 | public void Snapshot_File_EqualsTheAssets() |
-| ContentTests | method | EventTexts_OfEveryEvent_FitTheEventWindow | 319 | public void EventTexts_OfEveryEvent_FitTheEventWindow() |
-| ContentTests | method | LoreEvents_DoNothing_AndTellTheStoryInOrder | 331 | public void LoreEvents_DoNothing_AndTellTheStoryInOrder() |
+| ContentTests | method | EventTexts_OfEveryEvent_FitTheEventWindow | 321 | public void EventTexts_OfEveryEvent_FitTheEventWindow() |
+| ContentTests | method | LoreEvents_DoNothing_AndTellTheStoryInOrder | 333 | public void LoreEvents_DoNothing_AndTellTheStoryInOrder() |
 | ContentValidationTests | method | Check_TheGamesContent_IsValid | 9 | public void Check_TheGamesContent_IsValid() |
 | ContentValidationTests | method | Check_NoRules_SaysSo | 20 | public void Check_NoRules_SaysSo() |
 | TestLang | method | Text | 12 | public static string Text(string code) |
@@ -2203,22 +2290,45 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | RulesTests | method | TrialsLeft_TrialsSix_StartsDepthOneWithSix | 159 | public void TrialsLeft_TrialsSix_StartsDepthOneWithSix() |
 | RulesTests | method | BasePotency_TableDoubled_IsDoubled | 172 | public void BasePotency_TableDoubled_IsDoubled() |
 | RulesTests | method | Phase_AspectDepthsTwo_OffersAspectsAtDepthTwoOnly | 185 | public void Phase_AspectDepthsTwo_OffersAspectsAtDepthTwoOnly() |
+| RunInvariantsTests | method | Score_AnyStackOfCatalystsAndTileMultipliers_StaysInRange | 22 | public void Score_AnyStackOfCatalystsAndTileMultipliers_StaysInRange() |
+| RunInvariantsTests | method | Resolve_AnyBenchAndAnyStack_EndsAndMakesNothingFromNothing | 42 | public void Resolve_AnyBenchAndAnyStack_EndsAndMakesNothingFromNothing() |
+| RunInvariantsTests | method | Run_RandomPlayerEveryUnlock_KeepsEveryHardRuleAndEnds | 65 | public void Run_RandomPlayerEveryUnlock_KeepsEveryHardRuleAndEnds() |
+| RunInvariantsTests | method | Run_RandomPlayerFreshProfile_KeepsEveryHardRuleAndEnds | 81 | public void Run_RandomPlayerFreshProfile_KeepsEveryHardRuleAndEnds() |
+| RunInvariantsTests | method | Run_SameSeedAndSameChoices_IsTheSameRun | 95 | public void Run_SameSeedAndSameChoices_IsTheSameRun() |
+| RunInvariantsTests | method | Run_SameSeedEmptyOrFullJournal_DrawsTheSameRun | 110 | public void Run_SameSeedEmptyOrFullJournal_DrawsTheSameRun() |
+| RunInvariantsTests | method | Run_ScriptedPlayerEveryUnlock_KeepsEveryHardRule | 133 | public void Run_ScriptedPlayerEveryUnlock_KeepsEveryHardRule() |
+| RunSaveTests | method | Restore_AtEveryMoveOfARandomRun_IsTheSameRun | 24 | public void Restore_AtEveryMoveOfARandomRun_IsTheSameRun() |
+| RunSaveTests | method | Restore_ThenPlayOn_GoesExactlyAsTheRunWouldHave | 47 | public void Restore_ThenPlayOn_GoesExactlyAsTheRunWouldHave() |
+| RunSaveTests | method | Restore_TheRestoredRun_LearnsIntoTheJournalItIsGiven | 63 | public void Restore_TheRestoredRun_LearnsIntoTheJournalItIsGiven() |
+| RunSaveTests | method | Capture_ThroughJson_RestoresTheSameRun | 78 | public void Capture_ThroughJson_RestoresTheSameRun() |
+| RunSaveTests | method | Restore_AMoveTheContentNoLongerAllows_ReturnsNullWithAReason | 97 | public void Restore_AMoveTheContentNoLongerAllows_ReturnsNullWithAReason() |
+| RunSaveTests | method | Restore_ASaveOfAnotherVersion_ReturnsNull | 112 | public void Restore_ASaveOfAnotherVersion_ReturnsNull() |
 | RunStateTests | method | MakingAnyWorldSeed_AtDepthOne_WinsTheRun | 319 | public void MakingAnyWorldSeed_AtDepthOne_WinsTheRun(string first, string second) |
 | RunStateTests | method | RunState_MadeSeed_IsTheWorldSeedThatEndedTheRun | 337 | public void RunState_MadeSeed_IsTheWorldSeedThatEndedTheRun(string first, string second, string seed) |
 | RunStateTests | method | Profile_FirstWinBySeed_PlantsItOnce_AndUnlocksThePage | 352 | public void Profile_FirstWinBySeed_PlantsItOnce_AndUnlocksThePage(string first, string second, string seed) |
+| SeedCodeTests | method | Encode_ThenDecode_GivesTheSeedAndTheUnlocksBack | 26 | public void Encode_ThenDecode_GivesTheSeedAndTheUnlocksBack() |
+| SeedCodeTests | method | Encode_AnyRun_IsGroupsOfFourFromTheAlphabet | 46 | public void Encode_AnyRun_IsGroupsOfFourFromTheAlphabet() |
+| SeedCodeTests | method | TryDecode_AnyOneCharacterChanged_IsRefused | 59 | public void TryDecode_AnyOneCharacterChanged_IsRefused() |
+| SeedCodeTests | method | TryDecode_LowerCaseLookAlikesAndSpaces_IsTheSameCode | 79 | public void TryDecode_LowerCaseLookAlikesAndSpaces_IsTheSameCode() |
+| SeedCodeTests | method | TryDecode_NotACode_IsRefused | 96 | public void TryDecode_NotACode_IsRefused() |
+| SeedCodeTests | method | TryDecode_ACodeOfOtherContent_IsRefused | 108 | public void TryDecode_ACodeOfOtherContent_IsRefused() |
+| SeedCodeTests | method | Of_ARunPlayedAgainFromItsCode_IsTheSameRun | 120 | public void Of_ARunPlayedAgainFromItsCode_IsTheSameRun() |
+| SeedCodeTests | method | FromUrl_PageAddress_GivesTheSeedParameter | 172 | public void FromUrl_PageAddress_GivesTheSeedParameter(string url, string expected) |
 | SettingsTests | method | New_NoArguments_HasDefaultValues | 9 | public void New_NoArguments_HasDefaultValues() |
 | SettingsTests | method | New_NoArguments_SwayIsOn | 20 | public void New_NoArguments_SwayIsOn() |
 | SettingsTests | method | ToJson_ThenFromJson_RoundTripsSwayOff | 26 | public void ToJson_ThenFromJson_RoundTripsSwayOff() |
-| SettingsTests | method | DevMode_IsOffByDefault_AndRoundTrips | 34 | public void DevMode_IsOffByDefault_AndRoundTrips() |
-| SettingsTests | method | FromJson_DevModeAsNumber_IsUnreadable_GivesDefaults | 42 | public void FromJson_DevModeAsNumber_IsUnreadable_GivesDefaults() |
-| SettingsTests | method | FromJson_OldSettingsWithoutSway_KeepsSwayOn | 49 | public void FromJson_OldSettingsWithoutSway_KeepsSwayOn() |
-| SettingsTests | method | FromJson_SwayAsNumber_GivesDefaults | 57 | public void FromJson_SwayAsNumber_GivesDefaults() |
-| SettingsTests | method | ToJson_ThenFromJson_RoundTripsValues | 63 | public void ToJson_ThenFromJson_RoundTripsValues() |
-| SettingsTests | method | FromJson_JsonUtilityAndSystemTextJsonShape_ReadsFields | 75 | public void FromJson_JsonUtilityAndSystemTextJsonShape_ReadsFields() |
-| SettingsTests | method | FromJson_BrokenJson_GivesDefaults | 91 | public void FromJson_BrokenJson_GivesDefaults(string json) |
-| SettingsTests | method | FromJson_MissingFields_KeepDefaults | 101 | public void FromJson_MissingFields_KeepDefaults() |
-| SettingsTests | method | FromJson_OutOfRangeValues_ClampsVolumesAndLanguage | 110 | public void FromJson_OutOfRangeValues_ClampsVolumesAndLanguage() |
-| SettingsTests | method | RoundTrip_LanguageWithEscapes_Survives | 125 | public void RoundTrip_LanguageWithEscapes_Survives() |
+| SettingsTests | method | Effects_OnByDefault_RoundTripsOffAndOldSavesKeepThemOn | 34 | public void Effects_OnByDefault_RoundTripsOffAndOldSavesKeepThemOn() |
+| SettingsTests | method | FromJson_EffectsAsNumber_IsUnreadable_GivesDefaults | 49 | public void FromJson_EffectsAsNumber_IsUnreadable_GivesDefaults() |
+| SettingsTests | method | DevMode_IsOffByDefault_AndRoundTrips | 59 | public void DevMode_IsOffByDefault_AndRoundTrips() |
+| SettingsTests | method | FromJson_DevModeAsNumber_IsUnreadable_GivesDefaults | 67 | public void FromJson_DevModeAsNumber_IsUnreadable_GivesDefaults() |
+| SettingsTests | method | FromJson_OldSettingsWithoutSway_KeepsSwayOn | 74 | public void FromJson_OldSettingsWithoutSway_KeepsSwayOn() |
+| SettingsTests | method | FromJson_SwayAsNumber_GivesDefaults | 82 | public void FromJson_SwayAsNumber_GivesDefaults() |
+| SettingsTests | method | ToJson_ThenFromJson_RoundTripsValues | 88 | public void ToJson_ThenFromJson_RoundTripsValues() |
+| SettingsTests | method | FromJson_JsonUtilityAndSystemTextJsonShape_ReadsFields | 100 | public void FromJson_JsonUtilityAndSystemTextJsonShape_ReadsFields() |
+| SettingsTests | method | FromJson_BrokenJson_GivesDefaults | 116 | public void FromJson_BrokenJson_GivesDefaults(string json) |
+| SettingsTests | method | FromJson_MissingFields_KeepDefaults | 126 | public void FromJson_MissingFields_KeepDefaults() |
+| SettingsTests | method | FromJson_OutOfRangeValues_ClampsVolumesAndLanguage | 135 | public void FromJson_OutOfRangeValues_ClampsVolumesAndLanguage() |
+| SettingsTests | method | RoundTrip_LanguageWithEscapes_Survives | 150 | public void RoundTrip_LanguageWithEscapes_Survives() |
 | TestContent | method | Load | 8 | public static ContentData Load() |
 | TestContent | method | Tiny | 11 | public static ContentData Tiny() |
 | TestContent | method | Combo | 33 | public static ContentData Combo(int zMin = 15) |
@@ -2230,6 +2340,14 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | TestContent | method | Rec | 74 | public static RecipeData Rec(string[] items, int min, string r) |
 | TestContent | method | Cat | 75 | public static CatalystData Cat(string effect, string kind = "", float amount = 0) |
 | TierThresholdTests | method | GiveDiscoveryEvent_AfterRetier_DrawsFromTheMaterialsOfItsOldTierRange | 56 | public void GiveDiscoveryEvent_AfterRetier_DrawsFromTheMaterialsOfItsOldTierRange(string eventId, int oldLo, int oldHi) |
+| WeeklyRunTests | method | WeekOf_SundayLastSecondThenMondayMidnightUtc_TurnsTheWeek | 18 | public void WeekOf_SundayLastSecondThenMondayMidnightUtc_TurnsTheWeek() |
+| WeeklyRunTests | method | WeekOf_LocalTimeOfTheSameInstant_IsTheSameWeek | 31 | public void WeekOf_LocalTimeOfTheSameInstant_IsTheSameWeek() |
+| WeeklyRunTests | method | WeekOf_TheEpochAndTheWeekBefore_AreZeroAndMinusOne | 43 | public void WeekOf_TheEpochAndTheWeekBefore_AreZeroAndMinusOne() |
+| WeeklyRunTests | method | CodeOf_ThreeYearsOfWeeks_EveryWeekItsOwnRun | 51 | public void CodeOf_ThreeYearsOfWeeks_EveryWeekItsOwnRun() |
+| WeeklyRunTests | method | CodeOf_AnyWeek_IsTheWeeksSeedWithTheOpenByDefaultUnlocks | 67 | public void CodeOf_AnyWeek_IsTheWeeksSeedWithTheOpenByDefaultUnlocks() |
+| WeeklyRunTests | method | ShouldAsk_ThisWeekAndTheWeekLastAsked_AsksOncePerWeek | 83 | public void ShouldAsk_ThisWeekAndTheWeekLastAsked_AsksOncePerWeek(int week, int lastAsked, bool expected) |
+| WeeklyRunTests | method | Level_FreshProfile_IsOne | 92 | public void Level_FreshProfile_IsOne() |
+| WeeklyRunTests | method | Level_EachGoalCompleted_IsOneLevelAndOneUnlock | 99 | public void Level_EachGoalCompleted_IsOneLevelAndOneUnlock() |
 | AmbienceSpotsTests | method | SetUp | 15 | public void SetUp() |
 | AmbienceSpotsTests | method | TearDown | 25 | public void TearDown() |
 | AmbienceSpotsTests | method | SpotTimer_Next_InterpolatesAndClamps | 33 | public void SpotTimer_Next_InterpolatesAndClamps() |
@@ -2280,6 +2398,8 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | DescentTimelineTests | method | Timeline_TotalDuration_IsTheOldOne | 27 | public void Timeline_TotalDuration_IsTheOldOne() |
 | DescentTimelineTests | method | Timeline_NightAndPicture_NightComesFirstWithABeatBetween | 37 | public void Timeline_NightAndPicture_NightComesFirstWithABeatBetween() |
 | DescentTimelineTests | method | SlideAndClose_AtTheEnd_LeaveEverythingAtRest | 49 | public void SlideAndClose_AtTheEnd_LeaveEverythingAtRest() |
+| EndingLinesTests | method | EndingLines_EveryWorldSeedInEveryLanguage_SharesLinesOneAndThreeAndHasItsOwnLineTwo | 17 | public void EndingLines_EveryWorldSeedInEveryLanguage_SharesLinesOneAndThreeAndHasItsOwnLineTwo() |
+| EndingLinesTests | method | EndingLines_ASeedWithNoLineOfItsOwn_ReadsTheSharedLineTwo | 46 | public void EndingLines_ASeedWithNoLineOfItsOwn_ReadsTheSharedLineTwo() |
 | GameTestSetup | method | Inject | 10 | public void Inject() |
 | GoldenShotTests | method | Render_Shot_MatchesTheGoldenImage | 11 | public void Render_Shot_MatchesTheGoldenImage(string name) |
 | GoldenShotTests | method | GoldenDir_RendererHasItsOwnFolder_UsesThatFolder | 24 | public void GoldenDir_RendererHasItsOwnFolder_UsesThatFolder() |
@@ -2483,10 +2603,18 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | RarityStarsTests | method | BandTitles_OnParchment_KeepThreeToOne | 47 | public void BandTitles_OnParchment_KeepThreeToOne() |
 | RarityStarsTests | method | Card_ShowsStarsByRarity_AndNoneForStarterOrWorldSeed | 65 | public void Card_ShowsStarsByRarity_AndNoneForStarterOrWorldSeed() |
 | RarityStarsTests | method | EveryStarRow_InThePrefabs_HasASlotForEveryStar | 81 | public void EveryStarRow_InThePrefabs_HasASlotForEveryStar() |
-| RunOverDepthTests | method | Won_ShowsPlantedAtDepth_OnOneLine_WithNoValue | 51 | public void Won_ShowsPlantedAtDepth_OnOneLine_WithNoValue() |
-| RunOverDepthTests | method | Lost_ShowsDepthReached_AndNOfFive | 59 | public void Lost_ShowsDepthReached_AndNOfFive() |
-| RunOverDepthTests | method | WonThenLost_OnTheSameView_RestoresTheLostRow | 67 | public void WonThenLost_OnTheSameView_RestoresTheLostRow() |
-| RunOverDepthTests | method | Relabel_AfterLanguageChange_KeepsEachPathsText | 79 | public void Relabel_AfterLanguageChange_KeepsEachPathsText() |
+| RunOverDepthTests | method | RunCode_SitsInsideTheFrame_BetweenTheButtonsAndTheEdge | 56 | public void RunCode_SitsInsideTheFrame_BetweenTheButtonsAndTheEdge() |
+| RunOverDepthTests | method | Won_ShowsPlantedAtDepth_OnOneLine_WithNoValue | 70 | public void Won_ShowsPlantedAtDepth_OnOneLine_WithNoValue() |
+| RunOverDepthTests | method | Lost_ShowsDepthReached_AndNOfFive | 78 | public void Lost_ShowsDepthReached_AndNOfFive() |
+| RunOverDepthTests | method | WonThenLost_OnTheSameView_RestoresTheLostRow | 86 | public void WonThenLost_OnTheSameView_RestoresTheLostRow() |
+| RunOverDepthTests | method | Relabel_AfterLanguageChange_KeepsEachPathsText | 98 | public void Relabel_AfterLanguageChange_KeepsEachPathsText() |
+| RunSaveStoreTests | method | Restore | 17 | public void Restore() |
+| RunSaveStoreTests | method | StoreRun_ThenLoadRun_GivesTheSameMoves | 32 | public void StoreRun_ThenLoadRun_GivesTheSameMoves() |
+| RunSaveStoreTests | method | LoadRun_NothingSaved_IsNull | 47 | public void LoadRun_NothingSaved_IsNull() |
+| RunSaveStoreTests | method | LoadRun_Garbage_IsNullAndForgotten | 55 | public void LoadRun_Garbage_IsNullAndForgotten() |
+| RunSaveStoreTests | method | ClearRun_AfterStore_LeavesNoRun | 68 | public void ClearRun_AfterStore_LeavesNoRun() |
+| RunSaveStoreTests | method | AskResume_TitlePrefab_ContinueAnswersTrueAndShowsTheDepth | 81 | public void AskResume_TitlePrefab_ContinueAnswersTrueAndShowsTheDepth() |
+| RunSaveStoreTests | method | AskSkip_AfterAskResume_ShowsTheSkipWordsAgain | 106 | public void AskSkip_AfterAskResume_ShowsTheSkipWordsAgain() |
 | SaveTests | method | Restore | 23 | public void Restore() |
 | SaveTests | method | LoadProfile_WithNothingSaved_IsFresh_WithASeedOfItsOwn | 32 | public void LoadProfile_WithNothingSaved_IsFresh_WithASeedOfItsOwn() |
 | SaveTests | method | LoadProfile_WithGarbage_IsFresh | 41 | public void LoadProfile_WithGarbage_IsFresh() |
@@ -2532,7 +2660,8 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | SettingsScrollViewTests | method | PartlyVisibleRow_Hit_ClippedToTheViewport | 52 | public void PartlyVisibleRow_Hit_ClippedToTheViewport() |
 | SettingsScrollViewTests | method | VolumeRow_StepsOnATap_AndShowsNumberAndPips | 60 | public void VolumeRow_StepsOnATap_AndShowsNumberAndPips() |
 | SettingsScrollViewTests | method | Drag_OnARow_ChangesNoValue | 72 | public void Drag_OnARow_ChangesNoValue() |
-| SettingsScrollViewTests | method | ScrollBar_ShowsOnlyWhenTheRowsOverflow_AndTheThumbFollows | 84 | public void ScrollBar_ShowsOnlyWhenTheRowsOverflow_AndTheThumbFollows() |
+| SettingsScrollViewTests | method | EffectsRow_Tap_TurnsTheEffectsOffAndBackOn_AndSitsUnderCameraSway | 84 | public void EffectsRow_Tap_TurnsTheEffectsOffAndBackOn_AndSitsUnderCameraSway() |
+| SettingsScrollViewTests | method | ScrollBar_ShowsOnlyWhenTheRowsOverflow_AndTheThumbFollows | 100 | public void ScrollBar_ShowsOnlyWhenTheRowsOverflow_AndTheThumbFollows() |
 | SettingsSoundTests | method | Settings_SfxRow_StepsAndClamps | 17 | public void Settings_SfxRow_StepsAndClamps() |
 | SettingsSoundTests | method | Settings_MusicRow_StepsAndClamps | 34 | public void Settings_MusicRow_StepsAndClamps() |
 | SfxPlayerTests | method | SetUp | 15 | public void SetUp() |
@@ -2575,6 +2704,11 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | StaticResetTests | method | ResetStatics_Art_ClearsTheLibrary | 138 | public void ResetStatics_Art_ClearsTheLibrary() |
 | TestFx | method | DestroyLeftovers | 16 | public void DestroyLeftovers() |
 | TestFx | method | Make | 23 | public static FxRefs Make(Transform parent) |
+| TierScaleTests | method | TierDoubleCatalyst_CardInEveryLanguage_NamesTheTierOfItsRule | 18 | public void TierDoubleCatalyst_CardInEveryLanguage_NamesTheTierOfItsRule() |
+| TierScaleTests | method | GiveDiscovery_EveryOptionAtEveryDepth_HasSomethingInItsTierRangeForANewPlayer | 43 | public void GiveDiscovery_EveryOptionAtEveryDepth_HasSomethingInItsTierRangeForANewPlayer() |
+| TitleWeeklyTests | method | AskWeekly_TitlePrefab_ShowsTheCodeAndPlayItAnswersTrue | 15 | public void AskWeekly_TitlePrefab_ShowsTheCodeAndPlayItAnswersTrue() |
+| TitleWeeklyTests | method | AskWeekly_NewRun_AnswersFalse | 40 | public void AskWeekly_NewRun_AnswersFalse() |
+| TitleWeeklyTests | method | Open_SomeGoalsDone_TheProgressLineNamesTheLevel | 60 | public void Open_SomeGoalsDone_TheProgressLineNamesTheLevel() |
 | TutorialAreaTests | method | Grow_EachMarginSide_AddsSeparately | 10 | public void Grow_EachMarginSide_AddsSeparately() |
 | TutorialAreaTests | method | ArtRect_OfWorldCentre_IsTheCentredArtRect | 17 | public void ArtRect_OfWorldCentre_IsTheCentredArtRect() |
 | TutorialFlowTests | method | Union_WithNoHoles_IsTheWholeCanvas_SoATextOnlyStepDimsEverythingAndDrawsNoRim | 34 | public void Union_WithNoHoles_IsTheWholeCanvas_SoATextOnlyStepDimsEverythingAndDrawsNoRim() |
@@ -2638,14 +2772,16 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | MainScene | method | Load | 20 | public static IEnumerator Load() |
 | MainScene | method | Unload | 27 | public static IEnumerator Unload() |
 | MainScene | method | Find | 33 | public static T Find<T>() where T : Object |
-| PrefsSnapshot | ctor | PrefsSnapshot | 44 | public PrefsSnapshot(bool introSeen, bool tutorialDone) |
-| PrefsSnapshot | method | Dispose | 55 | public void Dispose() |
-| TraceRecorder | field | Lines | 68 | public readonly List<string> Lines = new List<string>() |
-| TraceRecorder | ctor | TraceRecorder | 70 | public TraceRecorder() |
-| TraceRecorder | method | Has | 76 | public bool Has(string prefix) |
-| TraceRecorder | method | UpTo | 79 | public List<string> UpTo(string prefix) |
-| TraceRecorder | method | Dispose | 85 | public void Dispose() |
-| Baseline | method | Check | 93 | public static void Check(string file, IReadOnlyList<string> lines) |
+| PrefsSnapshot | field | Today | 45 | public static readonly System.DateTime Today = new System.DateTime(2026, 12, 7, 12, 0, 0, System.DateTimeKind.Utc) |
+| PrefsSnapshot | ctor | PrefsSnapshot | 48 | public PrefsSnapshot(bool introSeen, bool tutorialDone, bool weeklyAsked = true) |
+| PrefsSnapshot | method | Dispose | 61 | public void Dispose() |
+| TraceRecorder | field | Lines | 75 | public readonly List<string> Lines = new List<string>() |
+| TraceRecorder | ctor | TraceRecorder | 77 | public TraceRecorder() |
+| TraceRecorder | method | Has | 83 | public bool Has(string prefix) |
+| TraceRecorder | method | UpTo | 86 | public List<string> UpTo(string prefix) |
+| TraceRecorder | method | Dispose | 92 | public void Dispose() |
+| Baseline | method | Check | 100 | public static void Check(string file, IReadOnlyList<string> lines) |
+| ResumeRunTests | method | CloseThePage_ThenContinue_TheSameRunIsOnTheBench | 30 | public IEnumerator CloseThePage_ThenContinue_TheSameRunIsOnTheBench() |
 | SfxTraceTests | property | Result | 17 | sealed class Result |
 | SfxTraceTests | method | Chain_OfReactions_EscalatesPitch | 61 | public IEnumerator Chain_OfReactions_EscalatesPitch() |
 | SfxTraceTests | method | Fizzle_PlaysFizzle_AndItsHintAfterIt | 73 | public IEnumerator Fizzle_PlaysFizzle_AndItsHintAfterIt() |
@@ -2661,6 +2797,7 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | SingletonTests | method | OnDestroy_TheInstance_ClearsIt | 51 | public IEnumerator OnDestroy_TheInstance_ClearsIt() |
 | SingletonTests | method | ResetStatics_AfterAStop_ForgetsEveryInstance | 65 | public IEnumerator ResetStatics_AfterAStop_ForgetsEveryInstance() |
 | TutorialTraceTests | method | Tutorial_AutoDriven_MatchesBaseline | 18 | public IEnumerator Tutorial_AutoDriven_MatchesBaseline() |
+| WeeklyRunFlowTests | method | Begin_AWeekNotYetAsked_OffersTheWeeksRunAndPlaysIt | 25 | public IEnumerator Begin_AWeekNotYetAsked_OffersTheWeeksRunAndPlaysIt() |
 | WinReloadTests | method | WinByAWorldSeed_Reload_PlantedHoldsTheSeed_AndTheSeedTabExists | 21 | public IEnumerator WinByAWorldSeed_Reload_PlantedHoldsTheSeed_AndTheSeedTabExists() |
 
 ## Materials

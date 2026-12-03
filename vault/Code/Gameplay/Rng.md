@@ -28,4 +28,4 @@ aliases: []
 [[AmbienceSpots]], [[ContentDb]], [[Profile]], [[RunState]], [[Satchel]], [[Unlocks]]
 
 ## Tested by
-[[AmbienceSpotsTests]], [[Phase3Tests]]
+[[AmbienceSpotsTests]], [[Phase3Tests]], [[RunInvariantsTests]], [[RunSaveTests]], [[SeedCodeTests]]

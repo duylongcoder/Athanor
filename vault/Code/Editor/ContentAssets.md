@@ -30,4 +30,4 @@ aliases: []
 [[BalanceReports]], [[ContentSnapshot]], [[GoldenShots]], [[JournalShots]], [[StarShots]]
 
 ## Tested by
-[[ContentAssetTests]], [[ContentValidationTests]], [[HotPathTests]], [[HudTests]], [[JournalRecipeIconTests]], [[JournalSeedPageTests]], [[JournalViewPagingTests]], [[PauseTests]], [[PrefabBakeTests]], [[RarityStarsTests]], [[RunOverDepthTests]], [[SaveTests]], [[SceneBakeTests]], [[TutorialFlowTests]], [[TutorialStepsBakeTests]]
+[[ContentAssetTests]], [[ContentValidationTests]], [[EndingLinesTests]], [[HotPathTests]], [[HudTests]], [[JournalRecipeIconTests]], [[JournalSeedPageTests]], [[JournalViewPagingTests]], [[PauseTests]], [[PrefabBakeTests]], [[RarityStarsTests]], [[RunOverDepthTests]], [[RunSaveStoreTests]], [[SaveTests]], [[SceneBakeTests]], [[TierScaleTests]], [[TutorialFlowTests]], [[TutorialStepsBakeTests]]

@@ -33,4 +33,4 @@ aliases: []
 [[BenchView]], [[CardView]], [[CatalystChoiceView]], [[DepthMath]], [[DepthRig]], [[DepthStage]], [[DepthTable]], [[Dust]], [[GameManager]], [[GoalToast]], [[GoalsView]], [[HudView]], [[IgniteSequence]], [[JournalShots]], [[JournalView]], [[LinkView]], [[Loop]], [[Motion]], [[PauseMenu]], [[PointerInput]], [[ReactionCutscene]], [[RunOverView]], [[SimpleCutscene]], [[Spawn]], [[StarShots]], [[TileView]], [[TitleView]], [[Tooltip]], [[TutorialHole]], [[TutorialManager]], [[TutorialRect]], [[TutorialSequenceEditor]], [[ViewCapture]], [[WindowView]]
 
 ## Tested by
-[[DepthClickTests]], [[DepthLayerTests]], [[LayoutPinTests]], [[MainDepthTests]], [[PauseTests]], [[SettingsScrollViewTests]], [[TutorialFlowTests]]
+[[DepthClickTests]], [[DepthLayerTests]], [[LayoutPinTests]], [[MainDepthTests]], [[PauseTests]], [[RunOverDepthTests]], [[SettingsScrollViewTests]], [[TutorialFlowTests]]

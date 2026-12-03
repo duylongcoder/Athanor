@@ -29,4 +29,4 @@ aliases: []
 [[AutoPlayer]], [[ContentDb]], [[RunState]], [[Wording]]
 
 ## Tested by
-[[ContentEnumTests]], [[ContentTests]], [[LoreTests]], [[Phase3Tests]], [[RarityTests]], [[RulesTests]], [[TierThresholdTests]]
+[[ContentEnumTests]], [[ContentTests]], [[LoreTests]], [[Phase3Tests]], [[RarityTests]], [[RulesTests]], [[RunInvariantsTests]], [[TierScaleTests]], [[TierThresholdTests]]

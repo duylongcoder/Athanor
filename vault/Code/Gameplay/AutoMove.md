@@ -21,4 +21,4 @@ aliases: []
 [[AutoPlayer]], [[GameManager]], [[Newcomer]], [[Sim]]
 
 ## Tested by
-[[LoreTests]], [[Phase3Tests]], [[RarityReportTests]], [[RunStateTests]]
+[[LoreTests]], [[Phase3Tests]], [[RarityReportTests]], [[RunInvariantsTests]], [[RunStateTests]]

@@ -8,7 +8,19 @@ To add an entry (after every task group):
 2. Update Current state if a plan task changed status; add any new decision to `docs/ATHANOR.md` § 4 and point to it from here.
 3. Run the update procedure at the bottom (vault, graphify).
 
-## Current state (as of 2026-11-26)
+## Current state (as of 2026-12-03)
+
+- Branch `feature/handover-completion` (from `feature/phase7-unity-conversion`, not pushed). The handover backlog is the source of
+  truth: `docs/handover/BACKLOG.md` (every row DONE or BLOCKED) with its decisions in `docs/handover/DECISIONS.md` (D01-D15).
+- Version 0.5.0 (`project.yaml`, `bundleVersion`, `CHANGELOG.md`). Tests on 2026-12-03: EditMode 934/934, PlayMode 25/25
+  (`results/final-editmode.xml`, `results/final-playmode.xml`); `tools/ci/run.sh all` green.
+- Release build 14,024,549 B, **24,549 B over the 14,000,000 B ceiling** (redrawn FX sheets and intro panels of `b074c95d`); the
+  owner chooses the way out (D13). Balance and web-check numbers: `production/qa/evidence/b31-balance/`, `b32-web/`.
+- Blocked on the owner: Release 2 (B20-B23, long-mode curve, D12), the size (B31, D13), the 8-card hand labels (B34), and the
+  human-only checks H01-H05.
+- Graphify map `graphify-out/GRAPH_REPORT.md` 2026-12-03: 3674 nodes, 13330 edges, 142 communities.
+
+### State at 2026-11-26 (template refactor, kept for history)
 
 - Branch `feature/phase7-unity-conversion`, HEAD at `58c5eb4b` (2026-11-26, tutorial dim blocks clicks; on `8da87681` and `efd6a699`, the art-library fix) on top of the automation-set commits. The Unity template refactor is **committed**:
   stages 0-3 in `2d7cb831`, stages 4-7 in `0d14b2d3` (605 paths, most of them `vault/` and `graphify-out/`). Tests were re-run on 2026-11-26 after the fix:
@@ -47,6 +59,14 @@ Other state: `production/session-state/active.md` is stale (2026-11-18, Phase 6 
 `graphify-out/GRAPH_REPORT.md` is dated 2026-11-26: 2947 nodes, 10151 edges, 120 communities.
 
 ## Change log
+
+### 2026-12-03 (handover: `docs/handover/BACKLOG.md`, branch `feature/handover-completion`)
+- Rules: free-mixing invariants fuzzed with fixed seeds (`RunInvariants`), a run as recorded moves (`RunAction`, `RunSave`), run codes
+  (`SeedCode`), the run of the week (`WeeklyRun`, `GameClock`), `Profile.Level`; hint events draw once from the event dice.
+- Game: save after every move and Continue on the title; run code in pause and summary, `?seed=`; weekly ask; Effects switch in
+  Settings; an ending line per WorldSeed; five empty TMP font assets removed; vi "hạt giống" in the ending.
+- Release: 0.5.0 and its changelog; six balance reports and size (B31, over the ceiling, D13); five web checks green (B32).
+- Tests: EditMode 934/934, PlayMode 25/25. Commits `6ce2522e`..HEAD on the branch, one per backlog row.
 
 ### 2026-12-01 (sound in game, four effect sheets redrawn; uncommitted)
 - Plan `docs/superpowers/plans/2026-11-29-athanor-sound-design.md`; decisions `docs/ATHANOR.md` § 4 2026-11-30 and 2026-12-01 (sound in scope, ceiling 14,000,000 B, Settings scroll view, pause rows, `DepthCleared` pulse in `Descend()`, intro music by scene index, sheets redrawn with beanfx).
@@ -148,6 +168,9 @@ Dated decisions live in `docs/ATHANOR.md` § 4 "Decisions in force"; not duplica
 - `ArtLibraryBuilder` writes null fonts without any warning when the font assets fail to load, which is how the library lost its fonts unnoticed (see `efd6a699`). After any refresh, check that `ArtLibrary.asset` `title/body/label/tiny/crux` are not `{fileID: 0}`.
 - Golden baselines can silently bake in a broken state: when the four Vietnamese or any text shot changes, look at the image before re-recording.
 - Graphify drops a cache folder `Athanor/Assets/graphify-out/` (untracked) on every scan of that root; Unity would import it, so delete it after each run. A full-corpus report header needs a full `detect`, not the incremental one (the incremental run says "2 files").
+- A `[SerializeField]` added with an initializer is not in prefabs saved before it: the prefab's imported copy keeps the default of
+  its last import, so changing the initializer later moves nothing, in tests or in builds (`RunOverView.codeAt`, B32). Write the
+  value into the prefab (`SerializedObject` in a one-off batch script, or `Athanor > Reserialize Views and Data`).
 - Run full suites once per task group (groups 1-4, 5-8, 9-13, 14-18, 19, 20-24, 25-27, 28, 29), not per task; baseline-recording tests stay in their task.
 
 ## Update procedure

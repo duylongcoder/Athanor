@@ -44,4 +44,4 @@ aliases: []
 [[AutoPlayer]], [[ChainPlanner]], [[IgniteResolver]], [[Newcomer]], [[RunState]], [[ScoreContext]], [[Sim]]
 
 ## Tested by
-[[Phase3Tests]]
+[[Phase3Tests]], [[RunInvariantsTests]]

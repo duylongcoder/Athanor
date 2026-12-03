@@ -3,11 +3,11 @@ generated: true
 type: test
 file: Athanor/Assets/Tests/EditModeGame/SettingsScrollViewTests.cs
 tags: [test]
-count: 6
+count: 7
 ---
 
 # SettingsScrollViewTests
-`Athanor/Assets/Tests/EditModeGame/SettingsScrollViewTests.cs` — 6 tests
+`Athanor/Assets/Tests/EditModeGame/SettingsScrollViewTests.cs` — 7 tests
 
 ## Covers
 [[Art]], [[Clickable]], [[Dev]], [[Haptics]], [[Label]], [[Palette]], [[Px]], [[ScrollDrag]], [[Settings]], [[Sfx]], [[TitleView]]
@@ -18,4 +18,5 @@ count: 6
 - `PartlyVisibleRow_Hit_ClippedToTheViewport`
 - `VolumeRow_StepsOnATap_AndShowsNumberAndPips`
 - `Drag_OnARow_ChangesNoValue`
+- `EffectsRow_Tap_TurnsTheEffectsOffAndBackOn_AndSitsUnderCameraSway`
 - `ScrollBar_ShowsOnlyWhenTheRowsOverflow_AndTheThumbFollows`

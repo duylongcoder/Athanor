@@ -26,4 +26,4 @@ aliases: []
 [[AutoPlayer]], [[ContentDb]], [[IgniteResolver]], [[RunState]]
 
 ## Tested by
-[[ContentEnumTests]], [[IgniteTests]], [[Phase3Tests]], [[RarityTests]], [[RunStateTests]], [[TutorialTests]]
+[[ContentEnumTests]], [[IgniteTests]], [[Phase3Tests]], [[RarityTests]], [[RunStateTests]], [[TierScaleTests]], [[TutorialTests]]

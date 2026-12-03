@@ -32,4 +32,4 @@ aliases: []
 [[Card]], [[CatalystChoiceView]], [[EventView]], [[EventView.Row]], [[GoalToast]], [[GoalsView]], [[GoldenShots]], [[HudView]], [[JournalCell]], [[JournalPrefabTool]], [[JournalView]], [[PauseMenu]], [[PointerInput]], [[RunOverView]], [[SettingsScrollTool]], [[Spawn]], [[TitleView]], [[TutorialManager]], [[UiButton]]
 
 ## Tested by
-[[HotPathTests]], [[JournalViewPagingTests]], [[PauseTests]], [[PrefabBakeTests]], [[SceneBakeTests]], [[SettingsScrollViewTests]]
+[[HotPathTests]], [[JournalViewPagingTests]], [[PauseTests]], [[PrefabBakeTests]], [[RunSaveStoreTests]], [[SceneBakeTests]], [[SettingsScrollViewTests]], [[TitleWeeklyTests]]

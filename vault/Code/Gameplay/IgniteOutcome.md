@@ -28,7 +28,7 @@ aliases: []
 [[ReactionEvent]], [[RunPhase]]
 
 ## Used by
-[[IgniteSequence]], [[Newcomer]], [[Profile]], [[RunManager]], [[RunState]], [[Sim]]
+[[IgniteSequence]], [[Newcomer]], [[Profile]], [[RunInvariants]], [[RunManager]], [[RunState]], [[Sim]]
 
 ## Tested by
-[[Phase3Tests]], [[RunStateTests]], [[TutorialTests]]
+[[Phase3Tests]], [[RunInvariantsTests]], [[RunStateTests]], [[TutorialTests]]

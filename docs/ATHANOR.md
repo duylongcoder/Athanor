@@ -509,6 +509,18 @@ path (`./Athanor`).
 not credited to it (no isolated build was made). The build is Gzip-compressed with Unity's built-in fallback, so any static host
 works; the page keeps the 640x360 picture at a whole-number scale, centred on black.
 
+**Figures at the end of the handover (2026-12-03, branch `feature/handover-completion`).**
+
+| Check | Result |
+|---|---|
+| EditMode | 934/934 (`results/final-editmode.xml`) |
+| PlayMode | 25/25 (`results/final-playmode.xml`) |
+| `tools/ci/run.sh all` | exit 0 |
+| Six balance reports | exit 0; fresh 141/200 (70%), informed 141/200, newcomer win 2% over 200 runs (`production/qa/evidence/b31-balance/SUMMARY.md`) |
+| Release build (Build/ + `index.html`) | 14,024,549 B, 24,549 B over the ceiling (D13 in `docs/handover/DECISIONS.md`) |
+| Web checks (dev build) | webtest, loadsmoke, mainhd2d (54/54), autoplay, descents: exit 0, 0 console errors (`production/qa/evidence/b32-web/SUMMARY.md`) |
+| Build warnings | 2 × CS0618 `FindFirstObjectByType` in Editor code (`IntroSceneTool.cs`, `SfxLibraryBuilder.cs`), from `b074c95d`, before the handover |
+
 **Figures at the end of the template refactor (Task 29, 2026-11-26).** Measured on the uncommitted working tree of
 `feature/phase7-unity-conversion`. The Phase 7 figures (Core 367, EditMode 641) described the dotnet and `Athanor.Core` build and no longer apply.
 
@@ -584,7 +596,7 @@ Undecided or not done. None is decided by being listed.
     hit boxes, deal stagger and tooltip delay, `GoalToast` box and `Timing`, `PauseMenu.dialogTop`.
     (f) Owner: the real second session. In the Editor press Play, then Stop, then Play again, and go Title, Bench, Journal, Title:
     no console error and no doubled handler (a click acts once). `StaticResetTests` check each reset alone, not a second session.
-    (g) Owner: step 3 of the template-refactor final gate was never done by hand: play the tutorial once and see that the lines, holes and arrow look as before, then set `trials` 4 → 5 in `GameRules.asset`, press Play, see 5 trials on the HUD, and undo it. (h) `production/qa/evidence/refactor/web` and `autoplay` are empty: re-run `tools/web/webtest.mjs` and `tools/web/autoplay.mjs` and keep the pictures. Until (g) and (h) are done the two 2026-11-24 template-refactor plans (`docs/superpowers/plans/2026-11-24-unity-template-refactor.md` and its copy `.claude/2026-11-24-unity-template-refactor.md`) stay; they are history and still name PrimeTween on purpose. The six balance reports and the release build size were re-run on 2026-12-03 (B31, `production/qa/evidence/b31-balance/`).
+    (g) Owner: step 3 of the template-refactor final gate was never done by hand: play the tutorial once and see that the lines, holes and arrow look as before, then set `trials` 4 → 5 in `GameRules.asset`, press Play, see 5 trials on the HUD, and undo it. (h) done 2026-12-03: `webtest.mjs` and `autoplay.mjs` re-run on the dev build and the pictures kept (handover B32, `production/qa/evidence/b32-web/`). Until (g) is done the two 2026-11-24 template-refactor plans (`docs/superpowers/plans/2026-11-24-unity-template-refactor.md` and its copy `.claude/2026-11-24-unity-template-refactor.md`) stay; they are history and still name PrimeTween on purpose. The six balance reports and the release build size were re-run on 2026-12-03 (B31, `production/qa/evidence/b31-balance/`).
 12. Notes, not tasks: endless mode after depth 5 (the owner redesigns it), a currency (no purpose yet), sound (other plan).
 13. **Newcomer difficulty after the Release 1 re-tier** (2026-11-28): `newcomer` report depth-4 losses 16% to 30%, average depth 2.99 to 3.23; `balance-matrix` mean +0.75 points, no-catalyst informed profile 83 to 71 wins of 200. Kept as it is by the owner decision of 2026-11-28; the owner will consult others and adjust the potency curve or the tier spread later. Not yet re-checked: `tier_seeker` and the GiveDiscovery events (thresholds written for 5 tiers), the `newcomer` breakdown in `Sim.cs` (tiers 1 to 5). The Release 1 reports are in `.superpowers/sdd/2026-11-27-athanor-release1-impl/` (`task-3-report.md`, `task-8c-report.md`).
 

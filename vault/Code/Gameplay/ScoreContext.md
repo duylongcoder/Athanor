@@ -32,4 +32,4 @@ aliases: []
 [[AutoPlayer]], [[IgniteResolver]], [[RunState]]
 
 ## Tested by
-[[Phase3Tests]]
+[[Phase3Tests]], [[RunInvariantsTests]]
