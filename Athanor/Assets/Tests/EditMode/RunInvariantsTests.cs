@@ -107,6 +107,29 @@ namespace Athanor.Tests
         }
 
         [Test]
+        public void Run_SameSeedEmptyOrFullJournal_DrawsTheSameRun()
+        {
+            // Arrange: a shared seed is the same run for every player, whatever their journal holds (hard rule H7). What a player
+            // knows may change how well they do (a discovery scores more, some catalysts make it cost no trial), so one of the two
+            // may end first; up to there every draw must be the same, and a hint must have been taken before it.
+            var db = Db();
+            var full = new Journal();
+            foreach (var r in db.Recipes) full.Learn(r.items);
+            int hintsBeforeAnEnd = 0;
+            for (int seed = 1; seed <= Runs; seed++)
+            {
+                // Act
+                var a = Descend(db, seed, new Journal());
+                var b = Descend(db, seed, Journal.FromData(full.ToData()));
+                // Assert
+                int shared = System.Math.Min(a.Count, b.Count) - 1;     // the last line is the end of the shorter run
+                Assert.AreEqual(a.Take(shared).ToArray(), b.Take(shared).ToArray(), "seed " + seed);
+                if (a.Take(shared - 1).Any(l => l.EndsWith(HintTaken))) hintsBeforeAnEnd++;
+            }
+            Assert.That(hintsBeforeAnEnd, Is.GreaterThan(0), "no run took a hint option with draws after it: the test proves nothing");
+        }
+
+        [Test]
         public void Run_ScriptedPlayerEveryUnlock_KeepsEveryHardRule()
         {
             var db = Db();
@@ -196,6 +219,51 @@ namespace Athanor.Tests
             Deepest = System.Math.Max(Deepest, run.Depth);
             return trace.ToString();
         }
+
+        /// <summary>
+        /// Walks a run down to its end with choices that do not depend on the journal (each depth cleared at once, offers and event
+        /// options picked by a seeded roll, hint options always taken) and returns what was drawn, one line a move: hands, offers,
+        /// events, outcomes; the last line is how the run ended.
+        /// </summary>
+        static List<string> Descend(ContentDb db, int seed, Journal journal)
+        {
+            var run = new RunState(db, journal, seed, 1, RunOptions.Full(Unlocks.All(db)));
+            var rng = new Rng(seed * 7 + 3);
+            var lines = new List<string>();
+            for (int move = 0; move < MoveGuard && !Over(run); move++)
+            {
+                var trace = new StringBuilder();
+                trace.Append(run.Phase).Append(" d").Append(run.Depth).Append(" hand ").Append(string.Join(",", run.Hand));
+                switch (run.Phase)
+                {
+                    case RunPhase.DepthCleared:
+                        trace.Append(" offer ").Append(string.Join(",", run.CatalystOffer.Select(c => c.id)));
+                        run.ChooseCatalyst(run.CatalystOffer.Count == 0 ? null : run.CatalystOffer[rng.Range(run.CatalystOffer.Count)].id);
+                        break;
+                    case RunPhase.AspectOffer:
+                        trace.Append(" aspects ").Append(string.Join(",", run.AspectOffer.Select(x => x.Data.id)));
+                        run.ChooseAspect(run.AspectOffer[rng.Range(run.AspectOffer.Count)].Data.id);
+                        break;
+                    case RunPhase.EventOffer:
+                        int pick = run.EventOptions.ToList().FindIndex(o => (o.cost ?? new EffectData[0]).Concat(o.outcomes.SelectMany(x => x.gain ?? new EffectData[0])).Any(e => e.op == Ops.Hint));
+                        bool hint = pick >= 0;
+                        if (!hint) pick = rng.Range(run.EventOptions.Count);
+                        trace.Append(" event ").Append(run.CurrentEvent.id).Append(" -> ").Append(run.ChooseEventOption(pick).Text);
+                        if (hint) trace.Append(HintTaken);
+                        break;
+                    case RunPhase.Playing:
+                        run.Cheat(DevCheat.ClearDepth);       // the potency gained then differs by journal (discoveries), the depth is cleared all the same
+                        LayRandom(run, rng);
+                        run.Ignite();
+                        break;
+                }
+                lines.Add(trace.ToString());
+            }
+            lines.Add("end " + run.Phase + " d" + run.Depth);
+            return lines;
+        }
+
+        const string HintTaken = " [hint]";
 
         /// <summary>Puts a random number of hand cards on random open tiles, then makes sure two of them touch.</summary>
         static void LayRandom(RunState run, Rng rng)

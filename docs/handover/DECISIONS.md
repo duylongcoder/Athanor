@@ -32,7 +32,7 @@ Mỗi mục gồm bối cảnh, phương án, lý do và cách đảo ngược. 
   - H1: một reaction ghi điểm trong `[0, 10^15]` (bão hoà, không tràn), tổng run cũng bão hoà.
   - H2: một chuỗi tối đa 8 reaction. H3: số nguyên liệu còn trên bench = đã đặt − đã tiêu.
   - H4: trials, redraws ≥ 0; tay ≥ `handMin`; rack ≤ `rackSize`; tối đa 3 ô đóng; ô trung tâm không bao giờ đóng.
-  - H5: satchel không xuống dưới một tay + 2. H8: lúc chơi luôn Ignite được. Thêm: run luôn kết thúc; cùng seed + cùng lựa chọn cho ra cùng run.
+  - H5: satchel không xuống dưới một tay + 2. H8: lúc chơi luôn Ignite được. Thêm: run luôn kết thúc; cùng seed + cùng lựa chọn cho ra cùng run. Bổ sung 2026-12-03 (B12): mọi lần rút ngẫu nhiên không phụ thuộc Journal của người chơi. Trước đây event Hint (`old_ledger`) rút số lần theo Journal nên các event sau đó lệch; nay chỉ rút đúng 1 lần (`Run_SameSeedEmptyOrFullJournal_DrawsTheSameRun`).
 - **Không đổi cân bằng:** trần 10^15 vượt xa mọi điểm của content hiện tại. Cold chỉ dời sang ô kế khi xúc xắc rơi đúng ô trung tâm, nên mọi lần bốc khác giữ nguyên (trace autoplay seed 11/22/33 không đổi).
 - **Đảo ngược:** bỏ `Saturate` và nhánh Cold trong `RunStart.PlaceAspect`; test fuzz sẽ đỏ lại.
 

@@ -355,7 +355,8 @@ namespace Athanor.Gameplay
                 {
                     var open = Reachable().Concat(db.Starters.Where(m => IsOpen(m.id)).Select(m => m.id))
                         .Where(m => !journal.IsComplete(m, db)).ToList();
-                    eventRng.Shuffle(open);
+                    // one draw from the event dice whatever the journal holds, so a shared seed deals the same later events (H7)
+                    new Rng((int)eventRng.Next()).Shuffle(open);
                     foreach (var m in open)
                     {
                         bool told = false;
