@@ -3,7 +3,7 @@ using System.Reflection;
 using Athanor.Gameplay;
 using Athanor.Game;
 using NUnit.Framework;
-using PrimeTween;
+using DG.Tweening;
 using UnityEditor;
 using UnityEngine;
 
@@ -151,7 +151,7 @@ namespace Athanor.Tests
                 var view = f.Get<EventView>();
                 Assert.Throws<System.ArgumentNullException>(() => view.Bind(null));
             }
-            finally { Tween.StopAll(); f.Destroy(); }
+            finally { DOTween.KillAll(); f.Destroy(); }
         }
 
         [Test]
@@ -169,7 +169,7 @@ namespace Athanor.Tests
                 Assert.AreEqual(Wording.OptionLabel(run.CurrentEvent, run.EventOptions[0]), view.OptionLabel(0).Text);
                 Assert.IsNotEmpty(view.OptionLabel(0).Text);
             }
-            finally { Tween.StopAll(); f.Destroy(); }
+            finally { DOTween.KillAll(); f.Destroy(); }
         }
 
         [Test]
@@ -194,7 +194,7 @@ namespace Athanor.Tests
 
                 Assert.IsFalse(view.gameObject.activeSelf);
             }
-            finally { Tween.StopAll(); f.Destroy(); }
+            finally { DOTween.KillAll(); f.Destroy(); }
         }
 
         // a goal with no reward item: the toast needs no content database for it
@@ -265,7 +265,7 @@ namespace Athanor.Tests
                 Assert.AreEqual("Beta", view.CardName(1).Text);
                 Assert.AreEqual("Gamma", view.CardName(2).Text);
             }
-            finally { Tween.StopAll(); f.Destroy(); }
+            finally { DOTween.KillAll(); f.Destroy(); }
         }
 
         [Test]
@@ -290,7 +290,7 @@ namespace Athanor.Tests
                     Assert.AreEqual("star_corner", r.sprite.name);
                 }
             }
-            finally { Tween.StopAll(); f.Destroy(); }
+            finally { DOTween.KillAll(); f.Destroy(); }
         }
 
         [Test]
@@ -308,7 +308,7 @@ namespace Athanor.Tests
 
                 Assert.AreEqual("c", typeof(CatalystChoiceView).GetField("picked", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(view));
             }
-            finally { Tween.StopAll(); f.Destroy(); }
+            finally { DOTween.KillAll(); f.Destroy(); }
         }
 
         const string PausePrefab = "Assets/Prefabs/Views/Pause.prefab";
@@ -466,7 +466,7 @@ namespace Athanor.Tests
 
                 view.Bind(db);
 
-                Assert.AreEqual(db.Materials.Count, view.GetComponentsInChildren<JournalCell>(true).Length);
+                Assert.AreEqual(JournalPages.Build(db).Count, view.GetComponentsInChildren<JournalCell>(true).Length, "one per journalled material (no WorldSeed)");
             }
             finally { f.Destroy(); }
         }
@@ -482,8 +482,7 @@ namespace Athanor.Tests
                 view.Bind(db);
                 view.Open(new Journal());                       // every starting material is open to a fresh book
                 var starter = db.Starters[1];
-                int index = -1;
-                for (int i = 0; i < db.Materials.Count; i++) if (db.Materials[i].id == starter.id) index = i;
+                int index = System.Array.FindIndex(view.GetComponentsInChildren<JournalCell>(true), c => c.icon.name == starter.id);
                 Assert.GreaterOrEqual(index, 0);
 
                 view.GetComponentsInChildren<JournalCell>(true)[index].click.onClick();
@@ -494,7 +493,7 @@ namespace Athanor.Tests
         }
 
         [Test]
-        public void Click_JournalPrefabPageLabel_TurnsTheGridPage()
+        public void Click_JournalPrefabNext_TurnsTheGridPage()
         {
             var f = new PrefabFixture(JournalPrefab);
             try
@@ -503,14 +502,14 @@ namespace Athanor.Tests
                 view.Bind(Content());
                 view.Open(new Journal());
                 var cells = view.GetComponentsInChildren<JournalCell>(true);
-                Assume.That(cells.Length, Is.GreaterThan(JournalView.PerPage), "content has a second page of materials");
+                Assume.That(view.PageCount, Is.GreaterThan(1), "content has a second page of materials");
                 Assert.IsTrue(cells[0].icon.gameObject.activeSelf);
-                Assert.IsFalse(cells[JournalView.PerPage].icon.gameObject.activeSelf);
+                Assert.IsFalse(cells[cells.Length - 1].icon.gameObject.activeSelf);
 
-                view.PageClick.onClick();
+                view.NextClick.onClick();
 
                 Assert.IsFalse(cells[0].icon.gameObject.activeSelf);
-                Assert.IsTrue(cells[JournalView.PerPage].icon.gameObject.activeSelf);
+                Assert.AreEqual(1, view.Page);
             }
             finally { f.Destroy(); }
         }
@@ -607,7 +606,7 @@ namespace Athanor.Tests
 
                 TitleClick(f.Root, "ui.title.settings").onClick();
                 Assert.IsTrue(view.Asking);
-                f.Root.transform.Find("Settings").Find("cell language").Find("hit").GetComponent<Clickable>().onClick();
+                f.Root.transform.Find("Settings").Find("Rows").Find("cell language").Find("hit").GetComponent<Clickable>().onClick();
 
                 Assert.IsTrue(Loc.Vi);
                 Assert.AreEqual(Loc.Vietnamese, settings.language);

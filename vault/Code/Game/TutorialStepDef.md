@@ -12,14 +12,14 @@ aliases: []
 # TutorialStepDef
 
 `public sealed class TutorialStepDef`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Tutorial/TutorialTypes.cs:53-63`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Tutorial/TutorialTypes.cs:59-69`
 
 > One tutorial line: its text, whether the screen darkens and locks, and what it lights.
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public Vector2 boxPos` | 61 |  |
+| field | `public Vector2 boxPos` | 67 |  |
 
 ## Uses
 [[TutorialAreaDef]]

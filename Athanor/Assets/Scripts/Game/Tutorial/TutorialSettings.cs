@@ -52,7 +52,7 @@ namespace Athanor.Game
         [Hint("Hole edges are rounded out to a multiple of this many art pixels. 2 keeps a pixel-perfect camera from putting the edge on a half pixel; 1 turns it off.")]
         [Min(1)] public int holeSnap;
 
-        [Header("A bench tile (a ScriptTile or EventHub area)")]
+        [Header("A bench tile (a Slot or EventHub region)")]
         [Hint("The lit window round one tile.")]
         public Vector2 tileSize;
         [Hint("From the tile's centre to the window's top-left corner.")]

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: thunder_ingot
   displayName: Thunder Ingot
   kind: 1
-  tier: 2
+  tier: 6
   reactivity: 10
   glow: {r: 0.4862745, g: 0.7529412, b: 0.972549, a: 1}
   hasGlow: 1

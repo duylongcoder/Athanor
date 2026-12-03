@@ -15,7 +15,7 @@ MonoBehaviour:
   id: sulfur
   displayName: Sulfur
   kind: 3
-  tier: 1
+  tier: 3
   reactivity: 9
   glow: {r: 1, g: 1, b: 1, a: 1}
   hasGlow: 0

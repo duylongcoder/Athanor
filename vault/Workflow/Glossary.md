@@ -29,3 +29,8 @@ Voice: plain modern Vietnamese, "bạn" for the player, short clauses. Font: SVN
 | Rarities | Thường, Ít gặp, Hiếm, Huyền thoại | shown with stars + tier word |
 | Depth intros | see depth.n.intro | no seed or substance named; "gieo hạt" |
 | Rotate your device (portrait phone layer) | Hãy xoay thiết bị / Xoay điện thoại sang ngang để chơi. | ui.rotate.*; shown by the WebGL template, not Lang; web-release-engineer copies the strings |
+| Epic / Mythic (journal bands) | Sử thi / Thần thoại | ui.journal.band.*; Legendary stays Huyền thoại; rarity.epic/mythic keys do not exist yet |
+| Starters (journal band) | Khởi đầu | |
+| Seed / Worldseed (planted) | hạt (giống) | tab HẠT GIỐNG, "Hạt đã gieo", "Gieo hạt"; one root "hạt" everywhere |
+| Journal Prev / Next buttons | LÙI / TỚI | 34 px button, 30 px interior; TRƯỚC (32 px) did not fit |
+| Sound effects / Music (Settings rows) | Âm thanh / Nhạc | ui.settings.sfx / .music; sfx 8 chars, 48 px of the ~106 px label slot (labelX 188 to cellX 300). Alternative that also fits: "Hiệu ứng âm thanh" (102 px, tight). Keys `.sound`, `.ambience` ("Âm nền") exist but no view uses them |

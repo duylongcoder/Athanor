@@ -26,7 +26,7 @@ aliases: []
 | method | `protected virtual void OnDestroy()` | 58 |  |
 
 ## Uses
-[[Singletons]]
+[[Singletons]], [[Track]]
 
 ## Used by
 [[ContentManager]], [[GameManager]], [[LocalizationManager]], [[ProgressManager]], [[RunManager]], [[SaveManager]], [[TutorialManager]]

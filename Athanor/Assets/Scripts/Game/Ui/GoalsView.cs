@@ -75,6 +75,7 @@ namespace Athanor.Game
 
         public void Open(Profile profile, Journal journal)
         {
+            Sfx.Play(Cue.UiOpen);
             int done = 0, used = 0;
             float[] y = { grid.y + grid.top + 6, grid.y + grid.top + 6 };       // the next free line of each column
             for (int s = 0; s < Sections.Length; s++)
@@ -120,6 +121,7 @@ namespace Athanor.Game
         {
             if (!gameObject.activeSelf) return;
             gameObject.SetActive(false);
+            Sfx.Play(Cue.UiBack);
             Closed?.Invoke();
         }
 

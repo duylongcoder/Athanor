@@ -12,7 +12,7 @@ aliases: []
 # AutoPlayer
 
 `public sealed class AutoPlayer`
-- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/AutoPlayer.cs:13-433`
+- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/AutoPlayer.cs:13-435`
 
 ## Members
 | Kind | Signature | Line | Note |
@@ -25,10 +25,10 @@ aliases: []
 | method | `public int CostOf(string id)` | 39 | Reactions it takes to make one from starting materials. |
 | property | `public bool KnowsTheWay` | 40 |  |
 | method | `public int Demand(string id)` | 42 | How many of a material the last plan wanted in all, as an end or as an ingredient. |
-| ctor | `public AutoPlayer(ContentDb db)` | 50 |  |
-| method | `public void Step(RunState run)` | 66 | One whole decision, including pressing Ignite. |
-| method | `public AutoMove Decide(RunState run)` | 72 | Picks a catalyst, or redraws, or lays the bench out and leaves the Ignite to the caller. |
-| property | `struct Move` | 223 |  |
+| ctor | `public AutoPlayer(ContentDb db)` | 51 |  |
+| method | `public void Step(RunState run)` | 68 | One whole decision, including pressing Ignite. |
+| method | `public AutoMove Decide(RunState run)` | 74 | Picks a catalyst, or redraws, or lays the bench out and leaves the Ignite to the caller. |
+| property | `struct Move` | 225 |  |
 
 ## Uses
 [[AspectEffects]], [[AutoMove]], [[Bench]], [[BenchRules]], [[ChainPlanner]], [[ContentDb]], [[Effects]], [[IgniteResolver]], [[Ops]], [[RunPhase]], [[RunState]], [[ScoreContext]]

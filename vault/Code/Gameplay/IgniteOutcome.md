@@ -12,17 +12,17 @@ aliases: []
 # IgniteOutcome
 
 `public sealed class IgniteOutcome`
-- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/RunState.cs:9-17`
+- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/RunState.cs:12-20`
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public List<ReactionEvent> Events` | 11 |  |
-| field | `public long Gained` | 12 |  |
-| field | `public List<string> Dropped = new List<string>()` | 13 |  |
-| field | `public string[] Final` | 14 |  |
-| field | `public bool[] Made` | 15 |  |
-| field | `public RunPhase PhaseAfter` | 16 |  |
+| field | `public List<ReactionEvent> Events` | 14 |  |
+| field | `public long Gained` | 15 |  |
+| field | `public List<string> Dropped = new List<string>()` | 16 |  |
+| field | `public string[] Final` | 17 |  |
+| field | `public bool[] Made` | 18 |  |
+| field | `public RunPhase PhaseAfter` | 19 |  |
 
 ## Uses
 [[ReactionEvent]], [[RunPhase]]

@@ -57,7 +57,7 @@ namespace Athanor.Game
         [SerializeField] Timing timing;
         [SerializeField] Layout layout;
         [SerializeField] Look look;
-        int view, shownDepth;
+        int view, shownView;
         bool soft;
         Vector3 centre;       // the pane's centre in the flat game: the effects are placed in flat coordinates, below a group at the pane's depth
         Sprite night;         // the original night-sky window, kept for the title and the tutorial
@@ -83,19 +83,22 @@ namespace Athanor.Game
                 if (soft == value) return;
                 soft = value;
                 if (pane == null) return;
-                if (shownDepth > 0) Show(shownDepth); else ShowNight();
+                if (shownView > 0) Show(shownView); else ShowNight();
             }
         }
 
-        /// <summary>Swaps the view and starts its effect for a depth (1..5; deeper keeps 5).</summary>
-        public void Show(int depth)
+        /// <summary>The picture now showing (1..5), or 0 for the night sky.</summary>
+        public int Picture => shownView;
+
+        /// <summary>Swaps the picture and starts its effect; <paramref name="picture"/> is 1..5, chosen by <see cref="DepthLook.WindowView"/>.</summary>
+        public void Show(int picture)
         {
             if (pane == null) return;
-            view = DepthLook.View(depth);
-            shownDepth = depth;
+            view = DepthLook.View(picture);
+            shownView = view;
             ReleaseRoots();
             HideEffects();
-            string name = DepthLook.WindowSprite(depth);
+            string name = DepthLook.WindowSprite(view);
             var art = Art.Lib.Sprite(soft ? name + "_far" : name) ?? Art.Lib.Sprite(name);
             pane.sprite = art;
             if (view == 4) StartRoots(art);
@@ -105,7 +108,7 @@ namespace Athanor.Game
         public void ShowNight()
         {
             if (pane == null) return;
-            view = 0; shownDepth = 0;
+            view = 0; shownView = 0;
             ReleaseRoots();
             HideEffects();
             if (night != null) pane.sprite = night;

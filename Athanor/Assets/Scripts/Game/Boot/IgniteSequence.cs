@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Linq;
 using Athanor.Gameplay;
-using PrimeTween;
+using DG.Tweening;
 using UnityEngine;
 
 namespace Athanor.Game
@@ -48,6 +48,8 @@ namespace Athanor.Game
             public float lostText;
             /// <summary>Chance per frame of a trail spark on a flying icon.</summary>
             public float rackTrailChance;
+            /// <summary>The held beat before the burst of a big reaction (times pace).</summary>
+            public float bigHold;
         }
 
         /// <summary>Bursts, offsets, sizes and colours.</summary>
@@ -81,8 +83,17 @@ namespace Athanor.Game
             /// <summary>The rack icon: halo size, halo alpha, pop scale, order of halo and icon, arc height.</summary>
             public float haloSize, haloAlpha, popScale, arcHeight;
             public int haloOrder, iconOrder;
-
+            /// <summary>A big reaction (see <see cref="IsBig"/>) adds bigBurst; the points that first reach the target throw targetBurst and flash targetFlash.</summary>
+            public BurstSpec bigBurst, targetBurst;
+            public int bigSize, bigChain;
+            public float targetFlash;
         }
+
+        /// <summary>A reaction that earns the bigger look: bigSize tiles or more, or the link of the chain numbered bigChain (from 0) or later.</summary>
+        public static bool IsBig(int size, int chain, int bigSize, int bigChain) => size >= bigSize || chain >= bigChain;
+
+        /// <summary>The points that just landed took the potency over the target for the first time. The final depth has no target.</summary>
+        public static bool CrossedTarget(long before, long after, long target, bool finalDepth) => !finalDepth && target > 0 && before < target && after >= target;
 
         [SerializeField] Timing timing;
         [SerializeField] Look look;
@@ -173,6 +184,8 @@ namespace Athanor.Game
             FlashTiles(e, look.fizzleFlash);
             look.fizzleBurst.Play(fx.Sparks, mid);
             Fx.Spawn("poof", mid, null, look.fizzleBurst.order);
+            Sfx.Play(Cue.ReactFizzle);      // same frame as the sheet: the clip's transient sits at the poof's peak
+            if (e.Hint != null) Sfx.Play(Cue.ReactHint);
             // a plain fizzle is over quickly; one that taught something lingers and says so
             if (e.Hint != null) StartCoroutine(bench.FloatText(Loc.T("ui.bench.new_hint"), mid + look.hintTextLift, look.hintText, timing.fizzleHintText, true));
             yield return Anim.Wait((e.Hint != null ? timing.fizzleHintWait : timing.fizzleWait) * pace);
@@ -183,6 +196,7 @@ namespace Athanor.Game
         {
             FlashTiles(e, look.sputterFlash);
             foreach (int t in e.Tiles) look.sputterBurst.Play(fx.Sparks, bench.TileCentre(t) + look.spoilTileLift);
+            Sfx.Play(Cue.ReactSputter);
             StartCoroutine(bench.FloatText(Loc.T("ui.bench.spoiled"), bench.TileCentre(e.Hub) + look.spoilTextLift, look.spoiledText, timing.sputterText, true));
             yield return Anim.Wait(timing.sputterWait * pace);
         }
@@ -213,6 +227,7 @@ namespace Athanor.Game
             var mid = Between(e);
             int size = e.Tiles.Length;
             FlashTiles(e, colour);
+            Sfx.Play(Cue.ReactPull);
             for (int k = 1; k < size; k++)
             {
                 var from = bench.TileCentre(e.Tiles[k]) + look.drawLift;
@@ -222,6 +237,8 @@ namespace Athanor.Game
             yield return Anim.Wait(timing.drawWait * pace);
             bench.Tile(e.Hub).Clear();
             bench.Tile(e.Hub).Show(m, true);
+            bool big = IsBig(size, chain, look.bigSize, look.bigChain);
+            if (big && timing.bigHold > 0) yield return Anim.Wait(timing.bigHold * pace);   // the beat before it goes off
             var burst = look.reactBurst;
             int links = Mathf.Min(chain, look.burstChainCap);
             burst.count += links * look.burstPerChain + (size - 2) * look.burstPerExtra;
@@ -229,6 +246,10 @@ namespace Athanor.Game
             burst.color = Mul(colour, burst.color);
             burst.Play(fx.Sparks, mid);
             Fx.Spawn("collect-burst", mid, null, look.reactBurst.order);
+            Sfx.Play(Cue.ReactPop, Sfx.ChainPitch(chain));      // same frame as the sheet (transient at its flash disc)
+            if (size >= 3) Sfx.Play(Cue.ReactCombo);
+            if (big) Sfx.Play(Cue.ReactBig);
+            if (big) { var b = look.bigBurst; b.color = Mul(colour, b.color); b.Play(fx.Sparks, mid); }
             fx.Screen.Shake(Mathf.Min(look.shakeBase + chain * look.shakePerChain + (size - 2) * look.shakePerExtra, look.shakeMax), timing.reactShake);
             if (chain >= look.flashChain || size >= look.flashSize) fx.Screen.Flash(Mathf.Min(look.flashPerStep * (chain + size - 2), look.flashMax), timing.reactFlash);
             string label = "+" + HudView.Number(e.Potency);
@@ -259,10 +280,16 @@ namespace Athanor.Game
                 fx.Sparks.Trail(p, Random.insideUnitCircle * look.pointsJitter, look.pointsTint, look.pointsLife, look.pointsOrder, 0, true);
                 fx.Sparks.Trail(p, Random.insideUnitCircle * look.pointsJitter2, look.pointsTrailTint, look.pointsLife2, look.pointsOrder2);
             });
+            long before = shownPotency;
             shownPotency += points;
             bench.Hud.SetPotency(shownPotency);
             bench.Hud.Bump();
             look.pointsLand.Play(fx.Sparks, to);
+            if (CrossedTarget(before, shownPotency, run.Target, run.Depth >= db.FinalDepth))
+            {
+                look.targetBurst.Play(fx.Sparks, to);
+                fx.Screen.Flash(look.targetFlash, timing.reactFlash);
+            }
         }
 
         /// <summary>The new material pops out between the two tiles, then arcs down into its well on the rack.</summary>
@@ -272,24 +299,25 @@ namespace Athanor.Game
             var icon = Spawn.Sprite(bench.transform, m.id, from, look.iconOrder);
             float pop = timing.rackPop * pace, fly = timing.rackFly * pace;
             var up = from + look.rackUp;
-            yield return Sequence.Create()
+            yield return Motion.Seq()
                 .Group(Motion.Scale(icon.transform, 0, look.popScale, pop, Ease.OutBack))
                 .Group(Motion.Move(icon.transform, from, up, pop))
                 .Group(Motion.Move(halo.transform, from, up, pop))
                 .ToYieldInstruction();
             yield return Anim.Wait(timing.rackHold * pace);
             Vector3 start = icon.transform.position, to = bench.RackSlot(slot);
-            var flight = Sequence.Create()
+            var flight = Motion.Seq()
                 .Group(Motion.Arc(icon.transform, start, to, look.arcHeight, fly, Ease.InOutSine))
                 .Group(Motion.Arc(halo.transform, start, to, look.arcHeight, fly, Ease.InOutSine))
                 .Group(Motion.Scale(icon.transform, look.popScale, 1, fly, Ease.InOutSine))
                 .Group(Motion.Fade(halo, look.haloAlpha, 0, fly));
-            while (flight.isAlive)
+            while (flight.IsActive())
             {
                 if (Random.value < timing.rackTrailChance) fx.Sparks.Trail(icon.transform.position, Random.insideUnitCircle * look.rackJitter, Mul(colour, look.rackTrailTint), look.rackLife, look.rackTrailOrder);
                 yield return null;
             }
             Destroy(icon.gameObject); Destroy(halo.gameObject);
+            Sfx.Play(Cue.RackCollect);
             bench.PreviewOnRack(slot, m.id);
             var land = look.rackLand;
             land.color = Mul(colour, land.color);

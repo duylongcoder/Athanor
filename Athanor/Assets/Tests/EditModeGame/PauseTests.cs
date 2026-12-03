@@ -51,6 +51,24 @@ namespace Athanor.Tests
         }
 
         [Test]
+        public void Back_PlaysOnAPlayerClose_NotOnDisableOrQuit()
+        {
+            var cues = new System.Collections.Generic.List<string>();
+            Sfx.ResetStatics(); Sfx.Sink = (c, g, p) => cues.Add(c);
+            try
+            {
+                menu.Open(); cues.Clear();
+                menu.Close();
+                Assert.AreEqual(new[] { Cue.UiBack }, cues.ToArray());
+                menu.Open(); cues.Clear();
+                menu.gameObject.SetActive(false);                       // OnDisable while open
+                Assert.AreEqual(0, cues.Count);
+                menu.gameObject.SetActive(true);
+            }
+            finally { Sfx.ResetStatics(); }
+        }
+
+        [Test]
         public void Quit_RestoresTime_BeforeTheOwnerHearsOfIt()
         {
             float seen = -1; menu.QuitConfirmed += () => seen = Time.timeScale;
@@ -101,6 +119,43 @@ namespace Athanor.Tests
             var b = go.transform.Find("Pause menu").Find("Button ui.pause.vibration").gameObject;
             Haptics.ForceSupported = false; menu.Open(); Assert.IsFalse(b.activeSelf); menu.Close();
             Haptics.ForceSupported = true; menu.Open(); Assert.IsTrue(b.activeSelf); menu.Close();
+        }
+
+        [Test]
+        public void SoundAndMusicButtons_StepAndWrap_AndSayTheLevel()
+        {
+            var s = new Settings { sfx = 9, music = 10 };
+            menu.Bind(s);
+            int saved = 0; menu.SettingsChanged += () => saved++;
+            menu.Open();
+            var sfx = go.transform.Find("Pause menu").Find("Button ui.pause.sfx").GetComponent<Clickable>();
+            var music = go.transform.Find("Pause menu").Find("Button ui.pause.music").GetComponent<Clickable>();
+            sfx.onClick(); Assert.AreEqual(10, s.sfx); Assert.AreEqual(10, Sfx.Volume);
+            Assert.AreEqual("Sound: 10", sfx.GetComponent<UiButton>().Text.Text);
+            sfx.onClick(); Assert.AreEqual(0, s.sfx); Assert.AreEqual("Sound: 0", sfx.GetComponent<UiButton>().Text.Text);
+            music.onClick(); Assert.AreEqual(0, s.music); Assert.AreEqual("Music: 0", music.GetComponent<UiButton>().Text.Text);
+            Assert.AreEqual(3, saved, "each press asks the owner to save");
+            Sfx.ResetStatics();
+        }
+
+        [Test]
+        public void TwoColumns_WithoutVibration_SitWhereTheSpecSaysAndNothingMoves()
+        {
+            var menuRoot = go.transform.Find("Pause menu");
+            System.Func<string, Vector3> at = n => menuRoot.Find(n).position;
+            Haptics.ForceSupported = true; menu.Open(); menu.Close();
+            Assert.AreEqual(Px.Mid(184, 125, 120, 26), at("Button ui.pause.resume"));
+            Assert.AreEqual(Px.Mid(184, 155, 120, 26), at("Button ui.title.how_to_play"));
+            Assert.AreEqual(Px.Mid(184, 197, 120, 26), at("Button ui.pause.quit"));
+            Assert.AreEqual(Px.Mid(336, 125, 120, 26), at("Button ui.pause.sfx"));
+            Assert.AreEqual(Px.Mid(336, 155, 120, 26), at("Button ui.pause.music"));
+            Assert.AreEqual(Px.Mid(336, 185, 120, 26), at("Button ui.pause.vibration"));
+            var before = at("Button ui.pause.quit");
+            Haptics.ForceSupported = false; menu.Open();
+            Assert.IsFalse(menuRoot.Find("Button ui.pause.vibration").gameObject.activeSelf);
+            Assert.AreEqual(before, at("Button ui.pause.quit"), "Vibration hides without moving the others");
+            Assert.AreEqual(Px.Mid(336, 155, 120, 26), at("Button ui.pause.music"));
+            menu.Close();
         }
 
         [Test]

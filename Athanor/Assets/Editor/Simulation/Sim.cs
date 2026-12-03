@@ -150,7 +150,7 @@ namespace Athanor.Tests
                 }
                 targets.RemoveAll(t => !Untried(t.a, t.b) || !bot.CanMake(t.a) || !bot.CanMake(t.b) || age[ContentDb.PairKey(t.a, t.b)] == 0);
                 if (targets.Count >= TargetCount || bot.KnowsTheWay) return;
-                var makeable = truth.Materials.Where(m => m.id != truth.Ultimate && bot.CanMake(m.id) && (m.tier > 0 || run.IsOpen(m.id))).Select(m => m.id).ToList();
+                var makeable = truth.Materials.Where(m => !truth.IsUltimate(m.id) && bot.CanMake(m.id) && (m.tier > 0 || run.IsOpen(m.id))).Select(m => m.id).ToList();
                 int top = makeable.Max(m => truth.Material(m).tier);   // the highest thing this player can make
                 var scored = new List<(double score, string a, string b)>();
                 for (int i = 0; i < makeable.Count; i++)
@@ -436,11 +436,12 @@ namespace Athanor.Tests
                 career.Goals.Add(profile.Completed.Count); career.Unlocked.Add(profile.UnlockedStarters.Count + profile.UnlockedCatalysts.Count);
             }
             if (log != null)
-                foreach (var r in db.Recipes.Where(r => !journal.IsKnown(r.items) && db.Material(r.result).tier >= 2 && db.Material(r.result).tier <= 3))
-                    log.Add("MISSING t" + db.Material(r.result).tier + " " + string.Join("+", r.items) + " -> " + r.result + " min " + r.minReactivity
+                foreach (var r in db.Recipes.Where(r => !journal.IsKnown(r.items) && db.Material(r.result).tier >= 4 && db.Material(r.result).tier <= 9))   // old tiers 2-3 = new tiers 4-9 (Rare to Legendary)
+                    log.Add("MISSING " + Rarities.RarityOf(db.Material(r.result).tier) + " " + string.Join("+", r.items) + " -> " + r.result + " min " + r.minReactivity
                         + (r.items.Length == 2 ? " [" + newcomer.Status(r.items[0], r.items[1]) + "]" : "") + " makeable: " + string.Join(",", r.items.Select(i => newcomer.CanMakeNow(i) ? "y" : "n")));
-            career.Knows = string.Join(" ", Enumerable.Range(1, 5).Select(t => "t" + t + ":" + db.Recipes.Count(r => db.Material(r.result).tier == t && journal.IsKnown(r.items))
-                + "/" + db.Recipes.Count(r => db.Material(r.result).tier == t)));
+            // by rarity band of the result (was tiers 1-5 of the old scale): known/total recipes
+            career.Knows = string.Join(" ", Rarities.All.Select(b => b + ":" + db.Recipes.Count(r => Rarities.RarityOf(db.Material(r.result).tier) == b && journal.IsKnown(r.items))
+                + "/" + db.Recipes.Count(r => Rarities.RarityOf(db.Material(r.result).tier) == b)));
             return career;
         }
 
@@ -474,7 +475,7 @@ namespace Athanor.Tests
                 + ", stuck runs " + careers.Sum(c => c.Stuck));
             int[] marks = { 5, 10, 20, 40, 80, 120, 160, 200, 300, 400, 500, 600, 800, 1000 };
             w(role + ": journal entries (of 87) after N runs: " + string.Join(", ", marks.Where(m => m <= runs).Select(m => m + ": " + careers.Average(c => c.Journal[m - 1]).ToString("0"))));
-            w(role + ": recipes known by result tier, first three players: " + string.Join(" || ", careers.Take(3).Select(c => c.Knows)));
+            w(role + ": recipes known by result rarity band (known/total), first three players: " + string.Join(" || ", careers.Take(3).Select(c => c.Knows)));
             w(role + ": goals done (of 22) after N runs: " + string.Join(", ", marks.Where(m => m <= runs).Select(m => m + ": " + careers.Average(c => c.Goals[m - 1]).ToString("0.0"))));
         }
 
@@ -518,7 +519,7 @@ namespace Athanor.Tests
                                 string key = e.Items.Length + " " + e.Result;
                                 stats.Combos[key] = (stats.Combos.TryGetValue(key, out int n) ? n : 0) + 1;
                             }
-                            if (e.Result == db.Ultimate && e.Items.Any(stats.ComboMade.Contains)) stats.UltimateByCombo = true;
+                            if (db.IsUltimate(e.Result) && e.Items.Any(stats.ComboMade.Contains)) stats.UltimateByCombo = true;
                         }
                         stats.Sputters += o.Events.Count(e => e.Sputter);
                         stats.LongestChain = Math.Max(stats.LongestChain, reactions.Count);

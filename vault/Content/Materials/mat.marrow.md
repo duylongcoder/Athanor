@@ -3,16 +3,16 @@ generated: true
 type: material
 id: marrow
 kind: Potion
-tier: 1
+tier: 2
 reactivity: 3
 rarity: -
 locked: false
 aliases: [Marrow]
-tags: [content/material, kind/Potion, tier/1]
+tags: [content/material, kind/Potion, tier/2]
 ---
 
 # Marrow
-`marrow` · **Potion** · tier 1 · reaction index 3 · glow `#f890b8`
+`marrow` · **Potion** · tier 2 · reaction index 3 · glow `#f890b8`
 
 ## Made by
 - [[mat.hollow_bone|Hollow Bone]] + [[mat.sunbloom|Sunbloom]] → [[mat.marrow|Marrow]]

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: titan_alloy
   displayName: Titan Alloy
   kind: 1
-  tier: 3
+  tier: 9
   reactivity: 9
   glow: {r: 1, g: 0.6509804, b: 0.22745098, a: 1}
   hasGlow: 1

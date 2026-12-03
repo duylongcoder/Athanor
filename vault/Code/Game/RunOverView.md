@@ -12,7 +12,7 @@ aliases: []
 # RunOverView
 
 `public sealed class RunOverView` : `MonoBehaviour`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Ui/RunOverView.cs:10-108`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Ui/RunOverView.cs:10-114`
 
 > The summary at the end of a run, won or lost.
 
@@ -27,13 +27,15 @@ aliases: []
 | property | `public Label DepthName` | 58 | The depth row's name label (the first row). |
 | property | `public Label DepthValue` | 60 | The depth row's value label (right-aligned, empty on a won run). |
 | method | `public void ShowDepth(bool won, int depth, int finalDepth)` | 66 | Sets the depth row: "Depth reached n of 5" on a lost run, one line "Planted at depth n" on a won run (owner, phase-5-prep 2026-11-16: a win can come before depth 5). The view is reused between runs, so both paths set the name's key again. |
-| method | `public IEnumerator Show(bool won, RunState run, Journal journal, ContentDb db, System.Collections.Generic.IReadOnlyList<GoalReward> goals)` | 74 |  |
+| method | `public static string EndingSeed(string madeSeed, ContentDb db)` | 75 | The seed a win made, for the ending and this screen: the one the run recorded (Burning, Keeping, Flowing), else the content's ultimate (a fixture win). |
+| method | `public static string ReactionsText(Journal journal, ContentDb db)` | 78 | The "reactions found of total" value, counted like the Journal (no WorldSeed recipes). |
+| method | `public IEnumerator Show(bool won, RunState run, Journal journal, ContentDb db, System.Collections.Generic.IReadOnlyList<GoalReward> goals)` | 80 |  |
 
 ## Uses
-[[Clickable]], [[ContentDb]], [[GoalReward]], [[Journal]], [[Label]], [[Loc]], [[Motion]], [[Px]], [[RunState]], [[UiButton]]
+[[Clickable]], [[ContentDb]], [[Fade]], [[GoalReward]], [[Journal]], [[JournalPages]], [[Label]], [[Loc]], [[Motion]], [[Px]], [[RunState]], [[UiButton]]
 
 ## Used by
 [[GameManager]], [[GoldenShots]]
 
 ## Tested by
-[[LayoutPinTests]], [[PrefabBakeTests]], [[RunOverDepthTests]]
+[[JournalSeedPageTests]], [[LayoutPinTests]], [[PrefabBakeTests]], [[RunOverDepthTests]]

@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Athanor.Gameplay::Athanor.Gameplay.AspectDefinition
   id: attuned_tile
   displayName: Attuned Tile
-  text: A hub here whose recipe uses the attuned kind scores as one tier higher.
+  text: A hub here whose recipe uses the attuned kind scores as three tiers higher.
   effect: 4
   scope: 0
   group: 0
-  amount: 0
+  amount: 3
   tradeOff: 0

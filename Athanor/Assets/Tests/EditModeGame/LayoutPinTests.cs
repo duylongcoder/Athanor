@@ -89,6 +89,8 @@ namespace Athanor.Tests
                 AssertBurst(so, "look.reactBurst", 14, 60, 0.55f, 150, 40, 2.2f, 2.2f, 2.2f, 1);
                 AssertBurst(so, "look.pointsLand", 8, 45, 0.3f, 172, 0, 2.4f, 1.9f, 0.7f, 1);
                 AssertBurst(so, "look.rackLand", 8, 40, 0.3f, 163, 0, 2, 2, 2, 1);
+                AssertBurst(so, "look.bigBurst", 24, 90, 0.6f, 150, 20, 1.6f, 1.6f, 1.6f, 1);
+                AssertBurst(so, "look.targetBurst", 30, 80, 0.6f, 172, 0, 2.4f, 1.9f, 0.7f, 1);
                 AssertColour(so, "look.defaultGlow", 0xf0dcc0); AssertColour(so, "look.pointsText", 0xf8d250); AssertColour(so, "look.comboText", 0xee6a3c);
                 AssertColour(so, "look.chainText", 0x6ee6c8); AssertColour(so, "look.hintText", 0xc486f4); AssertColour(so, "look.spoiledText", 0xc486f4); AssertColour(so, "look.lostText", 0xee6a3c);
                 Assert.AreEqual(new Vector3(0, 12, 0), so.FindProperty("look.hubLift").vector3Value);
@@ -98,7 +100,8 @@ namespace Athanor.Tests
                 {
                     { "burstPerChain", 5 }, { "burstChainCap", 6 }, { "burstPerExtra", 8 }, { "speedPerChain", 10 },
                     { "shakeBase", 1 }, { "shakePerChain", 0.5f }, { "shakePerExtra", 0.6f }, { "shakeMax", 5 }, { "discoverShake", 2 },
-                    { "flashChain", 2 }, { "flashSize", 4 }, { "flashPerStep", 0.05f }, { "flashMax", 0.22f },
+                    { "flashChain", 2 }, { "flashSize", 3 }, { "flashPerStep", 0.05f }, { "flashMax", 0.22f },
+                    { "bigSize", 3 }, { "bigChain", 2 }, { "targetFlash", 0.3f },
                     { "pointsHump", 34 }, { "haloSize", 26 }, { "haloAlpha", 0.6f }, { "popScale", 2 }, { "arcHeight", 20 }, { "haloOrder", 164 }, { "iconOrder", 165 },
                     { "drawOrder", 151 }, { "pointsOrder", 172 }, { "pointsOrder2", 171 }, { "rackTrailOrder", 163 },
                 });
@@ -221,7 +224,7 @@ namespace Athanor.Tests
             AssertRect(so, "layout.hintsRect", 20 + 33 - 2, 15 + 240 - 2, 10 * 27 + 2, 14 + 2 * 11);
             AssertFloats(so, "layout", new Dictionary<string, float>
             {
-                { "titleTop", 62 }, { "titleTopLong", 72 }, { "titleLongChars", 13 }, { "titleSize", 32 }, { "titleSizeLong", 16 },
+                { "titleTop", 62 }, { "titleTopLong", 72 }, { "titleLongChars", 13 }, { "titleSize", 32 }, { "titleSizeLong", 16 }, { "iconSize", 8 },
             });
             AssertHex(so, "layout.hint", "#4a1f7a");
             AssertRgba(so, "layout.unknown", new Color(0.16f, 0.1f, 0.05f, 0.4f));
@@ -315,7 +318,8 @@ namespace Athanor.Tests
             var so = View<PauseMenu>("Pause");
             AssertFloats(so, "layout", new Dictionary<string, float>
             {
-                { "dialogTop", 75 }, { "buttonX", 260 }, { "howToDy", 110 }, { "quitDy", 152 }, { "hintX", 320 }, { "hintDy", 137 }, { "noVibrationUp", 30 },
+                { "dialogTop", 75 }, { "buttonX", 184 }, { "settingsX", 336 }, { "howToDy", 80 }, { "quitDy", 122 }, { "hintX", 244 }, { "hintDy", 107 },
+                { "sfxDy", 50 }, { "musicDy", 80 }, { "vibDy", 110 },
             });
         }
 
@@ -327,8 +331,10 @@ namespace Athanor.Tests
             {
                 { "centerX", 320 }, { "logoY", 96 }, { "logoRise", 10 }, { "outlineSpread", 2 },
                 { "progressY", 334 }, { "progressYVi", 332 }, { "creditY", 348 }, { "creditYVi", 346 }, { "cellInset", 1 },
-                { "pitch", 28 }, { "pitchNoVib", 32 }, { "firstRow", 54 }, { "firstRowNoVib", 58 },
-                { "dividerX", 24 }, { "dividerW", 272 }, { "dividerH", 1 }, { "dividerY", 140 }, { "dividerYNoVib", 126 }, { "resetY", 144 }, { "resetYNoVib", 134 },
+                { "pitch", 28 }, { "firstRow", 54 },
+                { "dividerX", 24 }, { "dividerW", 272 }, { "dividerH", 1 }, { "dividerY", 140 }, { "resetY", 144 },
+                { "viewX", 24 }, { "viewY", 52 }, { "viewW", 268 }, { "viewH", 86 }, { "barX", 295 }, { "barW", 3 }, { "barMin", 8 },
+                { "wheelStep", 14 }, { "dragSlop", 4 }, { "numberDx", 14 }, { "pipStep", 10 },
                 { "labelX", 188 }, { "labelDy", 4 }, { "valueDy", 3 }, { "valueDx", 26 }, { "boxInset", 8 }, { "boxSize", 10 }, { "fillInset", 9 }, { "fillSize", 8 },
             });
             AssertHex(so, "layout.resetRest", "#7a5a3a"); AssertHex(so, "layout.resetOver", "#ee6a3c");
@@ -376,7 +382,7 @@ namespace Athanor.Tests
         [Test]
         public void UiButton_EveryPrefabInstance_KeepsTodaysLook()
         {
-            var want = new Dictionary<string, int> { { "Pause", 6 }, { "RunOver", 2 }, { "Title", 11 }, { "Event", 1 } };
+            var want = new Dictionary<string, int> { { "Pause", 8 }, { "RunOver", 2 }, { "Title", 11 }, { "Event", 1 } };
             foreach (var kv in want)
             {
                 var path = "Assets/Prefabs/Views/" + kv.Key + ".prefab";
@@ -431,7 +437,7 @@ namespace Athanor.Tests
             using (var main = new MainSceneFixture())
             {
                 var so = new SerializedObject(main.FlowField<SimpleCutscene>("story"));
-                Pin(so, "introPage", "fadeIn", 0.9f, "lineFade", 0.35f, "fadeOut", 0.4f, "hold", 0.8f, "lastHold", 0.3f, "finalHold", 1.6f, "promptHold", 8);
+                Pin(so, "introPage", "fadeIn", 0.9f, "lineFade", 0.35f, "fadeOut", 0.4f, "hold", 0.8f, "lastHold", 2.4f, "finalHold", 1.6f, "promptHold", 8, "slide", 0.7f, "restY", 120, "fromY", 480, "exitY", -240);
                 Pin(so, "descentBanner", "flash", 0.3f, "flashSeconds", 0.5f, "shake", 2, "shakeSeconds", 0.3f, "rise", 0.3f, "fromY", 102, "toY", 88, "hold", 0.9f, "burstY", 170, "burstSquash", 0.6f);
                 AssertBurst(so, "descentBanner.burst", 70, 210, 1.1f, 431, 50, 2.2f, 1.7f, 0.6f, 1);
                 Pin(so, "descentLeave", "fade", 0.3f, "seconds", 0.9f, "scroll", 400);

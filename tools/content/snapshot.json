@@ -18,10 +18,17 @@
         ],
         "potencyByTier": [
             0,
-            20,
-            60,
-            180,
-            500,
+            16,
+            23,
+            33,
+            48,
+            69,
+            99,
+            144,
+            207,
+            299,
+            483,
+            690,
             1500
         ]
     },
@@ -34,7 +41,8 @@
             "tier": 0,
             "reactivity": 9,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": true
         },
         {
             "id": "deep_tear",
@@ -44,7 +52,8 @@
             "tier": 0,
             "reactivity": 4,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": true
         },
         {
             "id": "glowmoss",
@@ -54,7 +63,8 @@
             "tier": 0,
             "reactivity": 2,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": true
         },
         {
             "id": "moondust",
@@ -64,7 +74,8 @@
             "tier": 0,
             "reactivity": 7,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": true
         },
         {
             "id": "iron_ore",
@@ -74,7 +85,8 @@
             "tier": 0,
             "reactivity": 3,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": true
         },
         {
             "id": "bone_ash",
@@ -84,7 +96,8 @@
             "tier": 0,
             "reactivity": 5,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": true
         },
         {
             "id": "sunbloom",
@@ -94,7 +107,8 @@
             "tier": 0,
             "reactivity": 6,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": true
         },
         {
             "id": "wyrm_fang",
@@ -104,37 +118,41 @@
             "tier": 0,
             "reactivity": 8,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": true
         },
         {
             "id": "steam_wisp",
             "name": "Steam Wisp",
             "kind": "Beast",
             "glow": "#a8fff4",
-            "tier": 1,
+            "tier": 3,
             "reactivity": 8,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "sky_iron",
             "name": "Sky Iron",
             "kind": "Metal",
             "glow": "",
-            "tier": 1,
+            "tier": 2,
             "reactivity": 3,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "sulfur",
             "name": "Sulfur",
             "kind": "Powder",
             "glow": "",
-            "tier": 1,
+            "tier": 3,
             "reactivity": 9,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "frost_salt",
@@ -144,27 +162,30 @@
             "tier": 1,
             "reactivity": 2,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "verdant_tonic",
             "name": "Verdant Tonic",
             "kind": "Potion",
             "glow": "#8ad04a",
-            "tier": 1,
+            "tier": 3,
             "reactivity": 5,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "moonpetal",
             "name": "Moonpetal",
             "kind": "Plant",
             "glow": "#7cc0f8",
-            "tier": 1,
+            "tier": 2,
             "reactivity": 4,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "dusk_cap",
@@ -174,17 +195,19 @@
             "tier": 1,
             "reactivity": 1,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "pixie_wing",
             "name": "Pixie Wing",
             "kind": "Beast",
             "glow": "#f890b8",
-            "tier": 1,
+            "tier": 2,
             "reactivity": 7,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "dragon_scale",
@@ -194,7 +217,8 @@
             "tier": 1,
             "reactivity": 2,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "dragon_blood",
@@ -204,27 +228,30 @@
             "tier": 1,
             "reactivity": 10,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "quicksilver",
             "name": "Quicksilver",
             "kind": "Metal",
             "glow": "",
-            "tier": 1,
+            "tier": 2,
             "reactivity": 6,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "mandrake",
             "name": "Mandrake",
             "kind": "Plant",
             "glow": "",
-            "tier": 1,
+            "tier": 2,
             "reactivity": 3,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "hearth_glass",
@@ -234,17 +261,19 @@
             "tier": 1,
             "reactivity": 6,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "wyrm_ichor",
             "name": "Wyrm Ichor",
             "kind": "Potion",
             "glow": "#8ad04a",
-            "tier": 1,
+            "tier": 3,
             "reactivity": 4,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "forge_slag",
@@ -254,297 +283,349 @@
             "tier": 1,
             "reactivity": 1,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "primal_bloom",
             "name": "Primal Bloom",
             "kind": "Plant",
             "glow": "#f890b8",
-            "tier": 1,
+            "tier": 2,
             "reactivity": 10,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "gold_ingot",
             "name": "Gold Ingot",
             "kind": "Metal",
             "glow": "#f8d250",
-            "tier": 2,
+            "tier": 4,
             "reactivity": 2,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "cinnabar",
             "name": "Cinnabar",
             "kind": "Crystal",
             "glow": "#ee6a3c",
-            "tier": 2,
+            "tier": 4,
             "reactivity": 7,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "humstone",
             "name": "Humstone",
             "kind": "Crystal",
             "glow": "#c486f4",
-            "tier": 2,
+            "tier": 4,
             "reactivity": 5,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "storm_glass",
             "name": "Storm Glass",
             "kind": "Crystal",
             "glow": "#7cc0f8",
-            "tier": 2,
+            "tier": 6,
             "reactivity": 9,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "basilisk_eye",
             "name": "Basilisk Eye",
             "kind": "Beast",
             "glow": "#8ad04a",
-            "tier": 2,
+            "tier": 4,
             "reactivity": 6,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "unicorn_horn",
             "name": "Unicorn Horn",
             "kind": "Beast",
             "glow": "#f890b8",
-            "tier": 2,
+            "tier": 6,
             "reactivity": 3,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "lifewater",
             "name": "Lifewater",
             "kind": "Potion",
             "glow": "#8ad04a",
-            "tier": 2,
+            "tier": 5,
             "reactivity": 1,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "nightshade_ink",
             "name": "Nightshade Ink",
             "kind": "Potion",
             "glow": "#c486f4",
-            "tier": 2,
+            "tier": 5,
             "reactivity": 8,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "starmetal_ore",
             "name": "Starmetal Ore",
             "kind": "Ore",
             "glow": "#7cc0f8",
-            "tier": 2,
+            "tier": 5,
             "reactivity": 4,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "thunder_ingot",
             "name": "Thunder Ingot",
             "kind": "Metal",
             "glow": "#7cc0f8",
-            "tier": 2,
+            "tier": 6,
             "reactivity": 10,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "witch_salve",
             "name": "Witch Salve",
             "kind": "Potion",
             "glow": "#c486f4",
-            "tier": 2,
+            "tier": 6,
             "reactivity": 3,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "chimera_hide",
             "name": "Chimera Hide",
             "kind": "Beast",
             "glow": "#ee6a3c",
-            "tier": 2,
+            "tier": 4,
             "reactivity": 7,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "phoenix_feather",
             "name": "Phoenix Feather",
             "kind": "Beast",
             "glow": "#ffa63a",
-            "tier": 3,
+            "tier": 8,
             "reactivity": 10,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "star_shard",
             "name": "Star Shard",
             "kind": "Crystal",
             "glow": "#fff6b8",
-            "tier": 3,
+            "tier": 9,
             "reactivity": 6,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "red_tincture",
             "name": "Red Tincture",
             "kind": "Potion",
             "glow": "#ee6a3c",
-            "tier": 3,
+            "tier": 8,
             "reactivity": 3,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "aurora_dust",
             "name": "Aurora Dust",
             "kind": "Powder",
             "glow": "#6ee6c8",
-            "tier": 3,
+            "tier": 7,
             "reactivity": 8,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "seer_s_orb",
             "name": "Seer's Orb",
             "kind": "Crystal",
             "glow": "#c486f4",
-            "tier": 3,
+            "tier": 8,
             "reactivity": 2,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "sun_amalgam",
             "name": "Sun Amalgam",
             "kind": "Metal",
             "glow": "#f8d250",
-            "tier": 3,
+            "tier": 9,
             "reactivity": 5,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "void_pearl",
             "name": "Void Pearl",
             "kind": "Crystal",
             "glow": "#8a3fc8",
-            "tier": 3,
+            "tier": 9,
             "reactivity": 1,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "titan_alloy",
             "name": "Titan Alloy",
             "kind": "Metal",
             "glow": "#ffa63a",
-            "tier": 3,
+            "tier": 9,
             "reactivity": 9,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "dream_spore",
             "name": "Dream Spore",
             "kind": "Plant",
             "glow": "#f890b8",
-            "tier": 3,
+            "tier": 7,
             "reactivity": 7,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "everflame",
             "name": "Everflame",
             "kind": "Potion",
             "glow": "#ffa63a",
-            "tier": 4,
+            "tier": 10,
             "reactivity": 9,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "heaven_s_ash",
             "name": "Heaven's Ash",
             "kind": "Powder",
             "glow": "#e0f6ff",
-            "tier": 4,
+            "tier": 10,
             "reactivity": 1,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "living_gold",
             "name": "Living Gold",
             "kind": "Metal",
             "glow": "#f8d250",
-            "tier": 4,
+            "tier": 11,
             "reactivity": 4,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "azoth",
             "name": "Azoth",
             "kind": "Potion",
             "glow": "#a8fff4",
-            "tier": 4,
+            "tier": 10,
             "reactivity": 7,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "philosopher_s_salt",
             "name": "Philosopher's Salt",
             "kind": "Powder",
             "glow": "#ee6a3c",
-            "tier": 4,
+            "tier": 11,
             "reactivity": 6,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "chrysopoeia",
             "name": "Chrysopoeia",
             "kind": "Metal",
             "glow": "#f8d250",
-            "tier": 4,
+            "tier": 10,
             "reactivity": 2,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
-            "id": "worldseed",
-            "name": "Worldseed",
+            "id": "worldseed_flowing",
+            "name": "Flowing Worldseed",
             "kind": "Crystal",
-            "glow": "#ffffff",
-            "tier": 5,
+            "glow": "#7ddbd4",
+            "tier": 12,
             "reactivity": 10,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
+        },
+        {
+            "id": "worldseed_burning",
+            "name": "Burning Worldseed",
+            "kind": "Crystal",
+            "glow": "#ff993d",
+            "tier": 12,
+            "reactivity": 10,
+            "rarity": "",
+            "locked": false,
+            "starter": false
+        },
+        {
+            "id": "worldseed_keeping",
+            "name": "Keeping Worldseed",
+            "kind": "Crystal",
+            "glow": "#d4bf80",
+            "tier": 12,
+            "reactivity": 10,
+            "rarity": "",
+            "locked": false,
+            "starter": false
         },
         {
             "id": "salt_crystal",
@@ -554,7 +635,8 @@
             "tier": 0,
             "reactivity": 5,
             "rarity": "Uncommon",
-            "locked": true
+            "locked": true,
+            "starter": true
         },
         {
             "id": "copper_filings",
@@ -564,7 +646,8 @@
             "tier": 0,
             "reactivity": 5,
             "rarity": "Uncommon",
-            "locked": true
+            "locked": true,
+            "starter": true
         },
         {
             "id": "grave_beetle",
@@ -574,7 +657,8 @@
             "tier": 0,
             "reactivity": 4,
             "rarity": "Uncommon",
-            "locked": true
+            "locked": true,
+            "starter": true
         },
         {
             "id": "lightning_sand",
@@ -584,7 +668,8 @@
             "tier": 0,
             "reactivity": 10,
             "rarity": "Rare",
-            "locked": true
+            "locked": true,
+            "starter": true
         },
         {
             "id": "hollow_bone",
@@ -594,7 +679,8 @@
             "tier": 0,
             "reactivity": 1,
             "rarity": "Rare",
-            "locked": true
+            "locked": true,
+            "starter": true
         },
         {
             "id": "brine",
@@ -604,17 +690,19 @@
             "tier": 1,
             "reactivity": 3,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "verdigris",
             "name": "Verdigris",
             "kind": "Powder",
             "glow": "#8ad04a",
-            "tier": 1,
+            "tier": 3,
             "reactivity": 6,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "carapace",
@@ -624,217 +712,239 @@
             "tier": 1,
             "reactivity": 2,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "static_dust",
             "name": "Static Dust",
             "kind": "Powder",
             "glow": "#fff6b8",
-            "tier": 1,
+            "tier": 3,
             "reactivity": 9,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "marrow",
             "name": "Marrow",
             "kind": "Potion",
             "glow": "#f890b8",
-            "tier": 1,
+            "tier": 2,
             "reactivity": 3,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "spark_quartz",
             "name": "Spark Quartz",
             "kind": "Crystal",
             "glow": "#fff6b8",
-            "tier": 1,
+            "tier": 3,
             "reactivity": 8,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "bronze",
             "name": "Bronze",
             "kind": "Metal",
             "glow": "#ffa63a",
-            "tier": 2,
+            "tier": 4,
             "reactivity": 4,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "lye",
             "name": "Lye",
             "kind": "Potion",
             "glow": "#a8fff4",
-            "tier": 2,
+            "tier": 5,
             "reactivity": 7,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "blue_vitriol",
             "name": "Blue Vitriol",
             "kind": "Crystal",
             "glow": "#7cc0f8",
-            "tier": 2,
+            "tier": 4,
             "reactivity": 5,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "tempest_glass",
             "name": "Tempest Glass",
             "kind": "Crystal",
             "glow": "#c486f4",
-            "tier": 2,
+            "tier": 6,
             "reactivity": 10,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "scarab_amulet",
             "name": "Scarab Amulet",
             "kind": "Metal",
             "glow": "#8ad04a",
-            "tier": 2,
+            "tier": 5,
             "reactivity": 3,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "ossuary_dust",
             "name": "Ossuary Dust",
             "kind": "Powder",
             "glow": "#e0f6ff",
-            "tier": 2,
+            "tier": 5,
             "reactivity": 6,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "thunderstone",
             "name": "Thunderstone",
             "kind": "Ore",
             "glow": "#7cc0f8",
-            "tier": 2,
+            "tier": 6,
             "reactivity": 9,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "quickfire",
             "name": "Quickfire",
             "kind": "Potion",
             "glow": "#ee6a3c",
-            "tier": 2,
+            "tier": 5,
             "reactivity": 8,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "stormcaller_rod",
             "name": "Stormcaller Rod",
             "kind": "Metal",
             "glow": "#7cc0f8",
-            "tier": 3,
+            "tier": 9,
             "reactivity": 9,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "reliquary_bone",
             "name": "Reliquary Bone",
             "kind": "Beast",
             "glow": "#f890b8",
-            "tier": 3,
+            "tier": 8,
             "reactivity": 3,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "salt_of_ages",
             "name": "Salt of Ages",
             "kind": "Powder",
             "glow": "#e0f6ff",
-            "tier": 3,
+            "tier": 8,
             "reactivity": 5,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "ball_lightning",
             "name": "Ball Lightning",
             "kind": "Potion",
             "glow": "#fff6b8",
-            "tier": 3,
+            "tier": 7,
             "reactivity": 10,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "grave_lantern",
             "name": "Grave Lantern",
             "kind": "Crystal",
             "glow": "#8ad04a",
-            "tier": 3,
+            "tier": 7,
             "reactivity": 4,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "green_bronze",
             "name": "Green Bronze",
             "kind": "Metal",
             "glow": "#8ad04a",
-            "tier": 3,
+            "tier": 7,
             "reactivity": 7,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "thunder_heart",
             "name": "Thunder Heart",
             "kind": "Beast",
             "glow": "#fff6b8",
-            "tier": 4,
+            "tier": 11,
             "reactivity": 10,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "ossuary_crown",
             "name": "Ossuary Crown",
             "kind": "Metal",
             "glow": "#c486f4",
-            "tier": 4,
+            "tier": 11,
             "reactivity": 2,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "storm_philter",
             "name": "Storm Philter",
             "kind": "Potion",
             "glow": "#7cc0f8",
-            "tier": 4,
+            "tier": 11,
             "reactivity": 8,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         },
         {
             "id": "copper_sun",
             "name": "Copper Sun",
             "kind": "Crystal",
             "glow": "#ffa63a",
-            "tier": 4,
+            "tier": 10,
             "reactivity": 6,
             "rarity": "",
-            "locked": false
+            "locked": false,
+            "starter": false
         }
     ],
     "recipes": [
@@ -1174,7 +1284,7 @@
                 "azoth"
             ],
             "minReactivity": 30,
-            "result": "worldseed",
+            "result": "worldseed_flowing",
             "a": "",
             "b": ""
         },
@@ -1184,7 +1294,7 @@
                 "heaven_s_ash"
             ],
             "minReactivity": 30,
-            "result": "worldseed",
+            "result": "worldseed_burning",
             "a": "",
             "b": ""
         },
@@ -1409,7 +1519,7 @@
                 "chrysopoeia"
             ],
             "minReactivity": 30,
-            "result": "worldseed",
+            "result": "worldseed_keeping",
             "a": "",
             "b": ""
         },
@@ -1899,10 +2009,10 @@
         {
             "id": "tier_seeker",
             "name": "Tier Seeker",
-            "text": "Reactions that make a tier 3 or higher result score double.",
+            "text": "Reactions that make a tier 7 or higher result score double.",
             "effect": "TierDouble",
             "kind": "",
-            "amount": 3.0,
+            "amount": 7.0,
             "rarity": "Uncommon",
             "locked": true
         },
@@ -2020,7 +2130,7 @@
         "The Root of Stone",
         "The Quiet Below"
     ],
-    "ultimate": "worldseed",
+    "ultimate": "worldseed_flowing",
     "goals": [
         {
             "id": "g_depth2",
@@ -2243,11 +2353,11 @@
         {
             "id": "attuned_tile",
             "name": "Attuned Tile",
-            "text": "A hub here whose recipe uses the attuned kind scores as one tier higher.",
+            "text": "A hub here whose recipe uses the attuned kind scores as three tiers higher.",
             "effect": "Attuned",
             "scope": "Tile",
             "group": "Cheap",
-            "amount": 0.0,
+            "amount": 3.0,
             "tradeOff": false
         },
         {
@@ -2707,7 +2817,7 @@
                                     "op": "GiveDiscovery",
                                     "arg": "",
                                     "amount": 1,
-                                    "amount2": 3
+                                    "amount2": 9
                                 }
                             ]
                         },
@@ -2761,7 +2871,7 @@
                                     "op": "GiveDiscovery",
                                     "arg": "",
                                     "amount": 1,
-                                    "amount2": 2
+                                    "amount2": 6
                                 }
                             ]
                         }
@@ -2802,8 +2912,8 @@
                                 {
                                     "op": "GiveDiscovery",
                                     "arg": "",
-                                    "amount": 2,
-                                    "amount2": 3
+                                    "amount": 4,
+                                    "amount2": 9
                                 }
                             ]
                         }

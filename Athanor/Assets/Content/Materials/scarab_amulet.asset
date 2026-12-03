@@ -15,7 +15,7 @@ MonoBehaviour:
   id: scarab_amulet
   displayName: Scarab Amulet
   kind: 1
-  tier: 2
+  tier: 5
   reactivity: 3
   glow: {r: 0.5411765, g: 0.8156863, b: 0.2901961, a: 1}
   hasGlow: 1

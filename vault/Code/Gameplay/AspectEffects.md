@@ -12,15 +12,15 @@ aliases: []
 # AspectEffects
 
 `public static class AspectEffects`
-- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/ContentData.cs:117-126`
+- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/ContentData.cs:134-143`
 
 > The aspect effect names used in the content assets.
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public const string Doubled = "Doubled", Anchor = "Anchor", Heated = "Heated", Echo = "Echo", Attuned = "Attuned", Seed = "Seed", Fallow = "Fallow", H` | 119 |  |
-| property | `public static readonly string[] All =` | 122 |  |
+| field | `public const string Doubled = "Doubled", Anchor = "Anchor", Heated = "Heated", Echo = "Echo", Attuned = "Attuned", Seed = "Seed", Fallow = "Fallow", H` | 136 |  |
+| property | `public static readonly string[] All =` | 139 |  |
 
 ## Used by
 [[AutoPlayer]], [[CatalystChoiceView]], [[ContentDb]], [[GoldenShots]], [[RunState]], [[Wording]]

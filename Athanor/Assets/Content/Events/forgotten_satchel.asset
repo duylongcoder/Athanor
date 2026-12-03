@@ -30,7 +30,7 @@ MonoBehaviour:
       - op: 4
         arg: 
         amount: 1
-        amount2: 2
+        amount2: 6
   - label: Walk on
     requires: 0
     cost: []

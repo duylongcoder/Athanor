@@ -99,7 +99,7 @@ namespace Athanor.Tests
             Assert.IsNotNull(dim, "the dim"); Assert.AreEqual(SpriteMaskInteraction.VisibleOutsideMask, dim.maskInteraction, "the holes are an inverse mask");
             Assert.IsNotNull(F<Clickable>(t, "lockPad")); Assert.IsNotNull(F<Clickable>(t, "readPad"));
             var holes = F<List<TutorialHole>>(t, "holes");
-            Assert.GreaterOrEqual(holes.Count, 4, "a pool for the widest step (hand and three tiles)");
+            Assert.AreEqual(System.Enum.GetValues(typeof(TutorialRegion)).Length, holes.Count, "one hole per region");
             foreach (var h in holes) Assert.IsNotNull(h);
 
             t.Bind(main.Flow);

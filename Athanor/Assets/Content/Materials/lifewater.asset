@@ -15,7 +15,7 @@ MonoBehaviour:
   id: lifewater
   displayName: Lifewater
   kind: 4
-  tier: 2
+  tier: 5
   reactivity: 1
   glow: {r: 0.5411765, g: 0.8156863, b: 0.2901961, a: 1}
   hasGlow: 1

@@ -41,13 +41,14 @@ namespace Athanor.Game
         [SerializeField] SpriteRenderer dim;                 // the whole screen, dark; the holes are masked out of it
         [SerializeField] Clickable lockPad;                  // on the dim: a click on the dark pulses the rim; the holes are cut out of it
         [SerializeField] Clickable readPad;                  // just under the lock: catches clicks in the lit windows that do not pass through (advance a read step, or pulse the rim)
-        [SerializeField] List<TutorialHole> holes = new List<TutorialHole>();   // the pool; a step with more holes than this adds one
+        [SerializeField] List<TutorialHole> holes = new List<TutorialHole>();   // one per TutorialRegion (the Holes object of the scene)
         [SerializeField] TutorialStyle style = new TutorialStyle();
         /// <summary>The tutorial as data (Assets/Content/Tutorial/Tutorial.asset).</summary>
         [SerializeField] TutorialSequence sequence;
         /// <summary>The tutorial as data.</summary>
         public TutorialSequence Sequence => sequence;
         readonly List<Label> labels = new List<Label>();
+        readonly List<TutorialHole> openHoles = new List<TutorialHole>();   // the holes the current step lights, in area order
         Rect[] holeRects = new Rect[0]; bool rimOn; float pulse, bump, dimAlpha;
         bool advance, advanceOnClick, shown; float armed; long brokenTotal;
         int trial;
@@ -118,10 +119,11 @@ namespace Athanor.Game
             bool blocks = Blocks(step);
             lockPad.gameObject.SetActive(blocks);
             lockPad.holes.Clear(); readPad.holes.Clear();
-            while (holes.Count < holeRects.Length) holes.Add(Instantiate(holes[0], holes[0].transform.parent));
+            openHoles.Clear();
             for (int i = 0; i < holeRects.Length; i++)
             {
-                holes[i].Open(holeRects[i], rimOn);
+                var hole = HoleOf(areas[i].area.region);
+                hole.Open(holeRects[i], rimOn); openHoles.Add(hole);
                 var corner = Px.At(holeRects[i].x, holeRects[i].yMax);      // the hole's bottom-left corner in world space
                 var world = new Rect(corner.x, corner.y, holeRects[i].width, holeRects[i].height);
                 lockPad.holes.Add(world);                                   // every lit window is open in the lock ...
@@ -148,7 +150,7 @@ namespace Athanor.Game
         /// <summary>The rim's opacity (a) and the arrow, which sits over the last hole (the thing to click), or under it when that is near the top.</summary>
         void PlaceRim(float a)
         {
-            for (int k = 0; k < holeRects.Length; k++) holes[k].SetRimAlpha(rimOn ? a : 0);
+            for (int k = 0; k < openHoles.Count; k++) openHoles[k].SetRimAlpha(rimOn ? a : 0);
             if (holeRects.Length == 0) return;
             var last = holeRects[holeRects.Length - 1];
             float ay = last.yMin > style.arrowFlipY ? last.yMin - style.arrowAbove : last.yMax + style.arrowBelow;
@@ -261,49 +263,34 @@ namespace Athanor.Game
 
         Rect UnionTiles(IEnumerable<int> tiles) => Union(tiles.Select(TileRect).ToArray());
 
-        TutorialTrial TrialOf(ScriptTrial s) => s switch
-        {
-            ScriptTrial.Reaction => sequence.Trial(0),
-            ScriptTrial.Miss => sequence.Trial(1),
-            ScriptTrial.Chain => sequence.Trial(2),
-            ScriptTrial.Catalyst => catalystTrial,
-            _ => null,
-        };
+        /// <summary>The hole object of a region.</summary>
+        public TutorialHole HoleOf(TutorialRegion region) =>
+            holes.Find(h => h != null && h.Region == region) ?? throw new InvalidOperationException("TutorialManager: no TutorialHole for region " + region);
 
-        /// <summary>The rect a view reference stands for right now; null when it is not on screen.</summary>
-        Rect? ViewRect(TutorialAreaDef a, int hub)
+        /// <summary>The rect a region stands for right now; null when it is not on screen. Slots and views follow the game, the rest is the rect on the region's hole.</summary>
+        Rect? RegionRect(TutorialAreaDef a, int hub)
         {
-            switch (a.view)
+            int slot = TutorialRect.SlotOf(a.region);
+            if (slot >= 0) return TileRect(slot);
+            switch (a.region)
             {
-                case ViewRef.Bench: return UnionTiles(Enumerable.Range(0, Gameplay.Bench.TileCount));
-                case ViewRef.Redraw: return f.Bench.Hud.RedrawRect;
-                case ViewRef.JournalCell: return f.JournalView.CellRect(a.cellId);
-                case ViewRef.JournalRecipes: return f.JournalView.RecipesRect;
-                case ViewRef.JournalIndex: return f.JournalView.IndexRect;
-                case ViewRef.JournalHints: return f.JournalView.HintsRect;
-                case ViewRef.EventHub: return hub >= 0 ? TileRect(hub) : (Rect?)null;
+                case TutorialRegion.Redraw: return f.Bench.Hud.RedrawRect;
+                case TutorialRegion.JournalCell: return f.JournalView.CellRect(a.cellId);
+                case TutorialRegion.JournalRecipes: return f.JournalView.RecipesRect;
+                case TutorialRegion.JournalIndex: return f.JournalView.IndexRect;
+                case TutorialRegion.JournalHints: return f.JournalView.HintsRect;
+                case TutorialRegion.EventHub: return hub >= 0 ? TileRect(hub) : (Rect?)null;
             }
-            return null;
+            return HoleOf(a.region).FixedRect;   // a fixed region (TutorialRect.IsFixed)
         }
 
-        /// <summary>The step's areas with their art-pixel rects right now (margins added, before the hole snap). An area that cannot resolve (a catalyst slot past the lay, a closed view) is left out.</summary>
+        /// <summary>The step's areas with their art-pixel rects right now (margins added, before the hole snap). An area that cannot resolve (a closed view) is left out.</summary>
         List<(TutorialAreaDef area, Rect rect)> Resolve(TutorialStepDef step, int hub)
         {
             var list = new List<(TutorialAreaDef, Rect)>();
             foreach (var a in step.areas)
             {
-                Rect? r = null;
-                switch (a.kind)
-                {
-                    case AreaKind.Fixed: r = a.rect; break;
-                    case AreaKind.ScriptTile:
-                        var t = TrialOf(a.trial);
-                        if (t == null) break;
-                        if (a.slot < 0) r = UnionTiles(t.Lay.Select(l => l.Tile));
-                        else if (a.slot < t.Lay.Length) r = TileRect(t.Lay[a.slot].Tile);
-                        break;
-                    case AreaKind.View: r = ViewRect(a, hub); break;
-                }
+                var r = RegionRect(a, hub);
                 if (r.HasValue) list.Add((a, TutorialRect.Grow(r.Value, a.margin)));
             }
             return list;
@@ -455,7 +442,7 @@ namespace Athanor.Game
         void OpenJournalPage(string id)
         {
             foreach (var a in Step(id).areas)
-                if (a.kind == AreaKind.View && a.view == ViewRef.JournalCell) { f.JournalView.ShowMaterial(a.cellId); return; }
+                if (a.region == TutorialRegion.JournalCell) { f.JournalView.ShowMaterial(a.cellId); return; }
         }
 
         /// <summary>The stage the AfterIgnite hook needs from the game: what the Ignite made.</summary>

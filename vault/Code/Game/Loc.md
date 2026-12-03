@@ -45,7 +45,7 @@ aliases: []
 [[ContentDb]], [[Kind]], [[Lang]], [[Rarities]]
 
 ## Used by
-[[BenchView]], [[CardView]], [[CatalystChoiceView]], [[EditorGlobals]], [[EventView]], [[Fonts]], [[GameManager]], [[GoalToast]], [[GoalsView]], [[GoldenShots]], [[HudView]], [[IgniteSequence]], [[JournalView]], [[Label]], [[LocalizationManager]], [[PauseMenu]], [[ReactionCutscene]], [[RunOverView]], [[SimpleCutscene]], [[TitleView]], [[TutorialManager]], [[Wording]]
+[[BenchView]], [[CardView]], [[CatalystChoiceView]], [[EditorGlobals]], [[EventView]], [[Fonts]], [[GameManager]], [[GoalToast]], [[GoalsView]], [[GoldenShots]], [[HudView]], [[IgniteSequence]], [[JournalShots]], [[JournalView]], [[Label]], [[LocalizationManager]], [[PauseMenu]], [[ReactionCutscene]], [[RunOverView]], [[SettingsScrollTool]], [[SimpleCutscene]], [[StarShots]], [[TitleView]], [[TutorialManager]], [[Wording]]
 
 ## Tested by
-[[HotPathTests]], [[LabelLineBoxTests]], [[LocTests]], [[NoteTextTests]], [[PrefabBakeTests]], [[RunOverDepthTests]], [[StaticResetTests]]
+[[HotPathTests]], [[IntroPanelTests]], [[JournalSeedPageTests]], [[JournalViewPagingTests]], [[LabelLineBoxTests]], [[LocTests]], [[NoteTextTests]], [[PrefabBakeTests]], [[RunOverDepthTests]], [[StaticResetTests]]

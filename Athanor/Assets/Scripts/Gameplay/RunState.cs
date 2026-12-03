@@ -6,6 +6,9 @@ namespace Athanor.Gameplay
 {
     public enum RunPhase { Playing, DepthCleared, Lost, Won, AspectOffer, EventOffer }
 
+    /// <summary>What the dev-mode cheat menu can do to a run.</summary>
+    public enum DevCheat { ClearDepth, AddTrials, AddRedraws }
+
     public sealed class IgniteOutcome
     {
         public List<ReactionEvent> Events;
@@ -55,6 +58,8 @@ namespace Athanor.Gameplay
         public int RedrawsLeft { get; private set; }
         public int DiscoveriesThisRun { get; private set; }
         public RunPhase Phase { get; private set; }
+        /// <summary>The id of the WorldSeed whose making won the run, or null (not won, or won by a named low-tier ultimate). Callers fall back to ContentDb.Ultimate.</summary>
+        public string MadeSeed { get; private set; }
         public Bench Bench { get; } = new Bench();
         public IReadOnlyList<string> Hand => hand;
         public IReadOnlyList<CatalystData> Catalysts => catalysts;
@@ -134,6 +139,22 @@ namespace Athanor.Gameplay
             if (more > 0) hand.AddRange(pouch.Draw(more));
         }
 
+        /// <summary>Dev cheats (Settings > Dev mode, F11). Only while the bench is being played; false when refused. They go through
+        /// the run's own fields, so a cleared depth, a lost run and the offers still follow the normal path.</summary>
+        public bool Cheat(DevCheat cheat)
+        {
+            if (Phase != RunPhase.Playing) return false;
+            switch (cheat)
+            {
+                case DevCheat.ClearDepth: Potency = Math.Max(Potency, Target); break;      // the next Ignite clears the depth
+                case DevCheat.AddTrials: TrialsLeft += DevCheatAmount; break;
+                case DevCheat.AddRedraws: RedrawsLeft += DevCheatAmount; break;
+            }
+            return true;
+        }
+        /// <summary>How many trials or redraws a cheat adds.</summary>
+        public const int DevCheatAmount = 3;
+
         public bool Place(int handIndex, int tile)
         {
             if (Phase != RunPhase.Playing || handIndex < 0 || handIndex >= hand.Count) return false;
@@ -209,7 +230,11 @@ namespace Athanor.Gameplay
                 if (e.Discovery) { DiscoveriesThisRun++; discovered = true; }
                 if (e.Result == null) continue;
                 reacted = true;
-                if (e.Result == db.Ultimate) madeUltimate = true;
+                if (db.IsUltimate(e.Result))
+                {
+                    madeUltimate = true;
+                    if (MadeSeed == null && Rarities.RarityOf(db.Material(e.Result)) == Rarities.WorldSeed) MadeSeed = e.Result;
+                }
                 else if (HasAspectOn(AspectEffects.Echo, e.Hub)) made.Add(e.Result);      // an echo keeps a copy
             }
             if (reacted) tripleFirst = false;
@@ -253,7 +278,7 @@ namespace Athanor.Gameplay
         /// <summary>Puts a discovery on the rack; when the rack is full the weakest one already there makes room.</summary>
         void AddToRack(string id, List<string> dropped)
         {
-            if (hand.Count(h => !IsStarter(h)) >= db.Rules.rackSize && id != db.Ultimate)
+            if (hand.Count(h => !IsStarter(h)) >= db.Rules.rackSize && !db.IsUltimate(id))
             {
                 // the weakest discovery already held makes room (oldest first among equals)
                 var weakest = hand.Where(h => !IsStarter(h)).OrderBy(h => db.Material(h).tier).First();

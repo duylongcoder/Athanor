@@ -10,7 +10,7 @@ count: 3
 `Athanor/Assets/Tests/EditModeGame/MotionTests.cs` — 3 tests
 
 ## Covers
-[[Motion]]
+[[Fade]], [[Motion]]
 
 ## Tests
 - `Arc_IsAlive_AndCanJoinASequence`

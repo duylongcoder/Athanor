@@ -1,3 +1,4 @@
+using System.Linq;
 using Athanor.Gameplay;
 using Athanor.Game;
 using System.Text.RegularExpressions;
@@ -62,6 +63,33 @@ namespace Athanor.Tests
             CollectionAssert.AreEquivalent(p.UnlockedStarters, q.UnlockedStarters);
             CollectionAssert.AreEquivalent(p.UnlockedCatalysts, q.UnlockedCatalysts);
             foreach (var g in done) Assert.AreEqual(g.Item, q.RewardOf(g.Goal.id));
+        }
+
+        [Test]
+        public void LoadProfile_FromAnOldSave_WithoutPlanted_HasAnEmptyPlantedSet_AndTheRestUnchanged()
+        {
+            // the exact shape the game wrote before the seed page: no "planted" key in the json
+            PlayerPrefs.SetString(Save.ProfileKey, "{\"version\":1,\"rewardSeed\":77,\"runsStarted\":9,\"runsWon\":2,\"completed\":[\"g_depth2\"]}");
+            var p = Save.LoadProfile(Db());
+            CollectionAssert.IsEmpty(p.Planted); Assert.IsFalse(p.PlantedAny);
+            Assert.AreEqual(77, p.RewardSeed); Assert.AreEqual(9, p.RunsStarted); Assert.AreEqual(2, p.RunsWon);
+            CollectionAssert.AreEquivalent(new[] { "g_depth2" }, p.Completed);
+        }
+
+        [Test]
+        public void StoreThenLoadProfile_WithPlantedSeeds_KeepsThemInOrder_AndDropsWhatIsNoSeed()
+        {
+            var db = Db();
+            var seeds = db.Materials.Where(m => Rarities.RarityOf(m) == Rarities.WorldSeed).Select(m => m.id).ToArray();
+            Assert.AreEqual(3, seeds.Length);
+            var d = new Profile(5).ToData();
+            d.planted = new[] { seeds[2], "salt_crystal", seeds[0], seeds[2] };   // a starter and a duplicate sneak in
+            PlayerPrefs.SetString(Save.ProfileKey, JsonUtility.ToJson(d));
+            var p = Save.LoadProfile(db);
+            CollectionAssert.AreEqual(new[] { seeds[2], seeds[0] }, p.Planted);
+            Save.StoreProfile(p);
+            var q = Save.LoadProfile(db);
+            CollectionAssert.AreEqual(new[] { seeds[2], seeds[0] }, q.Planted); Assert.IsTrue(q.PlantedAny);
         }
 
         [Test]

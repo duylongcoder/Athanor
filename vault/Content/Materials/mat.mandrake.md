@@ -3,16 +3,16 @@ generated: true
 type: material
 id: mandrake
 kind: Plant
-tier: 1
+tier: 2
 reactivity: 3
 rarity: -
 locked: false
 aliases: [Mandrake]
-tags: [content/material, kind/Plant, tier/1]
+tags: [content/material, kind/Plant, tier/2]
 ---
 
 # Mandrake
-`mandrake` · **Plant** · tier 1 · reaction index 3 · glow ``
+`mandrake` · **Plant** · tier 2 · reaction index 3 · glow ``
 
 ## Made by
 - [[mat.sunbloom|Sunbloom]] + [[mat.bone_ash|Bone Ash]] → [[mat.mandrake|Mandrake]]

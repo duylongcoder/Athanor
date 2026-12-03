@@ -1,7 +1,7 @@
 {
     "name": "Athanor.PlayMode.Tests",
     "rootNamespace": "Athanor.Tests",
-    "references": ["Athanor.Gameplay", "Athanor.Game", "UnityEngine.TestRunner"],
+    "references": ["Athanor.Gameplay", "Athanor.Game", "UnityEngine.TestRunner", "Unity.TextMeshPro"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

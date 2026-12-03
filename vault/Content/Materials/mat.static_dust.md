@@ -3,16 +3,16 @@ generated: true
 type: material
 id: static_dust
 kind: Powder
-tier: 1
+tier: 3
 reactivity: 9
 rarity: -
 locked: false
 aliases: [Static Dust]
-tags: [content/material, kind/Powder, tier/1]
+tags: [content/material, kind/Powder, tier/3]
 ---
 
 # Static Dust
-`static_dust` · **Powder** · tier 1 · reaction index 9 · glow `#fff6b8`
+`static_dust` · **Powder** · tier 3 · reaction index 9 · glow `#fff6b8`
 
 ## Made by
 - [[mat.lightning_sand|Lightning Sand]] + [[mat.moondust|Moondust]] → [[mat.static_dust|Static Dust]]

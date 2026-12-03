@@ -3,8 +3,8 @@ using UnityEditor;
 using UnityEngine;
 
 /// <summary>
-/// Select the Tutorial object in Main.unity, pick a step in the Inspector, and its Fixed areas are drawn in the Scene view
-/// (green: clicks pass, amber: highlight only) with a move handle each. Values are written to Tutorial.asset.
+/// Select the Tutorial object in Main.unity, pick a step in the Inspector, and the fixed regions it lights are drawn in the Scene view
+/// (green: clicks pass, amber: highlight only) with a move handle each. The rect is written to the region's TutorialHole.
 /// </summary>
 [CustomEditor(typeof(TutorialManager))]
 public sealed class TutorialSequenceEditor : Editor
@@ -34,21 +34,25 @@ public sealed class TutorialSequenceEditor : Editor
         var seq = Seq;
         if (seq == null || stepIndex >= seq.steps.Count) return;
         var step = seq.steps[stepIndex];
+        var manager = (TutorialManager)target;
         foreach (var a in step.areas)
         {
-            if (a.kind != AreaKind.Fixed) continue;
+            if (!TutorialRect.IsFixed(a.region)) continue;
+            var hole = manager.HoleOf(a.region);
+            var so = new SerializedObject(hole);
+            var rectProp = so.FindProperty("rect");
+            var rect = rectProp.rectValue;
             Handles.color = a.clicksPass ? Pass : Lit;
-            var c = Centre(a.rect);
-            Handles.DrawWireCube(c, new Vector3(a.rect.width, a.rect.height, 0));
-            Handles.Label(c + new Vector3(-a.rect.width / 2f, a.rect.height / 2f, 0), step.id + " " + a.name);
+            var c = Centre(rect);
+            Handles.DrawWireCube(c, new Vector3(rect.width, rect.height, 0));
+            Handles.Label(c + new Vector3(-rect.width / 2f, rect.height / 2f, 0), step.id + " " + a.region);
             EditorGUI.BeginChangeCheck();
             var moved = Handles.PositionHandle(c, Quaternion.identity);
             if (EditorGUI.EndChangeCheck())
             {
-                Undo.RecordObject(seq, "Move tutorial area");
-                a.rect.x = Mathf.Round(moved.x + Px.W / 2f - a.rect.width / 2f);
-                a.rect.y = Mathf.Round(Px.H / 2f - moved.y - a.rect.height / 2f);
-                EditorUtility.SetDirty(seq);
+                rect.x = Mathf.Round(moved.x + Px.W / 2f - rect.width / 2f);
+                rect.y = Mathf.Round(Px.H / 2f - moved.y - rect.height / 2f);
+                rectProp.rectValue = rect; so.ApplyModifiedProperties();
             }
         }
     }

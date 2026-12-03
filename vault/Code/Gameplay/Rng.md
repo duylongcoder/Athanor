@@ -25,7 +25,7 @@ aliases: []
 | method | `public void Shuffle<T>(IList<T> list)` | 13 |  |
 
 ## Used by
-[[ContentDb]], [[Profile]], [[RunState]], [[Satchel]], [[Unlocks]]
+[[AmbienceSpots]], [[ContentDb]], [[Profile]], [[RunState]], [[Satchel]], [[Unlocks]]
 
 ## Tested by
-[[Phase3Tests]]
+[[AmbienceSpotsTests]], [[Phase3Tests]]

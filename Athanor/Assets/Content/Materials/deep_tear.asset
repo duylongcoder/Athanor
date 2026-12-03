@@ -16,6 +16,7 @@ MonoBehaviour:
   displayName: Deep Tear
   kind: 4
   tier: 0
+  starter: 1
   reactivity: 4
   glow: {r: 0.43137255, g: 0.9019608, b: 0.78431374, a: 1}
   hasGlow: 1

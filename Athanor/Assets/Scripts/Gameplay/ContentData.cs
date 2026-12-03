@@ -5,8 +5,12 @@ namespace Athanor.Gameplay
     public enum Kind { Ore, Metal, Crystal, Powder, Potion, Plant, Beast }
 
     // Plain serializable shapes: read by JsonUtility in Unity and System.Text.Json in the dotnet tests.
-    /// <summary>rarity and locked are for starting materials only: "Common" | "Uncommon" | "Rare"; a locked one must be won from a goal.</summary>
-    [Serializable] public class MaterialData { public string id, name, kind, glow; public int tier, reactivity; public string rarity; public bool locked; }
+    /// <summary>
+    /// starter: tier 0, set by content (ContentDb sets it on every tier 0 material). Rarity follows tier (Rarities.RarityOf) and a starter has none.
+    /// rarity is only the reward bucket ("Uncommon" | "Rare") of a locked starter, which a goal of that rewardRarity wins; empty on every other material.
+    /// locked: must be won from a goal.
+    /// </summary>
+    [Serializable] public class MaterialData { public string id, name, kind, glow; public int tier, reactivity; public string rarity; public bool locked, starter; }
     /// <summary>items: 2 to 5 materials, unordered. The older two-material form (a, b) is still read.</summary>
     [Serializable] public class RecipeData { public string[] items; public int minReactivity; public string result; public string a, b; }
     /// <summary>rarity: "Common" | "Uncommon" | "Rare" | "Legendary" (missing reads as Common). A locked one must be won from a goal.</summary>
@@ -83,6 +87,8 @@ namespace Athanor.Gameplay
         public string[] completed, unlockedStarters, unlockedCatalysts;
         public RewardLogData[] rewards;
         public string lastLore;
+        /// <summary>WorldSeed ids in the order they were first made (the seed page). Absent in older saves: JsonUtility leaves it null, which loads as empty.</summary>
+        public string[] planted;
     }
 
     public static class Rarities
@@ -92,6 +98,17 @@ namespace Athanor.Gameplay
         public static readonly string[] All = { Common, Uncommon, Rare, Epic, Legendary, Mythic, WorldSeed };
         public static int Rank(string rarity) => Math.Max(0, Array.IndexOf(All, string.IsNullOrEmpty(rarity) ? Common : rarity));
         public static string Of(string rarity) => string.IsNullOrEmpty(rarity) ? Common : rarity;
+
+        /// <summary>The highest material tier: the WorldSeed.</summary>
+        public const int MaxTier = 12;
+        /// <summary>The rarity of a material tier (the one place the table lives): 0-1 Common, 2-3 Uncommon, 4-5 Rare, 6-7 Epic, 8-9 Legendary, 10-11 Mythic, 12 WorldSeed.</summary>
+        public static string RarityOf(int tier)
+        {
+            if (tier < 0 || tier > MaxTier) throw new ArgumentOutOfRangeException(nameof(tier), tier, "tier must be 0 to " + MaxTier);
+            return tier == MaxTier ? WorldSeed : All[tier / 2];
+        }
+        /// <summary>The rarity of a material: "" for a starter (it has none), else by tier.</summary>
+        public static string RarityOf(MaterialData m) => m.starter ? "" : RarityOf(m.tier);
     }
 
     /// <summary>The catalyst effect names used in the content assets.</summary>

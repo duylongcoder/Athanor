@@ -43,5 +43,7 @@ vào `CLAUDE.md` rồi xoá khỏi đây).
 
 | Ngày | Thay đổi | Nguồn |
 |---|---|---|
+| 2026-12-01 | Trần build release nâng tiếp lên 14,000,000 B (Vorbis của Unity có sàn chất lượng; audio đo được 2.31 MiB, giữ đủ 7 nhạc + 5 bed), sửa `ci.yml`. Budget audio đo trong build. | Owner trong chat; `docs/ATHANOR.md` § 4 2026-12-01 |
+| 2026-11-30 | Sound vào scope (SFX, ambience, nhạc; D1–D7 của plan sound-design). Trần build release nâng từ 11,824,672 B lên 12,873,248 B (+1 MiB cho audio), sửa cả `ci.yml` `WEB_BUDGET_BYTES`. 4 sheet VFX vẽ lại bằng beanfx. Luật chi tiết nằm ở `docs/ATHANOR.md` § 4, không chép vào đây. | Owner trong chat; `docs/ATHANOR.md` § 4 2026-11-30 |
 | 2026-11-26 | Cắt các dòng trùng với `CLAUDE.md` và `.claude/docs/*` (hợp tác/commit, code/dữ liệu chung, CI, bằng chứng, vault, Graphify, phân việc, DOTween). `CLAUDE.md` là gốc, RULES.md chỉ giữ phần bổ sung. Thêm luật chống trùng ở mục 0. Gộp lại thành mục 0-3. | Owner trong chat |
 | 2026-11-26 | Tạo file. Thêm mục 0 (ghi ngày + nguồn) và mục 1 (code thực tế thắng MEMORY.md; dọn MEMORY.md sau PR lớn). | Owner trong chat; `CLAUDE.md`, `.claude/docs/*`, `MEMORY.md`, memory của Claude |

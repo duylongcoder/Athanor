@@ -15,7 +15,7 @@ MonoBehaviour:
   id: ossuary_crown
   displayName: Ossuary Crown
   kind: 1
-  tier: 4
+  tier: 11
   reactivity: 2
   glow: {r: 0.76862746, g: 0.5254902, b: 0.95686275, a: 1}
   hasGlow: 1

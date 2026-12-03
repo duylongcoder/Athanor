@@ -16,6 +16,7 @@ MonoBehaviour:
   displayName: Salt Crystal
   kind: 2
   tier: 0
+  starter: 1
   reactivity: 5
   glow: {r: 0.8784314, g: 0.9647059, b: 1, a: 1}
   hasGlow: 1

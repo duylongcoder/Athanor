@@ -15,7 +15,7 @@ MonoBehaviour:
   id: heaven_s_ash
   displayName: Heaven's Ash
   kind: 3
-  tier: 4
+  tier: 10
   reactivity: 1
   glow: {r: 0.8784314, g: 0.9647059, b: 1, a: 1}
   hasGlow: 1

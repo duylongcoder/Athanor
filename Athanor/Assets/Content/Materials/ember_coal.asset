@@ -16,6 +16,7 @@ MonoBehaviour:
   displayName: Ember Coal
   kind: 0
   tier: 0
+  starter: 1
   reactivity: 9
   glow: {r: 1, g: 0.41568628, b: 0.11764706, a: 1}
   hasGlow: 1

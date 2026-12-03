@@ -29,8 +29,8 @@ MonoBehaviour:
       gain:
       - op: 4
         arg: 
-        amount: 2
-        amount2: 3
+        amount: 4
+        amount2: 9
   - label: Walk on
     requires: 0
     cost: []

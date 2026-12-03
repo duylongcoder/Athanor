@@ -9,10 +9,20 @@ namespace Athanor.Game
     /// </summary>
     public sealed class TutorialHole : MonoBehaviour
     {
+        [Hint("The region this hole lights; the Holes object has one hole per region.")]
+        [SerializeField] TutorialRegion region;
+        [Hint("Art pixels, top-left origin. Used by the fixed regions only; Slot0-8, Redraw, Journal* and EventHub follow the game.")]
+        [SerializeField] Rect rect;
         [SerializeField] SpriteMask mask;
         [SerializeField] SpriteRenderer top, bottom, left, right;
         [Hint("Rim thickness in art pixels.")]
         [SerializeField, Min(0)] float rimThickness;
+
+        /// <summary>The region this hole lights.</summary>
+        public TutorialRegion Region => region;
+
+        /// <summary>The fixed rect (art pixels) of a fixed region; ignored for the regions that follow the game.</summary>
+        public Rect FixedRect => rect;
 
         /// <summary>Lights this rectangle (art space, top-left corner and size) and shows the rim round it when asked.</summary>
         public void Open(Rect r, bool showRim)

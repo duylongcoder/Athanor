@@ -27,7 +27,7 @@ aliases: []
 [[ContentData]], [[ContentDatabase]]
 
 ## Used by
-[[BalanceReports]], [[ContentSnapshot]], [[GoldenShots]]
+[[BalanceReports]], [[ContentSnapshot]], [[GoldenShots]], [[JournalShots]], [[StarShots]]
 
 ## Tested by
-[[ContentAssetTests]], [[ContentValidationTests]], [[HotPathTests]], [[HudTests]], [[PauseTests]], [[PrefabBakeTests]], [[RunOverDepthTests]], [[SaveTests]], [[SceneBakeTests]], [[TutorialFlowTests]], [[TutorialStepsBakeTests]]
+[[ContentAssetTests]], [[ContentValidationTests]], [[HotPathTests]], [[HudTests]], [[JournalRecipeIconTests]], [[JournalSeedPageTests]], [[JournalViewPagingTests]], [[PauseTests]], [[PrefabBakeTests]], [[RarityStarsTests]], [[RunOverDepthTests]], [[SaveTests]], [[SceneBakeTests]], [[TutorialFlowTests]], [[TutorialStepsBakeTests]]

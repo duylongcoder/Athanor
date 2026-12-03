@@ -22,6 +22,8 @@ namespace Athanor.Gameplay
         public readonly int[] HubMult = { 1, 1, 1, 1, 1, 1, 1, 1, 1 };
         public readonly bool[] Heavy = new bool[Bench.TileCount];
         public readonly string[] AttunedKind = new string[Bench.TileCount];
+        /// <summary>Tiers an attuned tile adds to the result's tier for scoring (the aspect's amount); the potency table clamps the sum.</summary>
+        public readonly int[] AttunedTiers = new int[Bench.TileCount];
         public readonly int[] SeedBonus = new int[Bench.TileCount];
 
         /// <summary>The Phase 2 bench, with or without diagonal neighbours.</summary>

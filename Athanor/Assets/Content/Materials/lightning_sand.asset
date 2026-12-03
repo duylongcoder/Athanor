@@ -16,6 +16,7 @@ MonoBehaviour:
   displayName: Lightning Sand
   kind: 3
   tier: 0
+  starter: 1
   reactivity: 10
   glow: {r: 1, g: 0.9647059, b: 0.72156864, a: 1}
   hasGlow: 1

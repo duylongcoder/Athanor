@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Athanor.Gameplay::Athanor.Gameplay.CatalystDefinition
   id: tier_seeker
   displayName: Tier Seeker
-  text: Reactions that make a tier 3 or higher result score double.
+  text: Reactions that make a tier 7 or higher result score double.
   effect: 12
   kind: 0
-  amount: 3
+  amount: 7
   rarity: 2
   locked: 1

@@ -30,7 +30,7 @@ MonoBehaviour:
       - op: 4
         arg: 
         amount: 1
-        amount2: 3
+        amount2: 9
     - weight: 3
       text: It spills grit across the bench.
       gain:

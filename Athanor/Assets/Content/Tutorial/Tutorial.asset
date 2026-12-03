@@ -167,17 +167,8 @@ MonoBehaviour:
     useBoxPos: 0
     boxPos: {x: 0, y: 0}
     areas:
-    - name: Bench
-      kind: 0
-      rect:
-        serializedVersion: 2
-        x: 170
-        y: 130
-        width: 300
-        height: 120
-      trial: 0
-      slot: 0
-      view: 0
+    - name: FullBench
+      region: 9
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 0
@@ -190,30 +181,12 @@ MonoBehaviour:
     boxPos: {x: 0, y: 0}
     areas:
     - name: Hand
-      kind: 0
-      rect:
-        serializedVersion: 2
-        x: 126
-        y: 284
-        width: 392
-        height: 76
-      trial: 0
-      slot: 0
-      view: 0
+      region: 10
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 1
-    - name: Tile Reaction 0
-      kind: 0
-      rect:
-        serializedVersion: 2
-        x: 280
-        y: 170
-        width: 80
-        height: 40
-      trial: 0
-      slot: 0
-      view: 0
+    - name: Slot4
+      region: 4
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 1
@@ -226,30 +199,12 @@ MonoBehaviour:
     boxPos: {x: 0, y: 0}
     areas:
     - name: Hand
-      kind: 0
-      rect:
-        serializedVersion: 2
-        x: 126
-        y: 284
-        width: 392
-        height: 76
-      trial: 0
-      slot: 0
-      view: 0
+      region: 10
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 1
-    - name: Tile Reaction 0
-      kind: 0
-      rect:
-        serializedVersion: 2
-        x: 360
-        y: 170
-        width: 80
-        height: 40
-      trial: 0
-      slot: 0
-      view: 0
+    - name: Slot5
+      region: 5
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 1
@@ -261,20 +216,11 @@ MonoBehaviour:
     useBoxPos: 0
     boxPos: {x: 0, y: 0}
     areas:
-    - name: Bench
-      kind: 1
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 1
-      slot: 0
-      view: 0
+    - name: EventHub
+      region: 21
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
-      clicksPass: 1
+      clicksPass: 0
   - id: 1.5
     textKey: tutorial.1_5
     dark: 1
@@ -283,17 +229,8 @@ MonoBehaviour:
     useBoxPos: 0
     boxPos: {x: 0, y: 0}
     areas:
-    - name: Ignite
-      kind: 0
-      rect:
-        serializedVersion: 2
-        x: 515
-        y: 304
-        width: 122
-        height: 42
-      trial: 0
-      slot: 0
-      view: 0
+    - name: IgniteButton
+      region: 13
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 1
@@ -306,16 +243,7 @@ MonoBehaviour:
     boxPos: {x: 0, y: 0}
     areas:
     - name: EventHub
-      kind: 2
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 0
-      slot: 0
-      view: 6
+      region: 21
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 0
@@ -328,16 +256,7 @@ MonoBehaviour:
     boxPos: {x: 0, y: 0}
     areas:
     - name: EventHub
-      kind: 2
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 0
-      slot: 0
-      view: 6
+      region: 21
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 0
@@ -349,17 +268,8 @@ MonoBehaviour:
     useBoxPos: 0
     boxPos: {x: 0, y: 0}
     areas:
-    - name: Rack
-      kind: 0
-      rect:
-        serializedVersion: 2
-        x: 126
-        y: 252
-        width: 392
-        height: 32
-      trial: 0
-      slot: 0
-      view: 0
+    - name: IgniteRow
+      region: 12
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 0
@@ -372,44 +282,17 @@ MonoBehaviour:
     boxPos: {x: 0, y: 0}
     areas:
     - name: Hand
-      kind: 0
-      rect:
-        serializedVersion: 2
-        x: 126
-        y: 284
-        width: 392
-        height: 76
-      trial: 0
-      slot: 0
-      view: 0
+      region: 10
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 1
-    - name: Tile Miss 0
-      kind: 1
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 1
-      slot: 0
-      view: 0
+    - name: Slot3
+      region: 3
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 1
-    - name: Tile Miss 1
-      kind: 1
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 1
-      slot: 1
-      view: 0
+    - name: Slot4
+      region: 4
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 1
@@ -421,17 +304,8 @@ MonoBehaviour:
     useBoxPos: 0
     boxPos: {x: 0, y: 0}
     areas:
-    - name: Ignite
-      kind: 0
-      rect:
-        serializedVersion: 2
-        x: 515
-        y: 304
-        width: 122
-        height: 42
-      trial: 0
-      slot: 0
-      view: 0
+    - name: IgniteButton
+      region: 13
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 1
@@ -451,17 +325,8 @@ MonoBehaviour:
     useBoxPos: 0
     boxPos: {x: 0, y: 0}
     areas:
-    - name: Journal button
-      kind: 0
-      rect:
-        serializedVersion: 2
-        x: 516
-        y: 284
-        width: 122
-        height: 24
-      trial: 0
-      slot: 0
-      view: 0
+    - name: JournalButton
+      region: 15
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 1
@@ -473,31 +338,13 @@ MonoBehaviour:
     useBoxPos: 1
     boxPos: {x: 168, y: 262}
     areas:
-    - name: JournalCell ember_coal
-      kind: 2
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 0
-      slot: 0
-      view: 2
+    - name: JournalCell
+      region: 17
       cellId: ember_coal
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 0
     - name: JournalRecipes
-      kind: 2
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 0
-      slot: 0
-      view: 3
+      region: 18
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 0
@@ -510,16 +357,7 @@ MonoBehaviour:
     boxPos: {x: 168, y: 262}
     areas:
     - name: JournalIndex
-      kind: 2
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 0
-      slot: 0
-      view: 4
+      region: 19
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 0
@@ -531,31 +369,13 @@ MonoBehaviour:
     useBoxPos: 0
     boxPos: {x: 0, y: 0}
     areas:
-    - name: JournalCell glowmoss
-      kind: 2
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 0
-      slot: 0
-      view: 2
+    - name: JournalCell
+      region: 17
       cellId: glowmoss
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 0
     - name: JournalHints
-      kind: 2
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 0
-      slot: 0
-      view: 5
+      region: 20
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 0
@@ -568,16 +388,7 @@ MonoBehaviour:
     boxPos: {x: 0, y: 0}
     areas:
     - name: Redraw
-      kind: 2
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 0
-      slot: 0
-      view: 1
+      region: 16
       cellId: 
       margin: {x: 2, y: 2, z: 2, w: 2}
       clicksPass: 0
@@ -590,80 +401,35 @@ MonoBehaviour:
     boxPos: {x: 0, y: 0}
     areas:
     - name: Hand
-      kind: 0
-      rect:
-        serializedVersion: 2
-        x: 126
-        y: 284
-        width: 392
-        height: 76
-      trial: 0
-      slot: 0
-      view: 0
+      region: 10
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 1
-    - name: Tile Chain 0
-      kind: 1
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 2
-      slot: 0
-      view: 0
+    - name: Slot3
+      region: 3
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 1
-    - name: Tile Chain 1
-      kind: 1
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 2
-      slot: 1
-      view: 0
+    - name: Slot4
+      region: 4
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 1
-    - name: Tile Chain 2
-      kind: 1
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 2
-      slot: 2
-      view: 0
+    - name: Slot5
+      region: 5
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 1
   - id: 3.2
     textKey: tutorial.3_2
     dark: 1
-    lockPad: 1
+    lockPad: 0
     clickAdvances: 1
     useBoxPos: 0
     boxPos: {x: 0, y: 0}
     areas:
-    - name: Tile Chain 1
-      kind: 1
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 2
-      slot: 1
-      view: 0
+    - name: EventHub
+      region: 21
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 0
@@ -675,17 +441,8 @@ MonoBehaviour:
     useBoxPos: 0
     boxPos: {x: 0, y: 0}
     areas:
-    - name: Ignite
-      kind: 0
-      rect:
-        serializedVersion: 2
-        x: 515
-        y: 304
-        width: 122
-        height: 42
-      trial: 0
-      slot: 0
-      view: 0
+    - name: IgniteButton
+      region: 13
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 1
@@ -698,16 +455,7 @@ MonoBehaviour:
     boxPos: {x: 0, y: 0}
     areas:
     - name: EventHub
-      kind: 2
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 0
-      slot: 0
-      view: 6
+      region: 21
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 0
@@ -727,17 +475,8 @@ MonoBehaviour:
     useBoxPos: 0
     boxPos: {x: 0, y: 0}
     areas:
-    - name: Tile Chain 1
-      kind: 1
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 2
-      slot: 1
-      view: 0
+    - name: Slot4
+      region: 4
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 0
@@ -749,17 +488,18 @@ MonoBehaviour:
     useBoxPos: 0
     boxPos: {x: 0, y: 0}
     areas:
-    - name: Tiles Chain
-      kind: 1
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 2
-      slot: -1
-      view: 0
+    - name: Slot3
+      region: 3
+      cellId: 
+      margin: {x: 0, y: 0, z: 0, w: 0}
+      clicksPass: 0
+    - name: Slot4
+      region: 4
+      cellId: 
+      margin: {x: 0, y: 0, z: 0, w: 0}
+      clicksPass: 0
+    - name: Slot5
+      region: 5
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 0
@@ -788,16 +528,7 @@ MonoBehaviour:
     boxPos: {x: 0, y: 0}
     areas:
     - name: Offer
-      kind: 0
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 60
-        width: 640
-        height: 240
-      trial: 0
-      slot: 0
-      view: 0
+      region: 14
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 1
@@ -810,86 +541,17 @@ MonoBehaviour:
     boxPos: {x: 0, y: 0}
     areas:
     - name: Hand
-      kind: 0
-      rect:
-        serializedVersion: 2
-        x: 126
-        y: 284
-        width: 392
-        height: 76
-      trial: 0
-      slot: 0
-      view: 0
+      region: 10
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 1
-    - name: Tile Catalyst 0
-      kind: 1
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 3
-      slot: 0
-      view: 0
+    - name: Slot4
+      region: 4
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 1
-    - name: Tile Catalyst 1
-      kind: 1
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 3
-      slot: 1
-      view: 0
-      cellId: 
-      margin: {x: 0, y: 0, z: 0, w: 0}
-      clicksPass: 1
-    - name: Tile Catalyst 2
-      kind: 1
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 3
-      slot: 2
-      view: 0
-      cellId: 
-      margin: {x: 0, y: 0, z: 0, w: 0}
-      clicksPass: 1
-    - name: Tile Catalyst 3
-      kind: 1
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 3
-      slot: 3
-      view: 0
-      cellId: 
-      margin: {x: 0, y: 0, z: 0, w: 0}
-      clicksPass: 1
-    - name: Tile Catalyst 4
-      kind: 1
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 3
-      slot: 4
-      view: 0
+    - name: Slot5
+      region: 5
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 1
@@ -901,17 +563,8 @@ MonoBehaviour:
     useBoxPos: 0
     boxPos: {x: 0, y: 0}
     areas:
-    - name: Ignite
-      kind: 0
-      rect:
-        serializedVersion: 2
-        x: 515
-        y: 304
-        width: 122
-        height: 42
-      trial: 0
-      slot: 0
-      view: 0
+    - name: IgniteButton
+      region: 13
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 1
@@ -924,16 +577,7 @@ MonoBehaviour:
     boxPos: {x: 0, y: 0}
     areas:
     - name: EventHub
-      kind: 2
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 0
-      slot: 0
-      view: 6
+      region: 21
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 0

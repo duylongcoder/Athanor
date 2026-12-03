@@ -15,7 +15,7 @@ MonoBehaviour:
   id: marrow
   displayName: Marrow
   kind: 4
-  tier: 1
+  tier: 2
   reactivity: 3
   glow: {r: 0.972549, g: 0.5647059, b: 0.72156864, a: 1}
   hasGlow: 1

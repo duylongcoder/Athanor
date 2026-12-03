@@ -147,7 +147,7 @@ namespace Athanor.Tests
             var hand = run.Hand.ToList();
             var events = run.Preview(Row("iron_ore", "ember_coal", "moondust")).Where(e => e.Result != null).ToList();
             CollectionAssert.AreEqual(new[] { "sky_iron", "starmetal_ore" }, events.Select(e => e.Result).ToArray());
-            CollectionAssert.AreEqual(new long[] { 40, 240 }, events.Select(e => e.Potency).ToArray());
+            CollectionAssert.AreEqual(new long[] { 46, 276 }, events.Select(e => e.Potency).ToArray());
             CollectionAssert.AreEqual(new[] { 4, 5 }, events.Select(e => e.Hub).ToArray());   // step 2's hub is Moondust
             Assert.AreEqual(0, journal.KnownPairs.Count);
             Assert.IsFalse(run.HasFired("ember_coal", "iron_ore"));
@@ -161,8 +161,8 @@ namespace Athanor.Tests
             var run = new RunState(db, new Journal(), 7);
             var step2 = run.Preview(Row("iron_ore", "ember_coal", "moondust")).Where(e => e.Result != null).ElementAt(1);
             var p = ScoreParts.Of(db, step2);
-            Assert.AreEqual(60, p.Base); Assert.AreEqual(1, p.Used); Assert.AreEqual(2, p.First); Assert.AreEqual(2, p.Step);
-            Assert.AreEqual(1.0, p.Bonus, 1e-9); Assert.AreEqual(240, p.Total);
+            Assert.AreEqual(69, p.Base); Assert.AreEqual(1, p.Used); Assert.AreEqual(2, p.First); Assert.AreEqual(2, p.Step);
+            Assert.AreEqual(1.0, p.Bonus, 1e-9); Assert.AreEqual(276, p.Total);
             Assert.IsNull(ScoreParts.Of(db, new ReactionEvent()));   // a fizzle has no score
         }
 
@@ -182,7 +182,7 @@ namespace Athanor.Tests
         static List<ReactionEvent> Reactions(IEnumerable<ReactionEvent> events) => events.Where(e => e.Result != null).ToList();
 
         [Test]
-        public void Trial1_EmberCoalAndDeepTear_MakeSteamWisp_For40()
+        public void Trial1_EmberCoalAndDeepTear_MakeSteamWisp_For66()
         {
             var run = StartTutorial();
             Assert.AreEqual(RunPhase.Playing, run.Phase);
@@ -190,8 +190,8 @@ namespace Athanor.Tests
             var r = Reactions(Play(run, Seq.Trial(0)).Events);
             CollectionAssert.AreEqual(Seq.Trial(0).Makes, r.Select(e => e.Result).ToArray());
             var p = ScoreParts.Of(db, r[0]);
-            Assert.AreEqual(20, p.Base); Assert.AreEqual(1, p.Used); Assert.AreEqual(2, p.First); Assert.AreEqual(1, p.Step);
-            Assert.AreEqual(40, p.Total);
+            Assert.AreEqual(33, p.Base); Assert.AreEqual(1, p.Used); Assert.AreEqual(2, p.First); Assert.AreEqual(1, p.Step);
+            Assert.AreEqual(66, p.Total);
             Assert.AreEqual(3, run.TrialsLeft);
             Assert.Contains("steam_wisp", run.Hand.ToList());   // kept on the rack
         }
@@ -204,34 +204,34 @@ namespace Athanor.Tests
             var o = Play(run, Seq.Trial(1));
             Assert.IsEmpty(Reactions(o.Events));
             Assert.AreEqual(2, run.TrialsLeft);
-            Assert.AreEqual(40, run.Potency);
+            Assert.AreEqual(66, run.Potency);
             var hint = o.Events.Single(e => e.Hint != null).Hint;
             Assert.AreEqual("glowmoss", hint.material);
             Assert.AreEqual("Potion", hint.partnerKind);
         }
 
         [Test]
-        public void Trial3_Chain_SkyIronThenStarmetalOre_40And240_ClearsDepth1()
+        public void Trial3_Chain_SkyIronThenStarmetalOre_46And276_ClearsDepth1()
         {
             var run = StartTutorial();
             Play(run, Seq.Trial(0));
             Play(run, Seq.Trial(1));
             var broken = Reactions(run.Preview(TutorialSequence.BrokenLayout(Seq.Trial(2))));
-            CollectionAssert.AreEqual(new long[] { 40 }, broken.Select(e => e.Potency).ToArray());
+            CollectionAssert.AreEqual(new long[] { 46 }, broken.Select(e => e.Potency).ToArray());
             var r = Reactions(Play(run, Seq.Trial(2)).Events);
             CollectionAssert.AreEqual(Seq.Trial(2).Makes, r.Select(e => e.Result).ToArray());
-            CollectionAssert.AreEqual(new long[] { 40, 240 }, r.Select(e => e.Potency).ToArray());
+            CollectionAssert.AreEqual(new long[] { 46, 276 }, r.Select(e => e.Potency).ToArray());
             CollectionAssert.AreEqual(new[] { 4, 5 }, r.Select(e => e.Hub).ToArray());
             CollectionAssert.AreEqual(new[] { 1, 2 }, r.Select(e => e.Chain).ToArray());
-            Assert.AreEqual(320, run.Potency);
+            Assert.AreEqual(388, run.Potency);
             Assert.AreEqual(RunPhase.DepthCleared, run.Phase);
             Assert.AreEqual(1, run.TrialsLeft);
             CollectionAssert.AreEqual(Seq.FirstOfferIds(), run.CatalystOffer.Select(c => c.id).ToArray());
         }
 
-        [TestCase("bellows", 80, 2.0)]
-        [TestCase("heart_tile", 80, 2.0)]
-        [TestCase("first_spark", 120, 3.0)]
+        [TestCase("bellows", 132, 2.0)]
+        [TestCase("heart_tile", 64, 2.0)]
+        [TestCase("first_spark", 138, 3.0)]
         public void Depth2_CatalystTrial_ShowsTheCatalyst(string catalyst, long score, double bonus)
         {
             var run = StartTutorial();
@@ -254,7 +254,7 @@ namespace Athanor.Tests
             {
                 var run = StartTutorial(seed);
                 foreach (var t in new[] { Seq.Trial(0), Seq.Trial(1), Seq.Trial(2) }) Play(run, t);
-                Assert.AreEqual(320, run.Potency, "seed " + seed);
+                Assert.AreEqual(388, run.Potency, "seed " + seed);
             }
         }
 

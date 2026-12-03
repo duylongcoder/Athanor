@@ -3,16 +3,16 @@ generated: true
 type: material
 id: spark_quartz
 kind: Crystal
-tier: 1
+tier: 3
 reactivity: 8
 rarity: -
 locked: false
 aliases: [Spark Quartz]
-tags: [content/material, kind/Crystal, tier/1]
+tags: [content/material, kind/Crystal, tier/3]
 ---
 
 # Spark Quartz
-`spark_quartz` · **Crystal** · tier 1 · reaction index 8 · glow `#fff6b8`
+`spark_quartz` · **Crystal** · tier 3 · reaction index 8 · glow `#fff6b8`
 
 ## Made by
 - [[mat.lightning_sand|Lightning Sand]] + [[mat.salt_crystal|Salt Crystal]] → [[mat.spark_quartz|Spark Quartz]]

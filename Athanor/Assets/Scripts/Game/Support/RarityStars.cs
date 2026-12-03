@@ -5,14 +5,14 @@ using UnityEngine;
 namespace Athanor.Game
 {
     /// <summary>
-    /// The rarity glyph (SPEC changes 21-24): up to four 7x7 stars on an 8 px pitch, tinted, each with a dark outline made of
+    /// The rarity glyph (SPEC changes 21-24): up to six 7x7 stars on an 8 px pitch, tinted, each with a dark outline made of
     /// four offset dark copies. The root sits at the top-left of the row. Built once and reused; showing a rarity allocates nothing.
     /// Serializable so a prefab keeps its rows; the corner-pivot glyph is made at runtime and set when stars are shown.
     /// </summary>
     [Serializable]
     public sealed class RarityStars
     {
-        public const int Size = 7, Pitch = 8, Max = 4;
+        public const int Size = 7, Pitch = 8, Max = 6;
         static readonly Vector2[] Offsets = { new Vector2(-1, 0), new Vector2(1, 0), new Vector2(0, -1), new Vector2(0, 1) };
 
         [SerializeField] SpriteRenderer[] fill = new SpriteRenderer[Max], edge = new SpriteRenderer[Max * 4];
@@ -71,8 +71,8 @@ namespace Athanor.Game
             return hanging;
         }
 
-        /// <summary>1 Common, 2 Uncommon, 3 Rare, 4 Legendary.</summary>
-        public static int Count(string rarity) => Rarities.Rank(rarity) + 1;
+        /// <summary>1 Common, 2 Uncommon, 3 Rare, 4 Epic, 5 Legendary, 6 Mythic (owner 2026-11-28); none for the WorldSeed. A starter has no rarity: its caller shows 0.</summary>
+        public static int Count(string rarity) => rarity == Rarities.WorldSeed ? 0 : Rarities.Rank(rarity) + 1;
 
         /// <summary>Width of n stars in pixels.</summary>
         public static int WidthOf(int n) => n <= 0 ? 0 : (n - 1) * Pitch + Size;

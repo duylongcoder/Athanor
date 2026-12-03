@@ -16,6 +16,7 @@ MonoBehaviour:
   displayName: Copper Filings
   kind: 1
   tier: 0
+  starter: 1
   reactivity: 5
   glow: {r: 1, g: 0.6509804, b: 0.22745098, a: 1}
   hasGlow: 1

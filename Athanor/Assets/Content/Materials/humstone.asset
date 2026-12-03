@@ -15,7 +15,7 @@ MonoBehaviour:
   id: humstone
   displayName: Humstone
   kind: 2
-  tier: 2
+  tier: 4
   reactivity: 5
   glow: {r: 0.76862746, g: 0.5254902, b: 0.95686275, a: 1}
   hasGlow: 1

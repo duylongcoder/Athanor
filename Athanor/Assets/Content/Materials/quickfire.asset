@@ -15,7 +15,7 @@ MonoBehaviour:
   id: quickfire
   displayName: Quickfire
   kind: 4
-  tier: 2
+  tier: 5
   reactivity: 8
   glow: {r: 0.93333334, g: 0.41568628, b: 0.23529412, a: 1}
   hasGlow: 1

@@ -25,7 +25,7 @@ namespace Athanor.Tests
 
         [Test] public void Discoveries_43FromPhase2_24FromPhase3()
         {
-            var n = data.materials.Count(m => m.tier >= 1 && m.tier <= 4);
+            var n = data.materials.Count(m => m.tier >= 1 && m.tier <= 11);
             Assert.AreEqual(67, n);
         }
 
@@ -56,11 +56,11 @@ namespace Athanor.Tests
             Assert.IsTrue(viaCombo);
         }
 
-        [Test] public void EveryDiscovery_ExceptKnownDeadEnds_IsUsedOrIsTheUltimate()
+        [Test] public void EveryDiscovery_ExceptKnownDeadEnds_IsUsedOrIsAWorldSeed()
         {
             // the only dead ends are the four tier-4 results of the Phase 3 side branch
             var deadEnds = new[] { "thunder_heart", "ossuary_crown", "storm_philter", "copper_sun" };
-            foreach (var m in data.materials.Where(m => m.tier >= 1 && m.id != db.Ultimate))
+            foreach (var m in data.materials.Where(m => m.tier >= 1 && Rarities.RarityOf(m) != Rarities.WorldSeed)) // a WorldSeed ends the web
                 Assert.AreEqual(deadEnds.Contains(m.id), db.RecipesContaining(m.id).Count == 0, m.id);
         }
 
@@ -130,11 +130,12 @@ namespace Athanor.Tests
 
         [Test] public void RequiredTotals_Bite_FromTierTwoUp()
         {
-            foreach (var r in db.Recipes.Where(r => db.Material(r.result).tier == 1))
+            foreach (var r in db.Recipes.Where(r => r.items.All(i => db.Material(i).tier == 0)))
                 Assert.AreEqual(0, db.Company(r), db.KeyOf(r) + ": a first discovery needs no company");
-            for (int tier = 2; tier <= 5; tier++)
-                Assert.That(db.Recipes.Count(r => db.Material(r.result).tier == tier && db.Company(r) > 0), Is.GreaterThanOrEqualTo(2),
-                    "tier " + tier + " has no recipe that needs company");
+            // from Rare up (tier 4+) every rarity has recipes that need company
+            foreach (var rarity in db.Recipes.Select(r => Rarities.RarityOf(db.Material(r.result).tier)).Where(x => Rarities.Rank(x) >= Rarities.Rank(Rarities.Rare) && x != Rarities.WorldSeed).Distinct())
+                Assert.That(db.Recipes.Count(r => Rarities.RarityOf(db.Material(r.result).tier) == rarity && db.Company(r) > 0), Is.GreaterThanOrEqualTo(2),
+                    "rarity " + rarity + " has no recipe that needs company");
         }
 
         [Test] public void Company_ForARecipeAskingMoreThanItsOwnHeat_IsWhatItLacksOnItsOwn()
@@ -156,12 +157,8 @@ namespace Athanor.Tests
             Assert.Throws<ArgumentException>(() => new ContentDb(With(TestContent.Rec(new[] { "s", "p", "q", "t" }, 37, "quad"))));
         }
 
-        [Test] public void BasePotency_ForTiersOneToFive_MatchesTheTable()
-        {
-            Assert.AreEqual(20, db.BasePotency(1)); Assert.AreEqual(60, db.BasePotency(2));
-            Assert.AreEqual(180, db.BasePotency(3)); Assert.AreEqual(500, db.BasePotency(4));
-            Assert.AreEqual(1500, db.BasePotency(5));
-        }
+        [Test] public void BasePotency_ForAllTiers_MatchesTheTable() =>
+            CollectionAssert.AreEqual(new long[] { 0, 16, 23, 33, 48, 69, 99, 144, 207, 299, 483, 690, 1500 }, Enumerable.Range(0, 13).Select(db.BasePotency).ToArray());
 
         [Test] public void TryReact_WithThePairInEitherOrder_GivesTheSameResult()
         {
@@ -176,20 +173,25 @@ namespace Athanor.Tests
             Assert.IsNull(r);
         }
 
-        [Test] public void EveryRecipe_ResultTier_IsMaxInputTierPlus1()
+        [Test] public void EveryRecipe_ResultTier_IsAboveEveryInputTier()
         {
             foreach (var r in db.Recipes)
             {
-                var want = r.items.Max(i => db.Material(i).tier) + 1;
-                Assert.AreEqual(want, db.Material(r.result).tier, db.KeyOf(r));
+                Assert.Greater(db.Material(r.result).tier, r.items.Max(i => db.Material(i).tier), db.KeyOf(r));
             }
         }
 
-        [Test] public void Ultimate_AndItsRecipes_IsTier5FromTier4Inputs()
+        [Test] public void EveryWorldSeed_AndItsRecipes_IsTier12AboveEveryInput()
         {
-            Assert.AreEqual(5, db.Material(db.Ultimate).tier);
-            foreach (var r in db.Recipes.Where(r => r.result == db.Ultimate))
-                foreach (var i in r.items) Assert.AreEqual(4, db.Material(i).tier);
+            var seeds = db.Recipes.Where(r => Rarities.RarityOf(db.Material(r.result)) == Rarities.WorldSeed).ToList();
+            Assert.AreEqual(3, seeds.Count, "the three seeds, one recipe each");
+            Assert.AreEqual(3, seeds.Select(r => r.result).Distinct().Count());
+            Assert.AreEqual(Rarities.MaxTier, db.Material(db.Ultimate).tier);
+            foreach (var r in seeds)
+            {
+                Assert.AreEqual(Rarities.MaxTier, db.Material(r.result).tier, r.result);
+                foreach (var i in r.items) Assert.Less(db.Material(i).tier, db.Material(r.result).tier, db.KeyOf(r) + ": input " + i);
+            }
         }
 
         [Test] public void EveryMaterial_FollowingRecipesFromStarters_IsReachable()
@@ -290,20 +292,21 @@ namespace Athanor.Tests
         [Test] public void Constructor_Throws_OnNegativeMinReactivity() =>
             Assert.Throws<ArgumentException>(() => new ContentDb(With(TestContent.Rec(new[] { "p", "q" }, -1, "x"))));
 
-        [Test] public void Reactivity_OfMaterialsInEachTier_HasBothLowAndHighValues()
+        [Test] public void Reactivity_OfMaterialsInEachRarity_HasBothLowAndHighValues()
         {
-            for (int tier = 0; tier <= 4; tier++)
+            // seven or fewer materials a tier is too few for both ends, so the check is per rarity (two tiers)
+            foreach (var g in data.materials.Where(m => m.tier < Rarities.MaxTier).GroupBy(m => Rarities.RarityOf(m.tier)))
             {
-                var ri = data.materials.Where(m => m.tier == tier).Select(m => m.reactivity).ToList();
-                Assert.That(ri.Min(), Is.LessThanOrEqualTo(3), "tier " + tier + " has no low value");
-                Assert.That(ri.Max(), Is.GreaterThanOrEqualTo(8), "tier " + tier + " has no high value");
+                var ri = g.Select(m => m.reactivity).ToList();
+                Assert.That(ri.Min(), Is.LessThanOrEqualTo(3), "rarity " + g.Key + " has no low value");
+                Assert.That(ri.Max(), Is.GreaterThanOrEqualTo(8), "rarity " + g.Key + " has no high value");
             }
         }
 
         [Test] public void Reactivity_OfBestStarterAndWorstTier4_IsNotMonotonicInTier()
         {
             int bestStarter = data.materials.Where(m => m.tier == 0).Max(m => m.reactivity);
-            int worstTier4 = data.materials.Where(m => m.tier == 4).Min(m => m.reactivity);
+            int worstTier4 = data.materials.Where(m => m.tier >= 10 && m.tier <= 11).Min(m => m.reactivity);
             Assert.That(bestStarter, Is.GreaterThan(worstTier4));
         }
 

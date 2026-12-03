@@ -16,6 +16,7 @@ MonoBehaviour:
   displayName: Sunbloom
   kind: 5
   tier: 0
+  starter: 1
   reactivity: 6
   glow: {r: 1, g: 0.6509804, b: 0.22745098, a: 1}
   hasGlow: 1

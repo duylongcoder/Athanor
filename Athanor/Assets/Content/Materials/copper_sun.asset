@@ -15,7 +15,7 @@ MonoBehaviour:
   id: copper_sun
   displayName: Copper Sun
   kind: 2
-  tier: 4
+  tier: 10
   reactivity: 6
   glow: {r: 1, g: 0.6509804, b: 0.22745098, a: 1}
   hasGlow: 1

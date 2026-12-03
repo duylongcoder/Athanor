@@ -12,7 +12,7 @@ aliases: []
 # TutorialActionKind
 
 `public enum TutorialActionKind`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Tutorial/TutorialTypes.cs:66-90`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Tutorial/TutorialTypes.cs:72-96`
 
 > What one entry of the lesson script does.
 

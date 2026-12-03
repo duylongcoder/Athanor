@@ -37,7 +37,7 @@ aliases: []
 [[ContentDb]], [[Kind]]
 
 ## Used by
-[[BenchView]], [[Career]], [[FlowState]], [[GameManager]], [[GoalsView]], [[GoldenShots]], [[HudView]], [[IgniteResolver]], [[JournalView]], [[Newcomer]], [[Profile]], [[ProgressManager]], [[ProgressManagerEditor]], [[RunManager]], [[RunOverView]], [[RunState]], [[Save]], [[ScreenFlow]], [[Sim]], [[TutorialManager]]
+[[BenchView]], [[Career]], [[FlowState]], [[GameManager]], [[GoalsView]], [[GoldenShots]], [[HudView]], [[IgniteResolver]], [[JournalPages]], [[JournalShots]], [[JournalView]], [[Newcomer]], [[Profile]], [[ProgressManager]], [[ProgressManagerEditor]], [[RunManager]], [[RunOverView]], [[RunState]], [[Save]], [[ScreenFlow]], [[Sim]], [[SoundPlan]], [[TutorialManager]]
 
 ## Tested by
-[[HotPathTests]], [[HudTests]], [[IgniteTests]], [[JournalTests]], [[LoreTests]], [[ManagerBootTests]], [[PauseTests]], [[Phase3Tests]], [[PrefabBakeTests]], [[RarityReportTests]], [[RarityTests]], [[RoleSimTests]], [[RulesTests]], [[RunStateTests]], [[SaveTests]], [[ScreenFlowTests]], [[TutorialFlowTests]], [[TutorialTests]]
+[[HotPathTests]], [[HudTests]], [[IgniteTests]], [[JournalPagesTests]], [[JournalRecipeIconTests]], [[JournalSeedPageTests]], [[JournalTests]], [[JournalViewPagingTests]], [[LoreTests]], [[ManagerBootTests]], [[PauseTests]], [[Phase3Tests]], [[PrefabBakeTests]], [[RarityReportTests]], [[RarityTests]], [[RoleSimTests]], [[RulesTests]], [[RunOverDepthTests]], [[RunStateTests]], [[SaveTests]], [[ScreenFlowTests]], [[SoundPlanTests]], [[TutorialFlowTests]], [[TutorialTests]]

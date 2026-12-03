@@ -1,6 +1,6 @@
 using System.Collections;
 using Athanor.Gameplay;
-using PrimeTween;
+using DG.Tweening;
 using UnityEngine;
 using Hint = UnityEngine.TooltipAttribute;   // not "Tooltip": the game has a Tooltip view of its own
 
@@ -71,14 +71,20 @@ namespace Athanor.Game
             values[0].Text = won ? "" : Loc.T("ui.common.of", ("a", depth), ("b", finalDepth));
         }
 
+        /// <summary>The seed a win made, for the ending and this screen: the one the run recorded (Burning, Keeping, Flowing), else the content's ultimate (a fixture win).</summary>
+        public static string EndingSeed(string madeSeed, ContentDb db) => madeSeed ?? db.Ultimate;
+
+        /// <summary>The "reactions found of total" value, counted like the Journal (no WorldSeed recipes).</summary>
+        public static string ReactionsText(Journal journal, ContentDb db) => Loc.T("ui.common.of", ("a", JournalPages.RecipesFound(db, journal)), ("b", JournalPages.RecipeTotal(db)));
+
         public IEnumerator Show(bool won, RunState run, Journal journal, ContentDb db, System.Collections.Generic.IReadOnlyList<GoalReward> goals)
         {
             heading.Text = Loc.T(won ? "ui.runover.won" : "ui.runover.lost");
             heading.Color = Px.Hex(won ? "#f8d250" : "#ee6a3c");
-            sub.Text = won ? Loc.T("ui.runover.won_sub", ("item", db.Material(db.Ultimate).name)) : Loc.T("ui.runover.lost_sub", ("depth", Loc.DepthName(db, run.Depth)));
+            sub.Text = won ? Loc.T("ui.runover.won_sub", ("item", db.Material(EndingSeed(run.MadeSeed, db)).name)) : Loc.T("ui.runover.lost_sub", ("depth", Loc.DepthName(db, run.Depth)));
             ShowDepth(won, run.Depth, db.FinalDepth);
             values[1].Text = run.DiscoveriesThisRun.ToString();
-            values[2].Text = Loc.T("ui.common.of", ("a", journal.KnownPairs.Count), ("b", db.Recipes.Count));
+            values[2].Text = ReactionsText(journal, db);
             values[3].Text = goals.Count.ToString();
             // as many of the goals' names as fit on one line with "VIEW GOALS" after them: goalLineFits letters, inside the dialog's rules
             string list = "";
@@ -98,7 +104,7 @@ namespace Athanor.Game
             goalsLine.Text = goals.Count > 0 ? list + "  -  " + Loc.T("ui.runover.view_goals") : Loc.T("ui.runover.view_goals");
             done = false;
             gameObject.SetActive(true);
-            yield return Sequence.Create()
+            yield return Motion.Seq()
                 .Group(Motion.Fade(shade, 0, timing.shadeAlpha, timing.fadeIn))
                 .Group(Motion.MoveLocal(body, new Vector3(0, timing.slideFrom, 0), Vector3.zero, timing.slide, Ease.OutBack))
                 .ToYieldInstruction();

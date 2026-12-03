@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 using Athanor.Gameplay;
-using PrimeTween;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -14,7 +14,7 @@ namespace Athanor.Game
     public sealed class SimpleCutscene : Cutscene
     {
         /// <summary>Stops what this component started so nothing runs on into the next Play (domain reload off).</summary>
-        void OnDestroy() { StopAllCoroutines(); Motion.StopOn(this); }
+        void OnDestroy() { StopAllCoroutines(); Motion.StopOn(this); RestoreFrame(); }
 
         const float CX = 320;
 
@@ -30,6 +30,12 @@ namespace Athanor.Game
             public float hold, lastHold, finalHold;
             /// <summary>How long "click to begin" waits for a click.</summary>
             public float promptHold;
+            /// <summary>A frame slides in from below (and the one before leaves upward, one strip of frame plus text band behind it) in this long.</summary>
+            public float slide;
+            /// <summary>Art y of a frame's centre: at rest in the top 240 px; waiting below the canvas bottom; gone above the top.</summary>
+            public float restY, fromY, exitY;
+            /// <summary>The colour behind the frames and the text band.</summary>
+            public Color backdrop;
         }
 
         /// <summary>Descent beat 1, the win over the bench: "depth cleared" rises into place, with a flash, a shake and a burst.</summary>
@@ -44,7 +50,7 @@ namespace Athanor.Game
             public float burstY, burstSquash;
         }
 
-        /// <summary>Descent beat 2, down the stair: the banner fades while the room leaves upward by scroll pixels.</summary>
+        /// <summary>Descent beat 2, down the stair: the banner fades while the UI leaves the frame upward by scroll pixels; the window stays and goes to night halfway.</summary>
         [Serializable]
         public struct DescentLeave { public float fade, seconds, scroll; }
 
@@ -52,7 +58,7 @@ namespace Athanor.Game
         [Serializable]
         public struct DescentName { public float fade, rise, fromY, toY, introFade, hold; }
 
-        /// <summary>Descent beat 4, arriving: the texts and the rune fade while the room rises back; streaks is the motes' strength meanwhile.</summary>
+        /// <summary>Descent beat 4, arriving: the texts and the rune fade; streaks is the motes' strength meanwhile.</summary>
         [Serializable]
         public struct DescentArrive { public float streaks, fade, runeFade, seconds; }
 
@@ -117,6 +123,10 @@ namespace Athanor.Game
         /// <summary>The sprite under each ray, found once, in the scene, so that Update does not look for it every frame.</summary>
         [SerializeField] SpriteRenderer[] rayFaces = new SpriteRenderer[12];
         [SerializeField] Label[] lines = new Label[3];
+        /// <summary>The intro's own three lines in the text band under the frames (Main.unity; the ending keeps <see cref="lines"/> in its top slots).</summary>
+        [SerializeField] Label[] bandLines = new Label[3];
+        /// <summary>The two frames of the intro, used in turn: one rests while the other comes in.</summary>
+        [SerializeField] SpriteRenderer[] frames = new SpriteRenderer[2];
         [SerializeField] Label small, big, banner, prompt, intro;
         [SerializeField] Light2D iconLight;
         Color tint = Color.white;
@@ -128,9 +138,81 @@ namespace Athanor.Game
             if (effects == null) throw new System.ArgumentNullException(nameof(effects));
             fx = effects;
         }
+        DepthRig rig;
+        Vector3 displayRest, rootRest;      // the two things the UI slide moves itself, as they rest (the camera is ScreenFx's)
+        bool tilesHidden;
+        Vector3[] tileRest;      // where the tiles rest while they are off or sliding in (the world camera draws them, see SetSlide)
+        bool tilesSliding;
         float raysOn, runeOn, embers, streaks;      // strengths of the looping effects, driven by the scripts below
 
+        /// <summary>
+        /// Takes the camera rig the descent slides the UI with and remembers where its parts rest. The UI camera draws every UI view
+        /// (they place themselves in world coordinates, so moving them one by one would be undone each frame); the world picture and
+        /// this cutscene's own objects are moved the same way so that they stay in the frame. Null: the slide is skipped.
+        /// </summary>
+        public void BindRig(DepthRig depthRig)
+        {
+            rig = depthRig;
+            if (rig == null || rig.uiCamera == null) return;
+                        displayRest = rig.worldDisplay != null ? rig.worldDisplay.transform.position : Vector3.zero;
+            rootRest = root.position;
+        }
+
+        /// <summary>Shifts the UI camera, the world picture and this cutscene's root down by this many whole pixels (the UI then seems to go up); 0 is rest.</summary>
+        public void SetSlide(float pixels)
+        {
+            if (rig == null || rig.uiCamera == null) return;
+            var d = new Vector3(0, -Mathf.Round(pixels), 0);
+            if (fx != null) fx.Screen.Slide = d;     // ScreenFx owns the camera position: it rewrites it every LateUpdate
+            if (rig.worldDisplay != null) rig.worldDisplay.transform.position = displayRest + d;
+            root.position = rootRest + d;
+            if (!tilesSliding) return;
+            // the tiles are drawn by the world camera, whose picture stays in the frame: they slide by their own transforms (world y is up)
+            var view = bench.GetComponent<BenchView>();
+            for (int i = 0; i < Bench.TileCount; i++) { var tile = view.Tile(i); if (tile != null) tile.transform.position = tileRest[i] - d; }
+        }
+
+        /// <summary>Everything the slide and the bench-hiding touched back at rest (also when a descent is cut off).</summary>
+        public void RestoreFrame()
+        {
+            SetSlide(0);
+            if (!tilesHidden) return;
+            tilesHidden = tilesSliding = false;
+            var view = bench != null ? bench.GetComponent<BenchView>() : null;
+            if (view == null) return;
+            for (int i = 0; i < Bench.TileCount; i++)
+            {
+                var tile = view.Tile(i);      // destroyed already when the scene unloads mid-descent
+                if (tile == null) continue;
+                tile.gameObject.SetActive(true);
+                tile.transform.position = tileRest[i];
+            }
+        }
+
+        public void HideTiles()
+        {
+            // the tiles are drawn by the world camera, which does not slide: they would stay behind, so they go with the first frame
+            var view = bench.GetComponent<BenchView>();
+            if (view == null) return;
+            tilesHidden = true;
+            tileRest = new Vector3[Bench.TileCount];
+            for (int i = 0; i < Bench.TileCount; i++) { tileRest[i] = view.Tile(i).transform.position; view.Tile(i).gameObject.SetActive(false); }
+        }
+
+        /// <summary>The tiles come back at the start of the arrival, on whatever the slide is at, and slide in with the rest.</summary>
+        void ShowTiles()
+        {
+            if (!tilesHidden) return;
+            tilesSliding = true;
+            var view = bench.GetComponent<BenchView>();
+            for (int i = 0; i < Bench.TileCount; i++) view.Tile(i).gameObject.SetActive(true);
+        }
+
         public override IEnumerator Play() => Intro();
+
+        int introScene;
+        /// <summary>The intro panel being shown (1..7); 0 before the first panel and once the intro is closed. The intro music follows it.</summary>
+        public int IntroScene => introScene;
 
         /// <summary>Clears the stage. inRoom swaps the workshop for the cauldron room; letterbox adds the black bars.</summary>
         void Stage(bool inRoom, bool letterbox)
@@ -141,6 +223,8 @@ namespace Athanor.Game
             shade.color = glow.color = rune.color = ring.color = iconGlow.color = Color.clear;
             icon.enabled = false;
             foreach (var l in lines) { l.Text = ""; l.Alpha = 1; Visible(l, 99999); }
+            foreach (var l in bandLines) { l.Text = ""; l.Alpha = 1; Visible(l, 99999); }
+            foreach (var f in frames) { f.enabled = false; f.sprite = null; }
             small.Text = big.Text = banner.Text = prompt.Text = intro.Text = "";
             raysOn = runeOn = embers = streaks = 0;
             Update();
@@ -149,46 +233,57 @@ namespace Athanor.Game
         /// <summary>Puts the workshop back and hides everything this cutscene drew.</summary>
         public void Close()
         {
+            introScene = 0;
             root.gameObject.SetActive(false);
             room.SetActive(false); workshop.SetActive(true);
             workshop.transform.position = Vector3.zero;
+            RestoreFrame();
             raysOn = runeOn = embers = streaks = 0;
         }
 
         // ---- the three stories ---------------------------------------------------------------------
 
-        /// <summary>The opening story, three lines a page (docs/ATHANOR.md §8). The last page is the original text.</summary>
-        static readonly string[][] IntroPages =
-        {
-            new[] { "story.intro.1", "story.intro.2", "story.intro.3" },
-            new[] { "story.intro.4", "story.intro.5", "story.intro.6" },
-            new[] { "story.intro.7", "story.intro.8", "story.intro.9" },
-        };
+        /// <summary>The beats of <see cref="Intro"/> as seconds, from the serialized timings and the lines of the language now in use.</summary>
+        public IntroTimeline IntroBeats() => new IntroTimeline(introPage, typeRate, k => Loc.T(k).Length);
 
-        /// <summary>Starts and ends on a black screen.</summary>
+        /// <summary>
+        /// The opening story: seven static frames (<see cref="IntroPanels"/>). Each slides up from below the canvas into the top
+        /// 240 px (the one before leaves upward at the same pace), then its line or lines are typed in the band under it, then a
+        /// hold. A click finishes a slide, a line or a hold. Starts and ends on a black screen.
+        /// </summary>
         public IEnumerator Intro()
         {
+            introScene = 0;
             Begin();
             fx.Screen.SetBlack(1);
-            Stage(true, true);
-            embers = 1;
+            Stage(true, false);
+            shade.color = introPage.backdrop;
+            embers = 0;
             yield return fx.Screen.FadeIn(introPage.fadeIn);
             ClearSkip();
-            for (int p = 0; p < IntroPages.Length; p++)
+            var panels = IntroPanels.All;
+            for (int p = 0; p < panels.Length; p++)
             {
+                introScene = p + 1;
                 if (p > 0)
                 {
-                    // the page before fades out, then the lines are reused
-                    yield return Anim.Over(introPage.lineFade, t => { foreach (var l in lines) l.Alpha = 1 - t; });
-                    foreach (var l in lines) { l.Text = ""; l.Alpha = 1; }
+                    // the page before fades its text out, then the lines are reused
+                    yield return Anim.Over(introPage.lineFade, t => { foreach (var l in bandLines) l.Alpha = 1 - t; });
+                    foreach (var l in bandLines) { l.Text = ""; l.Alpha = 1; }
                     ClearSkip();
                 }
-                var page = IntroPages[p];
-                bool last = p == IntroPages.Length - 1;
-                for (int i = 0; i < page.Length; i++)
+                var coming = frames[p % 2]; var going = p > 0 ? frames[(p - 1) % 2] : null;
+                coming.sprite = Art.Lib.Sprite(panels[p].Frame); coming.enabled = true;
+                var slide = Motion.Seq().Group(Motion.Move(coming.transform, Px.At(CX, introPage.fromY), Px.At(CX, introPage.restY), introPage.slide, Ease.OutCubic));
+                if (going != null) slide.Group(Motion.Move(going.transform, Px.At(CX, introPage.restY), Px.At(CX, introPage.exitY), introPage.slide, Ease.OutCubic));
+                yield return Motion.Wait(slide, () => Skipped);
+                ClearSkip();
+                if (going != null) going.enabled = false;
+                var keys = panels[p].Keys;
+                for (int i = 0; i < keys.Length; i++)
                 {
-                    yield return Type(lines[i], Loc.T(page[i]));
-                    yield return Hold(i < page.Length - 1 ? introPage.hold : last ? introPage.lastHold : introPage.finalHold);
+                    yield return Type(bandLines[i], Loc.T(keys[i]));
+                    yield return Hold(i < keys.Length - 1 ? introPage.hold : p == panels.Length - 1 ? introPage.lastHold : introPage.finalHold);
                 }
             }
             prompt.Text = Loc.T("ui.common.click_to_begin");
@@ -199,10 +294,12 @@ namespace Athanor.Game
         }
 
         /// <summary>
-        /// "Depth cleared" over the bench, the room slides away upward, the next depth is named, and the room rises back.
-        /// midway runs while nothing is on screen (the flow uses it to change the lighting). Leaves the bench hidden.
+        /// "Depth cleared" over the bench; the UI slides up out of the frame while the window stays, goes to night halfway
+        /// (<paramref name="night"/>) and, when the UI is out, shows the new picture (<paramref name="midway"/>, which the flow uses to change
+        /// the lighting and the picture); the next depth is named over it; then the frame is whole again. Times: <see cref="DescentTimeline"/>.
+        /// <paramref name="arrive"/> sets the HUD to the next depth just before the UI slides back in (tiles included); the bench is whole when it returns.
         /// </summary>
-        public IEnumerator Descent(int depth, string depthName, Color colour, Action midway)
+        public IEnumerator Descent(int depth, string depthName, Color colour, Action night, Action midway, Action arrive = null)
         {
             Begin();
             Stage(false, false);
@@ -212,22 +309,26 @@ namespace Athanor.Game
             var win = descentBanner;
             fx.Screen.Flash(win.flash, win.flashSeconds); fx.Screen.Shake(win.shake, win.shakeSeconds);
             fx.Sparks.Burst(Px.At(CX, win.burstY), win.burst.count, win.burst.color, win.burst.speed, win.burst.life, win.burst.order, win.burst.gravity, win.burstSquash);
-            yield return Sequence.Create()
+            yield return Motion.Seq()
                 .Group(Motion.Fade(banner, 0, 1, win.rise))
                 .Group(Motion.Move(banner.transform, Px.At(CX, win.fromY), Px.At(CX, win.toY), win.rise, Ease.OutBack))
                 .ToYieldInstruction();
             yield return Hold(win.hold);
-            // 2. down the stair: the room leaves upward
-            bench.SetActive(false);
+            // 2. down the stair: the UI slides up out of the frame, the window stays and goes dark halfway
+            HideTiles();
             streaks = 1;
-            yield return Sequence.Create()
+            bool dark = false;
+            yield return Motion.Seq()
                 .Group(Motion.Fade(banner, 1, 0, descentLeave.fade))
-                .Group(Motion.Move(workshop.transform, Vector3.zero, new Vector3(0, descentLeave.scroll, 0), descentLeave.seconds, Ease.InCubic))
+                .Group(Motion.Custom(this, 0f, descentLeave.scroll, descentLeave.seconds, (s, v) => s.SetSlide(v), Ease.InCubic))
+                .Group(Motion.Custom(this, 0f, 1f, descentLeave.seconds, (s, k) => { if (!dark && k >= DescentTimeline.NightFraction) { dark = true; night?.Invoke(); } }, Ease.Linear))
                 .ToYieldInstruction();
+            if (!dark) night?.Invoke();
             banner.Text = "";
-            workshop.SetActive(false);
+            bench.SetActive(false);
+            RestoreFrame();
             midway?.Invoke();
-            // 3. the name of the place
+            // 3. the name of the place, over the new picture
             small.Text = Loc.T("cutscene.depth", ("n", depth)); big.Text = depthName;
             string introKey = DepthLook.IntroKey(depth);       // Phase 5 UI mockup SPEC (f): the line under the name; none past depth 5
             intro.Text = introKey != null ? Loc.T(introKey) : "";
@@ -235,28 +336,34 @@ namespace Athanor.Game
             big.SetSize(depthName.Length > 20 ? 32 : 48);
             runeOn = 1;
             ClearSkip();
-            yield return Sequence.Create()
+            yield return Motion.Seq()
                 .Group(Motion.Fade(small, 0, 1, descentName.fade))
                 .Group(Motion.Fade(big, 0, 1, descentName.fade))
                 .Group(Motion.Move(big.transform, Px.At(CX, descentName.fromY), Px.At(CX, descentName.toY), descentName.rise, Ease.OutCubic))
                 .ToYieldInstruction();
-            if (introKey != null) yield return Sequence.Create().Group(Motion.Fade(intro, 0, 1, descentName.introFade)).ToYieldInstruction();
+            if (introKey != null) yield return Motion.Seq().Group(Motion.Fade(intro, 0, 1, descentName.introFade)).ToYieldInstruction();
             yield return Hold(descentName.hold);
-            // 4. arriving: the room rises into view
-            workshop.SetActive(true);
+            // 4. arriving: the texts and the rune fade out over the room while the UI slides back in, on the next depth's HUD
             streaks = descentArrive.streaks;
-            yield return Sequence.Create()
+            arrive?.Invoke();
+            bench.SetActive(true);
+            SetSlide(descentLeave.scroll);
+            ShowTiles();
+            yield return Motion.Seq()
                 .Group(Motion.Fade(small, 1, 0, descentArrive.fade))
                 .Group(Motion.Fade(big, 1, 0, descentArrive.fade))
                 .Group(Motion.Fade(intro, 1, 0, descentArrive.fade))
-                .Group(Tween.Custom(this, 1f, 0f, descentArrive.runeFade, (s, v) => s.runeOn = v, Ease.Linear))
-                .Group(Motion.Move(workshop.transform, new Vector3(0, -descentLeave.scroll, 0), Vector3.zero, descentArrive.seconds, Ease.OutCubic))
+                .Group(Motion.Custom(this, 1f, 0f, descentArrive.runeFade, (s, v) => s.runeOn = v, Ease.Linear))
+                .Group(Motion.Custom(this, descentLeave.scroll, 0f, descentArrive.seconds, (s, v) => s.SetSlide(v), Ease.OutCubic))
                 .ToYieldInstruction();
             End();
-            workshop.transform.position = Vector3.zero;
+            RestoreFrame();
             root.gameObject.SetActive(false);
             streaks = runeOn = 0;
         }
+
+        /// <summary>The beats of <see cref="Descent"/> as seconds, from the serialized timings (the depth has a line under its name or not).</summary>
+        public DescentTimeline Timeline(bool hasIntro) => new DescentTimeline(descentBanner, descentLeave, descentName, descentArrive, hasIntro);
 
         /// <summary>
         /// The depth's line over the bench at the start of a run (depth 1 has no descent): fades in, holds, fades out, about 2.2 s
@@ -269,9 +376,9 @@ namespace Athanor.Game
             shade.color = depthLine.shade;
             intro.Text = Loc.T(key); intro.Alpha = 0;
             ClearSkip();
-            yield return Sequence.Create().Group(Motion.Fade(intro, 0, 1, depthLine.fade)).ToYieldInstruction();
+            yield return Motion.Seq().Group(Motion.Fade(intro, 0, 1, depthLine.fade)).ToYieldInstruction();
             yield return Hold(depthLine.hold);
-            yield return Sequence.Create().Group(Motion.Fade(intro, 1, 0, depthLine.fade)).ToYieldInstruction();
+            yield return Motion.Seq().Group(Motion.Fade(intro, 1, 0, depthLine.fade)).ToYieldInstruction();
             intro.Text = "";
             End();
             root.gameObject.SetActive(false);

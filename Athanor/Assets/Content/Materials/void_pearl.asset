@@ -15,7 +15,7 @@ MonoBehaviour:
   id: void_pearl
   displayName: Void Pearl
   kind: 2
-  tier: 3
+  tier: 9
   reactivity: 1
   glow: {r: 0.5411765, g: 0.24705882, b: 0.78431374, a: 1}
   hasGlow: 1

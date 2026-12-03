@@ -15,7 +15,7 @@ MonoBehaviour:
   id: gold_ingot
   displayName: Gold Ingot
   kind: 1
-  tier: 2
+  tier: 4
   reactivity: 2
   glow: {r: 0.972549, g: 0.8235294, b: 0.3137255, a: 1}
   hasGlow: 1

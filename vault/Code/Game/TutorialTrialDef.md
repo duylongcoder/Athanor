@@ -12,14 +12,14 @@ aliases: []
 # TutorialTrialDef
 
 `public sealed class TutorialTrialDef`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Tutorial/TutorialTypes.cs:109-120`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Tutorial/TutorialTypes.cs:115-126`
 
 > One scripted trial and the lines it plays.
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public string name =` | 111 |  |
+| field | `public string name =` | 117 |  |
 
 ## Uses
 [[MaterialDefinition]], [[TutorialAction]], [[TutorialLayDef]]

@@ -27,7 +27,7 @@ aliases: []
 [[ArtLibrary]], [[Palette]]
 
 ## Used by
-[[BenchView]], [[CardView]], [[CatalystChoiceView]], [[EditorGlobals]], [[EventView]], [[Fonts]], [[Fx]], [[GameManager]], [[GoalToast]], [[GoalsView]], [[HudView]], [[JournalView]], [[Label]], [[LinkView]], [[Loop]], [[RarityStars]], [[ReactionCutscene]], [[SimpleCutscene]], [[SparkParticles]], [[Sparks]], [[Spawn]], [[TileView]], [[TitleView]], [[Tooltip]], [[UiButton]], [[WindowView]], [[Wording]]
+[[BenchView]], [[CardView]], [[CatalystChoiceView]], [[DevPanel]], [[EditorGlobals]], [[EventView]], [[Fonts]], [[Fx]], [[GameManager]], [[GoalToast]], [[GoalsView]], [[HudView]], [[JournalView]], [[Label]], [[LinkView]], [[Loop]], [[RarityStars]], [[ReactionCutscene]], [[SimpleCutscene]], [[SparkParticles]], [[Sparks]], [[Spawn]], [[TileView]], [[TitleView]], [[Tooltip]], [[UiButton]], [[WindowView]], [[Wording]]
 
 ## Tested by
-[[HotPathTests]], [[SparksTests]], [[StaticResetTests]]
+[[HotPathTests]], [[SettingsScrollViewTests]], [[SparksTests]], [[StaticResetTests]]

@@ -10,7 +10,7 @@ count: 7
 `Athanor/Assets/Tests/EditModeGame/SceneBakeTests.cs` — 7 tests
 
 ## Covers
-[[Bench]], [[Clickable]], [[ContentAssets]], [[ContentDb]], [[GameManager]], [[JournalView]], [[Label]], [[ReactionCutscene]], [[ScreenFx]], [[SimpleCutscene]], [[Sparks]], [[TutorialHole]], [[TutorialManager]], [[WindowView]]
+[[Bench]], [[Clickable]], [[ContentAssets]], [[ContentDb]], [[GameManager]], [[JournalView]], [[Label]], [[ReactionCutscene]], [[ScreenFx]], [[SimpleCutscene]], [[Sparks]], [[TutorialHole]], [[TutorialManager]], [[TutorialRegion]], [[WindowView]]
 
 ## Tests
 - `TutorialSteps_RedrawAndJournalSteps_MatchTheViews`

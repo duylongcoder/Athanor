@@ -3,16 +3,16 @@ generated: true
 type: material
 id: void_pearl
 kind: Crystal
-tier: 3
+tier: 9
 reactivity: 1
 rarity: -
 locked: false
 aliases: [Void Pearl]
-tags: [content/material, kind/Crystal, tier/3]
+tags: [content/material, kind/Crystal, tier/9]
 ---
 
 # Void Pearl
-`void_pearl` · **Crystal** · tier 3 · reaction index 1 · glow `#8a3fc8`
+`void_pearl` · **Crystal** · tier 9 · reaction index 1 · glow `#8a3fc8`
 
 ## Made by
 - [[mat.storm_glass|Storm Glass]] + [[mat.humstone|Humstone]] + [[mat.moondust|Moondust]] → [[mat.void_pearl|Void Pearl]] _(heat ≥ 14)_

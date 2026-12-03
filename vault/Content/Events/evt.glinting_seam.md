@@ -17,7 +17,7 @@ An old brew has set into the wall like ore.
 
 ## Option: Pry it loose
 - Cost: free
-- 100%: “It comes away whole.” → GiveDiscovery 2
+- 100%: “It comes away whole.” → GiveDiscovery 4
 
 ## Option: Walk on
 - Cost: free

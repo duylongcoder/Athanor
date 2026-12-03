@@ -15,7 +15,7 @@ MonoBehaviour:
   id: pixie_wing
   displayName: Pixie Wing
   kind: 6
-  tier: 1
+  tier: 2
   reactivity: 7
   glow: {r: 0.972549, g: 0.5647059, b: 0.72156864, a: 1}
   hasGlow: 1

@@ -52,13 +52,13 @@ asking for more potency, end in one substance the game never names in advance (t
   the oldest). Starting materials won through goals wait in a **pouch**: each hand draws one pouch card on top of the five
   (`PouchCards = 1`).
 
-**Scoring** (`IgniteResolver.Score`). Potency of one reaction = base of the result's tier (`0, 20, 60, 180, 500, 1500` for tiers 0 to
-5) x (items used - 1) x 2 if it is the first time this run x its place in the chain (the n-th reaction of one Ignite is multiplied
+**Scoring** (`IgniteResolver.Score`). Potency of one reaction = base of the result's tier (`0, 16, 23, 33, 48, 69, 99, 144, 207, 299, 483, 690, 1500` for tiers 0 to
+12; tier 12 is a WorldSeed) x (items used - 1) x 2 if it is the first time this run x its place in the chain (the n-th reaction of one Ignite is multiplied
 by n), then catalysts, then the hub tile's aspect multiplier, plus flat bonuses. A pair is x1, a 5-item combo x4. The first-ever
 discovery also plays the full reaction cutscene; known reactions play a short one.
 
-**Content kinds** (counts from the content assets, as in `tools/content/snapshot.json`, 2026-11-19): 81 materials (13 starters at tier 0, 22 / 20 / 15 / 10 at tiers 1 to 4,
-the ultimate `worldseed` at tier 5; 5 locked until won), 7 kinds (Potion, Crystal, Metal, Beast, Powder, Plant, Ore), 87 recipes
+**Content kinds** (counts from the content assets, as in `tools/content/snapshot.json`, 2026-11-19): 83 materials (13 starters at tier 0, 8 / 7 / 7 / 7 / 7 / 6 / 5 / 5 / 5 / 5 / 5 at tiers 1 to 11,
+the three WorldSeeds at tier 12; 5 locked until won), 7 kinds (Potion, Crystal, Metal, Beast, Powder, Plant, Ore), 87 recipes
 (62 pairs, 16 three-item, 7 four-item, 2 five-item), 26 catalysts (4 Common, 10 Uncommon, 8 Rare, 4 Legendary; 17 locked, 9 open on a
 fresh profile), 16 aspects, 19 events, 22 goals.
 
@@ -189,7 +189,7 @@ builds a view at run time. Edit a screen in the Inspector, not in C#.
 
 **Support.** `Label` (TextMeshPro wrapper with `Lines`/`LineBox`, font per role, Vietnamese vertical bias), `UiButton`, `Loc`
 (`Use`, `InitFromPlayer`, `Changed`), `Art`/`ArtLibrary` (fonts, sprites by content id, built by `Athanor > Refresh Art Library`),
-`PointerInput`, `Motion` (the tween wrapper; DOTween by decision, PrimeTween until the migration lands), `Haptics`, `AudioMute` (a hook; no sound ships), `Dev` (compiled out of release).
+`PointerInput`, `Motion` (the tween wrapper over DOTween: one-shot tweens snapped to pixels, `Seq`/`Group`, `Wait`, `StopOn`), `Haptics`, `AudioMute` (a hook; no sound ships), `Dev` (compiled out of release).
 
 **HD-2D rig** (`Scripts/Game/Depth`). The bench is rendered in depth: a perspective **world camera** at distance D from the art
 plane renders the layers under `DepthRig` into a RenderTexture of 640K x 360K px (K = whole display scale; never a fractional
@@ -249,6 +249,9 @@ moonbeam are not set; `Main.unity` always has a stage.
 | F8 | HD-2D effects on / off |
 | F9 | hand the bench to the scripted player (`AutoPlayer`); `WebBuild.BuildDev` makes the build that has it |
 | F10 | log the nine tile faces as drawn |
+| F11 | cheat: potency jumps to the depth target; the next Ignite clears the depth (`RunState.Cheat(DevCheat.ClearDepth)`) |
+
+**Dev mode** (editor and development builds only, `Dev.Available`): Settings has a "Dev mode" row (`Settings.devMode`, saved; hidden on devices with vibration, where four rows do not fit). While it is on and the bench is being played, a `CHEATS` bar under the Catalyst panel (`DevPanel`, built in code, not in a prefab) slides open a list: Fill potency (the next Ignite clears the depth), +3 trials, +3 redraws (`RunState.Cheat`, `DevCheat`). Golden shots: `bench.dev`, `title.settings`.
 | Esc | pause menu in a run; closes Journal and Goals |
 
 ---
@@ -297,8 +300,8 @@ scripts and both clones were removed from this repo in Phase 6. Spark particles 
 about 264 KB of wasm and rejected).
 
 **Fonts and credits.** Alagard (headings, numbers), BitPotion (reading text), Pixel Operator (tiny labels), Coder's Crux (Vietnamese
-roles and Phase 5 UI text). Attribution lives in `CREDITS.md`; keep the credit line on the title screen. PrimeTween 1.5.2 is kept as
-`Athanor/Packages/com.kyrylokuzyk.primetween.tgz`: fine while the repo is private, re-decide before any public release.
+roles and Phase 5 UI text). Attribution lives in `CREDITS.md`; keep the credit line on the title screen. DOTween (free) lives in
+`Athanor/Assets/Plugins/Demigiant/DOTween` (DLL, XML docs, readme and the Utils module; no Editor panel): fine while the repo is private, re-decide before any public release (`CREDITS.md`).
 
 ---
 
@@ -330,7 +333,28 @@ One line each. A decision is written here before it is relied on. Superseded and
 **Presentation and platform**
 
 - 2026-11-15: sound is out of scope (FMOD dropped for good; music and cue lines in the lore are notes); the hooks stay (`AudioMute`,
-  `GameManager` reactions, descent and endings, `ScreenFx`).
+  `GameManager` reactions, descent and endings, `ScreenFx`). **Reopened 2026-11-30** for sound effects, ambience and music (next line); FMOD stays dropped.
+- 2026-11-30 (owner, chat; plan `docs/superpowers/plans/2026-11-29-athanor-sound-design.md` Task 0): **sound is in scope.** D1 SFX,
+  ambience (beds and spots) and music all in. D2 every clip is generated in the repo, no third-party audio: SFX and spot cues with the
+  beanfx kit (`sfx.py`, Python, seeded) in the vibe of the owner's six test cues, music and beds with a Node script (`tools/sound`);
+  CC0 music stays the fallback if the listening pass fails. D3 audio budget ≤ 1 MiB compressed (SFX ≤ 250 KB, beds ≤ 220 KB,
+  music ≤ 520 KB) and the release ceiling rises to **12,873,248 B** (11,824,672 + 1 MiB). D4 Settings shows two rows, Sound effects
+  (`Settings.sfx`) and Music (`Settings.music`), 0–10, no new fields. D5 only `discover.stinger`, `run.descend`, `run.win`/`run.lose`
+  coincide with a vibration pulse; no new pulses. D6 beds and spots follow the Sound effects slider. D7 no music at depth 5 or on
+  RunOver; the Ending is the only place the hum returns. Built-in `AudioSource` only, no AudioMixer.
+- 2026-12-01 (owner, chat; measured release build): **D3 revised.** Unity's Vorbis has a quality floor (0.01 and 0.05 give the same
+  size), so 1 MiB of audio cannot be reached by import settings: at the floor (SFX 22,050 Hz, music 16,000 Hz, beds 11,025 Hz, all
+  quality 0.01; constants at the top of `SfxLibraryBuilder.cs`) audio is SFX 259.7 KiB, music 1,343.1 KiB, beds 703.8 KiB, total
+  2,306.6 KiB, build 13,786,984 B. The owner kept all 7 tracks at 20 s and the 5 beds and raised the **release ceiling to
+  14,000,000 B**; the audio budget is now SFX ≤ 270 KiB, music ≤ 1,400 KiB, beds ≤ 730 KiB, total ≤ 2.4 MiB, measured in the build
+  (Build Report), not estimated from WAV bytes. This replaces the 2026-11-30 WAV-factor line (`tools/sound/check.mjs` factors).
+- 2026-11-30 (owner, chat, sound wave C): the **Settings dialog scrolls**: a hand-built scroll view (sprites, `SpriteMask` clip,
+  drag and mouse wheel; no uGUI, per the 2026-11-20 line) holds every row (Sway, Vibration, Language, Dev, Sound effects, Music).
+  The **pause menu** also gets the Sound effects and Music rows. The **`Haptics.DepthCleared` pulse moves to `Descend()`**
+  (between depths, with `run.descend`); a run's start no longer vibrates. The **intro music follows the scene index**, not a clock:
+  it drops out on entering scene 5 and returns on scene 6, so a player who clicks ahead keeps it in step.
+- 2026-11-30 (owner, chat): the four effect sheets (`implosion`, `collect-burst`, `poof`, `holy-pillar`) are **redrawn with beanfx**
+  so each lands on its sound cue; same file names and import path (`Assets/Art/Fx/Sheets`, `Athanor > Import Effect Sheets`).
 - 2026-11-15: Vietnamese is written by `localizer-vi` in plain modern Vietnamese, "bạn" for the player; item names stay English; "The
   Keeper" stays unnamed in Vietnamese lines; forced capitals are kept, HUD rows grow to 12 to 13 px, and a string that still
   overflows switches to normal case; SVN-Determination Sans is deleted (no licence), Coder's Crux serves all four Vietnamese roles.
@@ -339,6 +363,7 @@ One line each. A decision is written here before it is relied on. Superseded and
   run uncounted; audio mutes when the tab is hidden; the rotate-device layer is HTML/CSS in the WebGL template, shown on
   `(orientation: portrait) and (max-width: 639px) and (pointer: coarse)`, in the template's system monospace.
 - 2026-11-15: size ceiling for the Phase 5 build: **11,824,672 B** (10,776,096 + 1 MiB), measured on the release web build.
+  Raised 2026-11-30 to 12,873,248 B for the audio budget, then 2026-12-01 to **14,000,000 B** (owner, D3 revised above).
 - 2026-11-15: the 7-scene intro storyboard (Keepers shown as silhouettes, 3 Keepers, no names under them, the last Keeper looks back
   once, the Worldseed never shown, one cue that drops out in scene 5) is the intended intro; its new art is made later (section 7).
 - 2026-11-15: Descent shows one intro line per depth and the window shows a layer-specific view with one effect; bench and slots do
@@ -378,7 +403,21 @@ One line each. A decision is written here before it is relied on. Superseded and
 - 2026-11-24 (ADR-0001): dotnet is retired; all tests run in Unity (EditMode + PlayMode); CI job `unity-tests` (game-ci) replaces
   `core-tests` and needs the Unity secrets on every PR. The tutorial is the `TutorialSequence` asset run by `TutorialManager`
   (supersedes the 2026-11-19 `TutorialScript` clause and the 2026-11-20 `TutorialStep` scene-object line; the steps and their lit areas are in `Tutorial.asset`, edited with `TutorialSequenceEditor`).
-- 2026-11-26: **the project drops PrimeTween and uses DOTween** for tweens and sequences (owner instruction). Status: decision only. `Motion`, `Anim`, the views, `IgniteSequence`, `GameManager`, three asmdefs and `Packages/manifest.json` still use PrimeTween until a migration task replaces them; new code must not add PrimeTween calls. Constraints that carry over: no real-time waits in tests (UL104), WebGL single thread, cutscene look unchanged (golden shots 0 %, traces identical). The PrimeTween licence note in `CREDITS.md` stays until the package is removed; DOTween needs its own credit line.
+- 2026-11-27 (owner, planning session; plan `docs/superpowers/plans/2026-11-27-athanor-release1-impl.md`): **rarity follows tier.** Tier 0–1 Common, 2–3 Uncommon, 4–5 Rare, 6–7 Epic, 8–9 Legendary, 10–11 Mythic, 12 WorldSeed. Starters are tier 0 with `starter: true` and no rarity field; they unlock only through achievements and show no star.
+- 2026-11-27 (owner): **three world seeds**, Flowing, Burning, Keeping, one material each at tier 12, each fed by one of the recipe paths `033`, `034`, `054`.
+- 2026-11-27 (owner): **win and end.** Making any WorldSeed wins the run at once, at any depth. Depth 100 without one loses. The checkpoint rules (10/30/60) belong to Release 2.
+- 2026-11-27 (owner): the **seed page** of the Journal stays locked until the first WorldSeed is made, then records only WorldSeeds. It uses a new profile key; old saves still load.
+- 2026-11-27 (owner): **window backgrounds** reuse `window_d1`…`window_d5`, random per run, consecutive depths may match. The transition's middle frame is `WindowView.ShowNight()`.
+- 2026-11-27 (owner): the **depth transition** keeps today's total duration. The UI slides out of the UI camera frame; the window goes night, then the new random picture; the depth name comes in. Tweens go through `Motion`.
+- 2026-11-27 (owner): the **intro** is static comic panels that slide up from below the screen edge to show their text; it reuses `SimpleCutscene.Intro`.
+- 2026-11-27 (owner, Release 2): the 5×5 bench applies inside the run from the descent to depth 11; the camera goes top-down while a material is being chosen and returns to the angled view before Ignite resolves; depth names 6–100 come from a pool written by lore-writer, not generated.
+- 2026-11-28 (owner, review of Release 1): the **journal goals** (`g_journal10`, `g_journal20`, `g_journal30`, `g_journalfull`) count recipes the way the Journal does: the three WorldSeed recipes are not counted, the total is 84. Completing the Journal does not require making a seed.
+- 2026-11-28 (owner): the **bench slides back in** at the end of the depth transition together with the rest of the UI (one slide for everything, no separate reveal after the catalyst choice).
+- 2026-11-28 (owner): **rarity stars**: Epic 4 stars (purple), Legendary 5 stars (gold-orange), Mythic 6 stars (red); the lower rarities keep what they show today; starters and WorldSeed show none.
+- 2026-11-28 (owner): the **newcomer difficulty** after the re-tier (depth-4 losses 16% to 30%, average depth 2.99 to 3.23, `newcomer` report) is kept as it is for now. The owner will consult others and adjust later (section 7, item 13).
+- 2026-11-28 (owner, Release 1 tier thresholds): the **`attuned_tile` aspect** ("one tier higher") now adds **three tiers** (one old tier on the 12-tier scale), followed by a balance run; the bot heuristic `score += 2 * tier` in `Sim.cs` stays as it is; the **`tier_seeker` card text** reads "tier 7 or higher" (en and vi) to match the rule; report totals that still read "of 87" / "of 22" are computed from the content in a later pass; `story.ending.1` keeps "hạt mầm" until the endings are reworked.
+- 2026-11-26: **the project uses DOTween** for tweens and sequences (owner instruction); migrated 2026-11-27. Every tween goes through `Motion` (`Move`, `MoveLocal`, `Arc`, `Scale`, `Fade`, `Custom`, `Delay`, `Seq`, `Group`, `Wait`, `StopOn`), and each helper sets its own ease and guards a destroyed target. `GameManager` calls `DOTween.Init(false, true, LogBehaviour.ErrorsOnly)` and `SetTweensCapacity(200, 50)`; `Motion.ResetStatics` clears DOTween at `SubsystemRegistration` (domain reload is off). Only the core API is used. Installed: `DOTween.dll` (a plain precompiled reference; the test asmdef lists it in `precompiledReferences`), its XML docs, the readme and `Modules/DOTweenModuleUtils.cs` (DOTween looks it up at `Init` and logs an error without it). Not installed: the Editor panel and the other Modules. `Assets/csc.rsp` defines `DOTWEEN_NOPHYSICS` and `DOTWEEN_NOPHYSICS2D`, so the Utils module compiles no `Rigidbody` code and a 2D game keeps the physics modules out of the WebGL build (size not measured yet). Constraints that carry over: no real-time waits in tests (UL104), WebGL single thread, cutscene look unchanged (golden shots 0 %, traces identical).
+- 2026-11-29 (owner): a **tutorial step lights named regions**, not kinds. `TutorialAreaDef` is a region (`TutorialRegion`: `Slot0`-`Slot8` = bench tile 0-8, `FullBench`, `Hand`, `Catalyst`, `IgniteRow` = `Bench/Rack`, `IgniteButton`, plus `Offer`, `JournalButton`, `Redraw`, `Journal*`, `EventHub`), `clicksPass` and a margin. Each region has one `TutorialHole` object under `Tutorial/Holes`; fixed regions keep their rect on that hole (edited in the Scene view). The scripted trials (Reaction, Miss, Chain, Catalyst) are script state only, no longer part of an area. `DepthPotency` is not built (no step lights it).
 
 ---
 
@@ -417,7 +456,7 @@ carries `exclude`, `pure_logic_paths` (empty), `assertion_regex` and `commit_reg
 | The tutorial lights different areas | `tutorial_lit_baseline.json` (`Tests/EditModeGame/Baselines`, `TutorialAreaTests`) | unity-tests |
 | An allowlisted static is not back at its default after `ResetStatics`, or an idle frame allocates | `StaticResetTests`, `HotPathTests` (EditMode) | unity-tests |
 | A job fails, is cancelled or is skipped | `ci-gate` needs every job `success` | ci-gate |
-| Release build broken, over its size budget (Build/ + index.html > 11,824,672 B), console error while loading | EditMode, `WebBuild.Build`, byte budget, `loadsmoke.mjs` | release-gate (tags, manual) |
+| Release build broken, over its size budget (Build/ + index.html > 14,000,000 B), console error while loading | EditMode, `WebBuild.Build`, byte budget, `loadsmoke.mjs` | release-gate (tags, manual) |
 | Game flow broken in the browser, console error in play | `WebBuild.BuildDev` then `webtest.mjs` | release-gate (tags, manual) |
 
 **Rules for everyone.**
@@ -463,7 +502,7 @@ recorded, not gated: the harness has click latency (proven by `DepthClickTests` 
 same code (20/27, 18/27, 27/27 and 16/27 across four Phase 6 runs). If `unity` says the project is not a Unity project, give it the
 path (`./Athanor`).
 
-**Size.** Ceiling **11,824,672 B** for Build/ + `index.html` of the release web build. Measured 2026-11-20 at the end of Phase 7
+**Size.** Ceiling **14,000,000 B** for Build/ + `index.html` of the release web build (11,824,672 B until 2026-11-30, 12,873,248 B until 2026-12-01; raised for audio, § 4). Measured 2026-12-01 with sound: **13,786,984 B** (11,434,860 B without the audio stream). Measured 2026-11-20 at the end of Phase 7
 (Task 18): **10,919,503 B** (headroom 905,169 B), 41,766 B under the Phase 6 Task 16 figure of 10,961,269 B (Phase 5 close:
 10,917,289 B). `Regex` left `Scripts/` in Phase 7, but the built wasm still carries the `RegularExpressions` strings, so the drop is
 not credited to it (no isolated build was made). The build is Gzip-compressed with Unity's built-in fallback, so any static host
@@ -474,9 +513,9 @@ works; the page keeps the 640x360 picture at a whole-number scale, centred on bl
 
 | Check | Result |
 |---|---|
-| EditMode | 681 total, 677 passed, **4 failed** |
+| EditMode | 683 total, 683 passed, 0 failed (2026-11-27; the 2026-11-26 run had 681 total and 4 failed, fixed since) |
 | PlayMode | 12 total, 12 passed |
-| Total vs `MIN_TESTS` 600 | 693 |
+| Total vs `MIN_TESTS` 600 | 695 |
 | `GoldenShotTests` | 16/16, 0% difference |
 | Balance reports (balance-matrix, events, roles, newcomer, balance, trace) | byte-identical to `production/qa/evidence/refactor/baseline/` (measured at the end of group 25-27, not rerun; since then only docs, agents, vault and one log line changed) |
 | PlayMode traces (autoplay seeds 11/22/33, `tutorial_trace`), `tutorial_lit_baseline.json` | unchanged |
@@ -484,8 +523,8 @@ works; the page keeps the 640x360 picture at a whole-number scale, centred on bl
 | `webtest` | exit 0, 129 screenshots, 0 console errors |
 | `autoplay` | exit 0, 40 pictures, 0 errors |
 
-Web evidence: `production/qa/evidence/refactor/` (`web`, `autoplay`, `baseline`). None of the 4 EditMode failures is caused by the refactor.
-Open, owner decision needed; the `unity-tests` CI job stays red until they are fixed or waived:
+Web evidence: `production/qa/evidence/refactor/` (`web`, `autoplay`, `baseline`). The folders `web` and `autoplay` are empty today, so the 129 screenshots and 40 pictures above are not retained: run `webtest` and `autoplay` again to restore them (section 7 item 11(h)).
+The 4 EditMode failures of the 2026-11-26 run were not caused by the refactor and all pass in the 2026-11-27 run (`run.sh all` and `run.sh unity` exit 0). Their causes, for the record:
 
 - `LabelLineBoxTests` x2: `ArtLibrary.asset` has the five font references at fileID 0 (also at HEAD) after the uncommitted `Assets/Art/Art/Fonts` -> `Assets/Art/Fonts` path change. Rebuilding the library fixes them but breaks 11 `GoldenShotTests`, whose goldens were baked with null fonts.
 - `DepthLayerTests.ArtLibrary_MainScene_HasEveryDepthArtSpriteOnce`: 284 vs 269 distinct sprite names.
@@ -548,7 +587,9 @@ Undecided or not done. None is decided by being listed.
     hit boxes, deal stagger and tooltip delay, `GoalToast` box and `Timing`, `PauseMenu.dialogTop`.
     (f) Owner: the real second session. In the Editor press Play, then Stop, then Play again, and go Title, Bench, Journal, Title:
     no console error and no doubled handler (a click acts once). `StaticResetTests` check each reset alone, not a second session.
+    (g) Owner: step 3 of the template-refactor final gate was never done by hand: play the tutorial once and see that the lines, holes and arrow look as before, then set `trials` 4 → 5 in `GameRules.asset`, press Play, see 5 trials on the HUD, and undo it. (h) `production/qa/evidence/refactor/web` and `autoplay` are empty: re-run `tools/web/webtest.mjs` and `tools/web/autoplay.mjs` and keep the pictures. Until (g) and (h) are done the two 2026-11-24 template-refactor plans (`docs/superpowers/plans/2026-11-24-unity-template-refactor.md` and its copy `.claude/2026-11-24-unity-template-refactor.md`) stay; they are history and still name PrimeTween on purpose. Neither the release build size (last measured 2026-11-26, before DOTween) nor the six balance reports were re-run after the DOTween migration.
 12. Notes, not tasks: endless mode after depth 5 (the owner redesigns it), a currency (no purpose yet), sound (other plan).
+13. **Newcomer difficulty after the Release 1 re-tier** (2026-11-28): `newcomer` report depth-4 losses 16% to 30%, average depth 2.99 to 3.23; `balance-matrix` mean +0.75 points, no-catalyst informed profile 83 to 71 wins of 200. Kept as it is by the owner decision of 2026-11-28; the owner will consult others and adjust the potency curve or the tier spread later. Not yet re-checked: `tier_seeker` and the GiveDiscovery events (thresholds written for 5 tiers), the `newcomer` breakdown in `Sim.cs` (tiers 1 to 5). The Release 1 reports are in `.superpowers/sdd/2026-11-27-athanor-release1-impl/` (`task-3-report.md`, `task-8c-report.md`).
 
 ---
 

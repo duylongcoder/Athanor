@@ -116,12 +116,12 @@ namespace Athanor.Tests
         }
 
         [Test]
-        public void ScriptedTrials_Shown_Equal40_0_40_240()
+        public void ScriptedTrials_Shown_Equal66_0_46_276()
         {
             var shown = PlayScript(Db(), new Journal(), out var run);
-            CollectionAssert.AreEqual(new long[] { 40, 0, 40, 240 }, shown);
+            CollectionAssert.AreEqual(new long[] { 66, 0, 46, 276 }, shown);
             Assert.AreEqual(RunPhase.DepthCleared, run.Phase);
-            Assert.AreEqual(320, run.Potency);
+            Assert.AreEqual(388, run.Potency);
         }
 
         [Test]
