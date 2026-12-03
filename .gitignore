@@ -164,3 +164,6 @@ production/qa/evidence/phase6/task05/hd2d-2/console.txt
 /pixelfx/
 tools/sound/.venv/
 tools/sound/out/
+
+# Local test results of the handover runs (docs/handover/BACKLOG.md)
+/results/

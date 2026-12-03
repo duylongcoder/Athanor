@@ -216,8 +216,18 @@ MonoBehaviour:
     useBoxPos: 0
     boxPos: {x: 0, y: 0}
     areas:
-    - name: EventHub
-      region: 21
+    - name: Hand
+      region: 10
+      cellId: 
+      margin: {x: 0, y: 0, z: 0, w: 0}
+      clicksPass: 0
+    - name: Slot4
+      region: 4
+      cellId: 
+      margin: {x: 0, y: 0, z: 0, w: 0}
+      clicksPass: 0
+    - name: Slot5
+      region: 5
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 0
@@ -428,8 +438,8 @@ MonoBehaviour:
     useBoxPos: 0
     boxPos: {x: 0, y: 0}
     areas:
-    - name: EventHub
-      region: 21
+    - name: Slot4
+      region: 4
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
       clicksPass: 0

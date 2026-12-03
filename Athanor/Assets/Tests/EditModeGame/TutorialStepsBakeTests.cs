@@ -54,6 +54,22 @@ namespace Athanor.Tests
         }
 
         [Test]
+        public void StepsShownWithoutAHub_InTheScript_NeverLightTheEventHub()
+        {
+            // Arrange: only the reaction popups are handed a hub (TutorialManager.AfterEvent); every other line is shown without one
+            var s = tutorial.Sequence;
+            var trials = s.trials.Concat(s.catalystTrials.Select(c => c.trial)).ToList();
+            var withHub = trials.SelectMany(t => new[] { t.reactionStep, t.reactionFollowUp }).ToList();
+            var withoutHub = s.script.Concat(trials.SelectMany(t => t.afterIgnite)).Select(a => a.step)
+                .Concat(trials.Select(t => t.fizzleStep)).Concat(s.offerLines).Concat(new[] { s.offerHold })
+                .Where(id => !string.IsNullOrEmpty(id) && !withHub.Contains(id)).Distinct();
+            // Act
+            var dark = withoutHub.Where(id => tutorial.Step(id).areas.Any(a => a.region == TutorialRegion.EventHub)).ToList();
+            // Assert
+            CollectionAssert.IsEmpty(dark, "these steps would light nothing: " + string.Join(", ", dark));
+        }
+
+        [Test]
         public void EveryStep_TextKey_HasEnglishAndVietnamese()
         {
             string[] Keys(string file) => Regex.Matches(File.ReadAllText("Assets/Resources/lang/" + file + ".json"), "\"key\":\\s*\"([^\"]+)\"").Cast<Match>().Select(m => m.Groups[1].Value).ToArray();
