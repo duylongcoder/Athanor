@@ -17,7 +17,7 @@ MonoBehaviour:
   text: A crate, half swallowed by the roots.
   type: 1
   minDepth: 3
-  maxDepth: 5
+  maxDepth: 100
   weight: 2
   options:
   - label: Open it

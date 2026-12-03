@@ -17,7 +17,7 @@ MonoBehaviour:
   text: Water seeps down from the stair. Everything cools.
   type: 4
   minDepth: 2
-  maxDepth: 5
+  maxDepth: 100
   weight: 1
   options:
   - label: Go on

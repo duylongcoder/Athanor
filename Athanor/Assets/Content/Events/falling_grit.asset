@@ -17,7 +17,7 @@ MonoBehaviour:
   text: Grit falls from the roots onto the bench.
   type: 4
   minDepth: 2
-  maxDepth: 5
+  maxDepth: 100
   weight: 1
   options:
   - label: Go on

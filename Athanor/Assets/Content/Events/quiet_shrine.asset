@@ -17,7 +17,7 @@ MonoBehaviour:
   text: A quiet shrine. It has all the time you can give it.
   type: 3
   minDepth: 3
-  maxDepth: 5
+  maxDepth: 100
   weight: 1
   options:
   - label: Kneel a while

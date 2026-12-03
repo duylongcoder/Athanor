@@ -17,7 +17,7 @@ MonoBehaviour:
   text: A damp ledger lists what another Keeper tried.
   type: 0
   minDepth: 2
-  maxDepth: 5
+  maxDepth: 100
   weight: 2
   options:
   - label: Read it

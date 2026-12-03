@@ -83,6 +83,14 @@ namespace Athanor.Tests
             Assert.AreEqual(0, db.TargetFor(db.FinalDepth));
         }
 
+        [Test] public void Events_EveryDepthOfTheRun_HasAnEventWithAnEffectThatCanCome()
+        {
+            // Release 2 (B23): the events spread over all 100 depths; a Lore event alone would leave a depth with nothing to do
+            for (int d = 1; d <= db.FinalDepth; d++)
+                Assert.That(db.Events.Any(e => e.type != "Lore" && e.minDepth <= d && d <= e.maxDepth), "depth " + d + " has no event");
+            foreach (var e in db.Events) Assert.LessOrEqual(e.maxDepth, db.FinalDepth, e.id);
+        }
+
         [Test] public void DepthNames_InTheLoadedContent_AreOnePerDepthAndAllDifferent()
         {
             var names = TestContent.Load().depthNames;

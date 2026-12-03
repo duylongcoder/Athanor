@@ -17,7 +17,7 @@ MonoBehaviour:
   text: A cold draft comes up the stair, through your pockets.
   type: 4
   minDepth: 3
-  maxDepth: 5
+  maxDepth: 100
   weight: 1
   options:
   - label: Go on

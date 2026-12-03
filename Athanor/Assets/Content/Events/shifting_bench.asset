@@ -17,7 +17,7 @@ MonoBehaviour:
   text: Roots shift under the floor. The bench grinds.
   type: 1
   minDepth: 2
-  maxDepth: 5
+  maxDepth: 100
   weight: 2
   options:
   - label: Let it settle

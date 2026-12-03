@@ -17,7 +17,7 @@ MonoBehaviour:
   text: An old brew has set into the wall like ore.
   type: 2
   minDepth: 3
-  maxDepth: 5
+  maxDepth: 100
   weight: 2
   options:
   - label: Pry it loose

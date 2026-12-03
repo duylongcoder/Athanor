@@ -17,7 +17,7 @@ MonoBehaviour:
   text: A shrine to the first Keeper hums at your catalysts.
   type: 3
   minDepth: 2
-  maxDepth: 5
+  maxDepth: 100
   weight: 1
   options:
   - label: Offer a catalyst

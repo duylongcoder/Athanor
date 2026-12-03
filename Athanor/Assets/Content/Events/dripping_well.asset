@@ -17,7 +17,7 @@ MonoBehaviour:
   text: Something glints at the bottom of a dripping well.
   type: 1
   minDepth: 1
-  maxDepth: 5
+  maxDepth: 100
   weight: 2
   options:
   - label: Reach in

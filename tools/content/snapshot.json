@@ -2629,7 +2629,7 @@
             "text": "Another Keeper's bench. Tilted, but roomy.",
             "type": "Choice",
             "minDepth": 1,
-            "maxDepth": 5,
+            "maxDepth": 100,
             "weight": 2,
             "options": [
                 {
@@ -2697,7 +2697,7 @@
             "text": "A damp ledger lists what another Keeper tried.",
             "type": "Choice",
             "minDepth": 2,
-            "maxDepth": 5,
+            "maxDepth": 100,
             "weight": 2,
             "options": [
                 {
@@ -2746,7 +2746,7 @@
             "text": "An old furnace gapes, still warm after all this time.",
             "type": "Choice",
             "minDepth": 2,
-            "maxDepth": 5,
+            "maxDepth": 100,
             "weight": 2,
             "options": [
                 {
@@ -2795,7 +2795,7 @@
             "text": "Something glints at the bottom of a dripping well.",
             "type": "Gamble",
             "minDepth": 1,
-            "maxDepth": 5,
+            "maxDepth": 100,
             "weight": 2,
             "options": [
                 {
@@ -2849,7 +2849,7 @@
             "text": "Roots shift under the floor. The bench grinds.",
             "type": "Gamble",
             "minDepth": 2,
-            "maxDepth": 5,
+            "maxDepth": 100,
             "weight": 2,
             "options": [
                 {
@@ -2903,7 +2903,7 @@
             "text": "A crate, half swallowed by the roots.",
             "type": "Gamble",
             "minDepth": 3,
-            "maxDepth": 5,
+            "maxDepth": 100,
             "weight": 2,
             "options": [
                 {
@@ -2999,7 +2999,7 @@
             "text": "An old brew has set into the wall like ore.",
             "type": "Find",
             "minDepth": 3,
-            "maxDepth": 5,
+            "maxDepth": 100,
             "weight": 2,
             "options": [
                 {
@@ -3041,7 +3041,7 @@
             "text": "A shrine to the first Keeper hums at your catalysts.",
             "type": "Shrine",
             "minDepth": 2,
-            "maxDepth": 5,
+            "maxDepth": 100,
             "weight": 1,
             "options": [
                 {
@@ -3083,7 +3083,7 @@
             "text": "A quiet shrine. It has all the time you can give it.",
             "type": "Shrine",
             "minDepth": 3,
-            "maxDepth": 5,
+            "maxDepth": 100,
             "weight": 1,
             "options": [
                 {
@@ -3132,7 +3132,7 @@
             "text": "Water seeps down from the stair. Everything cools.",
             "type": "Hazard",
             "minDepth": 2,
-            "maxDepth": 5,
+            "maxDepth": 100,
             "weight": 1,
             "options": [
                 {
@@ -3162,7 +3162,7 @@
             "text": "Grit falls from the roots onto the bench.",
             "type": "Hazard",
             "minDepth": 2,
-            "maxDepth": 5,
+            "maxDepth": 100,
             "weight": 1,
             "options": [
                 {
@@ -3192,7 +3192,7 @@
             "text": "A cold draft comes up the stair, through your pockets.",
             "type": "Hazard",
             "minDepth": 3,
-            "maxDepth": 5,
+            "maxDepth": 100,
             "weight": 1,
             "options": [
                 {
@@ -3222,7 +3222,7 @@
             "text": "A stone in the wall is warm. Something grows behind it.",
             "type": "Boon",
             "minDepth": 1,
-            "maxDepth": 5,
+            "maxDepth": 100,
             "weight": 1,
             "options": [
                 {
@@ -3252,7 +3252,7 @@
             "text": "A cot, a cup, a name scratched out. Dust turns slowly.",
             "type": "Lore",
             "minDepth": 1,
-            "maxDepth": 5,
+            "maxDepth": 100,
             "weight": 3,
             "options": [
                 {

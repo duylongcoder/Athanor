@@ -17,7 +17,7 @@ MonoBehaviour:
   text: A cot, a cup, a name scratched out. Dust turns slowly.
   type: 6
   minDepth: 1
-  maxDepth: 5
+  maxDepth: 100
   weight: 3
   options:
   - label: Go on

@@ -17,7 +17,7 @@ MonoBehaviour:
   text: Another Keeper's bench. Tilted, but roomy.
   type: 0
   minDepth: 1
-  maxDepth: 5
+  maxDepth: 100
   weight: 2
   options:
   - label: Spread out

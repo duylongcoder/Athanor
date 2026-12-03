@@ -17,7 +17,7 @@ MonoBehaviour:
   text: An old furnace gapes, still warm after all this time.
   type: 0
   minDepth: 2
-  maxDepth: 5
+  maxDepth: 100
   weight: 2
   options:
   - label: Feed it a discovery
