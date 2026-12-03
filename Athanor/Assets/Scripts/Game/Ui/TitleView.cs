@@ -25,6 +25,9 @@ namespace Athanor.Game
         [SerializeField] Label logo, sub, progress, credit;
         [SerializeField] Transform confirm, panel, skip;
         Action<bool> skipAnswer;
+        // the two-answer dialog serves two questions: skip the tutorial, and continue a put-down run. Its three lines, found by their keys.
+        static readonly string[] SkipLines = { "ui.title.skip_prompt_title", "ui.title.skip_prompt_body1", "ui.title.skip_prompt_body2" };
+        Label[] askLines;
         Settings settings;
         bool wired;
         // the six buttons under the logo (tools/web/webtest.mjs clicks them by position), then the two dialogs' buttons
@@ -103,6 +106,9 @@ namespace Athanor.Game
             // their Awake runs only when a hidden dialog first opens
             begin.Bind(); journal.Bind(); goals.Bind(); howTo.Bind(); settingsButton.Bind(); watchIntro.Bind();
             eraseNo.Bind(); eraseYes.Bind(); skipTutorial.Bind(); skipPlay.Bind(); back.Bind();
+            var lines = skip.GetComponentsInChildren<Label>(true);
+            askLines = Array.ConvertAll(SkipLines, k => Array.Find(lines, l => l.Key == k)
+                ?? throw new InvalidOperationException("TitleView: the Skip dialog has no line bound to " + k));
             journal.ClickCue = goals.ClickCue = back.ClickCue = null;     // Journal and Goals play ui.open, CloseSettings ui.back
             settingsButton.ClickCue = Cue.UiOpen;
             begin.Clicked += PressBegin;
@@ -176,7 +182,20 @@ namespace Athanor.Game
         void PlayTutorial() => AnswerSkip(true);
 
         /// <summary>Asks "Skip the tutorial?"; answer(true) = play it, answer(false) = skip.</summary>
-        public void AskSkip(Action<bool> answer) { skipAnswer = answer; skip.gameObject.SetActive(true); }
+        public void AskSkip(Action<bool> answer)
+        {
+            for (int i = 0; i < askLines.Length; i++) askLines[i].SetKey(SkipLines[i]);
+            skipTutorial.Text.SetKey("ui.title.skip_tutorial"); skipPlay.Text.SetKey("ui.title.skip_prompt_play");
+            skipAnswer = answer; skip.gameObject.SetActive(true);
+        }
+
+        /// <summary>Asks "A run is waiting" with the dialog of the skip question; answer(true) = continue it, answer(false) = a new run.</summary>
+        public void AskResume(int depth, Action<bool> answer)
+        {
+            askLines[0].SetKey("ui.title.resume_title"); askLines[1].SetKey("ui.title.resume_body1", ("depth", depth)); askLines[2].SetKey("ui.title.resume_body2");
+            skipTutorial.Text.SetKey("ui.title.new_run"); skipPlay.Text.SetKey("ui.title.continue");
+            skipAnswer = answer; skip.gameObject.SetActive(true);
+        }
 
         void AnswerSkip(bool play) { skip.gameObject.SetActive(false); var a = skipAnswer; skipAnswer = null; a?.Invoke(play); }
 

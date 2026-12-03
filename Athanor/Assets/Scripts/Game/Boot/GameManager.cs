@@ -160,7 +160,9 @@ namespace Athanor.Game
         TutorialManager tut;
         /// <summary>A replay of the tutorial: a throwaway journal and profile, nothing written to storage.</summary>
         bool sandbox => flow.Sandbox;
-        enum TitleChoice { Begin, HowToPlay, Intro }
+        enum TitleChoice { Begin, HowToPlay, Intro, Continue }
+        /// <summary>How many moves of the current run are saved (-1: none yet). The run is put down after every move (Save.StoreRun).</summary>
+        int savedMoves = -1;
         TitleChoice titleChoice;
         readonly List<GoalReward> heldGoals = new List<GoalReward>();
 
@@ -306,8 +308,9 @@ namespace Athanor.Game
                     SaveManager.Instance.SetIntroSeen(true);
                 }
                 // the first run is the tutorial when the save has never finished it and the journal is empty
-                bool first = !Auto && TutorialGate.Plan(SaveManager.Instance.TutorialDone, Journal.KnownPairs.Count) == TutorialPlan.Run;
-                do { yield return PlayRun(first); first = false; } while (!abandoned && RunOver.Again);
+                bool resume = titleChoice == TitleChoice.Continue;
+                bool first = !resume && !Auto && TutorialGate.Plan(SaveManager.Instance.TutorialDone, Journal.KnownPairs.Count) == TutorialPlan.Run;
+                do { yield return PlayRun(first, resume); first = false; resume = false; } while (!abandoned && RunOver.Again);
             }
         }
 
@@ -339,6 +342,21 @@ namespace Athanor.Game
                 if (State == FlowState.Title && title.HowToPressed) { titleChoice = TitleChoice.HowToPlay; break; }
                 if (State == FlowState.Title && title.BeginPressed)
                 {
+                    // a run put down earlier: continue it, or put it away and begin a new one
+                    if (!Auto && Save.HasRun)
+                    {
+                        var probe = RunSave.Restore(Db, Save.LoadRun(), new Journal(), out var why);
+                        if (probe == null) { Debug.LogWarning("[save] the saved run cannot be continued, forgetting it: " + why); Save.ClearRun(); }
+                        else
+                        {
+                            int answer = 0; title.AskResume(probe.Depth, go => answer = go ? 1 : 2);
+                            while (answer == 0) yield return null;
+                            title.ClearBegin();
+                            if (answer == 1) { titleChoice = TitleChoice.Continue; break; }
+                            Save.ClearRun();
+                            break;
+                        }
+                    }
                     // a journal with entries and a tutorial never finished: ask once
                     if (!Auto && TutorialGate.Plan(SaveManager.Instance.TutorialDone, Journal.KnownPairs.Count) == TutorialPlan.AskSkip)
                     {
@@ -358,33 +376,53 @@ namespace Athanor.Game
             fx.Sparks.Clear();
         }
 
-        /// <summary>One run from the first trial to its summary. Starts and ends on a black screen.</summary>
-        IEnumerator PlayRun(bool tutorialRun = false)
+        /// <summary>One run from the first trial to its summary, or (resume) the put-down run from where it was left. Starts and ends on a black screen.</summary>
+        IEnumerator PlayRun(bool tutorialRun = false, bool resume = false)
         {
-            // what the profile has unlocked is fixed when the run starts: an item won during it joins the next one
-            var unlocks = Progress.RefreshUnlocks();
-            var options = tutorialRun ? tutorial.Sequence.Options(unlocks) : RunOptions.Full(unlocks);
-            options.LastLore = Profile.LastLore;
+            savedMoves = -1;
             descentTo = 0;
-            Runs.Begin(options, tutorialRun ? tutorial.Sequence.seed : Runs.NextSeed());
-            if (tutorialRun) { Run.Deal(tutorial.Sequence.Trial(0).Hand); tut = tutorial; } else tut = null;
+            if (resume && Runs.Resume(Save.LoadRun(), out var why) == null)
+            {
+                Debug.LogWarning("[save] the saved run cannot be continued, starting a new one: " + why);
+                Save.ClearRun();
+                resume = false;
+            }
+            if (resume)
+            {
+                Progress.RefreshUnlocks();
+                tut = null;
+                Dev.Hook("[resume] d" + Run.Depth + " moves " + Run.Log.Count);
+                savedMoves = Run.Log.Count;
+            }
+            else
+            {
+                // what the profile has unlocked is fixed when the run starts: an item won during it joins the next one
+                var unlocks = Progress.RefreshUnlocks();
+                var options = tutorialRun ? tutorial.Sequence.Options(unlocks) : RunOptions.Full(unlocks);
+                options.LastLore = Profile.LastLore;
+                Runs.Begin(options, tutorialRun ? tutorial.Sequence.seed : Runs.NextSeed());
+                if (tutorialRun) { Run.Deal(tutorial.Sequence.Trial(0).Hand); tut = tutorial; } else tut = null;
+                Profile.RunStarted();
+            }
             runEnded = false; abandoned = false;
             goalsThisRun.Clear();
-            Profile.RunStarted(); Profile.DepthBegan(Run.Depth);
+            Profile.DepthBegan(Run.Depth);
             CheckGoals();
-            Mood(1);
+            Mood(Run.Depth);
             Bench.gameObject.SetActive(true);
             Bench.Bind(Run, Journal);
             Bench.Refresh(true);
             Bench.InputEnabled = false;
             flow.Enter(FlowState.Descent);
             yield return fx.Screen.FadeIn(runTiming.runFadeIn);
-            if (DepthLook.ShowsRunIntro(Run.Depth, tut != null, sandbox))
+            if (!resume && DepthLook.ShowsRunIntro(Run.Depth, tut != null, sandbox))
             {
                 Dev.Hook("[intro] " + Run.Depth);
                 flow.InCutscene = true; yield return story.DepthIntro(DepthLook.IntroKey(Run.Depth)); flow.InCutscene = false;
             }
-            yield return StartOfDepth();
+            // a run put down between a cleared depth and its catalyst choice picks up at the descent
+            if (Run.Phase == RunPhase.DepthCleared) yield return Descend();
+            else yield return StartOfDepth();
             if (tut != null) tutRoutine = StartCoroutine(RunTutorial());
             while (!runEnded) yield return null;
             yield return fx.Screen.FadeOut(runTiming.runFadeOut);
@@ -484,7 +522,7 @@ namespace Athanor.Game
         bool CanPause() => flow.CanPause(Bench != null && Bench.InputEnabled, Run != null && Run.Phase == RunPhase.Playing)
             && Time.frameCount != escGuardFrame;
 
-        /// <summary>Quit to title, confirmed: the run is thrown away uncounted (like closing the page) and Main goes back to the title.</summary>
+        /// <summary>Leave to title, confirmed: the run stays put down (it is saved after every move; Continue on the title picks it up) and Main goes back to the title.</summary>
         void AbandonRun()
         {
             if (!flow.CanAbandon(runEnded)) return;
@@ -618,8 +656,21 @@ namespace Athanor.Game
 
         // ---- debug autoplay ------------------------------------------------------------------------
 
+        /// <summary>
+        /// Puts the run down when a move was made since the last time: after every move, so a closed page or a pause of any length
+        /// loses nothing. An ended run is forgotten. The sandbox and the scripted tutorial lessons are never saved.
+        /// </summary>
+        void KeepRunSaved()
+        {
+            if (Run == null || sandbox || tut != null || Run.Log.Count == savedMoves) return;
+            savedMoves = Run.Log.Count;
+            if (Run.Phase == RunPhase.Won || Run.Phase == RunPhase.Lost) Save.ClearRun();
+            else Save.StoreRun(RunSave.Capture(Run));
+        }
+
         void Update()
         {
+            KeepRunSaved();
             Sfx.Volume = Settings.sfx;       // the next cue uses the setting as it is now (also while Time.timeScale is 0)
             if (depthStage != null)
             {

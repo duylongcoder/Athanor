@@ -35,3 +35,13 @@ Mỗi mục gồm bối cảnh, phương án, lý do và cách đảo ngược. 
   - H5: satchel không xuống dưới một tay + 2. H8: lúc chơi luôn Ignite được. Thêm: run luôn kết thúc; cùng seed + cùng lựa chọn cho ra cùng run.
 - **Không đổi cân bằng:** trần 10^15 vượt xa mọi điểm của content hiện tại. Cold chỉ dời sang ô kế khi xúc xắc rơi đúng ô trung tâm, nên mọi lần bốc khác giữ nguyên (trace autoplay seed 11/22/33 không đổi).
 - **Đảo ngược:** bỏ `Saturate` và nhánh Cold trong `RunStart.PlaceAspect`; test fuzz sẽ đỏ lại.
+
+## D06 (2026-12-03): Lưu run kiểu replay; "Quit to title" thành "Rời đi" (giữ run)
+- **Bối cảnh:** định hướng yêu cầu pause bất kỳ lúc nào và thua không tạo cảm giác mất mát. Trước đây đóng trang hoặc Quit to title là mất run.
+- **Phương án lưu:** (a) chụp toàn bộ trạng thái bên trong `RunState` (satchel, RNG, offer…); (b) lưu seed + tuỳ chọn + Journal lúc bắt đầu + danh sách nước đi, rồi replay.
+- **Chọn:** (b). Nhỏ gọn, không thể lưu ra trạng thái sai, và dựa vào invariant H7 (cùng seed + cùng nước đi → cùng run) đã có fuzz test. Save có `version`; save hỏng hoặc không replay được thì bị bỏ, kèm cảnh báo trong log.
+- **Khi nào lưu:** `GameManager.KeepRunSaved()` lưu mỗi khi số nước đi đổi (so sánh số nguyên trong `Update`, không cấp phát lúc đứng yên). Run kết thúc thì xoá save. Không lưu sandbox và các bước có kịch bản của tutorial (lưu tiếp khi tutorial kết thúc).
+- **UI:** không thêm nút mới. Nhấn Begin khi có save thì hộp thoại 2 nút sẵn có (hộp skip tutorial) hỏi "Chuyến đi đang dở" với [Đi tiếp] / [Chuyến mới]. Nút Quit trong pause giữ nguyên chỗ, chữ đổi thành "Rời chuyến này? / Chuyến được lưu…".
+- **Hệ quả:** golden `pause.quit` (en, vi) và `title.askskip.vi` đổi, đã ghi lại cho renderer `OpenGLCore-Intel`; golden chung phải ghi lại trên máy chủ dự án (checklist thủ công). Chữ bake trong `Pause.prefab` (4 label `ui.pause.quit_*`) được cập nhật bằng Editor script tạm gọi `Label.Relabel`, không sửa tay YAML.
+- **Phát hiện kèm theo:** golden `title.askskip.vi` cũ (cả bản chung) hiện chữ **tiếng Anh**. Ở edit mode, `OnEnable` của label trong hộp thoại ẩn không chạy, nên ảnh golden chỉ chụp chữ bake trong prefab. `AskSkip` giờ gán key rõ ràng, nên ảnh vi mới đúng tiếng Việt. `pause.quit.vi` vẫn hiện chữ bake tiếng Anh vì cùng giới hạn đó của bộ chụp golden (ghi là rủi ro, không ảnh hưởng game thật).
+- **Đảo ngược:** bỏ `KeepRunSaved` và nhánh `Save.HasRun` trong `ShowTitle`, rồi khôi phục chữ của 3 key `ui.pause.quit_*`.

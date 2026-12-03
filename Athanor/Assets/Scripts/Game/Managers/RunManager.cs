@@ -34,6 +34,15 @@ namespace Athanor.Game
             return Run = new RunState(ContentManager.Instance.Db, ProgressManager.Instance.Journal, seed, 1, options);
         }
 
+        /// <summary>Picks a put-down run up again, its discoveries going into the player's journal; null (with why) when it cannot be replayed.</summary>
+        public RunState Resume(RunSaveData save, out string why)
+        {
+            var run = RunSave.Restore(ContentManager.Instance.Db, save, ProgressManager.Instance.Journal, out why);
+            if (run == null) return null;
+            LastSeed = run.Seed;
+            return Run = run;
+        }
+
         /// <summary>Ignites and stores the journal at once, so a discovery is saved before anything else can happen. A sandbox stores nothing.</summary>
         public IgniteOutcome Settle() => SettleIgnite(Run, ProgressManager.Instance.Journal, ProgressManager.Instance.Sandbox);
 

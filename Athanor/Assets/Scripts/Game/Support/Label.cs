@@ -55,6 +55,9 @@ namespace Athanor.Game
             Loc.Changed -= Relabel;
         }
 
+        /// <summary>The lang key this label is bound to (empty: none).</summary>
+        public string Key => key;
+
         /// <summary>Ties the label to a key: the text is rewritten whenever the language changes.</summary>
         public void Bind(string textKey, params (string name, object value)[] textArgs) { key = textKey; args = textArgs; }
 
