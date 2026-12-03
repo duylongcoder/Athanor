@@ -1,0 +1,6 @@
+DEPTHS targets 300,1500,3000 growth 1.02 fresh  avg depth 23.7, reached 5:87% 10:80% 20:61% 30:31% 40:13% 60:3% 100:0%, deepest 74
+DEPTHS targets 300,1500,3000 growth 1.02 full   avg depth 48.1, reached 5:79% 10:70% 20:62% 30:57% 40:45% 60:39% 100:35%, deepest 100
+DEPTHS targets 300,1500,3000 growth 1.04 fresh  avg depth 17.7, reached 5:87% 10:79% 20:48% 30:4% 40:2% 60:0% 100:0%, deepest 45
+DEPTHS targets 300,1500,3000 growth 1.04 full   avg depth 39.2, reached 5:77% 10:69% 20:56% 30:41% 40:34% 60:30% 100:14%, deepest 100
+DEPTHS targets 300,1500,3000 growth 1.06 fresh  avg depth 14.1, reached 5:87% 10:73% 20:24% 30:2% 40:0% 60:0% 100:0%, deepest 36
+DEPTHS targets 300,1500,3000 growth 1.06 full   avg depth 26.9, reached 5:77% 10:68% 20:49% 30:33% 40:27% 60:16% 100:0%, deepest 84
