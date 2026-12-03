@@ -4,14 +4,14 @@ type: event
 id: quiet_shrine
 event_type: Shrine
 min_depth: 3
-max_depth: 5
+max_depth: 100
 weight: 1
 aliases: [A Quiet Shrine]
 tags: [content/event, event/shrine]
 ---
 
 # A Quiet Shrine
-_Shrine_ · depth 3–5 · weight 1
+_Shrine_ · depth 3–100 · weight 1
 
 A quiet shrine. It has all the time you can give it.
 

@@ -12,7 +12,7 @@ aliases: []
 # RulesData
 
 `public class RulesData`
-- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/ContentData.cs:33-57`
+- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/ContentData.cs:33-61`
 
 > The run's tuning numbers, read from the "rules" block of the content assets. Required: ContentDb throws without it.
 
@@ -24,12 +24,14 @@ aliases: []
 | field | `public int redraws` | 40 | Redraws per run. |
 | field | `public int starterCopies` | 42 | Copies of each starter material in the bench deck. |
 | field | `public int offerSize` | 44 | Catalyst cards offered after a depth. |
-| field | `public int rackSize` | 46 | Bench rack slots. |
-| field | `public int pouchCards` | 48 | Cards the pouch adds to the hand. |
-| field | `public int maxRi` | 50 | Ceiling of a material's Reaction Index on a tile. |
-| field | `public int firstReactionMult` | 52 | Multiplier on the first reaction of a trial. |
-| field | `public int[] aspectDepths` | 54 | Depths (1-based) at which the run offers an aspect. |
-| field | `public long[] potencyByTier` | 56 | Base potency by material tier; index is the tier. |
+| field | `public int catalystSlots` | 46 | The most catalysts a run holds (hard rule H9); with all held, a cleared depth offers none and a gift gives none. |
+| field | `public int rackSize` | 48 | Bench rack slots. |
+| field | `public int pouchCards` | 50 | Cards the pouch adds to the hand. |
+| field | `public int maxRi` | 52 | Ceiling of a material's Reaction Index on a tile. |
+| field | `public int firstReactionMult` | 54 | Multiplier on the first reaction of a trial. |
+| field | `public int[] aspectDepths` | 56 | Depths (1-based) at which the run offers an aspect. |
+| field | `public int[] checkpointDepths = new int[0]` | 58 | Depths whose start is kept as a checkpoint a later run may begin from (Release 2: 10, 30, 60). |
+| field | `public long[] potencyByTier` | 60 | Base potency by material tier; index is the tier. |
 
 ## Used by
 [[ContentData]], [[ContentDb]], [[GameRules]]

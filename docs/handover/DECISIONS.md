@@ -147,6 +147,7 @@ Mỗi mục gồm bối cảnh, phương án, lý do và cách đảo ngược. 
 - **Đã thử để giảm (giữ nguyên hành vi):** tắt `alphaIsTransparency` trên 245 texture lọc Point (mọi shader nhân alpha, không lấy mẫu lân cận nên không đổi hình). Build ra giống từng byte, không lợi gì, đã hoàn tác. Code đã ở mức tối đa (OptimizeSize, stripping High, DiskSizeLTO). Texture logo splash (2,7 MB thô) là của engine, splash đã tắt.
 - **Chọn:** giữ trần 14.000.000 B; đo trên máy tham chiếu (máy owner, nơi trần được đặt và đo các lần trước). B31 DONE.
 - **Rủi ro:** job `release-gate` của CI chạy trên Linux có thể đo lớn hơn khoảng 225 KB, tức vượt trần. Nếu job đó đỏ khi gắn tag, owner chọn: đo cổng trên Mac, hoặc nâng trần riêng cho Linux kèm lý do, hoặc nén FX (D13 cũ, phương án b).
+- **Đo lại 2026-12-04 với Release 2 (0.6.0):** **13.808.834 B** (data 6.300.275, wasm 7.378.661), +8.213 B so với 13.800.621 B (95 tên tầng, chuỗi checkpoint, code mốc), còn 191.166 B dưới trần.
 - **Đảo ngược:** như D13 cũ.
 
 ## D17 (tự quyết giai đoạn 2): tay 8 lá, lá sau che chữ của lá trước (B34)
@@ -161,10 +162,33 @@ Mỗi mục gồm bối cảnh, phương án, lý do và cách đảo ngược. 
 
 ## D18 (tự quyết giai đoạn 2): Release 2, chế độ dài tới depth 100
 Theo các đề xuất ở D12 (owner đã quyết từ 2026-11-27: thắng bằng WorldSeed ở mọi depth, depth 100 chưa có seed thì thua, bench 5×5 từ depth 11, camera nhìn thẳng xuống khi chọn nguyên liệu, tên tầng 6–100 do lore-writer viết, checkpoint 10/30/60). Phần chưa có thiết kế được chọn như sau.
-1. **Độ sâu và mục tiêu (B20):** `GameRules.depthNames` đủ 100 tên nên `FinalDepth` = 100. `depthTargets` giữ 4 số của 4 tầng đầu (×5); từ depth 5 trở đi `target(d) = target(4) · g^(d−4)` với `g = GameRules.targetGrowth`, làm tròn, bão hoà trong `long` (thêm hard rule: mục tiêu luôn ≥ mục tiêu tầng trước, không tràn). `g` chọn bằng report `depths` (mới) với bot thông thạo chơi không có công thức WorldSeed (đo sức build, vì bot có seed sẽ thắng sớm và không đi sâu). Tiêu chí: tới depth 30 khoảng 50%, tới depth 60 khoảng 15% (đề xuất D12). Depth 100 là tầng cuối: không mục tiêu, `trialsFinalDepth` lượt.
-2. **Catalyst tối đa 6 (hard rule H9):** HUD có 6 ô (4 từ qua tầng, 2 từ shrine). Run 100 tầng sẽ vượt. Giữ đủ 6 thì sau khi qua tầng không mời chọn nữa (đường "offer rỗng" có sẵn), và các lựa chọn event cho thêm catalyst bị ẩn (đúng luật "lựa chọn không trả được thì không hiện"). Phương án đổi (bỏ món cũ lấy món mới) cần màn mới, để owner quyết sau.
+1. **Độ sâu và mục tiêu (B20):** `GameRules.depthNames` đủ 100 tên nên `FinalDepth` = 100. `depthTargets` giữ 4 số của 4 tầng đầu (300, 1500, 7500, 37500); từ depth 5 trở đi mỗi tầng ×`GameRules.targetGrowth` = **1.05** (số nguyên, làm tròn xuống, bão hoà trong `long`; hard rule H10: mục tiêu tăng ngặt, nằm trong `long`, tầng cuối là 0). Depth 5 = 39.375, depth 30 ≈ 134 nghìn, depth 60 ≈ 576 nghìn. Depth 100 là tầng cuối: không mục tiêu, `trialsFinalDepth` lượt. Chọn bằng report `depths` (`BalanceReports.RunBatch -report depths`, biến `ATHANOR_TARGETS`, `ATHANOR_GROWTH`, `ATHANOR_SEEDS`), xem D20 vì sao không đạt đề xuất "depth 30 khoảng 50%".
+2. **Catalyst tối đa 6 (hard rule H9):** HUD có 6 ô (4 từ qua tầng, 2 từ shrine). `GameRules.catalystSlots` = 6. Giữ đủ 6 thì sau khi qua tầng không mời chọn nữa (đường "offer rỗng" có sẵn), và quà catalyst của event không cho gì (như khi pool rỗng, code sẵn có). Test: `RunStateTests.ChooseCatalyst_AllSlotsHeld_LaterDepthsOfferNoCatalyst`, `Phase3Tests.Event_CatalystGift_WithEverySlotHeld_GivesNothing`, `RunInvariants` H9. Phương án đổi (bỏ món cũ lấy món mới) cần màn mới, để owner quyết sau.
 3. **Tên tầng 6–100:** 95 tên (en + vi), mỗi tầng một tên cố định theo số tầng (dễ nhớ, chia sẻ được), viết theo giọng §8. Không có dòng intro riêng (code sẵn: chỉ 5 tầng đầu có).
 4. **Event (B23):** event hiện có `maxDepth` 5 được mở tới 100; event chỉ dành cho tầng đầu (`maxDepth` 2–4) giữ nguyên. Test: mọi depth 1–100 có ít nhất 1 event lấy được.
 5. **Checkpoint 10/30/60 (B21):** lúc bắt đầu depth 10, 30, 60 (sau chọn catalyst), run được chụp làm mốc: bản `RunSave` (seed + bộ mở khoá + Journal đầu + danh sách nước đi) lưu riêng trong `Save`. Giữ mốc sâu nhất từng tới (bằng nhau thì lấy mới hơn). Bấm Begin khi có mốc (sau các hộp "chuyến dở" và "chuyến của tuần") thì hỏi bằng hộp 2 nút sẵn có: [Từ đầu] / [Từ tầng n]. Chọn mốc thì run phát lại tới đó (cùng catalyst, aspect, event như lúc tới mốc); kiến thức Journal là của người chơi. Không có mốc cho tutorial, sandbox, và run do tutorial bàn giao. Mốc hỏng (content đổi) thì bị bỏ, kèm cảnh báo trong log, như save run.
 6. **Bench 5×5 và camera (B22):** làm sau cùng. Luật trước (kích thước bench theo depth trong `Gameplay`, test trước), rồi tới view.
 - **Đảo ngược:** `depthNames` về 5 tên và bỏ `targetGrowth` thì run về 5 tầng; bỏ khối mốc trong `ShowTitle`.
+
+## D19 (tự quyết giai đoạn 2): B22 (bench 5×5 và camera nhìn xuống) để BLOCKED; run dài chơi trên 3×3
+- **Bối cảnh:** bench là một lưới 3×3 vẽ sẵn trên mặt bàn 3D phối cảnh của sân khấu HD-2D (`Bench.prefab` có 9 `TileView`, minimap aspect 9 ô ở `CatalystChoiceView`, `SimpleCutscene` đặt theo 3×3). Luật dùng `Bench.Size/TileCount/Centre` là hằng số ở khoảng 70 chỗ trong 14 file.
+- **Vì sao chặn:** phần luật làm được (bench theo depth, đổi chỉ số ô aspect (r,c) → (r+1,c+1) khi lên 5×5, test trước). Nhưng thiếu view thì luật 25 ô chạy trên view 9 ô sẽ làm hỏng game từ depth 11. Viết luật mà để tắt là code chết. View cần (1) art mặt bàn 5×5 trong sân khấu phối cảnh (pixel-artist, `tools/art`), (2) camera nhìn thẳng xuống khi đang chọn nguyên liệu, quay lại góc nghiêng trước khi Ignite chạy. Cả hai là chuyện cảm giác, owner đã giữ quyền quyết (2026-11-27), CLI không đánh giá được.
+- **Chọn:** B22 BLOCKED. Run dài vẫn trọn vẹn trên 3×3 (B20, B21, B23 không phụ thuộc 5×5). Tên tầng 11 "The Wide Bench / Bàn Rộng" giữ lại cho lúc có 5×5.
+- **Brief để mở khoá:** (1) pixel-artist: mặt bàn 5×5 cùng phối cảnh, ô nhỏ hơn hoặc mặt bàn rộng hơn, ảnh mock trên `Main`; (2) owner duyệt mock và cảm giác camera; (3) rules-engineer: `Bench` có `Size` theo `RunState` (từ `GameRules.wideBenchDepth` = 11), `BenchRules` cấp mảng theo kích thước, đổi chỉ số aspect, `RunInvariants` dùng kích thước của run, test trước; (4) unity-gameplay-engineer: 25 `TileView`, camera nhìn xuống qua `Motion`, golden mới.
+
+## D20 (tự quyết giai đoạn 2): tỷ lệ thắng 60–70% của owner thắng đề xuất độ sâu của D12; đường cong giữ dốc đầu như cũ
+- **Bối cảnh:** D12 đề xuất bot thông thạo (không có công thức WorldSeed) tới depth 30 khoảng 50%, depth 60 khoảng 15%. Owner đã chốt tỷ lệ thắng của profile mới là 60–70% (test `Phase3Tests.InformedPlayer_FreshProfile_WithAspectsAndEvents_WinsSixInTen`, `RunStateTests.InformedPlayer_Over40Seeds_WinsMostSeeds`). Thắng bằng WorldSeed ở mọi depth, nên càng nhiều tầng sống được thì bot càng chắc làm ra seed.
+- **Số đo** (report `depths`, 60–100 seed; "full" = profile đủ, aspects + events, không có công thức seed; "thắng" = có công thức seed, profile mới, aspects + events):
+
+  | Mục tiêu đầu | g | full tới 30 / 60 | thắng |
+  |---|---|---|---|
+  | 300, 1500 | 1.08 | 53% / 15% | 95% (57/60) |
+  | 300, 1500, 3000 | 1.08 | 23% / 1% | 93% |
+  | 300, 1500, 3000 | 1.12 | 5% / 0% | 88% |
+  | 300, 1500, 7500 | 1.03 | 5% / 5% | 85% |
+  | 300, 1500, 7500, 37500 | 1.02 hoặc 1.05 | 0% / 0% (fresh tới 5: 5%) | **71%** (không profile 75%) |
+- **Chọn:** giữ 4 mục tiêu cũ, `targetGrowth` 1.05 (g không đổi tỷ lệ thắng; 1.05 để tầng sâu vẫn còn thử thách cho người chơi giỏi hơn bot). Không nới test tỷ lệ thắng (luật "không làm yếu check"). Hệ quả: chế độ dài là cho người chơi chọn không trồng seed và build đủ mạnh qua 37.500 ở depth 4; bot thì gần như không qua depth 5 nếu không có seed.
+- **Owner cần quyết:** muốn run dài phổ biến hơn thì phải chọn một trong ba: (a) nới mục tiêu thắng 60–70% cho run dài, (b) thêm content cho tầng sâu (công thức/catalyst mạnh dần theo depth) rồi đo lại, (c) khoá công thức WorldSeed tới một depth nào đó. Report `depths` đo được cả ba.
+- **Đảo ngược:** đổi `depthTargets`/`targetGrowth` trong `GameRules.asset`, chạy `-report depths` và hai test tỷ lệ thắng.
+- **Bằng chứng:** `production/qa/evidence/r2-balance/SUMMARY.md` (bảng đủ, 6 report so với B31, dung lượng 13.808.834 B).
+

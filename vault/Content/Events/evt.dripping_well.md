@@ -4,14 +4,14 @@ type: event
 id: dripping_well
 event_type: Gamble
 min_depth: 1
-max_depth: 5
+max_depth: 100
 weight: 2
 aliases: [A Dripping Well]
 tags: [content/event, event/gamble]
 ---
 
 # A Dripping Well
-_Gamble_ · depth 1–5 · weight 2
+_Gamble_ · depth 1–100 · weight 2
 
 Something glints at the bottom of a dripping well.
 

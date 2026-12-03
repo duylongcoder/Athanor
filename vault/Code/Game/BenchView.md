@@ -45,4 +45,4 @@ aliases: []
 [[DepthStage]], [[GameManager]], [[GoldenShots]], [[IgniteSequence]], [[SimpleCutscene]]
 
 ## Tested by
-[[DepthClickTests]], [[DescentTimelineTests]], [[HotPathTests]], [[LayoutPinTests]], [[MainDepthTests]], [[MainDevHookTests]], [[PrefabBakeTests]]
+[[DepthClickTests]], [[DescentTimelineTests]], [[HandFanTests]], [[HotPathTests]], [[LayoutPinTests]], [[MainDepthTests]], [[MainDevHookTests]], [[PrefabBakeTests]]

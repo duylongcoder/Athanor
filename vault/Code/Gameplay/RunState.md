@@ -12,7 +12,7 @@ aliases: []
 # RunState
 
 `public sealed partial class RunState`
-- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/RunStart.cs:33-423` (+ partial: `Athanor/Assets/Scripts/Gameplay/RunState.cs:23`)
+- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/RunStart.cs:33-424` (+ partial: `Athanor/Assets/Scripts/Gameplay/RunState.cs:23`)
 
 > One run: descending through depths, spending trials, collecting catalysts.
 
@@ -30,8 +30,8 @@ aliases: []
 | property | `public int HandDelta` | 60 | This depth only: how many cards more or fewer each hand holds. |
 | method | `public void ChooseAspect(string id)` | 154 | Takes one of the offered aspects for the rest of the run and moves on to the event or the bench. |
 | method | `public EventResult ChooseEventOption(int index)` | 237 | Takes an option of the current event (an index into EventOptions), applies it and opens the bench. |
-| property | `public IReadOnlyList<int> DepthBlocked` | 421 | Tiles shut or warmed by this depth's event, for the screen. |
-| property | `public IEnumerable<int> DepthHeated` | 422 |  |
+| property | `public IReadOnlyList<int> DepthBlocked` | 422 | Tiles shut or warmed by this depth's event, for the screen. |
+| property | `public IEnumerable<int> DepthHeated` | 423 |  |
 | ctor | `public RunState(ContentDb db, Journal journal, int seed, int startDepth = 1, RunOptions options = null)` | 38 |  |
 | property | `public int Seed` | 58 | The seed the run started from. |
 | property | `public JournalData StartJournal` | 60 | The journal as the run found it (a save replays the moves on it, so each discovery is a discovery again). |
@@ -40,7 +40,7 @@ aliases: []
 | method | `public void UseJournal(Journal live)` | 67 | From now on discoveries go into this journal (RunSave.Restore hands over the player's own after the replay). |
 | property | `public int Depth` | 71 |  |
 | property | `public long Potency` | 72 |  |
-| property | `public int Target` | 73 |  |
+| property | `public long Target` | 73 |  |
 | property | `public int TrialsLeft` | 74 |  |
 | property | `public int RedrawsLeft` | 75 |  |
 | property | `public int DiscoveriesThisRun` | 76 |  |
@@ -69,13 +69,13 @@ aliases: []
 | method | `public ScoreContext NewContext()` | 227 | What a reaction's score depends on here and now (also used by the scripted player to plan). |
 | method | `public List<ReactionEvent> Preview(string[] tiles)` | 233 | What this layout (9 tiles, null where empty) would do if ignited now. Nothing changes: the journal and the recipes fired this run are copied. The tutorial uses it to show a broken chain beside the real one. |
 | method | `public IgniteOutcome Ignite()` | 241 |  |
-| method | `public void ChooseCatalyst(string id)` | 327 | Takes one of the offered catalysts (or null when none were left to offer) and descends. |
+| method | `public void ChooseCatalyst(string id)` | 328 | Takes one of the offered catalysts (or null when none were left to offer) and descends. |
 
 ## Uses
 [[AspectEffects]], [[AspectInstance]], [[Bench]], [[BenchRules]], [[ContentDb]], [[DevCheat]], [[Effects]], [[EventNote]], [[EventResult]], [[IgniteOutcome]], [[IgniteResolver]], [[Journal]], [[Kind]], [[LinkPair]], [[Ops]], [[Rarities]], [[ReactionEvent]], [[Rng]], [[RunAction]], [[RunActionKind]], [[RunOptions]], [[RunPhase]], [[Satchel]], [[ScoreContext]], [[Unlocks]]
 
 ## Used by
-[[AutoPlayer]], [[BenchView]], [[EventView]], [[GameManager]], [[GoldenShots]], [[HudView]], [[IgniteSequence]], [[Newcomer]], [[Profile]], [[RunInvariants]], [[RunManager]], [[RunOverView]], [[RunSave]], [[SeedCode]], [[Sim]]
+[[AutoPlayer]], [[BalanceReports]], [[BenchView]], [[Checkpoint]], [[EventView]], [[GameManager]], [[GoldenShots]], [[HudView]], [[IgniteSequence]], [[Newcomer]], [[Profile]], [[RunInvariants]], [[RunManager]], [[RunOverView]], [[RunSave]], [[SeedCode]], [[Sim]]
 
 ## Tested by
-[[HotPathTests]], [[HudTests]], [[LoreTests]], [[PauseTests]], [[Phase3Tests]], [[PrefabBakeTests]], [[RarityReportTests]], [[RarityTests]], [[RulesTests]], [[RunInvariantsTests]], [[RunSaveStoreTests]], [[RunSaveTests]], [[RunStateTests]], [[SeedCodeTests]], [[TutorialFlowTests]], [[TutorialTests]]
+[[CheckpointTests]], [[HandFanTests]], [[HotPathTests]], [[HudTests]], [[LoreTests]], [[PauseTests]], [[Phase3Tests]], [[PrefabBakeTests]], [[RarityReportTests]], [[RarityTests]], [[RulesTests]], [[RunInvariantsTests]], [[RunSaveStoreTests]], [[RunSaveTests]], [[RunStateTests]], [[SeedCodeTests]], [[TutorialFlowTests]], [[TutorialTests]]

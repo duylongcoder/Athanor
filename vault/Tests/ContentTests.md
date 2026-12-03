@@ -3,11 +3,11 @@ generated: true
 type: test
 file: Athanor/Assets/Tests/EditMode/ContentTests.cs
 tags: [test]
-count: 41
+count: 43
 ---
 
 # ContentTests
-`Athanor/Assets/Tests/EditMode/ContentTests.cs` — 41 tests
+`Athanor/Assets/Tests/EditMode/ContentTests.cs` — 43 tests
 
 ## Covers
 [[Bench]], [[ChainPlanner]], [[ContentData]], [[ContentDb]], [[Ops]], [[Rarities]]
@@ -21,7 +21,9 @@ count: 41
 - `Ultimate_TracedBackThroughRecipes_IsReachableViaAtLeastOneCombo`
 - `EveryDiscovery_ExceptKnownDeadEnds_IsUsedOrIsAWorldSeed`
 - `Catalysts_InTheLoadedContent_Number26With9OfThemOpen`
-- `DepthTargetsAre_300_1500_7500_37500`
+- `DepthTargets_InTheLoadedContent_Are300To37500ThenGrowByFivePercentToTheLastDepth`
+- `Events_EveryDepthOfTheRun_HasAnEventWithAnEffectThatCanCome`
+- `DepthNames_InTheLoadedContent_AreOnePerDepthAndAllDifferent`
 - `EveryRecipe_InTheLoadedContent_UsesItemsForm`
 - `EveryRecipe_CanFire_WithStartersForCompany`
 - `RequiredTotals_Bite_FromTierTwoUp`

@@ -17,7 +17,7 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | aspects | 16 |
 | events | 19 |
 | goals | 22 |
-| depths | 5 |
+| depths | 100 |
 
 ## Types
 | name | note | layer | kind | file | line | doc |
@@ -29,6 +29,8 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | ChainStep | ChainStep | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Chain.cs | 11 | One thing the bench does during an Ignite. A reaction: the hub and the neighbours it consumed (Tiles[0] is the hub, the rest ascending). A sputter: a combo of three or more whose layout was standing r |
 | ChainPlan | ChainPlan | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Chain.cs | 20 |  |
 | ChainPlanner | ChainPlanner | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Chain.cs | 32 | Works out what a bench does, with no side effects. Each round the liveliest tile (highest Reaction Index, earlier tile on a tie) that has a recipe around it becomes the hub; the largest recipe it can  |
+| CheckpointData | CheckpointData | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Checkpoint.cs | 7 | A kept checkpoint: the depth it starts at and the run as it stood when it came down there (a replayable save). |
+| Checkpoint | Checkpoint | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Checkpoint.cs | 17 | Release 2 checkpoints (handover D18): a run that comes down to one of rules.checkpointDepths is kept as a save of where that depth begins, and a later run may start there with the same catalysts, aspe |
 | AspectDefinition | AspectDefinition | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Content/AspectDefinition.cs | 7 | A run-long bench modifier offered at GameRules.aspectDepths. |
 | CatalystDefinition | CatalystDefinition | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Content/CatalystDefinition.cs | 7 | A catalyst card: a run-long scoring effect chosen after a depth. |
 | ContentDatabase | ContentDatabase | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Content/ContentDatabase.cs | 12 | The game's content: every definition asset in the order the rules see it (the order matters: offers, draws and "the order of the file" tie-breaks follow it). ToContentData builds the plain data Conten |
@@ -54,13 +56,13 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | MaterialDefinition | MaterialDefinition | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Content/MaterialDefinition.cs | 7 | A material. The asset's file name is its id; the id is what saves store, so never change it after release. |
 | RecipeDefinition | RecipeDefinition | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Content/RecipeDefinition.cs | 8 | A combo of 2 to 5 materials (unordered, at most 2 of one) that makes result. |
 | RulesData | RulesData | Gameplay | class | Athanor/Assets/Scripts/Gameplay/ContentData.cs | 33 | The run's tuning numbers, read from the "rules" block of the content assets. Required: ContentDb throws without it. |
-| ContentData | ContentData | Gameplay | class | Athanor/Assets/Scripts/Gameplay/ContentData.cs | 60 |  |
-| ProfileData | ProfileData | Gameplay | class | Athanor/Assets/Scripts/Gameplay/ContentData.cs | 82 |  |
-| Rarities | Rarities | Gameplay | class | Athanor/Assets/Scripts/Gameplay/ContentData.cs | 94 |  |
-| Effects | Effects | Gameplay | class | Athanor/Assets/Scripts/Gameplay/ContentData.cs | 115 | The catalyst effect names used in the content assets. |
-| AspectEffects | AspectEffects | Gameplay | class | Athanor/Assets/Scripts/Gameplay/ContentData.cs | 134 | The aspect effect names used in the content assets. |
-| Ops | Ops | Gameplay | class | Athanor/Assets/Scripts/Gameplay/ContentData.cs | 146 | The event effect names (EffectData.op) and option requirements used in the content assets. |
-| StatIds | StatIds | Gameplay | class | Athanor/Assets/Scripts/Gameplay/ContentData.cs | 162 | The stats a goal can watch. |
+| ContentData | ContentData | Gameplay | class | Athanor/Assets/Scripts/Gameplay/ContentData.cs | 64 |  |
+| ProfileData | ProfileData | Gameplay | class | Athanor/Assets/Scripts/Gameplay/ContentData.cs | 88 |  |
+| Rarities | Rarities | Gameplay | class | Athanor/Assets/Scripts/Gameplay/ContentData.cs | 100 |  |
+| Effects | Effects | Gameplay | class | Athanor/Assets/Scripts/Gameplay/ContentData.cs | 121 | The catalyst effect names used in the content assets. |
+| AspectEffects | AspectEffects | Gameplay | class | Athanor/Assets/Scripts/Gameplay/ContentData.cs | 140 | The aspect effect names used in the content assets. |
+| Ops | Ops | Gameplay | class | Athanor/Assets/Scripts/Gameplay/ContentData.cs | 152 | The event effect names (EffectData.op) and option requirements used in the content assets. |
+| StatIds | StatIds | Gameplay | class | Athanor/Assets/Scripts/Gameplay/ContentData.cs | 168 | The stats a goal can watch. |
 | Kind | Kind | Gameplay | enum | Athanor/Assets/Scripts/Gameplay/ContentData.cs | 5 |  |
 | ContentDb | ContentDb | Gameplay | class | Athanor/Assets/Scripts/Gameplay/ContentDb.cs | 10 | Validated, indexed view of the game's content. |
 | EffectOp | EffectOp | Gameplay | enum | Athanor/Assets/Scripts/Gameplay/EffectOps.cs | 6 |  |
@@ -111,7 +113,7 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | From | From | Game | enum | Athanor/Assets/Scripts/Game/Bench/BenchView.cs | 52 |  |
 | TipKind | TipKind | Game | enum | Athanor/Assets/Scripts/Game/Bench/BenchView.cs | 75 |  |
 | CardView | CardView | Game | class | Athanor/Assets/Scripts/Game/Bench/CardView.cs | 7 | A starting material in the hand, drawn as a parchment card. |
-| CardView.Layout | CardView.Layout | Game | struct | Athanor/Assets/Scripts/Game/Bench/CardView.cs | 22 | Offsets and speeds of the card, stored in Card.prefab. |
+| CardView.Layout | CardView.Layout | Game | struct | Athanor/Assets/Scripts/Game/Bench/CardView.cs | 24 | Offsets and speeds of the card, stored in Card.prefab. |
 | Dust | Dust | Game | class | Athanor/Assets/Scripts/Game/Bench/Dust.cs | 9 | Dust drifting down through the moonbeam: a loop, each mote's position a pure function of time, all of them drawn as one SparkMesh (one renderer) at order 8. |
 | HudView | HudView | Game | class | Athanor/Assets/Scripts/Game/Bench/HudView.cs | 8 | The panels round the bench: depth and potency, catalysts, trials and redraws, the last-reaction note, journal and Ignite. |
 | HudView.Layout | HudView.Layout | Game | struct | Athanor/Assets/Scripts/Game/Bench/HudView.cs | 29 | The HUD's layout numbers (art pixels, y down), stored in Hud.prefab. |
@@ -287,12 +289,13 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | ViewCapture | ViewCapture | Editor | class | Athanor/Assets/Editor/Shared/ViewCapture.cs | 8 | Renders a GameObject alone (in an otherwise empty scene) to a 640x360 image, the way the UI camera draws it. |
 | Sim | Sim | Editor | class | Athanor/Assets/Editor/Simulation/Sim.cs | 9 | The simulated players behind the balance tests and the Editor balance reports. |
 | Newcomer | Newcomer | Editor | class | Athanor/Assets/Editor/Simulation/Sim.cs | 70 |  |
-| Career | Career | Editor | class | Athanor/Assets/Editor/Simulation/Sim.cs | 385 |  |
-| RunStats | RunStats | Editor | class | Athanor/Assets/Editor/Simulation/Sim.cs | 484 | What happened over one scripted run, for the balance report. |
+| Career | Career | Editor | class | Athanor/Assets/Editor/Simulation/Sim.cs | 386 |  |
+| RunStats | RunStats | Editor | class | Athanor/Assets/Editor/Simulation/Sim.cs | 485 | What happened over one scripted run, for the balance report. |
 | SpriteImportRules | SpriteImportRules | Editor | class | Athanor/Assets/Editor/SpriteImportRules.cs | 10 | Every texture under Assets/Art is pixel art: a point-filtered, uncompressed sprite at 1 pixel per unit. The one exception is Assets/Art/Depth (the HD-2D layers): its pre-blurred pictures (*_far, *_nea |
 | TutorialSequenceEditor | TutorialSequenceEditor | Editor | class | Athanor/Assets/Editor/TutorialSequenceEditor.cs | 10 | Select the Tutorial object in Main.unity, pick a step in the Inspector, and the fixed regions it lights are drawn in the Scene view (green: clicks pass, amber: highlight only) with a move handle each. |
 | WebBuild | WebBuild | Editor | class | Athanor/Assets/Editor/WebBuild.cs | 10 | Builds the game for the browser into Build/web. Also callable from the command line: unity build Athanor --target WebGL --execute-method WebBuild.Build |
 | ChainTests | ChainTests | Tests | class | Athanor/Assets/Tests/EditMode/ChainTests.cs | 8 | The chain planner on TestContent.Combo(): p 8, q 5, r 2, s 9, t 4, v 1 (Reaction Index). |
+| CheckpointTests | CheckpointTests | Tests | class | Athanor/Assets/Tests/EditMode/CheckpointTests.cs | 8 | Release 2 checkpoints (handover D18): kept where a checkpoint depth begins, replayed to the very same place. |
 | ContentAssetTests | ContentAssetTests | Tests | class | Athanor/Assets/Tests/EditMode/ContentAssetTests.cs | 7 | Rules about the content assets themselves. |
 | ContentDatabaseTests | ContentDatabaseTests | Tests | class | Athanor/Assets/Tests/EditMode/ContentDatabaseTests.cs | 9 | ContentDatabase built in memory hands the rules the plain data they read. |
 | ContentEnumTests | ContentEnumTests | Tests | class | Athanor/Assets/Tests/EditMode/ContentEnumTests.cs | 9 | The Inspector enums of the content assets spell exactly the names the rules read. |
@@ -331,6 +334,7 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | EndingLinesTests | EndingLinesTests | Tests | class | Athanor/Assets/Tests/EditModeGame/EndingLinesTests.cs | 12 | The ending (DECISIONS D09): lines 1 and 3 are shared, line 2 is the made WorldSeed's own, in every language; a seed with no line of its own (a test fixture's ultimate) reads the shared line 2. |
 | GameTestSetup | GameTestSetup | Tests | class | Athanor/Assets/Tests/EditModeGame/GameTestSetup.cs | 7 | Once per run of the Game tests: the language files, art library and particle material the game would get from GameManager and Sparks. |
 | GoldenShotTests | GoldenShotTests | Tests | class | Athanor/Assets/Tests/EditModeGame/GoldenShotTests.cs | 8 | Every view, in both languages, still looks like the picture recorded in production/qa/evidence/phase7/baseline/golden. |
+| HandFanTests | HandFanTests | Tests | class | Athanor/Assets/Tests/EditModeGame/HandFanTests.cs | 11 | B34: in a hand too wide to lay side by side, a card's lettering never leaves its own card for the card before it. |
 | HotPathTests | HotPathTests | Tests | class | Athanor/Assets/Tests/EditModeGame/HotPathTests.cs | 12 | Idle frames allocate nothing: a component that has nothing to change this frame builds no string, looks up no sprite and makes no closure. |
 | HudTests | HudTests | Tests | class | Athanor/Assets/Tests/EditModeGame/HudTests.cs | 9 | The Redraw button is live only while a redraw is left and the bench is in play. |
 | IgniteSequenceTests | IgniteSequenceTests | Tests | class | Athanor/Assets/Tests/EditModeGame/IgniteSequenceTests.cs | 7 | The two pure choices behind the Ignite's bigger look and its "target reached" beat. |
@@ -374,6 +378,7 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | TutorialStepsBakeTests | TutorialStepsBakeTests | Tests | class | Athanor/Assets/Tests/EditModeGame/TutorialStepsBakeTests.cs | 17 | The tutorial steps are scene objects of Main.unity. The baseline (tutorial_lit_baseline.json) is what each step lit when the rects were numbers in TutorialTargets and lists in Drive (art pixels, befor |
 | TutorialTests | TutorialTests | Tests | class | Athanor/Assets/Tests/EditModeGame/TutorialTests.cs | 10 | Phase 4: the hooks the tutorial needs, and the tutorial script replayed with every number it shows. |
 | AutoplayTraceTests | AutoplayTraceTests | Tests | class | Athanor/Assets/Tests/PlayMode/AutoplayTraceTests.cs | 11 | Main.unity played by the scripted player (F9) on a fixed seed: the gameplay hooks equal the recorded run. |
+| CheckpointFlowTests | CheckpointFlowTests | Tests | class | Athanor/Assets/Tests/PlayMode/CheckpointFlowTests.cs | 12 | Release 2 (handover D18): a kept checkpoint is offered on Begin, and "From depth n" starts the run there. |
 | DescentTests | DescentTests | Tests | class | Athanor/Assets/Tests/PlayMode/DescentTests.cs | 19 | One real descent of Main.unity (the scripted player clears depth 1): the window goes to night before the new picture, the run reaches the catalyst choice (no soft-lock) and every moved object is back  |
 | RenderSampler | RenderSampler | Tests | class | Athanor/Assets/Tests/PlayMode/DescentTests.cs | 54 | What the UI camera and the world picture quad were at when the camera RENDERED (beginCameraRendering runs after LateUpdate, so ScreenFx has had its say), the cutscene root too. The batch runner has no |
 | IntroTests | IntroTests | Tests | class | Athanor/Assets/Tests/PlayMode/IntroTests.cs | 19 | "Watch intro" of Main.unity played from the title to its end: the seven panels come and go, the click on "click to begin" ends it, and the flow is back on the title (no soft-lock). With ATHANOR_SHOTS= |
@@ -451,6 +456,11 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | ChainPlanner | method | ShortAt | 64 | public static RecipeData ShortAt(string[] tiles, int hub, ContentDb db, BenchRules rules) |
 | ChainPlanner | method | Plan | 109 | public static ChainPlan Plan(string[] tiles, ContentDb db, bool diagonals, bool sputters = true) |
 | ChainPlanner | method | Plan | 112 | public static ChainPlan Plan(string[] tiles, ContentDb db, BenchRules rules, bool sputters = true) |
+| CheckpointData | field | depth | 9 | public int depth |
+| CheckpointData | field | run | 10 | public RunSaveData run |
+| Checkpoint | method | JustReached | 20 | public static bool JustReached(RunState run, ContentDb db) |
+| Checkpoint | method | Replaces | 27 | public static bool Replaces(int depth, int keptDepth) |
+| Checkpoint | method | Capture | 30 | public static CheckpointData Capture(RunState run) |
 | AspectDefinition | field | displayName | 10 | public string displayName = |
 | AspectDefinition | field | effect | 12 | public AspectEffect effect |
 | AspectDefinition | field | scope | 13 | public AspectScope scope |
@@ -589,8 +599,8 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | EventDefinition | field | type | 52 | public EventKind type |
 | EventDefinition | field | options | 56 | public EventOptionDef[] options = new EventOptionDef[0] |
 | EventDefinition | method | ToData | 59 | public EventData ToData() |
-| GameRules | field | rarityWeights | 32 | public int[] rarityWeights = new int[0] |
-| GameRules | method | ToData | 35 | public RulesData ToData() |
+| GameRules | field | rarityWeights | 35 | public int[] rarityWeights = new int[0] |
+| GameRules | method | ToData | 38 | public RulesData ToData() |
 | GoalDefinition | field | id | 9 | public string id = |
 | GoalDefinition | field | stat | 11 | public GoalStat stat |
 | GoalDefinition | field | rewardKind | 13 | public RewardKind rewardKind |
@@ -612,49 +622,52 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | RulesData | field | redraws | 40 | public int redraws |
 | RulesData | field | starterCopies | 42 | public int starterCopies |
 | RulesData | field | offerSize | 44 | public int offerSize |
-| RulesData | field | rackSize | 46 | public int rackSize |
-| RulesData | field | pouchCards | 48 | public int pouchCards |
-| RulesData | field | maxRi | 50 | public int maxRi |
-| RulesData | field | firstReactionMult | 52 | public int firstReactionMult |
-| RulesData | field | aspectDepths | 54 | public int[] aspectDepths |
-| RulesData | field | potencyByTier | 56 | public long[] potencyByTier |
-| ContentData | field | rules | 62 | public RulesData rules |
-| ContentData | field | materials | 63 | public MaterialData[] materials |
-| ContentData | field | recipes | 64 | public RecipeData[] recipes |
-| ContentData | field | catalysts | 65 | public CatalystData[] catalysts |
-| ContentData | field | depthTargets | 66 | public int[] depthTargets |
-| ContentData | field | depthNames | 67 | public string[] depthNames |
-| ContentData | field | ultimate | 68 | public string ultimate |
-| ContentData | field | goals | 69 | public GoalData[] goals |
-| ContentData | field | aspects | 70 | public AspectData[] aspects |
-| ContentData | field | events | 71 | public EventData[] events |
-| ContentData | field | noEventWeight | 72 | public int noEventWeight |
-| ContentData | field | rarityWeights | 74 | public int[] rarityWeights |
-| ProfileData | field | version | 84 | public int version = 1, rewardSeed |
-| ProfileData | field | comboLargest | 85 | public int runsStarted, runsWon, wonNoRedraw, depthReached, ignites, chainLongest, comboLargest |
-| ProfileData | field | bestIgnite | 86 | public long bestIgnite |
-| ProfileData | field | unlockedCatalysts | 87 | public string[] completed, unlockedStarters, unlockedCatalysts |
-| ProfileData | field | rewards | 88 | public RewardLogData[] rewards |
-| ProfileData | field | lastLore | 89 | public string lastLore |
-| ProfileData | field | planted | 91 | public string[] planted |
-| Rarities | field | Common | 96 | public const string Common = "Common", Uncommon = "Uncommon", Rare = "Rare", Epic = "Epic", Legendary = "Legendary", Mythic = "Mythic", WorldSeed = |
-| Rarities | property | All | 98 | public static readonly string[] All = |
-| Rarities | method | Rank | 99 | public static int Rank(string rarity) |
-| Rarities | method | Of | 100 | public static string Of(string rarity) |
-| Rarities | field | MaxTier | 103 | public const int MaxTier = 12 |
-| Rarities | method | RarityOf | 105 | public static string RarityOf(int tier) |
-| Rarities | method | RarityOf | 111 | public static string RarityOf(MaterialData m) |
-| Effects | field | KindDouble | 117 | public const string KindDouble = "KindDouble", CentreTwice = "CentreTwice", FirstTriple = "FirstTriple", Diagonals = "Diagonals", ExtraTrial = "ExtraTrial", ExtraHand = "ExtraHand", DiscoveryTriple =  |
-| Effects | property | All | 125 | public static readonly string[] All = |
-| AspectEffects | field | Doubled | 136 | public const string Doubled = "Doubled", Anchor = "Anchor", Heated = "Heated", Echo = "Echo", Attuned = "Attuned", Seed = "Seed", Fallow = "Fallow", Heavy = "Heavy", Cold = "Cold", Volatile = "Volatil |
-| AspectEffects | property | All | 139 | public static readonly string[] All = |
-| Ops | field | Trials | 148 | public const string Trials = "Trials", Hand = "Hand", Redraws = "Redraws", RiShift = "RiShift", GiveDiscovery = "GiveDiscovery", LoseRack = "LoseRack", LoseCard = "LoseCard", FirstTriple = "FirstTripl |
-| Ops | property | All | 151 | public static readonly string[] All = |
-| Ops | field | NeedRack | 156 | public const string NeedRack = "Rack", NeedCatalyst = "Catalyst", NeedTrial = "Trial", NeedRedraw = |
-| Ops | property | Needs | 157 | public static readonly string[] Needs = |
-| Ops | property | Types | 158 | public static readonly string[] Types = |
-| StatIds | field | RunsStarted | 164 | public const string RunsStarted = "runsStarted", RunsWon = "runsWon", WonNoRedraw = "wonNoRedraw", DepthReached = "depthReached", Ignites = "ignites", ChainLongest = "chainLongest", ComboLargest = "co |
-| StatIds | property | All | 167 | public static readonly string[] All = |
+| RulesData | field | catalystSlots | 46 | public int catalystSlots |
+| RulesData | field | rackSize | 48 | public int rackSize |
+| RulesData | field | pouchCards | 50 | public int pouchCards |
+| RulesData | field | maxRi | 52 | public int maxRi |
+| RulesData | field | firstReactionMult | 54 | public int firstReactionMult |
+| RulesData | field | aspectDepths | 56 | public int[] aspectDepths |
+| RulesData | field | checkpointDepths | 58 | public int[] checkpointDepths = new int[0] |
+| RulesData | field | potencyByTier | 60 | public long[] potencyByTier |
+| ContentData | field | rules | 66 | public RulesData rules |
+| ContentData | field | materials | 67 | public MaterialData[] materials |
+| ContentData | field | recipes | 68 | public RecipeData[] recipes |
+| ContentData | field | catalysts | 69 | public CatalystData[] catalysts |
+| ContentData | field | depthTargets | 70 | public int[] depthTargets |
+| ContentData | field | targetGrowth | 72 | public float targetGrowth |
+| ContentData | field | depthNames | 73 | public string[] depthNames |
+| ContentData | field | ultimate | 74 | public string ultimate |
+| ContentData | field | goals | 75 | public GoalData[] goals |
+| ContentData | field | aspects | 76 | public AspectData[] aspects |
+| ContentData | field | events | 77 | public EventData[] events |
+| ContentData | field | noEventWeight | 78 | public int noEventWeight |
+| ContentData | field | rarityWeights | 80 | public int[] rarityWeights |
+| ProfileData | field | version | 90 | public int version = 1, rewardSeed |
+| ProfileData | field | comboLargest | 91 | public int runsStarted, runsWon, wonNoRedraw, depthReached, ignites, chainLongest, comboLargest |
+| ProfileData | field | bestIgnite | 92 | public long bestIgnite |
+| ProfileData | field | unlockedCatalysts | 93 | public string[] completed, unlockedStarters, unlockedCatalysts |
+| ProfileData | field | rewards | 94 | public RewardLogData[] rewards |
+| ProfileData | field | lastLore | 95 | public string lastLore |
+| ProfileData | field | planted | 97 | public string[] planted |
+| Rarities | field | Common | 102 | public const string Common = "Common", Uncommon = "Uncommon", Rare = "Rare", Epic = "Epic", Legendary = "Legendary", Mythic = "Mythic", WorldSeed = |
+| Rarities | property | All | 104 | public static readonly string[] All = |
+| Rarities | method | Rank | 105 | public static int Rank(string rarity) |
+| Rarities | method | Of | 106 | public static string Of(string rarity) |
+| Rarities | field | MaxTier | 109 | public const int MaxTier = 12 |
+| Rarities | method | RarityOf | 111 | public static string RarityOf(int tier) |
+| Rarities | method | RarityOf | 117 | public static string RarityOf(MaterialData m) |
+| Effects | field | KindDouble | 123 | public const string KindDouble = "KindDouble", CentreTwice = "CentreTwice", FirstTriple = "FirstTriple", Diagonals = "Diagonals", ExtraTrial = "ExtraTrial", ExtraHand = "ExtraHand", DiscoveryTriple =  |
+| Effects | property | All | 131 | public static readonly string[] All = |
+| AspectEffects | field | Doubled | 142 | public const string Doubled = "Doubled", Anchor = "Anchor", Heated = "Heated", Echo = "Echo", Attuned = "Attuned", Seed = "Seed", Fallow = "Fallow", Heavy = "Heavy", Cold = "Cold", Volatile = "Volatil |
+| AspectEffects | property | All | 145 | public static readonly string[] All = |
+| Ops | field | Trials | 154 | public const string Trials = "Trials", Hand = "Hand", Redraws = "Redraws", RiShift = "RiShift", GiveDiscovery = "GiveDiscovery", LoseRack = "LoseRack", LoseCard = "LoseCard", FirstTriple = "FirstTripl |
+| Ops | property | All | 157 | public static readonly string[] All = |
+| Ops | field | NeedRack | 162 | public const string NeedRack = "Rack", NeedCatalyst = "Catalyst", NeedTrial = "Trial", NeedRedraw = |
+| Ops | property | Needs | 163 | public static readonly string[] Needs = |
+| Ops | property | Types | 164 | public static readonly string[] Types = |
+| StatIds | field | RunsStarted | 170 | public const string RunsStarted = "runsStarted", RunsWon = "runsWon", WonNoRedraw = "wonNoRedraw", DepthReached = "depthReached", Ignites = "ignites", ChainLongest = "chainLongest", ComboLargest = "co |
+| StatIds | property | All | 173 | public static readonly string[] All = |
 | Kind | value | Ore | 5 | Ore |
 | Kind | value | Metal | 5 | Metal |
 | Kind | value | Crystal | 5 | Crystal |
@@ -666,38 +679,38 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | ContentDb | ctor | ContentDb | 23 | public ContentDb(ContentData data) |
 | ContentDb | property | Rules | 155 | public RulesData Rules |
 | ContentDb | property | FinalDepth | 158 | public int FinalDepth |
-| ContentDb | method | LockedIn | 184 | public List<string> LockedIn(string rewardKind, string rarity) |
-| ContentDb | property | Starters | 192 | public IReadOnlyList<MaterialData> Starters |
-| ContentDb | property | Materials | 193 | public IReadOnlyList<MaterialData> Materials |
-| ContentDb | property | Recipes | 194 | public IReadOnlyList<RecipeData> Recipes |
-| ContentDb | property | Catalysts | 195 | public IReadOnlyList<CatalystData> Catalysts |
-| ContentDb | property | Goals | 196 | public IReadOnlyList<GoalData> Goals |
-| ContentDb | property | Aspects | 197 | public IReadOnlyList<AspectData> Aspects |
-| ContentDb | property | Events | 198 | public IReadOnlyList<EventData> Events |
-| ContentDb | property | NoEventWeight | 199 | public int NoEventWeight |
-| ContentDb | method | RarityWeight | 202 | public int RarityWeight(string rarity) |
-| ContentDb | property | UniformRarity | 205 | public bool UniformRarity |
-| ContentDb | method | DrawCatalysts | 208 | public List<CatalystData> DrawCatalysts(List<CatalystData> pool, int n, Rng rng) |
-| ContentDb | method | PickCatalyst | 217 | public CatalystData PickCatalyst(IList<CatalystData> pool, Rng rng) |
-| ContentDb | method | Catalyst | 226 | public CatalystData Catalyst(string id) |
-| ContentDb | property | Ultimate | 227 | public string Ultimate |
-| ContentDb | method | IsUltimate | 229 | public bool IsUltimate(string id) |
-| ContentDb | method | Material | 231 | public MaterialData Material(string id) |
-| ContentDb | method | Has | 232 | public bool Has(string id) |
-| ContentDb | method | KindOf | 233 | public Kind KindOf(string id) |
-| ContentDb | method | PartnersOf | 234 | public IEnumerable<string> PartnersOf(string id) |
-| ContentDb | method | Reactivity | 236 | public int Reactivity(string id) |
-| ContentDb | method | TotalReactivity | 237 | public int TotalReactivity(RecipeData r) |
-| ContentDb | method | KeyOf | 238 | public string KeyOf(RecipeData r) |
-| ContentDb | method | Company | 241 | public int Company(RecipeData r) |
-| ContentDb | method | RecipesContaining | 244 | public IReadOnlyList<RecipeData> RecipesContaining(string id) |
-| ContentDb | method | TryCombo | 247 | public bool TryCombo(IEnumerable<string> items, out RecipeData recipe) |
-| ContentDb | method | TryReact | 249 | public bool TryReact(string a, string b, out string result) |
-| ContentDb | method | TargetFor | 257 | public int TargetFor(int depth) |
-| ContentDb | method | DepthName | 263 | public string DepthName(int depth) |
-| ContentDb | method | BasePotency | 270 | public long BasePotency(int tier) |
-| ContentDb | method | PairKey | 272 | public static string PairKey(string a, string b) |
-| ContentDb | method | ComboKey | 275 | public static string ComboKey(IEnumerable<string> items) |
+| ContentDb | method | LockedIn | 189 | public List<string> LockedIn(string rewardKind, string rarity) |
+| ContentDb | property | Starters | 197 | public IReadOnlyList<MaterialData> Starters |
+| ContentDb | property | Materials | 198 | public IReadOnlyList<MaterialData> Materials |
+| ContentDb | property | Recipes | 199 | public IReadOnlyList<RecipeData> Recipes |
+| ContentDb | property | Catalysts | 200 | public IReadOnlyList<CatalystData> Catalysts |
+| ContentDb | property | Goals | 201 | public IReadOnlyList<GoalData> Goals |
+| ContentDb | property | Aspects | 202 | public IReadOnlyList<AspectData> Aspects |
+| ContentDb | property | Events | 203 | public IReadOnlyList<EventData> Events |
+| ContentDb | property | NoEventWeight | 204 | public int NoEventWeight |
+| ContentDb | method | RarityWeight | 207 | public int RarityWeight(string rarity) |
+| ContentDb | property | UniformRarity | 210 | public bool UniformRarity |
+| ContentDb | method | DrawCatalysts | 213 | public List<CatalystData> DrawCatalysts(List<CatalystData> pool, int n, Rng rng) |
+| ContentDb | method | PickCatalyst | 222 | public CatalystData PickCatalyst(IList<CatalystData> pool, Rng rng) |
+| ContentDb | method | Catalyst | 231 | public CatalystData Catalyst(string id) |
+| ContentDb | property | Ultimate | 232 | public string Ultimate |
+| ContentDb | method | IsUltimate | 234 | public bool IsUltimate(string id) |
+| ContentDb | method | Material | 236 | public MaterialData Material(string id) |
+| ContentDb | method | Has | 237 | public bool Has(string id) |
+| ContentDb | method | KindOf | 238 | public Kind KindOf(string id) |
+| ContentDb | method | PartnersOf | 239 | public IEnumerable<string> PartnersOf(string id) |
+| ContentDb | method | Reactivity | 241 | public int Reactivity(string id) |
+| ContentDb | method | TotalReactivity | 242 | public int TotalReactivity(RecipeData r) |
+| ContentDb | method | KeyOf | 243 | public string KeyOf(RecipeData r) |
+| ContentDb | method | Company | 246 | public int Company(RecipeData r) |
+| ContentDb | method | RecipesContaining | 249 | public IReadOnlyList<RecipeData> RecipesContaining(string id) |
+| ContentDb | method | TryCombo | 252 | public bool TryCombo(IEnumerable<string> items, out RecipeData recipe) |
+| ContentDb | method | TryReact | 254 | public bool TryReact(string a, string b, out string result) |
+| ContentDb | method | TargetFor | 262 | public long TargetFor(int depth) |
+| ContentDb | method | DepthName | 291 | public string DepthName(int depth) |
+| ContentDb | method | BasePotency | 298 | public long BasePotency(int tier) |
+| ContentDb | method | PairKey | 300 | public static string PairKey(string a, string b) |
+| ContentDb | method | ComboKey | 303 | public static string ComboKey(IEnumerable<string> items) |
 | EffectOp | value | Trials | 8 | Trials |
 | EffectOp | value | Hand | 8 | Hand |
 | EffectOp | value | Redraws | 8 | Redraws |
@@ -863,7 +876,8 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | RunOptions | method | Full | 243 | public static RunOptions Full(Unlocks unlocks) |
 | RunInvariants | field | MaxShutTiles | 13 | public const int MaxShutTiles = 3 |
 | RunInvariants | method | Check | 16 | public static string Check(RunState run, ContentDb db) |
-| RunInvariants | method | CheckIgnite | 33 | public static string CheckIgnite(IgniteOutcome o, int placed) |
+| RunInvariants | method | CheckTargets | 34 | public static string CheckTargets(ContentDb db) |
+| RunInvariants | method | CheckIgnite | 46 | public static string CheckIgnite(IgniteOutcome o, int placed) |
 | RunAction | field | kind | 14 | public RunActionKind kind |
 | RunAction | field | b | 15 | public int a, b |
 | RunAction | field | id | 16 | public string id |
@@ -908,8 +922,8 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | RunState | property | HandDelta | 60 | public int HandDelta |
 | RunState | method | ChooseAspect | 154 | public void ChooseAspect(string id) |
 | RunState | method | ChooseEventOption | 237 | public EventResult ChooseEventOption(int index) |
-| RunState | property | DepthBlocked | 421 | public IReadOnlyList<int> DepthBlocked |
-| RunState | property | DepthHeated | 422 | public IEnumerable<int> DepthHeated |
+| RunState | property | DepthBlocked | 422 | public IReadOnlyList<int> DepthBlocked |
+| RunState | property | DepthHeated | 423 | public IEnumerable<int> DepthHeated |
 | RunState | ctor | RunState | 38 | public RunState(ContentDb db, Journal journal, int seed, int startDepth = 1, RunOptions options = null) |
 | RunState | property | Seed | 58 | public int Seed |
 | RunState | property | StartJournal | 60 | public JournalData StartJournal |
@@ -918,7 +932,7 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | RunState | method | UseJournal | 67 | public void UseJournal(Journal live) |
 | RunState | property | Depth | 71 | public int Depth |
 | RunState | property | Potency | 72 | public long Potency |
-| RunState | property | Target | 73 | public int Target |
+| RunState | property | Target | 73 | public long Target |
 | RunState | property | TrialsLeft | 74 | public int TrialsLeft |
 | RunState | property | RedrawsLeft | 75 | public int RedrawsLeft |
 | RunState | property | DiscoveriesThisRun | 76 | public int DiscoveriesThisRun |
@@ -947,7 +961,7 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | RunState | method | NewContext | 227 | public ScoreContext NewContext() |
 | RunState | method | Preview | 233 | public List<ReactionEvent> Preview(string[] tiles) |
 | RunState | method | Ignite | 241 | public IgniteOutcome Ignite() |
-| RunState | method | ChooseCatalyst | 327 | public void ChooseCatalyst(string id) |
+| RunState | method | ChooseCatalyst | 328 | public void ChooseCatalyst(string id) |
 | IgniteOutcome | field | Events | 14 | public List<ReactionEvent> Events |
 | IgniteOutcome | field | Gained | 15 | public long Gained |
 | IgniteOutcome | field | Dropped | 16 | public List<string> Dropped = new List<string>() |
@@ -1083,19 +1097,20 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | TipKind | value | Material | 75 | Material |
 | TipKind | value | TileNote | 75 | TileNote |
 | CardView | field | W | 9 | public const int W = 74, H = 70 |
-| CardView | field | handIndex | 10 | public int handIndex |
-| CardView | field | id | 11 | public string id |
-| CardView | field | home | 12 | public Vector3 home |
-| CardView | field | Dimmed | 13 | public bool Lifted, Selected, Dimmed |
-| CardView | method | Show | 42 | public void Show(MaterialData m, int order) |
-| CardView | method | Fan | 65 | public void Fan(float visible, int front) |
-| CardView | method | DealIn | 90 | public void DealIn(float wait) |
-| CardView | method | Contains | 92 | public bool Contains(Vector2 world) |
-| CardView | method | Tick | 101 | public void Tick(float deltaTime) |
-| CardView.Layout | field | nameTwoLines | 25 | public float nameOneLine, nameTwoLines |
-| CardView.Layout | field | pictureSlideMax | 27 | public float pictureSlideMax |
-| CardView.Layout | field | dealDrop | 29 | public float dealDrop |
-| CardView.Layout | field | bobSpeed | 31 | public float selectedLift, liftedLift, liftSpeed, bobAmp, bobSpeed |
+| CardView | field | TextInset | 11 | public const float TextInset = 2 |
+| CardView | field | handIndex | 12 | public int handIndex |
+| CardView | field | id | 13 | public string id |
+| CardView | field | home | 14 | public Vector3 home |
+| CardView | field | Dimmed | 15 | public bool Lifted, Selected, Dimmed |
+| CardView | method | Show | 44 | public void Show(MaterialData m, int order) |
+| CardView | method | Fan | 67 | public void Fan(float visible, int front) |
+| CardView | method | DealIn | 92 | public void DealIn(float wait) |
+| CardView | method | Contains | 94 | public bool Contains(Vector2 world) |
+| CardView | method | Tick | 103 | public void Tick(float deltaTime) |
+| CardView.Layout | field | nameTwoLines | 27 | public float nameOneLine, nameTwoLines |
+| CardView.Layout | field | pictureSlideMax | 29 | public float pictureSlideMax |
+| CardView.Layout | field | dealDrop | 31 | public float dealDrop |
+| CardView.Layout | field | bobSpeed | 33 | public float selectedLift, liftedLift, liftSpeed, bobAmp, bobSpeed |
 | Dust | field | count | 11 | public int count = 46 |
 | Dust | field | material | 13 | public Material material |
 | Dust | field | sprite | 14 | public Sprite sprite |
@@ -1121,13 +1136,13 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | HudView | method | Number | 120 | public static string Number(long n) |
 | HudView | method | Bind | 125 | public void Bind() |
 | HudView | method | Show | 167 | public void Show(RunState run, ContentDb db, Journal journal, bool inputEnabled, bool keepRedraw = false, int atDepth = 0) |
-| HudView | method | SetPotency | 220 | public void SetPotency(long value, bool instant = false) |
-| HudView | method | Note | 223 | public void Note(ReactionEvent e, ContentDb db) |
-| HudView | method | Hint | 247 | public void Hint(HintData h, ContentDb db) |
-| HudView | method | HintLine | 254 | public static string HintLine(HintData h, ContentDb db, bool withName = true) |
-| HudView | method | Bump | 262 | public void Bump() |
-| HudView | method | ClearNote | 264 | public void ClearNote() |
-| HudView | method | Tick | 273 | public void Tick(float deltaTime) |
+| HudView | method | SetPotency | 221 | public void SetPotency(long value, bool instant = false) |
+| HudView | method | Note | 224 | public void Note(ReactionEvent e, ContentDb db) |
+| HudView | method | Hint | 248 | public void Hint(HintData h, ContentDb db) |
+| HudView | method | HintLine | 255 | public static string HintLine(HintData h, ContentDb db, bool withName = true) |
+| HudView | method | Bump | 263 | public void Bump() |
+| HudView | method | ClearNote | 265 | public void ClearNote() |
+| HudView | method | Tick | 274 | public void Tick(float deltaTime) |
 | HudView.Layout | field | rowVi | 32 | public int rowEn, rowVi |
 | HudView.Layout | field | noteCharsVi | 34 | public int noteCharsEn, noteCharsVi |
 | HudView.Layout | field | redrawRect | 36 | public Rect redrawRect |
@@ -1205,7 +1220,7 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | GameManager | method | OnAwake | 178 | protected override void OnAwake() |
 | GameManager | method | RequestJournal | 271 | public void RequestJournal() |
 | GameManager | method | OnDestroy | 273 | protected override void OnDestroy() |
-| GameManager | method | Ignite | 580 | public void Ignite() |
+| GameManager | method | Ignite | 602 | public void Ignite() |
 | RunTiming | field | endingWait | 111 | public float descendWait, endingWait |
 | RunTiming | field | lossWait | 113 | public float lossShake, lossShakeSeconds, lossWait |
 | RunTiming | field | runFadeOut | 115 | public float titleFadeIn, titleFadeOut, runFadeIn, runFadeOut |
@@ -1215,6 +1230,7 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | TitleChoice | value | Intro | 161 | Intro |
 | TitleChoice | value | Continue | 161 | Continue |
 | TitleChoice | value | Weekly | 161 | Weekly |
+| TitleChoice | value | Checkpoint | 161 | Checkpoint |
 | IgniteSequence | method | IsBig | 93 | public static bool IsBig(int size, int chain, int bigSize, int bigChain) |
 | IgniteSequence | method | CrossedTarget | 96 | public static bool CrossedTarget(long before, long after, long target, bool finalDepth) |
 | IgniteSequence | property | Hurry | 110 | public bool Hurry |
@@ -1260,17 +1276,20 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | Save | method | LoadProfile | 35 | public static Profile LoadProfile(ContentDb db) |
 | Save | method | StoreProfile | 46 | public static void StoreProfile(Profile profile) |
 | Save | method | ResetProfile | 53 | public static void ResetProfile() |
-| Save | method | LoadSettings | 60 | public static Settings LoadSettings() |
-| Save | method | StoreSettings | 65 | public static void StoreSettings(Settings settings) |
-| Save | property | HasRun | 78 | public static bool HasRun |
-| Save | method | LoadRun | 81 | public static RunSaveData LoadRun() |
-| Save | method | StoreRun | 90 | public static void StoreRun(RunSaveData run) |
-| Save | method | ClearRun | 97 | public static void ClearRun() |
-| Save | property | WeekAsked | 104 | public static int WeekAsked |
-| Save | property | IntroSeen | 110 | public static bool IntroSeen |
-| Save | method | SetIntroSeen | 111 | public static void SetIntroSeen(bool v) |
-| Save | property | TutorialDone | 114 | public static bool TutorialDone |
-| Save | method | SetTutorialDone | 115 | public static void SetTutorialDone(bool v) |
+| Save | method | LoadSettings | 61 | public static Settings LoadSettings() |
+| Save | method | StoreSettings | 66 | public static void StoreSettings(Settings settings) |
+| Save | property | HasRun | 79 | public static bool HasRun |
+| Save | method | LoadRun | 82 | public static RunSaveData LoadRun() |
+| Save | method | StoreRun | 91 | public static void StoreRun(RunSaveData run) |
+| Save | method | ClearRun | 98 | public static void ClearRun() |
+| Save | method | LoadCheckpoint | 105 | public static CheckpointData LoadCheckpoint() |
+| Save | method | StoreCheckpoint | 113 | public static void StoreCheckpoint(CheckpointData checkpoint) |
+| Save | method | ClearCheckpoint | 119 | public static void ClearCheckpoint() |
+| Save | property | WeekAsked | 126 | public static int WeekAsked |
+| Save | property | IntroSeen | 132 | public static bool IntroSeen |
+| Save | method | SetIntroSeen | 133 | public static void SetIntroSeen(bool v) |
+| Save | property | TutorialDone | 136 | public static bool TutorialDone |
+| Save | method | SetTutorialDone | 137 | public static void SetTutorialDone(bool v) |
 | Cutscene | property | Skipped | 9 | protected bool Skipped |
 | Cutscene | property | Playing | 10 | protected bool Playing |
 | Cutscene | method | Play | 12 | public abstract IEnumerator Play() |
@@ -2089,14 +2108,15 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | TitleView | method | AskSkip | 187 | public void AskSkip(Action<bool> answer) |
 | TitleView | method | AskWeekly | 195 | public void AskWeekly(string code, Action<bool> answer) |
 | TitleView | method | AskResume | 203 | public void AskResume(int depth, Action<bool> answer) |
-| TitleView | property | PanelBox | 229 | public struct PanelBox |
-| TitleView | method | StepSfx | 390 | public void StepSfx() |
-| TitleView | method | StepMusic | 399 | public void StepMusic() |
-| TitleView | property | Scroll | 411 | public int Scroll |
-| TitleView | method | ScrollTo | 414 | public void ScrollTo(int offset) |
-| TitleView | method | Open | 450 | public void Open(int known, int total, int goalsDone, int goals, int level = 1) |
-| TitleView | method | Progress | 461 | public void Progress(int known, int total, int goalsDone, int goals, int level = 1) |
-| TitleView | method | Close | 468 | public void Close() |
+| TitleView | method | AskCheckpoint | 211 | public void AskCheckpoint(int depth, Action<bool> answer) |
+| TitleView | property | PanelBox | 237 | public struct PanelBox |
+| TitleView | method | StepSfx | 398 | public void StepSfx() |
+| TitleView | method | StepMusic | 407 | public void StepMusic() |
+| TitleView | property | Scroll | 419 | public int Scroll |
+| TitleView | method | ScrollTo | 422 | public void ScrollTo(int offset) |
+| TitleView | method | Open | 458 | public void Open(int known, int total, int goalsDone, int goals, int level = 1) |
+| TitleView | method | Progress | 469 | public void Progress(int known, int total, int goalsDone, int goals, int level = 1) |
+| TitleView | method | Close | 476 | public void Close() |
 | TitleView.Layout | field | outlineSpread | 67 | public float centerX, logoY, logoRise, outlineSpread |
 | TitleView.Layout | field | creditYVi | 69 | public float progressY, progressYVi, creditY, creditYVi |
 | TitleView.Layout | field | cellOver | 71 | public Color resetRest, resetOver, cellRest, cellOver |
@@ -2142,7 +2162,7 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | AtlasBuilder | method | Assign | 290 | public static Dictionary<string, List<string>> Assign() |
 | AtlasBuilder | method | BuildAtlases | 312 | public static string BuildAtlases() |
 | BalanceReports | method | Run | 23 | public static int Run(string report, TextWriter output) |
-| BalanceReports | method | RunBatch | 45 | public static void RunBatch() |
+| BalanceReports | method | RunBatch | 46 | public static void RunBatch() |
 | CheckSprites | method | Check | 9 | public static void Check() |
 | ContentDatabaseEditor | method | OnInspectorGUI | 14 | public override void OnInspectorGUI() |
 | MaterialDefinitionEditor | method | OnInspectorGUI | 34 | public override void OnInspectorGUI() |
@@ -2195,31 +2215,31 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | Sim | method | Autoplay | 21 | public static RunState Autoplay(ContentDb db, int seed, RunOptions options) |
 | Sim | method | Line | 30 | public static string Line(ContentDb db, string label, Func<int, RunOptions> options, int seeds) |
 | Sim | method | RandomPlay | 44 | public static RunState RandomPlay(ContentDb db, int seed, RunOptions options) |
-| Sim | method | Play | 394 | public static Career Play(ContentDb db, bool admin, int player, int runs, bool aspects = true, bool events = true, List<string> log = null, int logFrom = 0, int taughtTier = 0) |
-| Sim | method | Pct | 448 | public static string Pct(double x) |
-| Sim | method | Describe | 450 | public static void Describe(string role, List<Career> careers, int runs, Action<string> w, int finalDepth) |
-| Sim | method | Autoplay | 494 | public static RunState Autoplay(ContentDb db, int seed, List<string> log = null, RunStats stats = null) |
-| Sim | method | RandomPlay | 541 | public static RunState RandomPlay(ContentDb db, int seed) |
-| Sim | method | FullJournal | 563 | public static Journal FullJournal(ContentDb db) |
+| Sim | method | Play | 395 | public static Career Play(ContentDb db, bool admin, int player, int runs, bool aspects = true, bool events = true, List<string> log = null, int logFrom = 0, int taughtTier = 0) |
+| Sim | method | Pct | 449 | public static string Pct(double x) |
+| Sim | method | Describe | 451 | public static void Describe(string role, List<Career> careers, int runs, Action<string> w, int finalDepth) |
+| Sim | method | Autoplay | 495 | public static RunState Autoplay(ContentDb db, int seed, List<string> log = null, RunStats stats = null) |
+| Sim | method | RandomPlay | 542 | public static RunState RandomPlay(ContentDb db, int seed) |
+| Sim | method | FullJournal | 564 | public static Journal FullJournal(ContentDb db) |
 | Newcomer | ctor | Newcomer | 78 | public Newcomer(ContentDb truth, Journal journal) |
-| Newcomer | method | List | 130 | public readonly List<(string a, string b)> targets = new List<(string, string)>() |
-| Newcomer | property | TriedCount | 131 | public int TriedCount |
-| Newcomer | property | ColdCount | 132 | public int ColdCount |
-| Newcomer | method | Status | 133 | public string Status(string a, string b) |
-| Newcomer | method | CanMakeNow | 134 | public bool CanMakeNow(string m) |
-| Newcomer | method | Decide | 177 | public bool Decide(RunState run) |
-| Newcomer | method | Learn | 369 | public void Learn(IgniteOutcome outcome, BenchRules rules) |
-| Career | field | FirstWin | 387 | public int FirstWin = -1 |
-| Career | field | Won | 388 | public readonly List<bool> Won = new List<bool>() |
-| Career | field | Depth | 389 | public readonly List<int> Depth = new List<int>(), Journal = new List<int>(), Goals = new List<int>(), Unlocked = new List<int>() |
-| Career | field | Stuck | 390 | public int Stuck |
-| Career | field | Knows | 391 | public string Knows = |
-| RunStats | field | BySize | 486 | public readonly int[] BySize = new int[ContentDb.MaxItems + 1] |
-| RunStats | field | FirstTrialClears | 487 | public int Ignites, LongestChain, Sputters, FirstTrialClears |
-| RunStats | field | UltimateByCombo | 488 | public bool UltimateByCombo |
-| RunStats | field | ComboMade | 489 | public readonly HashSet<string> ComboMade = new HashSet<string>() |
-| RunStats | field | Combos | 490 | public readonly Dictionary<string, int> Combos = new Dictionary<string, int>() |
-| RunStats | field | ClearedIn | 491 | public readonly List<string> ClearedIn = new List<string>() |
+| Newcomer | method | List | 131 | public readonly List<(string a, string b)> targets = new List<(string, string)>() |
+| Newcomer | property | TriedCount | 132 | public int TriedCount |
+| Newcomer | property | ColdCount | 133 | public int ColdCount |
+| Newcomer | method | Status | 134 | public string Status(string a, string b) |
+| Newcomer | method | CanMakeNow | 135 | public bool CanMakeNow(string m) |
+| Newcomer | method | Decide | 178 | public bool Decide(RunState run) |
+| Newcomer | method | Learn | 370 | public void Learn(IgniteOutcome outcome, BenchRules rules) |
+| Career | field | FirstWin | 388 | public int FirstWin = -1 |
+| Career | field | Won | 389 | public readonly List<bool> Won = new List<bool>() |
+| Career | field | Depth | 390 | public readonly List<int> Depth = new List<int>(), Journal = new List<int>(), Goals = new List<int>(), Unlocked = new List<int>() |
+| Career | field | Stuck | 391 | public int Stuck |
+| Career | field | Knows | 392 | public string Knows = |
+| RunStats | field | BySize | 487 | public readonly int[] BySize = new int[ContentDb.MaxItems + 1] |
+| RunStats | field | FirstTrialClears | 488 | public int Ignites, LongestChain, Sputters, FirstTrialClears |
+| RunStats | field | UltimateByCombo | 489 | public bool UltimateByCombo |
+| RunStats | field | ComboMade | 490 | public readonly HashSet<string> ComboMade = new HashSet<string>() |
+| RunStats | field | Combos | 491 | public readonly Dictionary<string, int> Combos = new Dictionary<string, int>() |
+| RunStats | field | ClearedIn | 492 | public readonly List<string> ClearedIn = new List<string>() |
 | SpriteImportRules | method | GetVersion | 14 | public override uint GetVersion() |
 | SpriteImportRules | method | IsSoftDepthArt | 17 | public static bool IsSoftDepthArt(string assetPath) |
 | SpriteImportRules | method | IsDepthFog | 25 | public static bool IsDepthFog(string assetPath) |
@@ -2228,6 +2248,9 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | WebBuild | method | Build | 15 | public static void Build() |
 | WebBuild | method | BuildQuick | 19 | public static void BuildQuick() |
 | WebBuild | method | BuildDev | 26 | public static void BuildDev() |
+| CheckpointTests | method | JustReached_ComingDownToACheckpointDepth_IsTrueOnlyUntilTheNextMove | 30 | public void JustReached_ComingDownToACheckpointDepth_IsTrueOnlyUntilTheNextMove() |
+| CheckpointTests | method | Replaces_ByDepth_TheDeepestStaysAndATieGoesToTheNewer | 50 | public void Replaces_ByDepth_TheDeepestStaysAndATieGoesToTheNewer() |
+| CheckpointTests | method | Capture_AtACheckpointThenRestore_StartsAtThatDepthWithTheSameRun | 60 | public void Capture_AtACheckpointThenRestore_StartsAtThatDepthWithTheSameRun() |
 | ContentAssetTests | method | Definitions_EveryAsset_IsNamedAfterItsId | 10 | public void Definitions_EveryAsset_IsNamedAfterItsId() |
 | ContentDatabaseTests | method | ToContentData_TinyDatabase_BuildsAValidContentDb | 37 | public void ToContentData_TinyDatabase_BuildsAValidContentDb() |
 | ContentDatabaseTests | method | ToContentData_Material_WritesTheStringsTheRulesRead | 53 | public void ToContentData_Material_WritesTheStringsTheRulesRead() |
@@ -2246,8 +2269,8 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | ContentEnumTests | method | GoalStat_EveryValue_MapsToItsStatId | 105 | public void GoalStat_EveryValue_MapsToItsStatId() |
 | ContentEnumTests | method | ContentNames_NoneValues_WriteEmptyStrings | 117 | public void ContentNames_NoneValues_WriteEmptyStrings() |
 | ContentSnapshotTests | method | Snapshot_File_EqualsTheAssets | 10 | public void Snapshot_File_EqualsTheAssets() |
-| ContentTests | method | EventTexts_OfEveryEvent_FitTheEventWindow | 321 | public void EventTexts_OfEveryEvent_FitTheEventWindow() |
-| ContentTests | method | LoreEvents_DoNothing_AndTellTheStoryInOrder | 333 | public void LoreEvents_DoNothing_AndTellTheStoryInOrder() |
+| ContentTests | method | EventTexts_OfEveryEvent_FitTheEventWindow | 341 | public void EventTexts_OfEveryEvent_FitTheEventWindow() |
+| ContentTests | method | LoreEvents_DoNothing_AndTellTheStoryInOrder | 353 | public void LoreEvents_DoNothing_AndTellTheStoryInOrder() |
 | ContentValidationTests | method | Check_TheGamesContent_IsValid | 9 | public void Check_TheGamesContent_IsValid() |
 | ContentValidationTests | method | Check_NoRules_SaysSo | 20 | public void Check_NoRules_SaysSo() |
 | TestLang | method | Text | 12 | public static string Text(string code) |
@@ -2281,15 +2304,21 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | RarityTests | method | RealContent_TierZeroAndStarterFlag_GoTogether | 322 | public void RealContent_TierZeroAndStarterFlag_GoTogether() |
 | RarityTests | method | RealContent_ThreeWorldSeeds_AtTierTwelve_EachMadeByExactlyOneRecipe | 333 | public void RealContent_ThreeWorldSeeds_AtTierTwelve_EachMadeByExactlyOneRecipe() |
 | RulesTests | method | Rules_ShippedContent_HasTodaysValues | 11 | public void Rules_ShippedContent_HasTodaysValues() |
-| RulesTests | method | FinalDepth_ShippedContent_IsFive | 36 | public void FinalDepth_ShippedContent_IsFive() |
-| RulesTests | method | Constructor_SeedAspectWithoutAmount_Throws | 63 | public void Constructor_SeedAspectWithoutAmount_Throws() |
-| RulesTests | method | Constructor_HeatTileEffectWithoutAmount_Throws | 71 | public void Constructor_HeatTileEffectWithoutAmount_Throws() |
-| RulesTests | method | Constructor_AspectDepthOutsideTheRun_Throws | 116 | public void Constructor_AspectDepthOutsideTheRun_Throws() |
-| RulesTests | method | Constructor_HandBaseBelowHandMin_Throws | 124 | public void Constructor_HandBaseBelowHandMin_Throws() |
-| RulesTests | method | Constructor_DepthTargetsNotOneFewerThanDepths_Throws | 132 | public void Constructor_DepthTargetsNotOneFewerThanDepths_Throws() |
-| RulesTests | method | TrialsLeft_TrialsSix_StartsDepthOneWithSix | 159 | public void TrialsLeft_TrialsSix_StartsDepthOneWithSix() |
-| RulesTests | method | BasePotency_TableDoubled_IsDoubled | 172 | public void BasePotency_TableDoubled_IsDoubled() |
-| RulesTests | method | Phase_AspectDepthsTwo_OffersAspectsAtDepthTwoOnly | 185 | public void Phase_AspectDepthsTwo_OffersAspectsAtDepthTwoOnly() |
+| RulesTests | method | FinalDepth_ShippedContent_IsOneHundred | 38 | public void FinalDepth_ShippedContent_IsOneHundred() |
+| RulesTests | method | Constructor_SeedAspectWithoutAmount_Throws | 65 | public void Constructor_SeedAspectWithoutAmount_Throws() |
+| RulesTests | method | Constructor_HeatTileEffectWithoutAmount_Throws | 73 | public void Constructor_HeatTileEffectWithoutAmount_Throws() |
+| RulesTests | method | Constructor_AspectDepthOutsideTheRun_Throws | 118 | public void Constructor_AspectDepthOutsideTheRun_Throws() |
+| RulesTests | method | Constructor_HandBaseBelowHandMin_Throws | 126 | public void Constructor_HandBaseBelowHandMin_Throws() |
+| RulesTests | method | Constructor_DepthTargetsNotOneFewerThanDepths_Throws | 134 | public void Constructor_DepthTargetsNotOneFewerThanDepths_Throws() |
+| RulesTests | method | Constructor_CheckpointAtTheFirstDepth_Throws | 142 | public void Constructor_CheckpointAtTheFirstDepth_Throws() |
+| RulesTests | method | Constructor_NoCatalystSlot_Throws | 150 | public void Constructor_NoCatalystSlot_Throws() |
+| RulesTests | method | Constructor_ShortTargetsWithGrowthOfOneOrLess_Throws | 158 | public void Constructor_ShortTargetsWithGrowthOfOneOrLess_Throws() |
+| RulesTests | method | Constructor_MoreTargetsThanDepthsBeforeTheLast_Throws | 166 | public void Constructor_MoreTargetsThanDepthsBeforeTheLast_Throws() |
+| RulesTests | method | TargetFor_PastTheListedTargets_GrowsByTargetGrowthEachDepth | 186 | public void TargetFor_PastTheListedTargets_GrowsByTargetGrowthEachDepth() |
+| RulesTests | method | TargetFor_GrowthThatWouldOverflow_SaturatesAndNeverFalls | 199 | public void TargetFor_GrowthThatWouldOverflow_SaturatesAndNeverFalls() |
+| RulesTests | method | TrialsLeft_TrialsSix_StartsDepthOneWithSix | 236 | public void TrialsLeft_TrialsSix_StartsDepthOneWithSix() |
+| RulesTests | method | BasePotency_TableDoubled_IsDoubled | 249 | public void BasePotency_TableDoubled_IsDoubled() |
+| RulesTests | method | Phase_AspectDepthsTwo_OffersAspectsAtDepthTwoOnly | 262 | public void Phase_AspectDepthsTwo_OffersAspectsAtDepthTwoOnly() |
 | RunInvariantsTests | method | Score_AnyStackOfCatalystsAndTileMultipliers_StaysInRange | 22 | public void Score_AnyStackOfCatalystsAndTileMultipliers_StaysInRange() |
 | RunInvariantsTests | method | Resolve_AnyBenchAndAnyStack_EndsAndMakesNothingFromNothing | 42 | public void Resolve_AnyBenchAndAnyStack_EndsAndMakesNothingFromNothing() |
 | RunInvariantsTests | method | Run_RandomPlayerEveryUnlock_KeepsEveryHardRuleAndEnds | 65 | public void Run_RandomPlayerEveryUnlock_KeepsEveryHardRuleAndEnds() |
@@ -2297,15 +2326,16 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | RunInvariantsTests | method | Run_SameSeedAndSameChoices_IsTheSameRun | 95 | public void Run_SameSeedAndSameChoices_IsTheSameRun() |
 | RunInvariantsTests | method | Run_SameSeedEmptyOrFullJournal_DrawsTheSameRun | 110 | public void Run_SameSeedEmptyOrFullJournal_DrawsTheSameRun() |
 | RunInvariantsTests | method | Run_ScriptedPlayerEveryUnlock_KeepsEveryHardRule | 133 | public void Run_ScriptedPlayerEveryUnlock_KeepsEveryHardRule() |
+| RunInvariantsTests | method | Targets_TheShippedContent_RiseEveryDepthAndStayInsideALong | 156 | public void Targets_TheShippedContent_RiseEveryDepthAndStayInsideALong() |
 | RunSaveTests | method | Restore_AtEveryMoveOfARandomRun_IsTheSameRun | 24 | public void Restore_AtEveryMoveOfARandomRun_IsTheSameRun() |
 | RunSaveTests | method | Restore_ThenPlayOn_GoesExactlyAsTheRunWouldHave | 47 | public void Restore_ThenPlayOn_GoesExactlyAsTheRunWouldHave() |
 | RunSaveTests | method | Restore_TheRestoredRun_LearnsIntoTheJournalItIsGiven | 63 | public void Restore_TheRestoredRun_LearnsIntoTheJournalItIsGiven() |
 | RunSaveTests | method | Capture_ThroughJson_RestoresTheSameRun | 78 | public void Capture_ThroughJson_RestoresTheSameRun() |
 | RunSaveTests | method | Restore_AMoveTheContentNoLongerAllows_ReturnsNullWithAReason | 97 | public void Restore_AMoveTheContentNoLongerAllows_ReturnsNullWithAReason() |
 | RunSaveTests | method | Restore_ASaveOfAnotherVersion_ReturnsNull | 112 | public void Restore_ASaveOfAnotherVersion_ReturnsNull() |
-| RunStateTests | method | MakingAnyWorldSeed_AtDepthOne_WinsTheRun | 319 | public void MakingAnyWorldSeed_AtDepthOne_WinsTheRun(string first, string second) |
-| RunStateTests | method | RunState_MadeSeed_IsTheWorldSeedThatEndedTheRun | 337 | public void RunState_MadeSeed_IsTheWorldSeedThatEndedTheRun(string first, string second, string seed) |
-| RunStateTests | method | Profile_FirstWinBySeed_PlantsItOnce_AndUnlocksThePage | 352 | public void Profile_FirstWinBySeed_PlantsItOnce_AndUnlocksThePage(string first, string second, string seed) |
+| RunStateTests | method | MakingAnyWorldSeed_AtDepthOne_WinsTheRun | 340 | public void MakingAnyWorldSeed_AtDepthOne_WinsTheRun(string first, string second) |
+| RunStateTests | method | RunState_MadeSeed_IsTheWorldSeedThatEndedTheRun | 358 | public void RunState_MadeSeed_IsTheWorldSeedThatEndedTheRun(string first, string second, string seed) |
+| RunStateTests | method | Profile_FirstWinBySeed_PlantsItOnce_AndUnlocksThePage | 373 | public void Profile_FirstWinBySeed_PlantsItOnce_AndUnlocksThePage(string first, string second, string seed) |
 | SeedCodeTests | method | Encode_ThenDecode_GivesTheSeedAndTheUnlocksBack | 26 | public void Encode_ThenDecode_GivesTheSeedAndTheUnlocksBack() |
 | SeedCodeTests | method | Encode_AnyRun_IsGroupsOfFourFromTheAlphabet | 46 | public void Encode_AnyRun_IsGroupsOfFourFromTheAlphabet() |
 | SeedCodeTests | method | TryDecode_AnyOneCharacterChanged_IsRefused | 59 | public void TryDecode_AnyOneCharacterChanged_IsRefused() |
@@ -2405,6 +2435,8 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | GoldenShotTests | method | GoldenDir_RendererHasItsOwnFolder_UsesThatFolder | 24 | public void GoldenDir_RendererHasItsOwnFolder_UsesThatFolder() |
 | GoldenShotTests | method | GoldenDir_RendererHasNoFolder_UsesTheSharedFolder | 35 | public void GoldenDir_RendererHasNoFolder_UsesTheSharedFolder() |
 | GoldenShotTests | method | RendererKeyOf_VendorWithPunctuation_KeepsLettersAndDigitsOnly | 46 | public void RendererKeyOf_VendorWithPunctuation_KeepsLettersAndDigitsOnly() |
+| HandFanTests | method | English | 19 | public void English() |
+| HandFanTests | method | Refresh_WideHand_EveryCardsLetteringStartsInsideItsOwnCard | 22 | public void Refresh_WideHand_EveryCardsLetteringStartsInsideItsOwnCard( [Values(6, 7, 8)] int handSize, [Values(Loc.English, Loc.Vietnamese)] string lang) |
 | HotPathTests | method | DestroyMade | 19 | public void DestroyMade() |
 | HotPathTests | method | Tick_IdleHud_AllocatesNothing | 43 | public void Tick_IdleHud_AllocatesNothing() |
 | HotPathTests | method | Tick_PotencyUnchanged_KeepsTheSameText | 52 | public void Tick_PotencyUnchanged_KeepsTheSameText() |
@@ -2424,9 +2456,10 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | HotPathTests | method | Tick_IdleScreenFx_AllocatesNothing | 274 | public void Tick_IdleScreenFx_AllocatesNothing() |
 | HotPathTests | method | IdleBench_TenSecondsOfEveryUpdate_AllocatesZeroBytes | 291 | public void IdleBench_TenSecondsOfEveryUpdate_AllocatesZeroBytes() |
 | HotPathTests | method | Continuous_DustSparksAndFlame_AllocateNothingWhileRunning | 326 | public void Continuous_DustSparksAndFlame_AllocateNothingWhileRunning() |
-| HudTests | method | CanRedraw_WhileRedrawsRemain_IsTrueUntilTheLastRedrawIsUsed | 14 | public void CanRedraw_WhileRedrawsRemain_IsTrueUntilTheLastRedrawIsUsed() |
-| HudTests | method | CanRedraw_IsFalse_OffTheBench_EvenWithRedrawsLeft | 29 | public void CanRedraw_IsFalse_OffTheBench_EvenWithRedrawsLeft() |
-| HudTests | method | CanRedraw_IsFalse_WithNoRun | 40 | public void CanRedraw_IsFalse_WithNoRun() |
+| HudTests | method | MaxCatalysts_ShippedRules_HasASocketForEveryCatalystSlot | 12 | public void MaxCatalysts_ShippedRules_HasASocketForEveryCatalystSlot() |
+| HudTests | method | CanRedraw_WhileRedrawsRemain_IsTrueUntilTheLastRedrawIsUsed | 23 | public void CanRedraw_WhileRedrawsRemain_IsTrueUntilTheLastRedrawIsUsed() |
+| HudTests | method | CanRedraw_IsFalse_OffTheBench_EvenWithRedrawsLeft | 38 | public void CanRedraw_IsFalse_OffTheBench_EvenWithRedrawsLeft() |
+| HudTests | method | CanRedraw_IsFalse_WithNoRun | 49 | public void CanRedraw_IsFalse_WithNoRun() |
 | IgniteSequenceTests | method | IsBig_ForThreeTilesOrTheThirdLink | 14 | public void IsBig_ForThreeTilesOrTheThirdLink(int size, int chain, bool expected) |
 | IgniteSequenceTests | method | CrossedTarget_OnlyOnTheFirstLandingAtOrOverTheTarget | 23 | public void CrossedTarget_OnlyOnTheFirstLandingAtOrOverTheTarget(long before, long after, long target, bool finalDepth, bool expected) |
 | IntroPanelTests | method | IntroPanels_SevenInOrder_EveryFrameIsInTheArtLibrary | 21 | public void IntroPanels_SevenInOrder_EveryFrameIsInTheArtLibrary() |
@@ -2708,7 +2741,8 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | TierScaleTests | method | GiveDiscovery_EveryOptionAtEveryDepth_HasSomethingInItsTierRangeForANewPlayer | 43 | public void GiveDiscovery_EveryOptionAtEveryDepth_HasSomethingInItsTierRangeForANewPlayer() |
 | TitleWeeklyTests | method | AskWeekly_TitlePrefab_ShowsTheCodeAndPlayItAnswersTrue | 15 | public void AskWeekly_TitlePrefab_ShowsTheCodeAndPlayItAnswersTrue() |
 | TitleWeeklyTests | method | AskWeekly_NewRun_AnswersFalse | 40 | public void AskWeekly_NewRun_AnswersFalse() |
-| TitleWeeklyTests | method | Open_SomeGoalsDone_TheProgressLineNamesTheLevel | 60 | public void Open_SomeGoalsDone_TheProgressLineNamesTheLevel() |
+| TitleWeeklyTests | method | AskCheckpoint_TitlePrefab_NamesTheDepthAndFromDepthAnswersTrue | 60 | public void AskCheckpoint_TitlePrefab_NamesTheDepthAndFromDepthAnswersTrue() |
+| TitleWeeklyTests | method | Open_SomeGoalsDone_TheProgressLineNamesTheLevel | 86 | public void Open_SomeGoalsDone_TheProgressLineNamesTheLevel() |
 | TutorialAreaTests | method | Grow_EachMarginSide_AddsSeparately | 10 | public void Grow_EachMarginSide_AddsSeparately() |
 | TutorialAreaTests | method | ArtRect_OfWorldCentre_IsTheCentredArtRect | 17 | public void ArtRect_OfWorldCentre_IsTheCentredArtRect() |
 | TutorialFlowTests | method | Union_WithNoHoles_IsTheWholeCanvas_SoATextOnlyStepDimsEverythingAndDrawsNoRim | 34 | public void Union_WithNoHoles_IsTheWholeCanvas_SoATextOnlyStepDimsEverythingAndDrawsNoRim() |
@@ -2755,6 +2789,7 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | AutoplayTraceTests | method | Autoplay_Seed11_MatchesBaseline | 43 | public IEnumerator Autoplay_Seed11_MatchesBaseline() |
 | AutoplayTraceTests | method | Autoplay_Seed22_MatchesBaseline | 55 | public IEnumerator Autoplay_Seed22_MatchesBaseline() |
 | AutoplayTraceTests | method | Autoplay_Seed33_MatchesBaseline | 67 | public IEnumerator Autoplay_Seed33_MatchesBaseline() |
+| CheckpointFlowTests | method | Begin_ACheckpointKept_OffersItAndFromDepthStartsThere | 47 | public IEnumerator Begin_ACheckpointKept_OffersItAndFromDepthStartsThere() |
 | DescentTests | method | UnloadMain | 24 | public IEnumerator UnloadMain() |
 | DescentTests | method | Descent_NightBeforeNewPicture_AndEverythingBackAtRest | 72 | public IEnumerator Descent_NightBeforeNewPicture_AndEverythingBackAtRest() |
 | RenderSampler | field | Samples | 56 | public readonly List<Vector3[]> Samples = new List<Vector3[]>() |

@@ -3,14 +3,14 @@ generated: true
 type: test
 file: Athanor/Assets/Tests/EditMode/Phase3Tests.cs
 tags: [test]
-count: 98
+count: 99
 ---
 
 # Phase3Tests
-`Athanor/Assets/Tests/EditMode/Phase3Tests.cs` — 98 tests
+`Athanor/Assets/Tests/EditMode/Phase3Tests.cs` — 99 tests
 
 ## Covers
-[[AspectEffects]], [[AutoMove]], [[AutoPlayer]], [[Bench]], [[BenchRules]], [[ChainPlanner]], [[ContentData]], [[ContentDb]], [[Effects]], [[Fx]], [[IgniteOutcome]], [[IgniteResolver]], [[Journal]], [[Kind]], [[LinkPair]], [[Ops]], [[Profile]], [[ProfileData]], [[Rarities]], [[Rng]], [[RunOptions]], [[RunPhase]], [[RunState]], [[ScoreContext]], [[StatIds]], [[Unlocks]]
+[[AspectEffects]], [[AutoMove]], [[AutoPlayer]], [[Bench]], [[BenchRules]], [[ChainPlanner]], [[ContentData]], [[ContentDb]], [[DevCheat]], [[Effects]], [[Fx]], [[IgniteOutcome]], [[IgniteResolver]], [[Journal]], [[Kind]], [[LinkPair]], [[Ops]], [[Profile]], [[ProfileData]], [[Rarities]], [[Rng]], [[RunOptions]], [[RunPhase]], [[RunState]], [[ScoreContext]], [[StatIds]], [[Unlocks]]
 
 ## Tests
 - `Phase2Recipes_AreAllStillThere_Unchanged`
@@ -106,6 +106,7 @@ count: 98
 - `Event_BlockTile_NeverShutsTheCentre`
 - `Event_BlockTile_FallsOnACornerTwiceAsOftenAsOnAnEdge`
 - `Event_CatalystGift_AndUpgrade`
+- `Event_CatalystGift_WithEverySlotHeld_GivesNothing`
 - `Event_Upgrade_IsNotOffered_WithNothingToTradeUp`
 - `RealEvents_RespectTheirDepths_AndNeverOfferWhatCannotBePaid`
 - `AForcedEvent_IsMetAtEveryDepthItMayComeTo_AndAtNoOther`

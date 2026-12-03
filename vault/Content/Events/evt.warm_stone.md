@@ -4,14 +4,14 @@ type: event
 id: warm_stone
 event_type: Boon
 min_depth: 1
-max_depth: 5
+max_depth: 100
 weight: 1
 aliases: [A Warm Stone]
 tags: [content/event, event/boon]
 ---
 
 # A Warm Stone
-_Boon_ · depth 1–5 · weight 1
+_Boon_ · depth 1–100 · weight 1
 
 A stone in the wall is warm. Something grows behind it.
 

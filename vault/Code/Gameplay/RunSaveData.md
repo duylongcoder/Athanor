@@ -33,7 +33,7 @@ aliases: []
 [[RunAction]], [[RunSave]]
 
 ## Used by
-[[RunManager]], [[RunSave]], [[Save]]
+[[CheckpointData]], [[RunManager]], [[RunSave]], [[Save]]
 
 ## Tested by
 [[RunSaveStoreTests]], [[RunSaveTests]]

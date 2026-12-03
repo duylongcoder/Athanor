@@ -12,18 +12,18 @@ aliases: []
 # Rarities
 
 `public static class Rarities`
-- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/ContentData.cs:94-112`
+- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/ContentData.cs:100-118`
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public const string Common = "Common", Uncommon = "Uncommon", Rare = "Rare", Epic = "Epic", Legendary = "Legendary", Mythic = "Mythic", WorldSeed =` | 96 |  |
-| property | `public static readonly string[] All =` | 98 |  |
-| method | `public static int Rank(string rarity)` | 99 |  |
-| method | `public static string Of(string rarity)` | 100 |  |
-| field | `public const int MaxTier = 12` | 103 | The highest material tier: the WorldSeed. |
-| method | `public static string RarityOf(int tier)` | 105 | The rarity of a material tier (the one place the table lives): 0-1 Common, 2-3 Uncommon, 4-5 Rare, 6-7 Epic, 8-9 Legendary, 10-11 Mythic, 12 WorldSeed. |
-| method | `public static string RarityOf(MaterialData m)` | 111 | The rarity of a material: "" for a starter (it has none), else by tier. |
+| field | `public const string Common = "Common", Uncommon = "Uncommon", Rare = "Rare", Epic = "Epic", Legendary = "Legendary", Mythic = "Mythic", WorldSeed =` | 102 |  |
+| property | `public static readonly string[] All =` | 104 |  |
+| method | `public static int Rank(string rarity)` | 105 |  |
+| method | `public static string Of(string rarity)` | 106 |  |
+| field | `public const int MaxTier = 12` | 109 | The highest material tier: the WorldSeed. |
+| method | `public static string RarityOf(int tier)` | 111 | The rarity of a material tier (the one place the table lives): 0-1 Common, 2-3 Uncommon, 4-5 Rare, 6-7 Epic, 8-9 Legendary, 10-11 Mythic, 12 WorldSeed. |
+| method | `public static string RarityOf(MaterialData m)` | 117 | The rarity of a material: "" for a starter (it has none), else by tier. |
 
 ## Used by
 [[CardView]], [[CatalystChoiceView]], [[ContentDb]], [[GoalsView]], [[GoldenShots]], [[JournalPages]], [[JournalView]], [[Loc]], [[MaterialDefinition]], [[Profile]], [[RarityStars]], [[RunState]], [[Sim]], [[StarShots]], [[Unlocks]], [[Wording]]

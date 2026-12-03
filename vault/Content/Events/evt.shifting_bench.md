@@ -4,14 +4,14 @@ type: event
 id: shifting_bench
 event_type: Gamble
 min_depth: 2
-max_depth: 5
+max_depth: 100
 weight: 2
 aliases: [A Shifting Bench]
 tags: [content/event, event/gamble]
 ---
 
 # A Shifting Bench
-_Gamble_ · depth 2–5 · weight 2
+_Gamble_ · depth 2–100 · weight 2
 
 Roots shift under the floor. The bench grinds.
 

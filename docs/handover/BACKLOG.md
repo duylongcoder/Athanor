@@ -40,10 +40,10 @@ Mốc ban đầu (2026-12-03): EditMode 858/870 (lỗi 12), PlayMode 22/23 (lỗ
 
 | ID | Việc | Phụ thuộc | Tiêu chí hoàn thành | Trạng thái |
 |---|---|---|---|---|
-| B20 | Release 2: đường mục tiêu tới depth 100 và tên depth 6–100 | B10 | Luật trong Gameplay + content; thua ở depth 100 khi chưa có WorldSeed; balance report | TODO (D18) |
-| B21 | Release 2: checkpoint 10/30/60 | B20, B11 | Luật + màn chọn; test | TODO (D18) |
-| B22 | Release 2: bench 5×5 từ depth 11 và camera top-down khi chọn nguyên liệu | B20 | Luật bench kích thước động + UI; golden shot | TODO (D18) |
-| B23 | Release 2: rải event trên 100 depth | B20 | Mọi depth có pool event hợp lệ; test | TODO (D18) |
+| B20 | Release 2: đường mục tiêu tới depth 100 và tên depth 6–100 | B10 | Luật trong Gameplay + content; thua ở depth 100 khi chưa có WorldSeed; balance report | DONE (c6414ba9; D18, D20: giữ 4 mục tiêu đầu, ×1.05 từ depth 5; H9, H10) |
+| B21 | Release 2: checkpoint 10/30/60 | B20, B11 | Luật + màn chọn; test | DONE (47677fb9; D18) |
+| B22 | Release 2: bench 5×5 từ depth 11 và camera top-down khi chọn nguyên liệu | B20 | Luật bench kích thước động + UI; golden shot | BLOCKED (D19: cần art mặt bàn 5×5 trong sân khấu phối cảnh và mắt owner cho camera; luật mà thiếu view thì hỏng game từ depth 11. Brief ở D19) |
+| B23 | Release 2: rải event trên 100 depth | B20 | Mọi depth có pool event hợp lệ; test | DONE (eaed62ff; D18) |
 | B24 | Ending và 4 vật liệu tier 4 cụt đường | | Lời ending theo từng seed (en + vi); không còn vật liệu cụt ngoài chủ đích; test. Xong (D10): dòng 2 riêng mỗi seed (`story.ending.2.<seed>`, `SimpleCutscene.EndingLines`), 4 món cụt giữ làm đích điểm có chủ đích; `EndingLinesTests`, `ContentTests`; ATHANOR.md §4, §7.1, §8 cập nhật. Cảnh ending chưa chụp (xem checklist thủ công) | DONE |
 | B25 | Kiểm lại `tier_seeker`, event GiveDiscovery, phân tích `newcomer` theo 12 tier | | Ngưỡng đúng thang mới; test; trích số balance. Xong: ngưỡng `tier_seeker` và mọi event GiveDiscovery đã đúng thang 12 tier (không cần sửa content), có test giữ (`TierScaleTests`); `Sim` đã đếm theo dải rarity (thang 12 tier). Số balance: xem B31 | DONE |
 | B26 | Công tắc giảm hiệu ứng (tilt-shift, fog) trong Settings | | Setting lưu được; test; chuỗi en + vi. Xong (D09): `Settings.effects` (mặc định Bật, save cũ giữ Bật), dòng "Effects / Hiệu ứng" gọi `DepthSwitch.Set`, F8 đổi chính setting; `SettingsTests`, `SettingsScrollViewTests.EffectsRow_*`; EditMode 933/933; ảnh `production/qa/evidence/b26-effects/` | DONE |
@@ -58,7 +58,10 @@ Mốc ban đầu (2026-12-03): EditMode 858/870 (lỗi 12), PlayMode 22/23 (lỗ
 
 ## Giai đoạn 2 (2026-12-03)
 
-Bắt đầu từ `f7e148f0` trên máy owner (Mac). Baseline: EditMode 925/934 (9 golden chung chưa ghi lại, sửa ở `caaa04b1`), PlayMode 25/25. Quyết định: D16–D18.
+Bắt đầu từ `f7e148f0` trên máy owner (Mac). Baseline: EditMode 925/934 (9 golden chung chưa ghi lại, sửa ở `caaa04b1`), PlayMode 25/25. Quyết định: D16–D20.
+Kết thúc (2026-12-04): Release 2 = B20 `c6414ba9`, B23 `eaed62ff`, B21 `47677fb9`; B22 BLOCKED (D19). 6 balance report + `depths`, build 13.808.834 B
+(`production/qa/evidence/r2-balance/SUMMARY.md`). Web check (`production/qa/evidence/r2-web/SUMMARY.md`): loadsmoke, webtest, descents xanh;
+mainhd2d shake và autoplay hỏng vì máy chậm, A/B với build `611d75b5` hỏng y hệt (H06). Version 0.6.0.
 
 ## Cần con người
 
@@ -69,3 +72,4 @@ Bắt đầu từ `f7e148f0` trên máy owner (Mac). Baseline: EditMode 925/934 
 | H03 | Đo GC bench đứng yên trong Editor Profiler; xem cutscene; Play/Stop/Play | Cần Editor tương tác (test EditMode đã đo một phần) | BLOCKED |
 | H04 | Đăng itch.io (tiêu đề trang, ảnh, tag) | Cần tài khoản; là hành động công bố ra ngoài | BLOCKED |
 | H05 | `git push` nhánh `feature/handover-completion`, mở PR, CI trên GitHub (cần secret Unity), job `release-gate` trên Linux (xem rủi ro D13), xoá nhánh remote | Không được tự push | BLOCKED |
+| H06 | Chạy lại `mainhd2d` (phần shake) và `autoplay` trên dev build khi máy rảnh | Đêm 2026-12-04 máy tải khoảng 4: shake 16/27, autoplay đứng sau 1 Ignite; build `611d75b5` (B32 xanh) hỏng y hệt cùng lúc, nên là môi trường. Owner: tắt Chrome/ứng dụng nặng, `WebBuild.BuildDev`, chạy 2 lệnh ở `production/qa/evidence/r2-web/SUMMARY.md`; còn đỏ trên máy rảnh thì mở lại thành bug | BLOCKED |

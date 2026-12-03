@@ -3,11 +3,11 @@ generated: true
 type: test
 file: Athanor/Assets/Tests/EditMode/RunInvariantsTests.cs
 tags: [test]
-count: 7
+count: 8
 ---
 
 # RunInvariantsTests
-`Athanor/Assets/Tests/EditMode/RunInvariantsTests.cs` — 7 tests
+`Athanor/Assets/Tests/EditMode/RunInvariantsTests.cs` — 8 tests
 
 ## Covers
 [[AutoMove]], [[AutoPlayer]], [[Bench]], [[BenchRules]], [[ContentDb]], [[DevCheat]], [[IgniteOutcome]], [[IgniteResolver]], [[Journal]], [[Ops]], [[Rng]], [[RunInvariants]], [[RunOptions]], [[RunPhase]], [[RunState]], [[ScoreContext]], [[Unlocks]]
@@ -20,3 +20,4 @@ count: 7
 - `Run_SameSeedAndSameChoices_IsTheSameRun`
 - `Run_SameSeedEmptyOrFullJournal_DrawsTheSameRun`
 - `Run_ScriptedPlayerEveryUnlock_KeepsEveryHardRule`
+- `Targets_TheShippedContent_RiseEveryDepthAndStayInsideALong`

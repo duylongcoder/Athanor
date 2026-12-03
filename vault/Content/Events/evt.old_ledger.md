@@ -4,14 +4,14 @@ type: event
 id: old_ledger
 event_type: Choice
 min_depth: 2
-max_depth: 5
+max_depth: 100
 weight: 2
 aliases: [A Keeper's Ledger]
 tags: [content/event, event/choice]
 ---
 
 # A Keeper's Ledger
-_Choice_ · depth 2–5 · weight 2
+_Choice_ · depth 2–100 · weight 2
 
 A damp ledger lists what another Keeper tried.
 

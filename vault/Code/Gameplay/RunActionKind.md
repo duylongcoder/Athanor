@@ -18,7 +18,7 @@ aliases: []
 `Place`, `Unplace`, `Redraw`, `Deal`, `Ignite`, `ChooseCatalyst`, `ChooseAspect`, `ChooseEvent`, `Cheat`
 
 ## Used by
-[[GameManager]], [[RunAction]], [[RunSave]], [[RunState]]
+[[Checkpoint]], [[GameManager]], [[RunAction]], [[RunSave]], [[RunState]]
 
 ## Tested by
 [[RunSaveTests]]

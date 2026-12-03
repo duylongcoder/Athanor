@@ -15,7 +15,8 @@ Release 2: the long run.
 
 ### Changed
 - **Six catalysts at most.** With six catalysts held, clearing a depth offers no more, and a gift from an event brings nothing.
-- **Targets.** The potency targets climb more gently, a little higher at each depth, so a strong bench can keep going.
+- **Targets.** The first four depths ask what they always did (300 to 37,500); past them each depth asks 5% more than the one
+  before.
 - **Hand of eight.** In a full hand, every card's name stays on its own card.
 
 ## 0.5.0 - 2026-12-03

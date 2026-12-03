@@ -21,4 +21,4 @@ aliases: []
 [[AutoPlayer]], [[BalanceReports]], [[GameManager]], [[GoldenShots]], [[HudView]], [[IgniteOutcome]], [[Newcomer]], [[Profile]], [[RunInvariants]], [[RunSave]], [[RunState]], [[Sim]], [[TutorialManager]]
 
 ## Tested by
-[[HudTests]], [[LoreTests]], [[Phase3Tests]], [[PrefabBakeTests]], [[RarityReportTests]], [[RarityTests]], [[RulesTests]], [[RunInvariantsTests]], [[RunSaveTests]], [[RunStateTests]], [[SeedCodeTests]], [[TutorialFlowTests]], [[TutorialTests]]
+[[CheckpointTests]], [[HudTests]], [[LoreTests]], [[Phase3Tests]], [[PrefabBakeTests]], [[RarityReportTests]], [[RarityTests]], [[RulesTests]], [[RunInvariantsTests]], [[RunSaveTests]], [[RunStateTests]], [[SeedCodeTests]], [[TutorialFlowTests]], [[TutorialTests]]

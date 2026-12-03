@@ -4,14 +4,14 @@ type: event
 id: hungry_furnace
 event_type: Choice
 min_depth: 2
-max_depth: 5
+max_depth: 100
 weight: 2
 aliases: [A Keeper's Furnace]
 tags: [content/event, event/choice]
 ---
 
 # A Keeper's Furnace
-_Choice_ · depth 2–5 · weight 2
+_Choice_ · depth 2–100 · weight 2
 
 An old furnace gapes, still warm after all this time.
 

@@ -12,7 +12,7 @@ aliases: []
 # ContentDatabase
 
 `public sealed class ContentDatabase` : `ScriptableObject`
-- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/Content/ContentDatabase.cs:12-42`
+- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/Content/ContentDatabase.cs:12-43`
 
 > The game's content: every definition asset in the order the rules see it (the order matters: offers, draws and "the order of the file" tie-breaks follow it). ToContentData builds the plain data ContentDb validates.
 

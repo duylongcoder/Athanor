@@ -4,14 +4,14 @@ type: event
 id: cold_draft
 event_type: Hazard
 min_depth: 3
-max_depth: 5
+max_depth: 100
 weight: 1
 aliases: [A Cold Draft]
 tags: [content/event, event/hazard]
 ---
 
 # A Cold Draft
-_Hazard_ · depth 3–5 · weight 1
+_Hazard_ · depth 3–100 · weight 1
 
 A cold draft comes up the stair, through your pockets.
 

@@ -8,17 +8,20 @@ To add an entry (after every task group):
 2. Update Current state if a plan task changed status; add any new decision to `docs/ATHANOR.md` § 4 and point to it from here.
 3. Run the update procedure at the bottom (vault, graphify).
 
-## Current state (as of 2026-12-03)
+## Current state (as of 2026-12-04)
 
-- Branch `feature/handover-completion` (from `feature/phase7-unity-conversion`, not pushed). The handover backlog is the source of
-  truth: `docs/handover/BACKLOG.md` (every row DONE or BLOCKED) with its decisions in `docs/handover/DECISIONS.md` (D01-D15).
-- Version 0.5.0 (`project.yaml`, `bundleVersion`, `CHANGELOG.md`). Tests on 2026-12-03: EditMode 934/934, PlayMode 25/25
-  (`results/final-editmode.xml`, `results/final-playmode.xml`); `tools/ci/run.sh all` green.
-- Release build 14,024,549 B, **24,549 B over the 14,000,000 B ceiling** (redrawn FX sheets and intro panels of `b074c95d`); the
-  owner chooses the way out (D13). Balance and web-check numbers: `production/qa/evidence/b31-balance/`, `b32-web/`.
-- Blocked on the owner: Release 2 (B20-B23, long-mode curve, D12), the size (B31, D13), the 8-card hand labels (B34), and the
-  human-only checks H01-H05.
-- Graphify map `graphify-out/GRAPH_REPORT.md` 2026-12-03: 3674 nodes, 13330 edges, 142 communities.
+- Branch `feature/handover-completion` (not pushed). The handover backlog is the source of truth: `docs/handover/BACKLOG.md`
+  (every row DONE or BLOCKED) with its decisions in `docs/handover/DECISIONS.md` (D01-D20).
+- Version 0.6.0 (Release 2: 100 depths, landings at 10/30/60, 6 catalysts at most, events to depth 100; `CHANGELOG.md`).
+  Tests on 2026-12-04: EditMode 957/957, PlayMode 26/26 (`results/r2-final-editmode.xml`, `results/r2-final-playmode.xml`);
+  `tools/ci/run.sh all` green.
+- Release build 13,808,834 B, under the 14,000,000 B ceiling (measured on this Mac; D13: another machine measured 224 KB more).
+  Balance, target-curve sweeps and size: `production/qa/evidence/r2-balance/`; web checks: `production/qa/evidence/r2-web/`.
+- Target curve: 300/1,500/7,500/37,500 then x1.05 a depth (D18, D20): only the steep start keeps the owner's 60-70% win target;
+  making long runs common is the owner's call (D20).
+- Blocked on the owner: the 5x5 bench and top-down camera (B22, D19) and the human-only checks H01-H06 (H06: rerun mainhd2d
+  shake and autoplay on an idle machine; the B32 build failed the same way on the same night).
+- Graphify map `graphify-out/GRAPH_REPORT.md` 2026-12-03: 3722 nodes, 13585 edges, 138 communities.
 
 ### State at 2026-11-26 (template refactor, kept for history)
 
@@ -59,6 +62,14 @@ Other state: `production/session-state/active.md` is stale (2026-11-18, Phase 6 
 `graphify-out/GRAPH_REPORT.md` is dated 2026-11-26: 2947 nodes, 10151 edges, 120 communities.
 
 ## Change log
+
+### 2026-12-04 (handover phase 2, branch `feature/handover-completion`)
+- Rules: `ContentDb.TargetFor` grows past the listed targets by `targetGrowth` (long, saturating; H10), `catalystSlots` (H9),
+  `checkpointDepths` and `Checkpoint`; 100 depth names (en asset, vi `depth.N.name`).
+- Game: Begin asks "From the top / From depth n" when a landing is kept (`Save.CheckpointKey`); fanned 8-card hand keeps its
+  lettering on its own card (B34, `CardView.TextInset`).
+- Balance: new `depths` report; `events` report bounded to the depths runs reach; per-depth lines trimmed (`ByDepth`).
+- Commits `c2483c29`, `c6414ba9` (B20), `eaed62ff` (B23), `47677fb9` (B21), then docs and version.
 
 ### 2026-12-03 (handover: `docs/handover/BACKLOG.md`, branch `feature/handover-completion`)
 - Rules: free-mixing invariants fuzzed with fixed seeds (`RunInvariants`), a run as recorded moves (`RunAction`, `RunSave`), run codes

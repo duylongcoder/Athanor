@@ -42,4 +42,4 @@ aliases: []
 [[BenchView]], [[Card]], [[CardView]], [[CatalystChoiceView]], [[EventView]], [[EventView.Row]], [[GoalRow]], [[GoalToast]], [[GoalsView]], [[HudView]], [[IntroSceneTool]], [[JournalPrefabTool]], [[JournalShots]], [[JournalView]], [[Motion]], [[PauseMenu]], [[ReactionCutscene]], [[RunOverView]], [[SettingsScrollTool]], [[SimpleCutscene]], [[Spawn]], [[TitleView]], [[Tooltip]], [[TutorialManager]], [[TutorialSequenceEditor]], [[UiButton]]
 
 ## Tested by
-[[HotPathTests]], [[IntroPanelTests]], [[JournalRecipeIconTests]], [[JournalSeedPageTests]], [[JournalViewPagingTests]], [[LabelLineBoxTests]], [[LayoutPinTests]], [[PrefabBakeTests]], [[RunOverDepthTests]], [[RunSaveStoreTests]], [[SceneBakeTests]], [[SettingsScrollViewTests]], [[TitleWeeklyTests]]
+[[HandFanTests]], [[HotPathTests]], [[IntroPanelTests]], [[JournalRecipeIconTests]], [[JournalSeedPageTests]], [[JournalViewPagingTests]], [[LabelLineBoxTests]], [[LayoutPinTests]], [[PrefabBakeTests]], [[RunOverDepthTests]], [[RunSaveStoreTests]], [[SceneBakeTests]], [[SettingsScrollViewTests]], [[TitleWeeklyTests]]

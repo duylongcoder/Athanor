@@ -18,7 +18,7 @@ The rules read plain `[Serializable]` classes in `ContentData.cs` ([[ContentData
 | `…outcomes[]` | `{weight,text,gain[]}`; effect = `{op,arg,amount,amount2}` | `op` ∈ [[Ops]] | |
 | `goals[]` | `{id,text,stat,target,rewardKind,rewardRarity}` | `stat` ∈ [[StatIds]]; loader fails if a reward bucket has more goals than locked items | [[Goals]] |
 | `rules` | flat object, see below | required; [[ContentDb]] throws without it and validates ranges | [[RulesData]] |
-| `depthTargets[]`, `depthNames[]`, `ultimate`, `noEventWeight` | ints / strings | 4 targets for 5 depths; `ultimate` = id of the last substance | [[Depths]] |
+| `depthTargets[]`, `targetGrowth`, `depthNames[]`, `ultimate`, `noEventWeight` | ints / float / strings | 100 names; 4 targets listed (300, 1500, 7500, 37500), then each depth ×`targetGrowth` (1.05, `ContentDb.TargetFor`, hard rule H10); `ultimate` = id of the last substance | [[Depths]] |
 
 ### `rules`  (the run's tuning numbers, type [[RulesData]])
 | Field | Meaning | Today |
@@ -30,11 +30,13 @@ The rules read plain `[Serializable]` classes in `ContentData.cs` ([[ContentData
 | `redraws` | redraws per run | 2 |
 | `starterCopies` | copies of each starter material in the bench deck | 2 |
 | `offerSize` | catalyst cards offered after a depth | 3 |
+| `catalystSlots` | the most catalysts a run holds (hard rule H9) | 6 |
 | `rackSize` | bench rack slots | 12 |
 | `pouchCards` | cards the pouch adds to the hand | 1 |
 | `maxRi` | cap on a tile's Reaction Index | 13 |
 | `firstReactionMult` | multiplier on the first reaction of a trial | 2 |
 | `aspectDepths[]` | depths (1-based) at which the run offers an aspect | 1, 3, 5 |
+| `checkpointDepths[]` | depths where the run is kept as a landing (`Checkpoint`, `Save.CheckpointKey`) | 10, 30, 60 |
 | `potencyByTier[]` | base potency by material tier (index = tier) | 0, 16, 23, 33, 48, 69, 99, 144, 207, 299, 483, 690, 1500 (tiers 0 to 12; tier 12 = WorldSeed) |
 
 `ContentDb.ValidateRules` throws when the block is missing or out of range; the rules read it (`ContentDb.Rules`) and there is no code fallback.

@@ -21,4 +21,4 @@ aliases: []
 [[DevPanel]], [[GameManager]], [[RunSave]], [[RunState]]
 
 ## Tested by
-[[RunInvariantsTests]], [[RunSaveTests]], [[RunStateTests]], [[SeedCodeTests]]
+[[CheckpointTests]], [[Phase3Tests]], [[RunInvariantsTests]], [[RunSaveTests]], [[RunStateTests]], [[SeedCodeTests]]

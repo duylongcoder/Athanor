@@ -3,16 +3,17 @@ generated: true
 type: test
 file: Athanor/Assets/Tests/EditMode/RunStateTests.cs
 tags: [test]
-count: 44
+count: 45
 ---
 
 # RunStateTests
-`Athanor/Assets/Tests/EditMode/RunStateTests.cs` — 44 tests
+`Athanor/Assets/Tests/EditMode/RunStateTests.cs` — 45 tests
 
 ## Covers
 [[AutoMove]], [[AutoPlayer]], [[Bench]], [[ContentData]], [[ContentDb]], [[DevCheat]], [[Effects]], [[IgniteOutcome]], [[Journal]], [[Profile]], [[ProfileData]], [[RunPhase]], [[RunState]], [[RunStats]], [[Sim]]
 
 ## Tests
+- `ChooseCatalyst_AllSlotsHeld_LaterDepthsOfferNoCatalyst`
 - `NewRun_Has5Cards_4Trials_2Redraws_Target300`
 - `Cheat_ClearDepth_PutsPotencyAtTarget_AndTheNextIgniteIsTheNormalPath`
 - `Cheat_AddTrialsAndRedraws_AddThree`

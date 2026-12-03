@@ -15,13 +15,19 @@ Contents: 1 The game · 2 Architecture · 3 Data · 4 Decisions in force · 5 CI
 ## 1. The game
 
 **Premise.** A run-based alchemy puzzle for the browser. The player lays fantasy materials on a 3x3 bench, presses Ignite and sees
-what reacts. Nothing is labelled: recipes are found by trying, and a failed mix still teaches something (a hint). Five depths, each
+what reacts. Nothing is labelled: recipes are found by trying, and a failed mix still teaches something (a hint). A hundred depths, each
 asking for more potency, end in one substance the game never names in advance (the Worldseed).
 
 **Run loop.**
 
-- A run descends through 5 depths. Depths 1 to 4 each have a potency target and **4 trials**; depth 5 has no target and **6 trials**
-  (`RunState.BaseTrials`, `FinalTrials`). Targets: **300, 1,500, 7,500, 37,500** (ratio 5; `GameRules` `depthTargets`).
+- A run descends through 100 depths (one name each, `GameRules` `depthNames`). Depths 1 to 99 each have a potency target and
+  **4 trials**; depth 100 has no target and **6 trials** (`RunState.BaseTrials`, `FinalTrials`). Targets: **300, 1,500, 7,500,
+  37,500** (`GameRules` `depthTargets`), then each depth the one before **×1.05** (`targetGrowth`, whole numbers, saturating in a
+  `long`: `ContentDb.TargetFor`; hard rule H10). Release 2, handover D18 and D20.
+- A run holds **6 catalysts at most** (`catalystSlots`, hard rule H9): with all held, a cleared depth offers none and an event gift
+  brings nothing.
+- **Landings** (`checkpointDepths` 10, 30, 60; `Checkpoint`, `Save.CheckpointKey`): coming down to one keeps the run; the deepest
+  kept is offered by Begin on the title ("From the top" / "From depth n") and replays to the same place.
 - A trial: the hand is **5 materials** from the satchel (`BaseHand`), the player places any number on empty tiles, presses **Ignite**,
   the bench resolves, and what is spent is gone. **2 redraws** per depth swap the hand (`BaseRedraws`).
 - Clearing a depth: descent cutscene, then pick 1 of 3 catalysts (permanent for the run), then the next depth.
@@ -274,8 +280,8 @@ Full field tables, validation and the "where does a change go" table: `vault/Dat
 | `aspects[]` | `{id, name, text, effect, scope, group, amount, tradeOff}` |
 | `events[]` | `{id, name, text, type, minDepth, maxDepth, weight, options[{label, requires, cost[], outcomes[{weight, text, gain[]}]}]}` |
 | `goals[]` | `{id, text, stat, target, rewardKind, rewardRarity}` |
-| `rules` | flat object (`RulesData`): `handMin, handBase, trials, trialsFinalDepth, redraws, starterCopies, offerSize, rackSize, pouchCards, firstReactionMult, maxRi, aspectDepths[], potencyByTier[]`; required (`ContentDb` throws without it and validates ranges and array lengths; no hidden defaults in code); read as `db.Rules` by Gameplay, the Game views, the tests and `BalanceReports`; held by `GameRules.asset`; table in `vault/Data/Data Design.md`. `amount` must be above 0 on the Heated and Seed aspects and on a HeatTile event effect (no code fallback). The pouch mode is `RunOptions.PouchMode` (default 2, `ATHANOR_POUCH` in the reports) |
-| `depthTargets[]`, `depthNames[]`, `ultimate`, `noEventWeight` | 4 targets for 5 depths; `ultimate` = `worldseed` |
+| `rules` | flat object (`RulesData`): `handMin, handBase, trials, trialsFinalDepth, redraws, starterCopies, offerSize, catalystSlots, rackSize, pouchCards, firstReactionMult, maxRi, aspectDepths[], checkpointDepths[], potencyByTier[]`; required (`ContentDb` throws without it and validates ranges and array lengths; no hidden defaults in code); read as `db.Rules` by Gameplay, the Game views, the tests and `BalanceReports`; held by `GameRules.asset`; table in `vault/Data/Data Design.md`. `amount` must be above 0 on the Heated and Seed aspects and on a HeatTile event effect (no code fallback). The pouch mode is `RunOptions.PouchMode` (default 2, `ATHANOR_POUCH` in the reports) |
+| `depthTargets[]`, `targetGrowth`, `depthNames[]`, `ultimate`, `noEventWeight` | 100 names; up to `depthNames.Length - 1` targets listed, the rest grow by `targetGrowth` (above 1 when the list is short); `ultimate` = `worldseed` |
 
 Text limits for events: name 22 characters, text 56, outcome 52. Item names (materials, catalysts, aspects) stay English in Vietnamese;
 event and depth names are translated.
@@ -405,6 +411,10 @@ One line each. A decision is written here before it is relied on. Superseded and
   (supersedes the 2026-11-19 `TutorialScript` clause and the 2026-11-20 `TutorialStep` scene-object line; the steps and their lit areas are in `Tutorial.asset`, edited with `TutorialSequenceEditor`).
 - 2026-11-27 (owner, planning session; plan `docs/superpowers/plans/2026-11-27-athanor-release1-impl.md`): **rarity follows tier.** Tier 0–1 Common, 2–3 Uncommon, 4–5 Rare, 6–7 Epic, 8–9 Legendary, 10–11 Mythic, 12 WorldSeed. Starters are tier 0 with `starter: true` and no rarity field; they unlock only through achievements and show no star.
 - 2026-11-27 (owner): **three world seeds**, Flowing, Burning, Keeping, one material each at tier 12, each fed by one of the recipe paths `033`, `034`, `054`.
+- 2026-12-03 (handover D18–D20, self-decided under the phase-2 handover): **Release 2.** 100 depths; targets 300/1,500/7,500/37,500
+  then ×1.05 a depth, kept steep at the start because every gentler curve took the fresh-profile win rate from 71% to 83–96%
+  (owner target 60–70%; the D12 depth aim gives way, owner to choose how to make long runs common: D20); 6 catalysts at most (H9);
+  landings at 10/30/60; the events of depth 5 run to 100. The 5×5 bench (B22) waits for art and the owner's eye (D19).
 - 2026-11-27 (owner): **win and end.** Making any WorldSeed wins the run at once, at any depth. Depth 100 without one loses. The checkpoint rules (10/30/60) belong to Release 2.
 - 2026-12-03 (handover D10): the **ending** keeps `story.ending.1` and `.3` shared; line 2 is the made seed's own (`story.ending.2.<seed id>`, the lore-writer's sample lines, falls back to `story.ending.2`). The four dead ends (`thunder_heart`, `ossuary_crown`, `storm_philter`, `copper_sun`) stay score ends on purpose.
 - 2026-11-27 (owner): the **seed page** of the Journal stays locked until the first WorldSeed is made, then records only WorldSeeds. It uses a new profile key; old saves still load.
@@ -503,7 +513,7 @@ recorded, not gated: the harness has click latency (proven by `DepthClickTests` 
 same code (20/27, 18/27, 27/27 and 16/27 across four Phase 6 runs). If `unity` says the project is not a Unity project, give it the
 path (`./Athanor`).
 
-**Size.** Ceiling **14,000,000 B** for Build/ + `index.html` of the release web build (11,824,672 B until 2026-11-30, 12,873,248 B until 2026-12-01; raised for audio, § 4). Measured 2026-12-01 with sound: **13,786,984 B** (11,434,860 B without the audio stream). **Measured 2026-12-03 (B31): 14,024,549 B, 24,549 B over the ceiling**: data +233,440 B from the redrawn FX sheets and the 7 intro panels of `b074c95d`, wasm +4,125 B; waiting on the owner (raise the ceiling, compress FX, or Brotli: `docs/handover/DECISIONS.md` D13, numbers in `production/qa/evidence/b31-balance/SUMMARY.md`). Measured 2026-11-20 at the end of Phase 7
+**Size.** Ceiling **14,000,000 B** for Build/ + `index.html` of the release web build (11,824,672 B until 2026-11-30, 12,873,248 B until 2026-12-01; raised for audio, § 4). Measured 2026-12-01 with sound: **13,786,984 B** (11,434,860 B without the audio stream). Measured 2026-12-03 (B31) at 14,024,549 B on another machine; on this Mac the same tree measures 13,800,621 B (`docs/handover/DECISIONS.md` D13: the gap is the machine, not the build). **Measured 2026-12-04 with Release 2 (0.6.0): 13,808,834 B**, 191,166 B under the ceiling (`production/qa/evidence/r2-balance/SUMMARY.md`). Measured 2026-11-20 at the end of Phase 7
 (Task 18): **10,919,503 B** (headroom 905,169 B), 41,766 B under the Phase 6 Task 16 figure of 10,961,269 B (Phase 5 close:
 10,917,289 B). `Regex` left `Scripts/` in Phase 7, but the built wasm still carries the `RegularExpressions` strings, so the drop is
 not credited to it (no isolated build was made). The build is Gzip-compressed with Unity's built-in fallback, so any static host

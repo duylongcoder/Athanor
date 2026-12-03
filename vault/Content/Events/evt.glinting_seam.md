@@ -4,14 +4,14 @@ type: event
 id: glinting_seam
 event_type: Find
 min_depth: 3
-max_depth: 5
+max_depth: 100
 weight: 2
 aliases: [A Glinting Seam]
 tags: [content/event, event/find]
 ---
 
 # A Glinting Seam
-_Find_ · depth 3–5 · weight 2
+_Find_ · depth 3–100 · weight 2
 
 An old brew has set into the wall like ore.
 
