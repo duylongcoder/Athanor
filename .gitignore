@@ -167,3 +167,5 @@ tools/sound/out/
 
 # Local test results of the handover runs (docs/handover/BACKLOG.md)
 /results/
+__pycache__/
+*.pyc
