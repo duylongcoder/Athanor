@@ -162,19 +162,24 @@ namespace Athanor.Gameplay
             var r = data.rules;
             if (r == null) throw new ArgumentException("content has no rules block");
             if (data.depthNames == null || data.depthNames.Length < 1) throw new ArgumentException("depthNames must name at least one depth");
-            if (data.depthTargets == null || data.depthTargets.Length != data.depthNames.Length - 1)
-                throw new ArgumentException("depthTargets must be one fewer than depthNames");
+            if (data.depthTargets == null || data.depthTargets.Length > data.depthNames.Length - 1)
+                throw new ArgumentException("depthTargets cannot be more than one fewer than depthNames");
+            if (data.depthTargets.Length < data.depthNames.Length - 1 && (data.depthTargets.Length == 0 || !(GrowthPermille(data.targetGrowth) > 1000)))
+                throw new ArgumentException("depthTargets lists fewer than depthNames - 1: targetGrowth must be more than 1 and at least one target listed");
+            if (data.depthTargets.Any(t => t < 1)) throw new ArgumentException("every depth target must be 1 or more");
             if (r.handMin < 1) throw new ArgumentException("rules.handMin must be 1 or more");
             if (r.handBase < r.handMin) throw new ArgumentException("rules.handBase must be at least handMin");
             if (r.trials < 1 || r.trialsFinalDepth < 1) throw new ArgumentException("rules.trials and trialsFinalDepth must be 1 or more");
             if (r.redraws < 0) throw new ArgumentException("rules.redraws must be 0 or more");
             if (r.starterCopies < 1 || r.offerSize < 1 || r.rackSize < 1) throw new ArgumentException("rules.starterCopies, offerSize and rackSize must be 1 or more");
+            if (r.catalystSlots < 1) throw new ArgumentException("rules.catalystSlots must be 1 or more");
             if (r.pouchCards < 0) throw new ArgumentException("rules.pouchCards must be 0 or more");
             if (r.maxRi < 1) throw new ArgumentException("rules.maxRi must be 1 or more");
             if (r.firstReactionMult < 1) throw new ArgumentException("rules.firstReactionMult must be 1 or more");
             if (r.aspectDepths == null) throw new ArgumentException("rules.aspectDepths must be listed");
             var final = data.depthNames.Length;
             if (r.aspectDepths.Any(d => d < 1 || d > final)) throw new ArgumentException("rules.aspectDepths must be 1 to " + final);
+            if (r.checkpointDepths == null || r.checkpointDepths.Any(d => d < 2 || d > final)) throw new ArgumentException("rules.checkpointDepths must be listed, each 2 to " + final);
             var top = data.materials.Length == 0 ? 0 : data.materials.Max(m => m.tier);
             if (r.potencyByTier == null || r.potencyByTier.Length < top + 1)
                 throw new ArgumentException("rules.potencyByTier must have an entry for every tier up to " + top);
@@ -253,12 +258,35 @@ namespace Athanor.Gameplay
             return found;
         }
 
-        /// <summary>Potency needed to clear a depth; 0 where there is none (depth 5).</summary>
-        public int TargetFor(int depth)
+        /// <summary>Potency needed to clear a depth; 0 where there is none (the final depth, or outside the run).</summary>
+        public long TargetFor(int depth)
         {
-            var t = data.depthTargets;
-            return t != null && depth >= 1 && depth <= t.Length ? t[depth - 1] : 0;
+            if (targets == null) targets = Targets(data);
+            return depth >= 1 && depth < targets.Length ? targets[depth] : 0;
         }
+        long[] targets;
+
+        /// <summary>
+        /// The target of every depth (index = depth, 0 for none): the listed ones, then each the one before times targetGrowth. Whole-number
+        /// arithmetic in thousandths, so the editor and the web build ask the very same numbers (a saved run replays on them, H7); it
+        /// saturates at long.MaxValue and never wraps (hard rule H10).
+        /// </summary>
+        static long[] Targets(ContentData data)
+        {
+            var list = data.depthTargets;
+            var all = new long[data.depthNames.Length];
+            long permille = GrowthPermille(data.targetGrowth);
+            for (int d = 1; d < all.Length; d++)
+            {
+                if (d <= list.Length) { all[d] = list[d - 1]; continue; }
+                long prev = all[d - 1];
+                all[d] = prev > long.MaxValue / permille ? long.MaxValue : prev * permille / 1000;
+            }
+            return all;
+        }
+
+        /// <summary>targetGrowth in whole thousandths (1.25 -> 1250); 0 when unset or not a number.</summary>
+        static long GrowthPermille(float growth) => float.IsNaN(growth) || growth <= 0 ? 0 : (long)Math.Round(Math.Min(growth, 1e6) * 1000.0);
 
         public string DepthName(int depth)
         {

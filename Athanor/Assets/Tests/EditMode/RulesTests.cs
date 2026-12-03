@@ -28,12 +28,14 @@ namespace Athanor.Tests
             Assert.AreEqual(13, r.maxRi);
             Assert.AreEqual(1, r.pouchCards);
             Assert.AreEqual(2, r.firstReactionMult);
+            Assert.AreEqual(6, r.catalystSlots);
             CollectionAssert.AreEqual(new[] { 1, 3, 5 }, r.aspectDepths);
+            CollectionAssert.AreEqual(new[] { 10, 30, 60 }, r.checkpointDepths);
             CollectionAssert.AreEqual(new long[] { 0, 16, 23, 33, 48, 69, 99, 144, 207, 299, 483, 690, 1500 }, r.potencyByTier);
         }
 
         [Test]
-        public void FinalDepth_ShippedContent_IsFive()
+        public void FinalDepth_ShippedContent_IsOneHundred()
         {
             // Arrange
             var data = TestContent.Load();
@@ -42,7 +44,7 @@ namespace Athanor.Tests
             var finalDepth = new ContentDb(data).FinalDepth;
 
             // Assert
-            Assert.AreEqual(5, finalDepth);
+            Assert.AreEqual(100, finalDepth);
         }
 
         static void Throws(Action<ContentData> change)
@@ -117,7 +119,7 @@ namespace Athanor.Tests
         {
             // Arrange
             // Act & Assert
-            Throws(d => d.rules.aspectDepths = new[] { 6 });
+            Throws(d => d.rules.aspectDepths = new[] { d.depthNames.Length + 1 });
         }
 
         [Test]
@@ -133,7 +135,82 @@ namespace Athanor.Tests
         {
             // Arrange
             // Act & Assert
-            Throws(d => d.depthTargets = new[] { 300, 1500, 7500 });
+            Throws(d => { d.depthTargets = new[] { 300, 1500, 7500 }; d.targetGrowth = 0; });
+        }
+
+        [Test]
+        public void Constructor_CheckpointAtTheFirstDepth_Throws()
+        {
+            // Arrange
+            // Act & Assert
+            Throws(d => d.rules.checkpointDepths = new[] { 1 });
+        }
+
+        [Test]
+        public void Constructor_NoCatalystSlot_Throws()
+        {
+            // Arrange
+            // Act & Assert
+            Throws(d => d.rules.catalystSlots = 0);
+        }
+
+        [Test]
+        public void Constructor_ShortTargetsWithGrowthOfOneOrLess_Throws()
+        {
+            // Arrange
+            // Act & Assert
+            Throws(d => { d.depthTargets = new[] { 300, 1500 }; d.targetGrowth = 1f; });
+        }
+
+        [Test]
+        public void Constructor_MoreTargetsThanDepthsBeforeTheLast_Throws()
+        {
+            // Arrange
+            // Act & Assert
+            Throws(d => d.depthTargets = new int[d.depthNames.Length]);
+        }
+
+        /// <summary>Ten depths, two listed targets, growth 1.5: the rest follow in whole numbers, the last depth has none.</summary>
+        static ContentDb Grown(float growth)
+        {
+            var d = TestContent.Load();
+            d.depthNames = Enumerable.Range(1, 10).Select(i => "d" + i).ToArray();
+            d.depthTargets = new[] { 100, 200 };
+            d.targetGrowth = growth;
+            d.rules.aspectDepths = new[] { 1 };
+            d.rules.checkpointDepths = new[] { 5 };   // the shipped 10/30/60 do not fit ten depths
+            return new ContentDb(d);
+        }
+
+        [Test]
+        public void TargetFor_PastTheListedTargets_GrowsByTargetGrowthEachDepth()
+        {
+            // Arrange
+            var db = Grown(1.5f);
+
+            // Act
+            var targets = Enumerable.Range(1, 10).Select(db.TargetFor).ToArray();
+
+            // Assert: 200 x 1.5 = 300, x 1.5 = 450, 675, 1012 (whole numbers, rounded down), ...; depth 10 is the last
+            CollectionAssert.AreEqual(new long[] { 100, 200, 300, 450, 675, 1012, 1518, 2277, 3415, 0 }, targets);
+        }
+
+        [Test]
+        public void TargetFor_GrowthThatWouldOverflow_SaturatesAndNeverFalls()
+        {
+            // Arrange
+            var d = TestContent.Load();
+            d.depthNames = Enumerable.Range(1, 100).Select(i => "d" + i).ToArray();
+            d.depthTargets = new[] { int.MaxValue };
+            d.targetGrowth = 1000f;
+            var db = new ContentDb(d);
+
+            // Act
+            var targets = Enumerable.Range(1, 99).Select(db.TargetFor).ToArray();
+
+            // Assert
+            Assert.AreEqual(long.MaxValue, targets[98]);
+            for (int i = 1; i < targets.Length; i++) Assert.GreaterOrEqual(targets[i], targets[i - 1], "depth " + (i + 1));
         }
 
         static ContentDb Db(Action<RulesData> change)

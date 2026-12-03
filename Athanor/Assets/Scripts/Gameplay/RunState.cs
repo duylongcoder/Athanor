@@ -70,7 +70,7 @@ namespace Athanor.Gameplay
 
         public int Depth { get; private set; }
         public long Potency { get; private set; }
-        public int Target => db.TargetFor(Depth);
+        public long Target => db.TargetFor(Depth);
         public int TrialsLeft { get; private set; }
         public int RedrawsLeft { get; private set; }
         public int DiscoveriesThisRun { get; private set; }
@@ -312,6 +312,7 @@ namespace Athanor.Gameplay
 
         void BuildOffer()
         {
+            if (catalysts.Count >= db.Rules.catalystSlots) { offer = new List<CatalystData>(); return; }   // hard rule H9: every slot held
             if (options.FirstOffer != null && !firstOfferMade)
             {
                 firstOfferMade = true;

@@ -22,7 +22,7 @@ namespace Athanor.Tests
         {
             var run = new RunState(db, new Journal(), seed, 1, options);
             var bot = new AutoPlayer(db);
-            for (int guard = 0; guard < 600 && run.Phase != RunPhase.Won && run.Phase != RunPhase.Lost; guard++)
+            for (int guard = 0; guard < 120 * db.FinalDepth && run.Phase != RunPhase.Won && run.Phase != RunPhase.Lost; guard++)
                 if (bot.Decide(run) == AutoMove.ReadyToIgnite) run.Ignite();
             return run;
         }
@@ -37,7 +37,7 @@ namespace Athanor.Tests
                 depth += run.Depth;
             }
             return label.PadRight(44) + " wins " + wins + "/" + seeds + " (" + (100 * wins / seeds) + "%), avg depth " + (depth / seeds).ToString("0.00")
-                + ", lost at 1..5: " + string.Join(" ", lostAt.Skip(1));
+                + ", lost at 1.." + Math.Max(5, Array.FindLastIndex(lostAt, k => k > 0)) + ": " + string.Join(" ", lostAt.Skip(1).Take(Math.Max(5, Array.FindLastIndex(lostAt, k => k > 0))));
         }
 
         /// <summary>A player who knows nothing, on the whole game: a random aspect, a random option, a random handful of cards on random tiles.</summary>
@@ -88,8 +88,9 @@ namespace Athanor.Tests
                     materials = truth.Materials.ToArray(),
                     recipes = truth.Recipes.Where(r => journal.IsKnown(r.items)).ToArray(),
                     catalysts = truth.Catalysts.ToArray(),
-                    depthTargets = Enumerable.Range(1, 10).Select(truth.TargetFor).ToArray(),
-                    depthNames = new[] { "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11" },
+                    // the believed table only plans; the run itself asks the true (long) targets
+                    depthTargets = Enumerable.Range(1, truth.FinalDepth - 1).Select(d => (int)Math.Min(int.MaxValue, truth.TargetFor(d))).ToArray(),
+                    depthNames = Enumerable.Range(1, truth.FinalDepth).Select(i => i.ToString()).ToArray(),
                     ultimate = truth.Ultimate,
                 });
                 bot = new AutoPlayer(belief) { HintValue = 1, RedrawWhenIdle = false, SeekFrontier = true };

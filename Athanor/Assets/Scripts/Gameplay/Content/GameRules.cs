@@ -15,6 +15,7 @@ namespace Athanor.Gameplay
         [Header("Deck, rack, offers")]
         [Tooltip("Copies of each starter material in the bench deck.")] public int starterCopies;
         [Tooltip("Catalyst cards offered after a depth.")] public int offerSize;
+        [Tooltip("The most catalysts a run holds (hard rule H9). No more than the HUD's sockets.")] public int catalystSlots = 6;
         [Tooltip("Bench rack slots.")] public int rackSize;
         [Tooltip("Cards the pouch adds to the hand.")] public int pouchCards;
         [Header("Scoring")]
@@ -22,8 +23,10 @@ namespace Athanor.Gameplay
         [Tooltip("Multiplier on the first reaction of a trial.")] public int firstReactionMult;
         [Tooltip("Base potency by material tier; index is the tier.")] public long[] potencyByTier = new long[0];
         [Tooltip("Depths (1-based) at which the run offers an aspect.")] public int[] aspectDepths = new int[0];
+        [Tooltip("Depths whose start is kept as a checkpoint a later run may begin from.")] public int[] checkpointDepths = new int[0];
         [Header("Depths")]
-        [Tooltip("Potency to clear each depth but the last (one fewer than depthNames).")] public int[] depthTargets = new int[0];
+        [Tooltip("Potency to clear the first depths. Past these, each depth asks targetGrowth times the one before; the last depth has none.")] public int[] depthTargets = new int[0];
+        [Tooltip("Growth of the target per depth past depthTargets (e.g. 1.2). Needed when depthTargets is shorter than depthNames - 1.")] public float targetGrowth;
         [Tooltip("One name per depth; the count is the final depth.")] public string[] depthNames = new string[0];
         [Tooltip("Making this material wins the run.")] public MaterialDefinition ultimate;
         [Header("Draws")]
@@ -35,8 +38,8 @@ namespace Athanor.Gameplay
         public RulesData ToData() => new RulesData
         {
             handMin = handMin, handBase = handBase, trials = trials, trialsFinalDepth = trialsFinalDepth, redraws = redraws,
-            starterCopies = starterCopies, offerSize = offerSize, rackSize = rackSize, pouchCards = pouchCards, maxRi = maxRi,
-            firstReactionMult = firstReactionMult, aspectDepths = (int[])aspectDepths.Clone(), potencyByTier = (long[])potencyByTier.Clone(),
+            starterCopies = starterCopies, offerSize = offerSize, catalystSlots = catalystSlots, rackSize = rackSize, pouchCards = pouchCards, maxRi = maxRi,
+            firstReactionMult = firstReactionMult, aspectDepths = (int[])aspectDepths.Clone(), checkpointDepths = (int[])checkpointDepths.Clone(), potencyByTier = (long[])potencyByTier.Clone(),
         };
     }
 }

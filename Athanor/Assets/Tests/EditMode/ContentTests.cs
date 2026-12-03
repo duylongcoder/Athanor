@@ -72,11 +72,23 @@ namespace Athanor.Tests
             Assert.AreEqual(9, db.Catalysts.Count(c => !c.locked));
         }
 
-        [Test] public void DepthTargetsAre_300_1500_7500_37500()
+        [Test] public void DepthTargets_InTheLoadedContent_Are300To37500ThenGrowByFivePercentToTheLastDepth()
         {
+            Assert.AreEqual(100, db.FinalDepth);
             Assert.AreEqual(300, db.TargetFor(1)); Assert.AreEqual(1500, db.TargetFor(2));
             Assert.AreEqual(7500, db.TargetFor(3)); Assert.AreEqual(37500, db.TargetFor(4));
-            Assert.AreEqual(0, db.TargetFor(5));
+            Assert.AreEqual(39375, db.TargetFor(5), "x1.05 a depth from depth 5 (D18)");
+            for (int d = 5; d < db.FinalDepth; d++) Assert.Greater(db.TargetFor(d), db.TargetFor(d - 1), "depth " + d);
+            Assert.Less(db.TargetFor(db.FinalDepth - 1), long.MaxValue, "the curve stays inside a long");
+            Assert.AreEqual(0, db.TargetFor(db.FinalDepth));
+        }
+
+        [Test] public void DepthNames_InTheLoadedContent_AreOnePerDepthAndAllDifferent()
+        {
+            var names = TestContent.Load().depthNames;
+            Assert.AreEqual(100, names.Length);
+            Assert.AreEqual(names.Length, names.Distinct().Count());
+            foreach (var n in names) Assert.That(!string.IsNullOrWhiteSpace(n) && n.Length <= 20, "\"" + n + "\" is empty or over 20 characters");
         }
 
         [Test] public void EveryRecipe_InTheLoadedContent_UsesItemsForm()

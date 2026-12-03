@@ -16,6 +16,7 @@ namespace Athanor.Gameplay
         public static string Check(RunState run, ContentDb db)
         {
             if (run.TrialsLeft < 0) return "H4 trials left is negative: " + run.TrialsLeft;
+            if (run.Catalysts.Count > db.Rules.catalystSlots) return "H9 the run holds " + run.Catalysts.Count + " catalysts, more than " + db.Rules.catalystSlots;
             if (run.RedrawsLeft < 0) return "H4 redraws left is negative: " + run.RedrawsLeft;
             if (run.Potency < 0) return "H1 run potency is negative: " + run.Potency;
             if (run.HandSize < db.Rules.handMin) return "H4 hand size " + run.HandSize + " is under the minimum " + db.Rules.handMin;
@@ -27,6 +28,18 @@ namespace Athanor.Gameplay
             if (run.SatchelSize < db.Rules.handMin + 2) return "H5 the satchel holds " + run.SatchelSize + ", under a hand and two";
             if (run.Phase == RunPhase.Playing && !Playable(run)) return "H8 the bench cannot be ignited with this hand";
             return null;
+        }
+
+        /// <summary>The depth targets (H10): every depth before the last asks more than the one before it and stays inside a long; the last asks none.</summary>
+        public static string CheckTargets(ContentDb db)
+        {
+            for (int d = 1; d < db.FinalDepth; d++)
+            {
+                long t = db.TargetFor(d);
+                if (t < 1 || t == long.MaxValue) return "H10 depth " + d + " asks " + t;
+                if (d > 1 && t <= db.TargetFor(d - 1)) return "H10 depth " + d + " asks " + t + ", no more than depth " + (d - 1);
+            }
+            return db.TargetFor(db.FinalDepth) == 0 ? null : "H10 the last depth asks " + db.TargetFor(db.FinalDepth);
         }
 
         /// <summary>The rules of one Ignite: every reaction scores within range, the chain ends, nothing is made from nothing.</summary>

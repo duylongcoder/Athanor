@@ -35,6 +35,7 @@ public static class BalanceReports
                 case "newcomer": NewcomerTrace(); return 0;
                 case "balance": BalanceReport(); return 0;
                 case "trace": TraceRun(); return 0;
+                case "depths": DepthReport(); return 0;
                 default: Debug.LogError(Usage); return 2;
             }
         }
@@ -69,8 +70,53 @@ public static class BalanceReports
     [MenuItem("Athanor/Balance/Newcomer Trace")] static void MenuNewcomer() => Menu("newcomer");
     [MenuItem("Athanor/Balance/Balance")] static void MenuBalance() => Menu("balance");
     [MenuItem("Athanor/Balance/Trace One Run")] static void MenuTrace() => Menu("trace");
+    [MenuItem("Athanor/Balance/Depths (long run)")] static void MenuDepths() => Menu("depths");
 
     static ContentData Content() => ContentAssets.Data();
+
+    /// <summary>
+    /// Release 2 (handover D18): how deep the informed player gets on the 100-depth curve. The recipes that make a WorldSeed are taken
+    /// out, so no run ends early by winning and the depth measures the build against the targets. One line per targetGrowth tried
+    /// (ATHANOR_GROWTH="1.15,1.2", default the shipped value), for a fresh profile and a full one, aspects and events on.
+    /// </summary>
+    static void DepthReport()
+    {
+        Action<string> w = Out.WriteLine;
+        int seeds = int.TryParse(Environment.GetEnvironmentVariable("ATHANOR_SEEDS"), out int n) ? n : 200;
+        var shipped = Content();
+        var growths = (Environment.GetEnvironmentVariable("ATHANOR_GROWTH") ?? shipped.targetGrowth.ToString(System.Globalization.CultureInfo.InvariantCulture))
+            .Split(',').Select(g => float.Parse(g, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+        int[] marks = { 5, 10, 20, 30, 40, 60, 100 };
+        var listed = Environment.GetEnvironmentVariable("ATHANOR_TARGETS");   // e.g. "300,1500,7500": the listed targets to try
+        foreach (var g in growths)
+        {
+            var data = Content();
+            if (listed != null) data.depthTargets = listed.Split(',').Select(int.Parse).ToArray();
+            var seedsOnly = new ContentDb(shipped);
+            data.recipes = data.recipes.Where(r => !seedsOnly.IsUltimate(r.result)).ToArray();
+            data.targetGrowth = g;
+            var db = new ContentDb(data);
+            foreach (var (label, unlocks) in new[] { ("fresh", (Func<int, Unlocks>)(s => Unlocks.Fresh(db))), ("full", s => Unlocks.All(db)) })
+            {
+                var reached = new int[db.FinalDepth + 1]; double sum = 0;
+                for (int seed = 1; seed <= seeds; seed++)
+                {
+                    var run = Sim.Autoplay(db, seed, new RunOptions { Unlocks = unlocks(seed), Aspects = true, Events = true, PouchMode = 2 });
+                    reached[run.Depth]++; sum += run.Depth;
+                }
+                string Share(int m) { int k = 0; for (int d = m; d <= db.FinalDepth; d++) k += reached[d]; return m + ":" + (100 * k / seeds) + "%"; }
+                w("DEPTHS targets " + string.Join(",", data.depthTargets) + " growth " + g.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " " + label.PadRight(6) + " avg depth "
+                    + (sum / seeds).ToString("0.0") + ", reached " + string.Join(" ", marks.Select(Share)) + ", deepest " + Array.FindLastIndex(reached, k => k > 0));
+            }
+            // the same curve with the WorldSeed recipes in: the owner's target is 60 to 70% wins for a fresh profile (Phase3Tests, RunStateTests)
+            var whole = Content(); whole.depthTargets = data.depthTargets; whole.targetGrowth = g;
+            var played = new ContentDb(whole);
+            int Wins(Func<int, RunState> play) { int k = 0; for (int seed = 1; seed <= seeds; seed++) if (play(seed).Phase == RunPhase.Won) k++; return k; }
+            w("DEPTHS targets " + string.Join(",", data.depthTargets) + " growth " + g.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " with seeds: fresh+aspects+events wins "
+                + (100 * Wins(s => Sim.Autoplay(played, s, RunOptions.Full(Unlocks.Fresh(played)))) / seeds) + "%, no profile wins "
+                + (100 * Wins(s => Sim.Autoplay(played, s)) / seeds) + "%");
+        }
+    }
 
     static void BalanceMatrix()
     {

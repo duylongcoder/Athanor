@@ -166,7 +166,8 @@ namespace Athanor.Game
         /// </summary>
         public void Show(RunState run, ContentDb db, Journal journal, bool inputEnabled, bool keepRedraw = false, int atDepth = 0)
         {
-            int at = atDepth > 0 ? atDepth : run.Depth, aim = atDepth > 0 ? db.TargetFor(at) : run.Target;
+            int at = atDepth > 0 ? atDepth : run.Depth;
+            long aim = atDepth > 0 ? db.TargetFor(at) : run.Target;
             depth.Text = Loc.T("ui.hud.depth", ("n", at));
             depthName.Text = Loc.DepthName(db, at);
             targetValue = aim;

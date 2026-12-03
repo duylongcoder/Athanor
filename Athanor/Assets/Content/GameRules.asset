@@ -19,19 +19,117 @@ MonoBehaviour:
   redraws: 2
   starterCopies: 2
   offerSize: 3
+  catalystSlots: 6
   rackSize: 12
   pouchCards: 1
   maxRi: 13
   firstReactionMult: 2
   potencyByTier: 00000000000000001000000000000000170000000000000021000000000000003000000000000000450000000000000063000000000000009000000000000000cf000000000000002b01000000000000e301000000000000b202000000000000dc05000000000000l
   aspectDepths: 010000000300000005000000i
+  checkpointDepths: 0a0000001e0000003c000000i
   depthTargets: 2c010000dc0500004c1d00007c920000i
+  targetGrowth: 1.05
   depthNames:
   - The Shallow Cellar
   - The Dripping Stair
   - The Humming Dark
   - The Root of Stone
   - The Quiet Below
+  - The Low Gallery
+  - The Moss Steps
+  - The Salt Seam
+  - The Cold Hearth
+  - The First Landing
+  - The Wide Bench
+  - The Ash Door
+  - The Lantern Well
+  - The Hollow Shelf
+  - The Thread of Water
+  - The Old Kiln
+  - The Bone Stair
+  - The Clay Rooms
+  - The Dim Orchard
+  - The Copper Vein
+  - The Sleeping Bellows
+  - The Green Dark
+  - The Mended Wall
+  - The Glass Cistern
+  - The Hanging Tools
+  - The Root Hall
+  - The Smoke Shaft
+  - The Quiet Forge
+  - The Long Drip
+  - The Second Landing
+  - The Iron Garden
+  - The Sunken Library
+  - The Fern Vault
+  - The Cracked Bell
+  - The Soot Hall
+  - The Amber Pool
+  - The Narrow Way
+  - The Shrine of Jars
+  - The Breathing Rock
+  - The Old Seedbed
+  - The Rust Choir
+  - The Low Moon
+  - The Pale Stalks
+  - The Ember Floor
+  - The Pillar Wood
+  - The Dry Fountain
+  - The Winding Cellar
+  - The Hall of Scales
+  - The Folded Stair
+  - The Middle Deep
+  - The Lichen Arch
+  - The Tin Lake
+  - The Echo Rooms
+  - The Charred Roots
+  - The Still Wheel
+  - The Spring Below
+  - The Crystal Throat
+  - The Seventh Kiln
+  - The Black Orchard
+  - The Third Landing
+  - The Silent Mill
+  - The Sunless Field
+  - The Shell Hall
+  - The Hanging Roots
+  - The Salt Nave
+  - The Leaning Shelves
+  - The Mirror Pool
+  - The Slag Steps
+  - The Warm Hollow
+  - The Ninth Door
+  - The Grey Garden
+  - The Deep Kitchen
+  - The Spiral Well
+  - The Pewter Hall
+  - The Root Crown
+  - The Stone Lungs
+  - The Weeping Arch
+  - The Ember Vault
+  - The Lost Workshop
+  - The Old Light
+  - The Ink Cistern
+  - The Sleeping Roots
+  - The Hall of Lids
+  - The Bitter Spring
+  - The Hollow Bell
+  - The Ash Garden
+  - The Last Lantern
+  - The Cold Choir
+  - The Deep Orchard
+  - The Iron Hush
+  - The First Root
+  - The Folded Dark
+  - The Seed Hall
+  - The Long Quiet
+  - The Old Stair
+  - The Warm Stone
+  - The Low Heart
+  - The Oldest Room
+  - The Threshold
+  - The Planting Floor
   ultimate: {fileID: 11400000, guid: e52dad2a12f204c94829a585d2f82fa6, type: 2}
   noEventWeight: 3
   rarityWeights: 

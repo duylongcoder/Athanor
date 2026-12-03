@@ -33,6 +33,7 @@ namespace Athanor.Gameplay
                 events = events.Select(e => e.ToData()).ToArray(),
                 goals = goals.Select(g => g.ToData()).ToArray(),
                 depthTargets = (int[])rules.depthTargets.Clone(),
+                targetGrowth = rules.targetGrowth,
                 depthNames = (string[])rules.depthNames.Clone(),
                 ultimate = rules.ultimate != null ? rules.ultimate.id : "",
                 noEventWeight = rules.noEventWeight,

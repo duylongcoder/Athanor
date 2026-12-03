@@ -152,6 +152,17 @@ namespace Athanor.Tests
             }
         }
 
+        [Test]
+        public void Targets_TheShippedContent_RiseEveryDepthAndStayInsideALong()
+        {
+            // Arrange
+            var db = Db();
+            // Act
+            var broken = RunInvariants.CheckTargets(db);
+            // Assert
+            Assert.IsNull(broken);
+        }
+
         // ---- helpers --------------------------------------------------------------------------------
 
         /// <summary>The deepest depth any random run reached (the fuzz must meet the final depth, or it proves little).</summary>

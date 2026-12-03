@@ -42,6 +42,8 @@ namespace Athanor.Gameplay
         public int starterCopies;
         /// <summary>Catalyst cards offered after a depth.</summary>
         public int offerSize;
+        /// <summary>The most catalysts a run holds (hard rule H9); with all held, a cleared depth offers none and a gift gives none.</summary>
+        public int catalystSlots;
         /// <summary>Bench rack slots.</summary>
         public int rackSize;
         /// <summary>Cards the pouch adds to the hand.</summary>
@@ -52,6 +54,8 @@ namespace Athanor.Gameplay
         public int firstReactionMult;
         /// <summary>Depths (1-based) at which the run offers an aspect.</summary>
         public int[] aspectDepths;
+        /// <summary>Depths whose start is kept as a checkpoint a later run may begin from (Release 2: 10, 30, 60).</summary>
+        public int[] checkpointDepths = new int[0];
         /// <summary>Base potency by material tier; index is the tier.</summary>
         public long[] potencyByTier;
     }
@@ -64,6 +68,8 @@ namespace Athanor.Gameplay
         public RecipeData[] recipes;
         public CatalystData[] catalysts;
         public int[] depthTargets;
+        /// <summary>Past the listed targets each depth asks this many times the one before (whole numbers). Needed only when depthTargets lists fewer than depthNames - 1.</summary>
+        public float targetGrowth;
         public string[] depthNames;
         public string ultimate;
         public GoalData[] goals;

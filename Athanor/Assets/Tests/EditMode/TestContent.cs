@@ -64,7 +64,7 @@ namespace Athanor.Tests
         public static RulesData Rules() => new RulesData
         {
             handMin = 3, handBase = 5, trials = 4, trialsFinalDepth = 6, redraws = 2, starterCopies = 2, offerSize = 3,
-            rackSize = 12, maxRi = 13, pouchCards = 1, firstReactionMult = 2,
+            rackSize = 12, maxRi = 13, pouchCards = 1, firstReactionMult = 2, catalystSlots = 6,
             aspectDepths = new[] { 1, 3, 5 }, potencyByTier = new long[] { 0, 20, 60, 180, 500, 1500 },
         };
 

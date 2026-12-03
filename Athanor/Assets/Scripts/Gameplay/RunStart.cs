@@ -407,6 +407,7 @@ namespace Athanor.Gameplay
                 }
                 case Ops.CatalystGift:
                 {
+                    if (catalysts.Count >= db.Rules.catalystSlots) break;      // hard rule H9: every slot held, no gift
                     var pool = db.Catalysts.Where(c => IsOpen(c.id) && catalysts.All(h => h.id != c.id)).ToList();
                     if (pool.Count == 0) break;
                     var got = db.PickCatalyst(pool, eventRng);

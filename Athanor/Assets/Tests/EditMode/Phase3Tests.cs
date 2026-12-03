@@ -500,7 +500,8 @@ namespace Athanor.Tests
                     if (run.Phase == RunPhase.DepthCleared)
                     {
                         offers++;
-                        Assert.AreEqual(3, run.CatalystOffer.Count);
+                        // H9: with every catalyst slot held, clearing a depth offers nothing
+                        Assert.AreEqual(run.Catalysts.Count < db.Rules.catalystSlots ? 3 : 0, run.CatalystOffer.Count, "seed " + seed + " depth " + run.Depth);
                         foreach (var c in run.CatalystOffer) Assert.IsTrue(fresh.IsOpen(c.id) && !c.locked, c.id + " offered to a fresh profile");
                     }
                     if (bot.Decide(run) == AutoMove.ReadyToIgnite) run.Ignite();
@@ -1260,6 +1261,27 @@ namespace Athanor.Tests
             var result = run.ChooseEventOption(0);
             Assert.AreEqual(1, run.Catalysts.Count); Assert.AreEqual(Effects.FirstTriple, run.Catalysts[0].id);
             Assert.AreEqual(1, result.Notes.Count);
+        }
+
+        [Test] public void Event_CatalystGift_WithEverySlotHeld_GivesNothing()
+        {
+            // Arrange: one slot, a gift at every depth, two catalysts to give
+            var d = WithGain(Mini(), Fx(Ops.CatalystGift));
+            d.catalysts = new[] { Cat(Effects.AllScale, 2), Cat(Effects.FirstTriple) };
+            d.rules.catalystSlots = 1;
+            var r = AtEvent(d);
+            r.ChooseEventOption(0);
+            r.Cheat(DevCheat.ClearDepth); r.Place(0, 0); r.Place(0, 1); r.Ignite();
+            Assert.AreEqual(0, r.CatalystOffer.Count, "the one slot is held: no offer");
+            r.ChooseCatalyst(null);
+            Assert.AreEqual(RunPhase.EventOffer, r.Phase, "the gift comes again at depth 2");
+
+            // Act
+            var result = r.ChooseEventOption(0);
+
+            // Assert: hard rule H9
+            Assert.AreEqual(1, r.Catalysts.Count);
+            Assert.AreEqual(0, result.Notes.Count, "nothing received");
         }
 
         [Test] public void Event_Upgrade_IsNotOffered_WithNothingToTradeUp()
