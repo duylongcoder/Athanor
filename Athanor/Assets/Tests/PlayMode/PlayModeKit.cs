@@ -30,7 +30,7 @@ namespace Athanor.Tests
             if (s.isLoaded) yield return SceneManager.UnloadSceneAsync(s);
         }
 
-        public static T Find<T>() where T : Object => Object.FindFirstObjectByType<T>(FindObjectsInactive.Include);
+        public static T Find<T>() where T : Object => Object.FindAnyObjectByType<T>(FindObjectsInactive.Include);
     }
 
     /// <summary>Takes the game's PlayerPrefs keys aside and gives the test a known start; Dispose puts the player's keys back.</summary>

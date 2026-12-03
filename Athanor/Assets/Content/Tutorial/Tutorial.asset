@@ -245,7 +245,7 @@ MonoBehaviour:
         serializedVersion: 2
         x: 360
         y: 170
-        width: 60
+        width: 80
         height: 40
       trial: 0
       slot: 0
@@ -261,21 +261,7 @@ MonoBehaviour:
     useBoxPos: 0
     boxPos: {x: 0, y: 0}
     areas:
-    - name: Hand
-      kind: 0
-      rect:
-        serializedVersion: 2
-        x: 126
-        y: 284
-        width: 392
-        height: 76
-      trial: 0
-      slot: 0
-      view: 0
-      cellId: 
-      margin: {x: 0, y: 0, z: 0, w: 0}
-      clicksPass: 0
-    - name: Tile Reaction 0
+    - name: Bench
       kind: 1
       rect:
         serializedVersion: 2
@@ -283,26 +269,12 @@ MonoBehaviour:
         y: 0
         width: 0
         height: 0
-      trial: 0
+      trial: 1
       slot: 0
       view: 0
       cellId: 
       margin: {x: 0, y: 0, z: 0, w: 0}
-      clicksPass: 0
-    - name: Tile Reaction 1
-      kind: 1
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      trial: 0
-      slot: 1
-      view: 0
-      cellId: 
-      margin: {x: 0, y: 0, z: 0, w: 0}
-      clicksPass: 0
+      clicksPass: 1
   - id: 1.5
     textKey: tutorial.1_5
     dark: 1

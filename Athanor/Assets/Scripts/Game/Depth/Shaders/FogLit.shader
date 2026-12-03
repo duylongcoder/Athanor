@@ -1,14 +1,13 @@
-// A fog sheet: Sprite-Lit-Default (Universal2D pass) plus a light floor (_Emit, the SPEC's 0.35: albedo * (light + emit))
-// and a sideways drift of whole texels (_ScrollTexels, set by FogSheet). The texture must repeat.
 Shader "Athanor/Fog Lit"
 {
     Properties
     {
-        _MainTex("Diffuse", 2D) = "white" {}
-        _MaskTex("Mask", 2D) = "white" {}
-        _NormalMap("Normal Map", 2D) = "bump" {}
+        [NoScaleOffset] _MainTex("Diffuse", 2D) = "white" {}
+        [NoScaleOffset] _MaskTex("Mask", 2D) = "white" {}
+        [NoScaleOffset] _NormalMap("Normal Map", 2D) = "bump" {}
         _Emit("Light floor", Float) = 0.35
         _ScrollTexels("Drift (texels)", Float) = 0
+        _TexelWidth("Texel Width (1 / Texture Width)", Float) = 0.00390625
         [HideInInspector] _Color("Tint", Color) = (1,1,1,1)
         [HideInInspector] _RendererColor("RendererColor", Color) = (1,1,1,1)
     }
@@ -54,7 +53,7 @@ Shader "Athanor/Fog Lit"
                 half4 _Color;
                 float _Emit;
                 float _ScrollTexels;
-                float4 _MainTex_TexelSize;
+                float _TexelWidth;
             CBUFFER_END
 
             Varyings LitVertex(Attributes input)
@@ -62,8 +61,19 @@ Shader "Athanor/Fog Lit"
                 UNITY_SKINNED_VERTEX_COMPUTE(input);
                 SetUpSpriteInstanceProperties();
                 input.positionOS = UnityFlipSprite(input.positionOS, unity_SpriteProps.xy);
-                Varyings o = CommonLitVertex(input);
-                o.uv.x += _ScrollTexels * _MainTex_TexelSize.x;
+
+                Varyings o = (Varyings)0;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
+
+                o.positionCS = TransformObjectToHClip(input.positionOS);
+                #if defined(DEBUG_DISPLAY)
+                o.positionWS = TransformObjectToWorld(input.positionOS);
+                #endif
+
+                o.uv = input.uv;
+                o.uv.x += _ScrollTexels * _TexelWidth;
+                o.lightingUV = half2(ComputeScreenPos(o.positionCS / o.positionCS.w).xy);
                 o.color = input.color * _Color * unity_SpriteColor;
                 return o;
             }

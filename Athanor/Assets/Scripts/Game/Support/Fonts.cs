@@ -12,7 +12,8 @@ namespace Athanor.Game
         /// <summary>The font of a kind in the language showing. Vietnamese uses SVN-Coder's Crux for all four kinds, never for the logo.</summary>
         public static TMP_FontAsset FontFor(FontKind kind)
         {
-            if (kind == FontKind.Logo || kind == FontKind.Numeral) return Art.Lib.title;   // Numeral: digits only, so the English face and size in every language
+            if (Art.Lib == null) return null;
+            if (kind == FontKind.Logo || kind == FontKind.Numeral) return Art.Lib.title;
             if (Loc.Vi && Art.Lib.crux != null) return Art.Lib.crux;
             return kind == FontKind.Title ? Art.Lib.title : kind == FontKind.Body ? Art.Lib.body : kind == FontKind.Name ? Art.Lib.label : Art.Lib.tiny;
         }
