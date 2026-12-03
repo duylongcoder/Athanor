@@ -157,6 +157,7 @@ namespace Athanor.Gameplay
             var pick = aspectOffer.FirstOrDefault(a => a.Data.id == id);
             if (pick == null) throw new ArgumentException("not on offer: " + id);
             aspects.Add(pick);
+            Record(RunActionKind.ChooseAspect, id: id);
             aspectOffer = new List<AspectInstance>();
             if (pick.Data.effect == AspectEffects.Cold) TrialsLeft++;
             if (pick.Data.effect == AspectEffects.Greedy) RedrawsLeft = Math.Max(0, RedrawsLeft - 1);
@@ -238,6 +239,7 @@ namespace Athanor.Gameplay
             if (Phase != RunPhase.EventOffer) throw new InvalidOperationException("no event is open");
             if (index < 0 || index >= eventOptions.Count) throw new ArgumentException("no such option: " + index);
             var option = eventOptions[index];
+            Record(RunActionKind.ChooseEvent, index);
             var result = new EventResult();
             foreach (var c in option.cost ?? new EffectData[0]) Apply(c, result);
             int roll = eventRng.Range(option.outcomes.Sum(x => x.weight));

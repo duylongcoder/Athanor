@@ -65,14 +65,16 @@ namespace Athanor.Tests
         public void Run_RandomPlayerEveryUnlock_KeepsEveryHardRuleAndEnds()
         {
             var db = Db();
+            Deepest = 0;
             for (int seed = 1; seed <= Runs; seed++)
             {
                 // Act
-                var trace = PlayRandom(db, seed, Unlocks.All(db), out var broken, out var ended);
+                PlayRandom(db, seed, Unlocks.All(db), out var broken, out var ended);
                 // Assert
                 Assert.IsNull(broken, "seed " + seed + ": " + broken);
                 Assert.IsTrue(ended, "seed " + seed + ": the run did not end within " + MoveGuard + " moves");
             }
+            Assert.AreEqual(db.FinalDepth, Deepest, "no random run reached the final depth");
         }
 
         [Test]
@@ -129,6 +131,9 @@ namespace Athanor.Tests
 
         // ---- helpers --------------------------------------------------------------------------------
 
+        /// <summary>The deepest depth any random run reached (the fuzz must meet the final depth, or it proves little).</summary>
+        static int Deepest;
+
         static bool Over(RunState run) => run.Phase == RunPhase.Won || run.Phase == RunPhase.Lost;
 
         /// <summary>Any catalysts of the content, repeats allowed (free mixing has no limit on count).</summary>
@@ -178,6 +183,7 @@ namespace Athanor.Tests
                         break;
                     case RunPhase.Playing:
                         if (rng.Range(6) == 0 && run.Redraw()) break;
+                        if (rng.Range(3) == 0) run.Cheat(DevCheat.ClearDepth);   // a random player alone never leaves depth 1: push it down to meet every depth
                         LayRandom(run, rng);
                         int placed = run.Bench.Count;
                         broken = RunInvariants.CheckIgnite(run.Ignite(), placed);
@@ -187,6 +193,7 @@ namespace Athanor.Tests
                 if (broken == null) broken = RunInvariants.Check(run, db);
             }
             ended = Over(run);
+            Deepest = System.Math.Max(Deepest, run.Depth);
             return trace.ToString();
         }
 

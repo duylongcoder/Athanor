@@ -24,7 +24,8 @@ namespace Athanor.Gameplay
     {
         readonly ContentDb db;
         readonly Unlocks unlocks;
-        readonly Journal journal;
+        Journal journal;
+        readonly List<RunAction> log = new List<RunAction>();
         readonly Satchel satchel, pouch;
         readonly Rng rng;
         readonly List<string> hand = new List<string>();
@@ -37,6 +38,8 @@ namespace Athanor.Gameplay
         public RunState(ContentDb db, Journal journal, int seed, int startDepth = 1, RunOptions options = null)
         {
             this.db = db; this.journal = journal;
+            Seed = seed;
+            StartJournal = journal.ToData();
             this.options = options ?? RunOptions.Legacy;
             unlocks = this.options.Unlocks ?? Unlocks.Fresh(db);   // no profile: what the content leaves open
             rng = new Rng(seed ^ 0x5bd1e995);
@@ -50,6 +53,20 @@ namespace Athanor.Gameplay
             Depth = Math.Max(1, Math.Min(db.FinalDepth, startDepth));
             BeginDepth();
         }
+
+        /// <summary>The seed the run started from.</summary>
+        public int Seed { get; }
+        /// <summary>The journal as the run found it (a save replays the moves on it, so each discovery is a discovery again).</summary>
+        public JournalData StartJournal { get; }
+        /// <summary>Every move made so far, in order (RunSave stores them).</summary>
+        public IReadOnlyList<RunAction> Log => log;
+        /// <summary>The ids this run may use (its unlocks), for a save.</summary>
+        public IEnumerable<string> OpenIds => unlocks.Ids;
+
+        /// <summary>From now on discoveries go into this journal (RunSave.Restore hands over the player's own after the replay).</summary>
+        public void UseJournal(Journal live) { if (live != null) journal = live; }
+
+        void Record(RunActionKind kind, int a = 0, int b = 0, string id = null) => log.Add(new RunAction { kind = kind, a = a, b = b, id = id });
 
         public int Depth { get; private set; }
         public long Potency { get; private set; }
@@ -150,6 +167,7 @@ namespace Athanor.Gameplay
                 case DevCheat.AddTrials: TrialsLeft += DevCheatAmount; break;
                 case DevCheat.AddRedraws: RedrawsLeft += DevCheatAmount; break;
             }
+            Record(RunActionKind.Cheat, (int)cheat);
             return true;
         }
         /// <summary>How many trials or redraws a cheat adds.</summary>
@@ -161,6 +179,7 @@ namespace Athanor.Gameplay
             if (tile < 0 || tile >= Bench.TileCount || Bench.Tiles[tile] != null || Rules.Blocked[tile]) return false;
             Bench.Tiles[tile] = hand[handIndex];
             hand.RemoveAt(handIndex);
+            Record(RunActionKind.Place, handIndex, tile);
             return true;
         }
 
@@ -169,6 +188,7 @@ namespace Athanor.Gameplay
             if (Phase != RunPhase.Playing || tile < 0 || tile >= Bench.TileCount || Bench.Tiles[tile] == null) return false;
             hand.Add(Bench.Tiles[tile]);
             Bench.Tiles[tile] = null;
+            Record(RunActionKind.Unplace, tile);
             return true;
         }
 
@@ -181,6 +201,7 @@ namespace Athanor.Gameplay
             pouch.Discard(hand.Where(IsPouch));
             hand.RemoveAll(IsStarter);
             FillHand();
+            Record(RunActionKind.Redraw);
             return true;
         }
 
@@ -198,6 +219,7 @@ namespace Athanor.Gameplay
             hand.RemoveAll(IsMain);
             foreach (var id in ids) satchel.Take(id);
             hand.AddRange(ids);
+            Record(RunActionKind.Deal, id: string.Join(",", ids));
             return true;
         }
 
@@ -219,6 +241,7 @@ namespace Athanor.Gameplay
         public IgniteOutcome Ignite()
         {
             if (!CanIgnite) throw new InvalidOperationException("nothing on the bench can react");
+            Record(RunActionKind.Ignite);
             var placed = (string[])Bench.Tiles.Clone();
             var resolved = IgniteResolver.Resolve(Bench, db, journal, fired, catalysts, NewContext());
             var events = resolved.Events;
@@ -307,6 +330,7 @@ namespace Athanor.Gameplay
             var pick = offer.FirstOrDefault(c => c.id == id);
             if (pick == null && offer.Count > 0) throw new ArgumentException("not on offer: " + id);
             if (pick != null) catalysts.Add(pick);
+            Record(RunActionKind.ChooseCatalyst, id: id);
             offer = new List<CatalystData>();
             carried = TrialsLeft;
             Depth++;

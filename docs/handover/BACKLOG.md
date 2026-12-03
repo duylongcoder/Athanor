@@ -21,18 +21,18 @@ Mốc ban đầu (2026-12-03): EditMode 858/870 (lỗi 12), PlayMode 22/23 (lỗ
 
 | ID | Việc | Phụ thuộc | Tiêu chí hoàn thành | Trạng thái |
 |---|---|---|---|---|
-| B01 | Bước tutorial 1.4 không sáng vùng nào (asset trỏ `EventHub` khi chưa có hub) | | Sáng Hand + ô 4 + ô 5; có test chặn mọi bước script dùng vùng không tồn tại; `TutorialStepsBakeTests`, `TutorialTraceTests` xanh | TODO |
-| B02 | 11 golden shot lỗi trên máy này vì baseline ghi trên GPU khác | | Baseline theo từng loại renderer, vẫn so khớp 0%; EditMode xanh | TODO |
+| B01 | Bước tutorial 1.4 không sáng vùng nào (asset trỏ `EventHub` khi chưa có hub) | | Sáng Hand + ô 4 + ô 5; có test chặn mọi bước script dùng vùng không tồn tại; `TutorialStepsBakeTests`, `TutorialTraceTests` xanh | DONE |
+| B02 | 11 golden shot lỗi trên máy này vì baseline ghi trên GPU khác | | Baseline theo từng loại renderer, vẫn so khớp 0%; EditMode xanh | DONE |
 
 ## P1: độ ổn định và tính năng cốt lõi
 
 | ID | Việc | Phụ thuộc | Tiêu chí hoàn thành | Trạng thái |
 |---|---|---|---|---|
-| B03 | BUG-2 còn lại (`MainScene.Unload` ngoài `finally`), đóng BUG-1 và BUG-2 | B01 | Unload luôn chạy; 2 file bug ghi trạng thái đóng | TODO |
-| B04 | Flake `tools/web/webtest.mjs` (`offerFrom` lấy muộn) | | Lấy ở bước 5_1; `node --check` xanh | TODO |
-| B05 | 6 file `__pycache__` bị git theo dõi, chạy lint là bẩn cây | | Bỏ theo dõi, thêm gitignore | TODO |
-| B10 | Hard rules (global invariants) cho trộn tự do: điểm không âm/không tràn, chuỗi luôn dừng, rack/satchel/trials trong giới hạn, cùng seed cho cùng run | | Test fuzz seed cố định trên mọi catalyst + aspect; vi phạm thì sửa ở Gameplay | TODO |
-| B11 | Lưu và tiếp tục run ("pause bất kỳ lúc nào", thoát không mất) | B10 | Snapshot `RunState` khứ hồi đúng; Title có "Continue"; thoát từ pause giữ run; test EditMode + PlayMode | TODO |
+| B03 | BUG-2 còn lại (`MainScene.Unload` ngoài `finally`), đóng BUG-1 và BUG-2 | B01 | Unload luôn chạy; 2 file bug ghi trạng thái đóng | DONE |
+| B04 | Flake `tools/web/webtest.mjs` (`offerFrom` lấy muộn) | | Lấy ở bước 5_1; `node --check` xanh | DONE |
+| B05 | 6 file `__pycache__` bị git theo dõi, chạy lint là bẩn cây | | Bỏ theo dõi, thêm gitignore | DONE |
+| B10 | Hard rules (global invariants) cho trộn tự do: điểm không âm/không tràn, chuỗi luôn dừng, rack/satchel/trials trong giới hạn, cùng seed cho cùng run | | Test fuzz seed cố định trên mọi catalyst + aspect; vi phạm thì sửa ở Gameplay | DONE |
+| B11 | Lưu và tiếp tục run ("pause bất kỳ lúc nào", thoát không mất) | B10 | Snapshot `RunState` khứ hồi đúng; Title có "Continue"; thoát từ pause giữ run; test EditMode + PlayMode | DOING |
 | B12 | Seed chia sẻ được | B11 | Mã seed 2 chiều; hiện ở pause và run summary; chơi theo mã qua `?seed=`; cùng mã cho cùng run | TODO |
 | B13 | Mở khoá theo cấp và event xoay vòng | | Đối chiếu hệ goals/event hiện có; quyết định ghi ở DECISIONS; có test cho quy tắc xoay vòng | TODO |
 
@@ -48,7 +48,7 @@ Mốc ban đầu (2026-12-03): EditMode 858/870 (lỗi 12), PlayMode 22/23 (lỗ
 | B25 | Kiểm lại `tier_seeker`, event GiveDiscovery, phân tích `newcomer` theo 12 tier | | Ngưỡng đúng thang mới; test; trích số balance | TODO |
 | B26 | Công tắc giảm hiệu ứng (tilt-shift, fog) trong Settings | | Setting lưu được; test; chuỗi en + vi | TODO |
 | B27 | G3: art intro, `LineBox`, rà tiếng Việt | | Đối chiếu intro comic hiện tại; sửa phần còn thiếu | TODO |
-| B28 | Xoá 4 file `tools/web/depth*` của prototype đã bỏ | | File không còn; không tham chiếu treo | TODO |
+| B28 | Xoá 4 file `tools/web/depth*` của prototype đã bỏ | | File không còn; không tham chiếu treo | DONE |
 | B29 | `UnassignedReferenceException` TMP font trong build log | | Tìm nguyên nhân; sửa hoặc ghi rõ | TODO |
 | B30 | Version và release notes | B11, B12 | `project.yaml`, `bundleVersion`, `CHANGELOG.md` khớp | TODO |
 | B31 | 6 balance report + dung lượng release build sau DOTween/âm thanh | B10–B25 | Số liệu mới trong docs; build ≤ 14.000.000 B | TODO |

@@ -166,6 +166,16 @@ namespace Athanor.Gameplay
 
         public bool IsOpen(string id) => open.Contains(id);
         public int Count => open.Count;
+        /// <summary>The open ids, sorted (a run save stores them).</summary>
+        public IEnumerable<string> Ids => open.OrderBy(id => id, StringComparer.Ordinal);
+
+        /// <summary>Exactly these ids open (a run save restores them).</summary>
+        public static Unlocks Of(IEnumerable<string> ids)
+        {
+            var u = new Unlocks();
+            foreach (var id in ids) if (!string.IsNullOrEmpty(id)) u.open.Add(id);
+            return u;
+        }
 
         /// <summary>Everything that is not locked in the content.</summary>
         public static Unlocks Fresh(ContentDb db)
