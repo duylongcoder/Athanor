@@ -472,7 +472,7 @@ namespace Athanor.Tests
             foreach (var c in careers) for (int k = 0; k < c.Won.Count; k++) if (!c.Won[k]) { lostAt[c.Depth[k]]++; lost++; }
             w(role + ": all runs: win " + Pct(careers.Sum(c => c.Won.Count(x => x)) / (double)(careers.Count * runs))
                 + ", average depth reached " + careers.SelectMany(c => c.Depth).Average().ToString("0.00")
-                + ", losses by depth 1..5: " + string.Join(" ", lostAt.Skip(1).Select(n => Pct(n / (double)Math.Max(1, lost))))
+                + ", losses by depth 1.." + Math.Max(1, Array.FindLastIndex(lostAt, n => n > 0)) + ": " + string.Join(" ", lostAt.Skip(1).Take(Math.Max(1, Array.FindLastIndex(lostAt, n => n > 0))).Select(n => Pct(n / (double)Math.Max(1, lost))))
                 + ", stuck runs " + careers.Sum(c => c.Stuck));
             int[] marks = { 5, 10, 20, 40, 80, 120, 160, 200, 300, 400, 500, 600, 800, 1000 };
             w(role + ": journal entries (of 87) after N runs: " + string.Join(", ", marks.Where(m => m <= runs).Select(m => m + ": " + careers.Average(c => c.Journal[m - 1]).ToString("0"))));

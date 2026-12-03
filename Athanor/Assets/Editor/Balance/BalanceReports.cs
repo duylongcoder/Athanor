@@ -118,6 +118,13 @@ public static class BalanceReports
         }
     }
 
+    /// <summary>"1..n: a b c", a count per depth (index 0 unused) up to the deepest one that is not 0: a run has 100 depths.</summary>
+    static string ByDepth(int[] perDepth)
+    {
+        int last = Math.Max(1, Array.FindLastIndex(perDepth, k => k > 0));
+        return "1.." + last + ": " + string.Join(" ", perDepth.Skip(1).Take(last));
+    }
+
     static void BalanceMatrix()
     {
         var db = new ContentDb(Content());
@@ -149,14 +156,22 @@ public static class BalanceReports
         var db = new ContentDb(Content());
         Action<string> w = Out.WriteLine;
         int seeds = int.TryParse(Environment.GetEnvironmentVariable("ATHANOR_SEEDS"), out int n) ? n : 200;
+        int reach = 0;      // the deepest depth a run without events comes down to
         int Wins(string force, int at = 0)
         {
             int wins = 0;
             for (int seed = 1; seed <= seeds; seed++)
-                if (Sim.Autoplay(db, seed, new RunOptions { Unlocks = Unlocks.Fresh(db), Aspects = true, Events = force != null, ForceEvent = force, ForceEventAt = at }).Phase == RunPhase.Won) wins++;
+            {
+                var run = Sim.Autoplay(db, seed, new RunOptions { Unlocks = Unlocks.Fresh(db), Aspects = true, Events = force != null, ForceEvent = force, ForceEventAt = at });
+                if (run.Phase == RunPhase.Won) wins++;
+                if (force == null) reach = Math.Max(reach, run.Depth);
+            }
             return wins;
         }
         int plain = Wins(null);
+        // an event met once at depth d acts only on runs that come down to d: past the deepest depth a run without events
+        // reaches (and one more, worked out to show it), the line would be the plain wins again
+        int lastWorked = reach + 1;
         string Of(int wins) => wins + "/" + seeds + " (" + (100 * wins / Math.Max(1, plain)) + "%)";
         w("EVENT " + "no event".PadRight(18) + " wins " + plain + "/" + seeds);
         string only = Environment.GetEnvironmentVariable("ATHANOR_EVENT");      // one event's line, by id
@@ -166,7 +181,10 @@ public static class BalanceReports
             // met once, at each depth it may come to (the spec's measure), then at all of them in one run (the worst a run can draw)
             var once = new List<string>();
             if (e.type == "Hazard" || e.type == "Gamble" || Environment.GetEnvironmentVariable("ATHANOR_EVERY_EVENT") == "1")
-                for (int d = e.minDepth; d <= e.maxDepth; d++) once.Add("d" + d + " " + Of(Wins(e.id, d)));
+            {
+                for (int d = e.minDepth; d <= Math.Min(e.maxDepth, lastWorked); d++) once.Add("d" + d + " " + Of(Wins(e.id, d)));
+                if (e.maxDepth > lastWorked) once.Add("d" + Math.Max(e.minDepth, lastWorked + 1) + "-" + e.maxDepth + " no run reaches them");
+            }
             w("EVENT " + e.id.PadRight(18) + " " + e.type.PadRight(7) + " at every depth " + e.minDepth + " to " + e.maxDepth + ": " + Of(Wins(e.id))
                 + (once.Count > 0 ? "; once, at " + string.Join(", ", once) : ""));
         }
@@ -180,7 +198,7 @@ public static class BalanceReports
                 if (run.Phase == RunPhase.Won) wins++;
                 endedAt[run.Depth]++;
             }
-            w("RANDOM " + (full ? "full" : "fresh").PadRight(6) + " wins " + wins + "/" + seeds + ", ended at depth 1..5: " + string.Join(" ", endedAt.Skip(1)));
+            w("RANDOM " + (full ? "full" : "fresh").PadRight(6) + " wins " + wins + "/" + seeds + ", ended at depth " + ByDepth(endedAt));
         }
     }
 
@@ -267,14 +285,14 @@ public static class BalanceReports
         var w = Out;
         w.WriteLine("informed, one catalyst removed: wins of " + Seeds + ": " + string.Join(", ", without));
         w.WriteLine("informed: wins " + wins + "/" + Seeds + ", trials to spare " + (spare / Math.Max(1, wins)) + ", won through a combo-made ingredient " + byCombo);
-        w.WriteLine("informed: lost at depth 1..5: " + string.Join(" ", lostAt.Skip(1)) + "; depth 1 cleared on the first trial " + firstTrial + "/" + Seeds);
+        w.WriteLine("informed: lost at depth " + ByDepth(lostAt) + "; depth 1 cleared on the first trial " + firstTrial + "/" + Seeds);
         w.WriteLine("informed: reactions per run by size 2/3/4/5: " + string.Join(" / ", bySize.Skip(2).Select(n => (n / (double)Seeds).ToString("0.00")))
             + "; runs with a 5-item combo " + runsWith5 + "/" + Seeds + "; ignites per run " + (ignites / (double)Seeds).ToString("0.0")
             + "; longest chain avg " + chains.Average().ToString("0.0") + " max " + chains.Max() + "; sputters per run " + (sputters / (double)Seeds).ToString("0.00"));
         w.WriteLine("informed: trials used to clear depth 1..4 (avg): " + string.Join(" ", Enumerable.Range(1, 4).Select(d => (clearedTrials[d] / (double)Math.Max(1, cleared[d])).ToString("0.0"))));
         w.WriteLine("informed: combos, fired total (runs): " + string.Join("; ", combos.Select(c => c.Key + " " + c.Value + " (" + comboRuns[c.Key] + ")")));
-        w.WriteLine("informed, no catalysts: wins " + bareWins + "/" + Seeds + ", lost at depth 1..5: " + string.Join(" ", bareLostAt.Skip(1)));
-        w.WriteLine("uninformed: wins " + randomWins + "/" + Seeds + ", ended at depth 1..5: " + string.Join(" ", randomDepth.Skip(1)));
+        w.WriteLine("informed, no catalysts: wins " + bareWins + "/" + Seeds + ", lost at depth " + ByDepth(bareLostAt));
+        w.WriteLine("uninformed: wins " + randomWins + "/" + Seeds + ", ended at depth " + ByDepth(randomDepth));
         w.WriteLine("lost at " + string.Join(" ", lost));
         int shown = 0;
         for (int seed = 1; seed <= Seeds && shown < 3; seed++)
