@@ -45,7 +45,7 @@ Mốc ban đầu (2026-12-03): EditMode 858/870 (lỗi 12), PlayMode 22/23 (lỗ
 | B22 | Release 2: bench 5×5 từ depth 11 và camera top-down khi chọn nguyên liệu | B20 | Luật bench kích thước động + UI; golden shot | TODO |
 | B23 | Release 2: rải event trên 100 depth | B20 | Mọi depth có pool event hợp lệ; test | TODO |
 | B24 | Ending và 4 vật liệu tier 4 cụt đường | | Lời ending theo từng seed (en + vi); không còn vật liệu cụt ngoài chủ đích; test | TODO |
-| B25 | Kiểm lại `tier_seeker`, event GiveDiscovery, phân tích `newcomer` theo 12 tier | | Ngưỡng đúng thang mới; test; trích số balance | TODO |
+| B25 | Kiểm lại `tier_seeker`, event GiveDiscovery, phân tích `newcomer` theo 12 tier | | Ngưỡng đúng thang mới; test; trích số balance. Xong: ngưỡng `tier_seeker` và mọi event GiveDiscovery đã đúng thang 12 tier (không cần sửa content), có test giữ (`TierScaleTests`); `Sim` đã đếm theo dải rarity (thang 12 tier). Số balance: xem B31 | DONE |
 | B26 | Công tắc giảm hiệu ứng (tilt-shift, fog) trong Settings | | Setting lưu được; test; chuỗi en + vi. Xong (D09): `Settings.effects` (mặc định Bật, save cũ giữ Bật), dòng "Effects / Hiệu ứng" gọi `DepthSwitch.Set`, F8 đổi chính setting; `SettingsTests`, `SettingsScrollViewTests.EffectsRow_*`; EditMode 933/933; ảnh `production/qa/evidence/b26-effects/` | DONE |
 | B27 | G3: art intro, `LineBox`, rà tiếng Việt | | Đối chiếu intro comic hiện tại; sửa phần còn thiếu | TODO |
 | B28 | Xoá 4 file `tools/web/depth*` của prototype đã bỏ | | File không còn; không tham chiếu treo | DONE |
