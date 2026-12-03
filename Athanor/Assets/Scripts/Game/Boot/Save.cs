@@ -8,7 +8,8 @@ namespace Athanor.Game
     public static class Save
     {
         public const string Key = "athanor.journal.v1", IntroKey = "athanor.intro.v1", ProfileKey = "athanor.profile.v1",
-            TutorialKey = "athanor.tutorial.v1", SettingsKey = "athanor.settings.v1", RunKey = "athanor.run.v1";
+            TutorialKey = "athanor.tutorial.v1", SettingsKey = "athanor.settings.v1", RunKey = "athanor.run.v1",
+            WeekKey = "athanor.week.v1";     // a PlayerPrefs name, not a secret (gitleaks generic-api-key false positive) gitleaks:allow
 
         /// <summary>The saved journal; an empty one when nothing is saved or what is saved cannot be read.</summary>
         public static Journal LoadJournal()
@@ -97,6 +98,13 @@ namespace Athanor.Game
         {
             PlayerPrefs.DeleteKey(RunKey);
             PlayerPrefs.Save();
+        }
+
+        /// <summary>The week (WeeklyRun.WeekOf) the run of the week was last offered; int.MinValue when never.</summary>
+        public static int WeekAsked
+        {
+            get => PlayerPrefs.GetInt(WeekKey, int.MinValue);
+            set { PlayerPrefs.SetInt(WeekKey, value); PlayerPrefs.Save(); }
         }
 
         public static bool IntroSeen => PlayerPrefs.GetInt(IntroKey, 0) == 1;

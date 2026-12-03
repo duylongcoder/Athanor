@@ -189,6 +189,14 @@ namespace Athanor.Game
             skipAnswer = answer; skip.gameObject.SetActive(true);
         }
 
+        /// <summary>Offers the run of the week (WeeklyRun) with the dialog of the skip question; answer(true) = play it, answer(false) = a new run.</summary>
+        public void AskWeekly(string code, Action<bool> answer)
+        {
+            askLines[0].SetKey("ui.title.weekly_title"); askLines[1].SetKey("ui.title.weekly_body1"); askLines[2].SetKey("ui.run.code", ("code", code));
+            skipTutorial.Text.SetKey("ui.title.new_run"); skipPlay.Text.SetKey("ui.title.weekly_play");
+            skipAnswer = answer; skip.gameObject.SetActive(true);
+        }
+
         /// <summary>Asks "A run is waiting" with the dialog of the skip question; answer(true) = continue it, answer(false) = a new run.</summary>
         public void AskResume(int depth, Action<bool> answer)
         {
@@ -428,21 +436,22 @@ namespace Athanor.Game
             Loc.Set(next);                  // Relayout (a Loc.Changed handler) refreshes the panel
         }
 
-        public void Open(int known, int total, int goalsDone, int goals)
+        /// <summary>Shows the title with its progress line (level is the player's, Profile.Level).</summary>
+        public void Open(int known, int total, int goalsDone, int goals, int level = 1)
         {
             BeginPressed = HowToPressed = IntroPressed = false; age = 0;
             skip.gameObject.SetActive(false);
             confirm.gameObject.SetActive(false); panel.gameObject.SetActive(false);
-            Progress(known, total, goalsDone, goals);
+            Progress(known, total, goalsDone, goals, level);
             gameObject.SetActive(true);
             Update();
         }
 
-        /// <summary>The line under the buttons: how much of the journal and of the goals is done.</summary>
-        public void Progress(int known, int total, int goalsDone, int goals)
+        /// <summary>The line under the buttons: the player's level, and how much of the journal and of the goals is done.</summary>
+        public void Progress(int known, int total, int goalsDone, int goals, int level = 1)
         {
             // bound to its key, so a language switch rewrites it after the font swap (an unbound label kept Vietnamese text under the English font)
-            if (known > 0 || goalsDone > 0) progress.SetKey("ui.title.progress", ("known", known), ("total", total), ("done", goalsDone), ("goals", goals));
+            if (known > 0 || goalsDone > 0) progress.SetKey("ui.title.progress", ("level", level), ("known", known), ("total", total), ("done", goalsDone), ("goals", goals));
             else { progress.Bind(null); progress.Text = ""; }
         }
 

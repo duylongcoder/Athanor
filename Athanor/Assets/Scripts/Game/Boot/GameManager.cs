@@ -160,7 +160,8 @@ namespace Athanor.Game
         TutorialManager tut;
         /// <summary>A replay of the tutorial: a throwaway journal and profile, nothing written to storage.</summary>
         bool sandbox => flow.Sandbox;
-        enum TitleChoice { Begin, HowToPlay, Intro, Continue }
+        enum TitleChoice { Begin, HowToPlay, Intro, Continue, Weekly }
+        int weeklyWeek;          // the week whose run the title offered and the player took
         /// <summary>How many moves of the current run are saved (-1: none yet). The run is put down after every move (Save.StoreRun).</summary>
         int savedMoves = -1;
         TitleChoice titleChoice;
@@ -309,9 +310,9 @@ namespace Athanor.Game
                     SaveManager.Instance.SetIntroSeen(true);
                 }
                 // the first run is the tutorial when the save has never finished it and the journal is empty
-                bool resume = titleChoice == TitleChoice.Continue;
+                bool resume = titleChoice == TitleChoice.Continue, weekly = titleChoice == TitleChoice.Weekly;
                 bool first = !resume && !Auto && TutorialGate.Plan(SaveManager.Instance.TutorialDone, Journal.KnownPairs.Count) == TutorialPlan.Run;
-                do { yield return PlayRun(first, resume); first = false; resume = false; } while (!abandoned && RunOver.Again);
+                do { yield return PlayRun(first, resume, weekly); first = false; resume = false; weekly = false; } while (!abandoned && RunOver.Again);
             }
         }
 
@@ -331,7 +332,7 @@ namespace Athanor.Game
             flow.Enter(FlowState.Title);
             Bench.gameObject.SetActive(false);
             Mood(1, false);
-            title.Open(JournalPages.RecipesFound(Db, Journal), JournalPages.RecipeTotal(Db), Profile.Completed.Count, Db.Goals.Count);
+            title.Open(JournalPages.RecipesFound(Db, Journal), JournalPages.RecipeTotal(Db), Profile.Completed.Count, Db.Goals.Count, Profile.Level);
             // a journal kept from before there were goals pays out the journal goals at once
             CheckGoals(false);
             yield return fx.Screen.FadeIn(runTiming.titleFadeIn);
@@ -350,6 +351,7 @@ namespace Athanor.Game
                         if (probe == null) { Debug.LogWarning("[save] the saved run cannot be continued, forgetting it: " + why); Save.ClearRun(); }
                         else
                         {
+                            Dev.Hook("[title] ask resume d" + probe.Depth);
                             int answer = 0; title.AskResume(probe.Depth, go => answer = go ? 1 : 2);
                             while (answer == 0) yield return null;
                             title.ClearBegin();
@@ -368,6 +370,17 @@ namespace Athanor.Game
                         titleChoice = TutorialRules.AnswerSkipQuestion(answer == 1) ? TitleChoice.HowToPlay : TitleChoice.Begin;
                         break;
                     }
+                    // the run of the week (the rotating event), offered once a week to a player past the tutorial
+                    int week = WeeklyRun.WeekOf(GameClock.UtcNow());
+                    if (!Auto && TutorialGate.Plan(SaveManager.Instance.TutorialDone, Journal.KnownPairs.Count) == TutorialPlan.None && WeeklyRun.ShouldAsk(week, Save.WeekAsked))
+                    {
+                        Save.WeekAsked = week;
+                        Dev.Hook("[title] ask weekly " + week);
+                        int answer = 0; title.AskWeekly(WeeklyRun.CodeOf(Db, week), play => answer = play ? 1 : 2);
+                        while (answer == 0) yield return null;
+                        title.ClearBegin();
+                        if (answer == 1) { titleChoice = TitleChoice.Weekly; weeklyWeek = week; }
+                    }
                     break;
                 }
                 yield return null;
@@ -377,8 +390,8 @@ namespace Athanor.Game
             fx.Sparks.Clear();
         }
 
-        /// <summary>One run from the first trial to its summary, or (resume) the put-down run from where it was left. Starts and ends on a black screen.</summary>
-        IEnumerator PlayRun(bool tutorialRun = false, bool resume = false)
+        /// <summary>One run from the first trial to its summary, or (resume) the put-down run from where it was left, or (weekly) the run of the week. Starts and ends on a black screen.</summary>
+        IEnumerator PlayRun(bool tutorialRun = false, bool resume = false, bool weekly = false)
         {
             savedMoves = -1;
             descentTo = 0;
@@ -401,7 +414,8 @@ namespace Athanor.Game
                 var unlocks = Progress.RefreshUnlocks();
                 int seed = tutorialRun ? tutorial.Sequence.seed : Runs.NextSeed();
                 // a "?seed=" code in the address: the run it names, with the unlocks it carries (the same run for every player)
-                if (!tutorialRun && Runs.TakePageCode(out int codeSeed, out var codeUnlocks)) { seed = codeSeed; unlocks = codeUnlocks; Dev.Hook("[seed] page code " + seed); }
+                if (weekly) { seed = WeeklyRun.SeedOf(weeklyWeek); unlocks = WeeklyRun.UnlocksOf(Db); Dev.Hook("[seed] week " + weeklyWeek); }
+                else if (!tutorialRun && Runs.TakePageCode(out int codeSeed, out var codeUnlocks)) { seed = codeSeed; unlocks = codeUnlocks; Dev.Hook("[seed] page code " + seed); }
                 var options = tutorialRun ? tutorial.Sequence.Options(unlocks) : RunOptions.Full(unlocks);
                 options.LastLore = Profile.LastLore;
                 Runs.Begin(options, seed);
@@ -489,7 +503,7 @@ namespace Athanor.Game
             if (done.Count == 0) return;
             if (inRun) goalsThisRun.AddRange(done);
             ToastGoals(done);
-            if (State == FlowState.Title) title.Progress(JournalPages.RecipesFound(Db, Journal), JournalPages.RecipeTotal(Db), Profile.Completed.Count, Db.Goals.Count);
+            if (State == FlowState.Title) title.Progress(JournalPages.RecipesFound(Db, Journal), JournalPages.RecipeTotal(Db), Profile.Completed.Count, Db.Goals.Count, Profile.Level);
         }
 
         void OpenJournal()
@@ -519,7 +533,7 @@ namespace Athanor.Game
             Progress.ResetProgress();
             toast.Clear();
             CheckGoals(false);           // the journal still counts toward the journal goals
-            title.Progress(JournalPages.RecipesFound(Db, Journal), JournalPages.RecipeTotal(Db), Profile.Completed.Count, Db.Goals.Count);
+            title.Progress(JournalPages.RecipesFound(Db, Journal), JournalPages.RecipeTotal(Db), Profile.Completed.Count, Db.Goals.Count, Profile.Level);
         }
 
         /// <summary>A pause may open only while the bench is the player's: not in a cutscene, an offer, the descent or the same frame Esc closed a screen.</summary>

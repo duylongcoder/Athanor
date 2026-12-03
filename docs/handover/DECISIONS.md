@@ -55,3 +55,14 @@ Mỗi mục gồm bối cảnh, phương án, lý do và cách đảo ngược. 
 - **Hiển thị:** chân hộp thoại pause (căn giữa) và dòng dưới khung màn tổng kết. Không hiện trong tutorial, sandbox và run do tutorial bàn giao (lượt chia đầu theo kịch bản, mã không tái tạo được).
 - **Chơi theo mã:** `?seed=<mã>` được dùng một lần mỗi lần tải trang, cho run mới đầu tiên không phải tutorial. Nếu đang có run lưu dở, hộp "Chuyến đi đang dở" vẫn hỏi trước; chọn Chuyến mới mới dùng mã (không ghi đè run đang dở). Mã sai chỉ ghi cảnh báo trong log và chơi run mới bình thường (rủi ro: người chơi không thấy báo lỗi trên màn hình). Run theo mã vẫn tính goal và Journal như run thường.
 - **Đảo ngược:** bỏ `RunCode` trong `GameManager`, `PauseMenu.RunCode`, `RunOverView.ShowCode` và `RunManager.TakePageCode`; `SeedCode` có thể giữ lại.
+
+## D08 (2026-12-03): "Mở khoá theo cấp" = cấp từ goal; "event xoay vòng" = Chuyến của tuần
+- **Bối cảnh:** định hướng nêu "unlock by level, rotating events" (Balatro, 9 Kings). Dự án đã có 22 goal (thành tích), mỗi goal mở 1 món theo độ hiếm; tài liệu dự án không có thiết kế nào về cấp hay xoay vòng.
+- **Cấp, các phương án:** (a) hệ XP mới, lên cấp mở món theo thứ tự cố định; (b) cấp = 1 + số goal đã xong, mỗi lần lên cấp chính là một goal và mở đúng món của goal đó.
+- **Chọn (b).** Không phải cân bằng lại từng món (đúng định hướng "luật cứng, không cân bằng từng món"), không đổi save, đảo ngược dễ. `Profile.Level`; dòng tiến độ ở title hiện "LEVEL n / CẤP n".
+- **Event xoay vòng, các phương án:** (a) xoay bể event trong run theo tuần (đổi trọng số); (b) mỗi run một "điềm" khác nhau; (c) Chuyến của tuần: mỗi thứ Hai 00:00 UTC có một run mới, giống nhau cho mọi người, chơi offline theo đồng hồ máy.
+- **Chọn (c).** (a) làm cùng mã chuyến ra run khác nhau theo tuần (phá D07, phải nhét tuần vào mã và save) và đổi cân bằng event; (b) không thật sự "xoay vòng". (c) không đụng RNG, cân bằng hay save; tái dùng mã chuyến (D07). Run của tuần dùng bộ mở khoá Fresh, để không ai gặp món chưa mở.
+- **Cách hỏi:** khi bấm Begin, mỗi tuần hỏi 1 lần (chỉ khi đã qua tutorial và không có run lưu dở), bằng hộp 2 nút sẵn có: [Chuyến mới] (trái) / [Chơi chuyến này] (phải). Tuần đã hỏi được lưu ở PlayerPrefs `athanor.week.v1`. Có hook `[title] ask weekly` / `[title] ask resume` để kiểm tra web nhận ra hộp hỏi.
+- **Đồng hồ:** `GameClock.UtcNow` thay được; test cố định ngày (`PrefsSnapshot.Today`), không dùng giờ thật (lint UL104).
+- **Rủi ro:** đổi giờ máy là chơi được tuần khác (chấp nhận: game offline, không có bảng xếp hạng).
+- **Đảo ngược:** bỏ khối hỏi tuần trong `ShowTitle` và `TitleChoice.Weekly`; `WeeklyRun` có thể giữ. Cấp: bỏ `{level}` khỏi `ui.title.progress`.

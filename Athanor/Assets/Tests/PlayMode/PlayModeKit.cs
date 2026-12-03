@@ -37,23 +37,30 @@ namespace Athanor.Tests
     public sealed class PrefsSnapshot : IDisposable
     {
         static readonly string[] Strings = { Save.Key, Save.ProfileKey, Save.SettingsKey, Save.RunKey };
-        static readonly string[] Ints = { Save.IntroKey, Save.TutorialKey };
+        static readonly string[] Ints = { Save.IntroKey, Save.TutorialKey, Save.WeekKey };
         readonly Dictionary<string, string> strings = new Dictionary<string, string>();
         readonly Dictionary<string, int> ints = new Dictionary<string, int>();
 
-        public PrefsSnapshot(bool introSeen, bool tutorialDone)
+        /// <summary>The date the game's clock reads while a snapshot is held (GameClock), so the week of the weekly run is fixed.</summary>
+        public static readonly System.DateTime Today = new System.DateTime(2026, 12, 7, 12, 0, 0, System.DateTimeKind.Utc);
+
+        /// <summary>weeklyAsked: the run of the week was already offered this week (Today's), so Begin goes straight to a run.</summary>
+        public PrefsSnapshot(bool introSeen, bool tutorialDone, bool weeklyAsked = true)
         {
             foreach (var k in Strings) if (PlayerPrefs.HasKey(k)) strings[k] = PlayerPrefs.GetString(k);
             foreach (var k in Ints) if (PlayerPrefs.HasKey(k)) ints[k] = PlayerPrefs.GetInt(k);
             foreach (var k in Strings.Concat(Ints)) PlayerPrefs.DeleteKey(k);
             PlayerPrefs.SetInt(Save.IntroKey, introSeen ? 1 : 0);
             PlayerPrefs.SetInt(Save.TutorialKey, tutorialDone ? 1 : 0);
+            GameClock.UtcNow = () => Today;
+            if (weeklyAsked) PlayerPrefs.SetInt(Save.WeekKey, Athanor.Gameplay.WeeklyRun.WeekOf(Today));
             PlayerPrefs.SetString(Save.SettingsKey, new Settings { language = "en" }.ToJson());
             PlayerPrefs.Save();
         }
 
         public void Dispose()
         {
+            GameClock.Reset();
             foreach (var k in Strings.Concat(Ints)) PlayerPrefs.DeleteKey(k);
             foreach (var kv in strings) PlayerPrefs.SetString(kv.Key, kv.Value);
             foreach (var kv in ints) PlayerPrefs.SetInt(kv.Key, kv.Value);

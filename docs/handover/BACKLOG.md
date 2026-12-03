@@ -34,7 +34,7 @@ Mốc ban đầu (2026-12-03): EditMode 858/870 (lỗi 12), PlayMode 22/23 (lỗ
 | B10 | Hard rules (global invariants) cho trộn tự do: điểm không âm/không tràn, chuỗi luôn dừng, rack/satchel/trials trong giới hạn, cùng seed cho cùng run | | Test fuzz seed cố định trên mọi catalyst + aspect; vi phạm thì sửa ở Gameplay | DONE |
 | B11 | Lưu và tiếp tục run ("pause bất kỳ lúc nào", thoát không mất) | B10 | Snapshot `RunState` khứ hồi đúng; Title có "Continue"; thoát từ pause giữ run; test EditMode + PlayMode (`RunSaveTests`, `RunSaveStoreTests`, `ResumeRunTests`; EditMode 892/892, PlayMode 24/24) | DONE |
 | B12 | Seed chia sẻ được | B11 | Mã seed 2 chiều; hiện ở pause và run summary; chơi theo mã qua `?seed=`; cùng mã cho cùng run. Xong: `SeedCode` (CRC-5), "Mã chuyến" ở pause và màn tổng kết, `?seed=`; `SeedCodeTests`, `Run_SameSeedEmptyOrFullJournal_DrawsTheSameRun`; EditMode 909/909, PlayMode 24/24; ảnh `production/qa/evidence/b12-run-code/` | DONE |
-| B13 | Mở khoá theo cấp và event xoay vòng | | Đối chiếu hệ goals/event hiện có; quyết định ghi ở DECISIONS; có test cho quy tắc xoay vòng | TODO |
+| B13 | Mở khoá theo cấp và event xoay vòng | | Đối chiếu hệ goals/event hiện có; quyết định ghi ở DECISIONS; có test cho quy tắc xoay vòng. Xong (D08): cấp = 1 + số goal (`Profile.Level`, hiện ở title); "Chuyến của tuần" mỗi thứ Hai 00:00 UTC, hỏi 1 lần/tuần khi bấm Begin (`WeeklyRun`, `GameClock`); `WeeklyRunTests`, `TitleWeeklyTests`, `WeeklyRunFlowTests`; PlayMode 25/25; ảnh `production/qa/evidence/b13-weekly/` | DONE |
 
 ## P2: hoàn thiện
 

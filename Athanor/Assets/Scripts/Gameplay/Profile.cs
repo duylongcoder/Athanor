@@ -40,6 +40,8 @@ namespace Athanor.Gameplay
         /// <summary>At least one WorldSeed was made: the seed page of the Journal is unlocked.</summary>
         public bool PlantedAny => planted.Count > 0;
         public bool IsComplete(string goalId) => completed.Contains(goalId);
+        /// <summary>The player's level (DECISIONS D08): 1, plus one for each goal completed. Each level up is a goal, and each goal unlocks an item.</summary>
+        public int Level => 1 + completed.Count;
         public bool HasUnlocked(string id) => starters.Contains(id) || catalysts.Contains(id);
         /// <summary>The item a completed goal gave, or null.</summary>
         public string RewardOf(string goalId) => rewards.FirstOrDefault(r => r.goal == goalId)?.item;
