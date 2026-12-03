@@ -163,8 +163,9 @@ try {
     await step('3_3_ignite', ignite);
     await step('3_3b_step1', read); await step('3_3c_step2', read);
     await step('3_4_chain', read); await step('3_5_parts', read); await step('3_6_without_moondust', read);
-    let offerFrom = 0;                                  // the cards are dealt after 5.2 is read: wait for them to take a click
-    await step('5_1_offer', read); await step('5_2_offer', async () => { offerFrom = logs.length; await read(); });
+    // the cards can open while 5.1 or 5.2 is still up: count "[cards] open" from before 5.1, or an early open is missed
+    let offerFrom = 0;
+    await step('5_1_offer', async () => { offerFrom = logs.length; await read(); }); await step('5_2_offer', read);
     await step('5_3_take_one', async () => { await waitCards(offerFrom, t + '_5_3'); await click(320, 200, 2500); });
     await step('5_4_lay_catalyst_pair', async () => { await lay(169, 4); await lay(207, 5); });
     await step('5_4b_ignite', ignite);
