@@ -66,3 +66,10 @@ Mỗi mục gồm bối cảnh, phương án, lý do và cách đảo ngược. 
 - **Đồng hồ:** `GameClock.UtcNow` thay được; test cố định ngày (`PrefsSnapshot.Today`), không dùng giờ thật (lint UL104).
 - **Rủi ro:** đổi giờ máy là chơi được tuần khác (chấp nhận: game offline, không có bảng xếp hạng).
 - **Đảo ngược:** bỏ khối hỏi tuần trong `ShowTitle` và `TitleChoice.Weekly`; `WeeklyRun` có thể giữ. Cấp: bỏ `{level}` khỏi `ui.title.progress`.
+
+## D09 (2026-12-03): Một công tắc "Hiệu ứng" cho mọi hiệu ứng tầng
+- **Bối cảnh:** B26 (G3 carry-over) cần công tắc giảm hiệu ứng (tilt-shift, fog). Code đã có `DepthSwitch.Set(on)`: đổi sprite mềm (tilt-shift) sang sắc nét, tắt các object/behaviour hiệu ứng (fog, bụi), làm cửa sổ hết mờ; trước đây chỉ phím dev F8 gọi được, và không lưu.
+- **Phương án:** (a) 2 công tắc riêng tilt-shift và fog; (b) 1 công tắc "Hiệu ứng" gọi `DepthSwitch.Set`; (c) thanh mức 0–2.
+- **Chọn (b).** Tái dùng đúng đường đã kiểm (không thêm hiệu ứng mới cần cân), một dòng Settings như "Lắc camera", ít chuỗi phải dịch. Mặc định Bật; save cũ không có trường thì giữ Bật. `GameManager.Update` chỉ áp khi giá trị khác (khung đứng yên không làm gì); F8 giờ đổi chính setting.
+- **Hiển thị:** dòng "Effects / Hiệu ứng" dưới "Camera sway", tạo lúc chạy bằng bản sao dòng Camera sway (như dòng Dev mode), prefab không đổi. Golden mới `title.settings.end` (cuộn xuống cuối).
+- **Đảo ngược:** bỏ `Settings.effects`, dòng `RowFx` trong `TitleView` và khối áp trong `GameManager.Update`; F8 về lại gọi thẳng `DepthSwitch.Set`.

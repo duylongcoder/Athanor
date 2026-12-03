@@ -46,7 +46,7 @@ Mốc ban đầu (2026-12-03): EditMode 858/870 (lỗi 12), PlayMode 22/23 (lỗ
 | B23 | Release 2: rải event trên 100 depth | B20 | Mọi depth có pool event hợp lệ; test | TODO |
 | B24 | Ending và 4 vật liệu tier 4 cụt đường | | Lời ending theo từng seed (en + vi); không còn vật liệu cụt ngoài chủ đích; test | TODO |
 | B25 | Kiểm lại `tier_seeker`, event GiveDiscovery, phân tích `newcomer` theo 12 tier | | Ngưỡng đúng thang mới; test; trích số balance | TODO |
-| B26 | Công tắc giảm hiệu ứng (tilt-shift, fog) trong Settings | | Setting lưu được; test; chuỗi en + vi | TODO |
+| B26 | Công tắc giảm hiệu ứng (tilt-shift, fog) trong Settings | | Setting lưu được; test; chuỗi en + vi. Xong (D09): `Settings.effects` (mặc định Bật, save cũ giữ Bật), dòng "Effects / Hiệu ứng" gọi `DepthSwitch.Set`, F8 đổi chính setting; `SettingsTests`, `SettingsScrollViewTests.EffectsRow_*`; EditMode 933/933; ảnh `production/qa/evidence/b26-effects/` | DONE |
 | B27 | G3: art intro, `LineBox`, rà tiếng Việt | | Đối chiếu intro comic hiện tại; sửa phần còn thiếu | TODO |
 | B28 | Xoá 4 file `tools/web/depth*` của prototype đã bỏ | | File không còn; không tham chiếu treo | DONE |
 | B29 | `UnassignedReferenceException` TMP font trong build log | | Tìm nguyên nhân; sửa hoặc ghi rõ | TODO |

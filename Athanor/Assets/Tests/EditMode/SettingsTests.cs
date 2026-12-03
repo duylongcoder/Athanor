@@ -31,6 +31,31 @@ namespace Athanor.Tests
         }
 
         [Test]
+        public void Effects_OnByDefault_RoundTripsOffAndOldSavesKeepThemOn()
+        {
+            // Arrange
+            var off = new Settings { effects = false };
+            // Act
+            var back = Settings.FromJson(off.ToJson());
+            var old = Settings.FromJson("{\"version\":1,\"music\":5,\"sway\":false}");
+            // Assert
+            Assert.IsTrue(new Settings().effects);
+            Assert.IsFalse(back.effects);
+            Assert.IsTrue(old.effects, "a save from before the switch keeps the effects on");
+            Assert.IsFalse(old.sway);
+        }
+
+        [Test]
+        public void FromJson_EffectsAsNumber_IsUnreadable_GivesDefaults()
+        {
+            // Act
+            var s = Settings.FromJson("{\"effects\":0,\"music\":3}");
+            // Assert
+            Assert.IsTrue(s.effects);
+            Assert.AreEqual(7, s.music);
+        }
+
+        [Test]
         public void DevMode_IsOffByDefault_AndRoundTrips()
         {
             Assert.IsFalse(new Settings().devMode);

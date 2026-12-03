@@ -39,7 +39,7 @@ namespace Athanor.Game
         [SerializeField] SpriteRenderer divider2, swayBox, swayFill, vibFill, vibBox;
         [SerializeField] SpriteRenderer[] cellEdge = new SpriteRenderer[5], cellFill = new SpriteRenderer[5];
         [SerializeField] Transform[] cell = new Transform[5];
-        [SerializeField] Clickable[] cellHit = new Clickable[5];       // the Row indexes below: Vibration, Language, Sway, Sound effects, Music (Dev mode is added at run time)
+        [SerializeField] Clickable[] cellHit = new Clickable[5];       // the Row indexes below: Vibration, Language, Sway, Sound effects, Music (Effects and Dev mode are added at run time)
         [SerializeField] Clickable settingsOutside, resetLink;
         /// <summary>The Settings viewport: a SpriteMask over the rows' box. The rows' sprites show only inside it.</summary>
         [SerializeField] SpriteMask viewport;
@@ -47,11 +47,11 @@ namespace Athanor.Game
         [SerializeField] SpriteRenderer barTrack, barThumb;
         /// <summary>The volume rows' ten pips each: 0-9 Sound effects, 10-19 Music.</summary>
         [SerializeField] SpriteRenderer[] pips = new SpriteRenderer[20];
-        const int RowVib = 0, RowLang = 1, RowSway = 2, RowSfx = 3, RowMusic = 4, RowDev = 5, Rows = 6;
+        const int RowVib = 0, RowLang = 1, RowSway = 2, RowSfx = 3, RowMusic = 4, RowFx = 5, RowDev = 6, Rows = 7;
         const int Pips = 10;
         readonly bool[] cellOver = new bool[Rows];
-        // the Dev mode row: cloned from the Camera sway row when Dev.Available (RowDev of the cell arrays)
-        Label devLabel, devValue; SpriteRenderer devBox, devFill;
+        // the Effects row (always) and the Dev mode row (when Dev.Available): copies of the Camera sway row, RowFx and RowDev of the cell arrays
+        Label fxLabel, fxValue, devLabel, devValue; SpriteRenderer fxBox, fxFill, devBox, devFill;
         // per row: its label and its value (or number) text, and for the check-box rows the box and the tick
         readonly Label[] rowLabel = new Label[Rows], rowValue = new Label[Rows];
         readonly SpriteRenderer[] rowBox = new SpriteRenderer[Rows], rowTick = new SpriteRenderer[Rows];
@@ -123,13 +123,15 @@ namespace Athanor.Game
             skipPlay.Clicked += PlayTutorial;
             back.Clicked += CloseSettings;
             settingsOutside.onClick = CloseSettings;                        // a click outside closes
-            if (Dev.Available) BuildDevRow();
+            CopySwayRow(RowFx, "effects", "ui.settings.effects", out fxLabel, out fxValue, out fxBox, out fxFill);
+            if (Dev.Available) CopySwayRow(RowDev, "dev", "ui.settings.dev", out devLabel, out devValue, out devBox, out devFill);
             // a press that became a drag changes no value
             cellHit[RowVib].onClick = Tap(ToggleVibration);
             cellHit[RowLang].onClick = Tap(ToggleLanguage);
             cellHit[RowSway].onClick = Tap(ToggleSway);
             cellHit[RowSfx].onClick = Tap(StepSfx);
             cellHit[RowMusic].onClick = Tap(StepMusic);
+            cellHit[RowFx].onClick = Tap(ToggleEffects);
             if (cellHit.Length > RowDev) cellHit[RowDev].onClick = Tap(ToggleDev);
             for (int i = 0; i < cellHit.Length; i++)
             {
@@ -256,42 +258,47 @@ namespace Athanor.Game
         int Pitch => Mathf.RoundToInt(layout.pitch);
         int MaxScroll => ScrollRows.Max(shown, Pitch, Pad, Mathf.RoundToInt(layout.viewH));
 
-        /// <summary>Adds the Dev mode row as a copy of the Camera sway row, so the prefab stays as shipped and a release build has no trace of it.</summary>
-        void BuildDevRow()
+        /// <summary>
+        /// Adds an on/off row as a copy of the Camera sway row (the Effects row; the Dev mode row in dev builds), so the prefab stays
+        /// as shipped and a release build has no trace of the Dev row.
+        /// </summary>
+        void CopySwayRow(int row, string name, string key, out Label label, out Label value, out SpriteRenderer box, out SpriteRenderer fill)
         {
             var parent = cell[RowSway].parent;
-            devLabel = Instantiate(swayLabel, parent); devLabel.SetKey("ui.settings.dev");
-            devValue = Instantiate(swayValue, parent);
-            devBox = Instantiate(swayBox, parent); devFill = Instantiate(swayFill, parent);
+            label = Instantiate(swayLabel, parent); label.SetKey(key);
+            value = Instantiate(swayValue, parent);
+            box = Instantiate(swayBox, parent); fill = Instantiate(swayFill, parent);
             var c = Instantiate(cell[RowSway], parent);
+            c.name = "cell " + name;
             int e = cellEdge[RowSway].transform.GetSiblingIndex(), f = cellFill[RowSway].transform.GetSiblingIndex(), h = cellHit[RowSway].transform.GetSiblingIndex();
-            Array.Resize(ref cell, Rows); Array.Resize(ref cellEdge, Rows); Array.Resize(ref cellFill, Rows); Array.Resize(ref cellHit, Rows);
-            cell[RowDev] = c;
-            cellEdge[RowDev] = c.GetChild(e).GetComponent<SpriteRenderer>();
-            cellFill[RowDev] = c.GetChild(f).GetComponent<SpriteRenderer>();
-            cellHit[RowDev] = c.GetChild(h).GetComponent<Clickable>();
+            int size = Math.Max(cell.Length, row + 1);
+            Array.Resize(ref cell, size); Array.Resize(ref cellEdge, size); Array.Resize(ref cellFill, size); Array.Resize(ref cellHit, size);
+            cell[row] = c;
+            cellEdge[row] = c.GetChild(e).GetComponent<SpriteRenderer>();
+            cellFill[row] = c.GetChild(f).GetComponent<SpriteRenderer>();
+            cellHit[row] = c.GetChild(h).GetComponent<Clickable>();
         }
 
         void MapRows()
         {
-            rowLabel[RowVib] = vibLabel; rowLabel[RowLang] = langLabel; rowLabel[RowSway] = swayLabel; rowLabel[RowSfx] = sfxLabel; rowLabel[RowMusic] = musicLabel; rowLabel[RowDev] = devLabel;
-            rowValue[RowVib] = vibValue; rowValue[RowLang] = langValue; rowValue[RowSway] = swayValue; rowValue[RowSfx] = sfxNumber; rowValue[RowMusic] = musicNumber; rowValue[RowDev] = devValue;
-            rowBox[RowVib] = vibBox; rowBox[RowSway] = swayBox; rowBox[RowDev] = devBox;
-            rowTick[RowVib] = vibFill; rowTick[RowSway] = swayFill; rowTick[RowDev] = devFill;
+            rowLabel[RowVib] = vibLabel; rowLabel[RowLang] = langLabel; rowLabel[RowSway] = swayLabel; rowLabel[RowSfx] = sfxLabel; rowLabel[RowMusic] = musicLabel; rowLabel[RowFx] = fxLabel; rowLabel[RowDev] = devLabel;
+            rowValue[RowVib] = vibValue; rowValue[RowLang] = langValue; rowValue[RowSway] = swayValue; rowValue[RowSfx] = sfxNumber; rowValue[RowMusic] = musicNumber; rowValue[RowFx] = fxValue; rowValue[RowDev] = devValue;
+            rowBox[RowVib] = vibBox; rowBox[RowSway] = swayBox; rowBox[RowFx] = fxBox; rowBox[RowDev] = devBox;
+            rowTick[RowVib] = vibFill; rowTick[RowSway] = swayFill; rowTick[RowFx] = fxFill; rowTick[RowDev] = devFill;
         }
 
-        /// <summary>Lists the rows (Language, Sound effects, Music, Camera sway, then Vibration where the device can and Dev mode in dev builds), clamps the
+        /// <summary>Lists the rows (Language, Sound effects, Music, Camera sway, Effects, then Vibration where the device can and Dev mode in dev builds), clamps the
         /// scroll to them and writes every value.</summary>
         void RefreshSettings()
         {
             if (panel == null) return;
             shown = 0;
-            order[shown++] = RowLang; order[shown++] = RowSfx; order[shown++] = RowMusic; order[shown++] = RowSway;
+            order[shown++] = RowLang; order[shown++] = RowSfx; order[shown++] = RowMusic; order[shown++] = RowSway; order[shown++] = RowFx;
             if (Haptics.Supported) order[shown++] = RowVib;
             if (devBox != null) order[shown++] = RowDev;
             scroll = ScrollRows.Clamp(scroll, MaxScroll);
             langValue.Text = Loc.NativeName;
-            WriteToggle(RowSway, settings.sway); WriteToggle(RowVib, settings.haptics);
+            WriteToggle(RowSway, settings.sway); WriteToggle(RowFx, settings.effects); WriteToggle(RowVib, settings.haptics);
             if (devBox != null) WriteToggle(RowDev, settings.devMode);
             WriteVolume(RowSfx); WriteVolume(RowMusic);
             LayoutRows();
@@ -375,6 +382,9 @@ namespace Athanor.Game
         }
 
         void ToggleSway() { Sfx.Play(Cue.UiToggle); settings.sway = !settings.sway; RefreshSettings(); }
+
+        /// <summary>The Effects row: the depth effects on or off (GameManager shows the change at once; saved when the panel closes).</summary>
+        void ToggleEffects() { Sfx.Play(Cue.UiToggle); settings.effects = !settings.effects; RefreshSettings(); }
 
         /// <summary>One press of the Sound effects row: +1, 10 wraps to 0. Applies at once and clicks at the new level; saved when the panel closes.</summary>
         public void StepSfx()

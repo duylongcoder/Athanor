@@ -25,7 +25,7 @@ namespace Athanor.Tests
 
         Clickable Hit(string row) => f.Root.transform.Find("Settings/Rows/" + row).GetChild(2).GetComponent<Clickable>();
         Clickable LangHit => Hit("cell language");
-        int RowCount => 4 + (Dev.Available ? 1 : 0);                 // Language, Sound effects, Music, Camera sway (+ Dev mode here in the editor)
+        int RowCount => 5 + (Dev.Available ? 1 : 0);                 // Language, Sound effects, Music, Camera sway, Effects (+ Dev mode here in the editor)
 
         [Test]
         public void OnOpen_ScrollIsZero_AndTheFirstThreeRowsSitOnThePitch()
@@ -78,6 +78,22 @@ namespace Athanor.Tests
             Assert.AreEqual(7, s.sfx); Assert.AreEqual(5, s.music); Assert.AreEqual(lang, s.language);
             drag.Press(375, 170, 0); drag.Move(375, 167, 4, 56, 0);              // 3 px: a tap
             Hit("cell sfx").onClick(); Assert.AreEqual(8, s.sfx);
+        }
+
+        [Test]
+        public void EffectsRow_Tap_TurnsTheEffectsOffAndBackOn_AndSitsUnderCameraSway()
+        {
+            // Arrange
+            var fx = Hit("cell effects");
+            // Act
+            fx.onClick();
+            bool afterOne = s.effects;
+            fx.onClick();
+            v.ScrollTo(500);                                                   // the last three rows: Camera sway and Effects both whole
+            // Assert
+            Assert.IsFalse(afterOne);
+            Assert.IsTrue(s.effects);
+            Assert.AreEqual(Hit("cell sway").transform.position.y - 28, fx.transform.position.y, 1e-4f, "the row under Camera sway, one pitch down");
         }
 
         [Test]

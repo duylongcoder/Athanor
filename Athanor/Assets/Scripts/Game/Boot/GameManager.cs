@@ -90,10 +90,8 @@ namespace Athanor.Game
             if (kb.f7Key.wasPressedThisFrame) depthStage.sway.Shake(3, 4f);
             if (kb.f8Key.wasPressedThisFrame && depthStage.effects != null)
             {
-                bool on = !depthStage.effects.effectsOn;
-                depthStage.effects.Set(on);
-                if (window != null) window.Soft = on;
-                Dev.Hook(EffectsLine(on));
+                Settings.effects = !Settings.effects;            // Update applies it, as the Settings row does
+                Dev.Hook(EffectsLine(Settings.effects));
             }
             if (kb.f11Key.wasPressedThisFrame) OnCheat(DevCheat.ClearDepth);
             if (kb.f10Key.wasPressedThisFrame && Bench != null)
@@ -700,6 +698,12 @@ namespace Athanor.Game
             if (depthStage != null)
             {
                 depthStage.SwayOn = Settings.sway;
+                // the Effects setting (reduced effects when off): applied when it differs, so a frame at rest does nothing
+                if (depthStage.effects != null && depthStage.effects.effectsOn != Settings.effects)
+                {
+                    depthStage.effects.Set(Settings.effects);
+                    if (window != null) window.Soft = Settings.effects;
+                }
                 if (depthStage.rig.Flat != cutsceneRoom.activeSelf) depthStage.SetFlat(cutsceneRoom.activeSelf);
             }
             var kb = Keyboard.current;
