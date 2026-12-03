@@ -1,0 +1,21 @@
+ADMIN: players 40, runs each 60
+ADMIN: first Ultimate at run: median 1, mean 1.4, fastest 1, slowest 3, quartiles 1 / 2; never within 60 runs: 0/40
+ADMIN: runs 1-5: win 69%, depth 4.0 | runs 6-10: win 81%, depth 4.0 | runs 11-20: win 76%, depth 4.0 | runs 21-40: win 80%, depth 4.0 | runs 41-60: win 78%, depth 4.0
+ADMIN: all runs: win 78%, average depth reached 4.01, losses by depth 1..5: 1% 2% 27% 68% 1%, stuck runs 0
+ADMIN: journal entries (of 87) after N runs: 5: 37, 10: 44, 20: 50, 40: 55
+ADMIN: recipes known by result rarity band (known/total), first three players: Common:9/10 Uncommon:15/16 Rare:14/18 Epic:6/12 Legendary:7/13 Mythic:2/15 WorldSeed:1/3 || Common:9/10 Uncommon:14/16 Rare:15/18 Epic:8/12 Legendary:8/13 Mythic:5/15 WorldSeed:1/3 || Common:9/10 Uncommon:14/16 Rare:15/18 Epic:6/12 Legendary:6/13 Mythic:4/15 WorldSeed:1/3
+ADMIN: goals done (of 22) after N runs: 5: 13.3, 10: 16.4, 20: 16.6, 40: 19.3
+NEWCOMER: players 40, runs each 200
+NEWCOMER: first Ultimate at run: median 155, mean 159.1, fastest 135, slowest 189, quartiles 145 / 172; never within 200 runs: 29/40
+NEWCOMER: runs 1-5: win 0%, depth 2.0 | runs 6-10: win 0%, depth 2.4 | runs 11-20: win 0%, depth 2.7 | runs 21-40: win 0%, depth 2.9 | runs 41-80: win 0%, depth 3.1 | runs 81-120: win 0%, depth 3.3 | runs 121-160: win 2%, depth 3.4 | runs 161-200: win 10%, depth 3.5
+NEWCOMER: all runs: win 2%, average depth reached 3.22, losses by depth 1..5: 1% 9% 60% 30% 0%, stuck runs 0
+NEWCOMER: journal entries (of 87) after N runs: 5: 20, 10: 25, 20: 31, 40: 36, 80: 41, 120: 45, 160: 48, 200: 50
+NEWCOMER: recipes known by result rarity band (known/total), first three players: Common:9/10 Uncommon:14/16 Rare:13/18 Epic:6/12 Legendary:6/13 Mythic:3/15 WorldSeed:0/3 || Common:9/10 Uncommon:14/16 Rare:14/18 Epic:6/12 Legendary:5/13 Mythic:3/15 WorldSeed:1/3 || Common:9/10 Uncommon:14/16 Rare:13/18 Epic:5/12 Legendary:4/13 Mythic:2/15 WorldSeed:0/3
+NEWCOMER: goals done (of 22) after N runs: 5: 6.7, 10: 9.5, 20: 11.9, 40: 14.9, 80: 15.5, 120: 16.7, 160: 17.2, 200: 17.7
+ADMIN (no aspects, no events): players 40, runs each 60
+ADMIN (no aspects, no events): first Ultimate at run: median 1, mean 1.5, fastest 1, slowest 3, quartiles 1 / 2; never within 60 runs: 0/40
+ADMIN (no aspects, no events): runs 1-5: win 71%, depth 3.9 | runs 6-10: win 75%, depth 3.9 | runs 11-20: win 76%, depth 3.9 | runs 21-40: win 76%, depth 3.9 | runs 41-60: win 78%, depth 3.9
+ADMIN (no aspects, no events): all runs: win 76%, average depth reached 3.92, losses by depth 1..5: 1% 2% 39% 58% 0%, stuck runs 0
+ADMIN (no aspects, no events): journal entries (of 87) after N runs: 5: 36, 10: 42, 20: 48, 40: 52
+ADMIN (no aspects, no events): recipes known by result rarity band (known/total), first three players: Common:9/10 Uncommon:14/16 Rare:15/18 Epic:7/12 Legendary:7/13 Mythic:3/15 WorldSeed:1/3 || Common:9/10 Uncommon:15/16 Rare:15/18 Epic:8/12 Legendary:8/13 Mythic:4/15 WorldSeed:1/3 || Common:9/10 Uncommon:15/16 Rare:14/18 Epic:8/12 Legendary:6/13 Mythic:4/15 WorldSeed:1/3
+ADMIN (no aspects, no events): goals done (of 22) after N runs: 5: 13.3, 10: 16.4, 20: 16.6, 40: 19.0

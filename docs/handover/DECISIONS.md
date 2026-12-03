@@ -108,3 +108,14 @@ Mỗi mục gồm bối cảnh, phương án, lý do và cách đảo ngược. 
   4. **Event:** thêm `minDepth`/`maxDepth` 1–100 cho event; event hiện có tầng 1–5 trải theo tỉ lệ ra 1–100 (tầng 5 thành 60–100); có test "mọi depth có pool hợp lệ".
   5. **Tên depth 6–100:** lore-writer viết pool 95 tên (en), localizer-vi dịch, owner duyệt như 9 dòng intro.
 - **Đảo ngược / mở khoá:** owner chốt đường dược lực (§7 mục 13) và trả lời 1–2 ở trên, rồi mở B20 → B23 theo thứ tự phụ thuộc.
+
+## D13 (2026-12-03): release build vượt trần 24,549 B; không nâng trần, không đổi art; B31 BLOCKED phần dung lượng
+- **Bối cảnh:** B31 đo release build: Build/ + `index.html` = **14,024,549 B**, trần 14,000,000 B (ATHANOR.md §6). Lần đo trước 13,786,984 B (2026-12-01). Phần tăng +233,440 B ở `web.data` (texture), wasm chỉ +4,125 B. Nguồn là commit `b074c95d` của owner (4 sheet FX vẽ lại, 7 khung intro), sau lần đo kia. Thiết lập import đã gọn (không mip, không readable, không trùng atlas). Chi tiết: `production/qa/evidence/b31-balance/SUMMARY.md`.
+- **Phương án:**
+  - (a) nâng trần, như owner đã làm cho âm thanh ngày 2026-12-01 (vd. 14,250,000 B);
+  - (b) nén 2 sheet FX lớn nhất (`implosion`, `holy-pillar`) cho WebGL, bỏ ghi đè RGBA32: tiết kiệm nhiều nhất, nhưng mất màu trên viền glow pixel art (phải xem bằng mắt);
+  - (c) Brotli thay Gzip: nhỏ hơn khoảng 15–20%, nhưng host phải gửi `Content-Encoding: br`, trái lựa chọn "host tĩnh nào cũng chạy" ở §6;
+  - (d) cắt nhạc (7 bài × 20 s), mà owner đã chốt giữ.
+- **Chọn: không tự làm cách nào.** (a) là nới một check để qua (CLAUDE.md: "never weaken a check"); (b) và (d) đổi cái người chơi thấy/nghe mà owner đã chốt; (c) đổi yêu cầu hosting. Cả 4 là quyết định của owner. Phần balance của B31 đã xong (số ở SUMMARY.md); phần dung lượng để BLOCKED.
+- **Khuyến nghị:** (a) với trần mới 14,250,000 B (dư ~225 KB), ghi lý do "VFX và intro 2026-12-01" ở §4; nếu muốn giữ trần, thử (b) trên riêng `implosion` (sheet tăng nhiều nhất, 69 KB → 339 KB PNG) và so ảnh trước/sau.
+- **Đảo ngược / mở khoá:** owner chọn; với (a) sửa con số ở ATHANOR.md §6 và §4; với (b) đổi ghi đè WebGL trong `.meta` qua Editor rồi build lại và đo.

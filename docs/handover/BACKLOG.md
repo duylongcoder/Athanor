@@ -51,7 +51,7 @@ Mốc ban đầu (2026-12-03): EditMode 858/870 (lỗi 12), PlayMode 22/23 (lỗ
 | B28 | Xoá 4 file `tools/web/depth*` của prototype đã bỏ | | File không còn; không tham chiếu treo | DONE |
 | B29 | `UnassignedReferenceException` TMP font trong build log | | Tìm nguyên nhân; sửa hoặc ghi rõ. Xong: 5 font TMP `Assets/Art/Fonts/TMP/*_Bitmap.asset` (dynamic, `m_AtlasTextures` trống, 0 tham chiếu, thêm nhầm ở `3bcd3c40`) làm `TMP_EditorResourceManager` ném lỗi khi Editor thoát; đã xoá. `Logs/Editor.log` sau batch: 0 `UnassignedReferenceException` (trước: 1 mỗi lần thoát); EditMode 933/933 | DONE |
 | B30 | Version và release notes | B11, B12 | `project.yaml`, `bundleVersion`, `CHANGELOG.md` khớp | TODO |
-| B31 | 6 balance report + dung lượng release build sau DOTween/âm thanh | B10–B25 | Số liệu mới trong docs; build ≤ 14.000.000 B | TODO |
+| B31 | 6 balance report + dung lượng release build sau DOTween/âm thanh | B10–B25 | Số liệu mới trong docs; build ≤ 14.000.000 B. 6 report exit 0, số ở `production/qa/evidence/b31-balance/SUMMARY.md` (fresh 141/200 = 70%, mốc 66%; NEWCOMER win 2%, depth 3.22). Build **14.024.549 B, vượt trần 24.549 B** do VFX và intro mới (`b074c95d`); chờ owner chọn (D13) | BLOCKED |
 | B32 | Web checks (`webtest`, `autoplay`, `loadsmoke`, `mainhd2d`, `descents`) và evidence | B31 | Chạy exit 0, ảnh giữ lại. Cập nhật `tools/web/webtest.mjs`: sau B11/B13, Begin có thể hiện hộp hỏi (run đang dở, chuyến của tuần); bấm nút trái (Chuyến mới) khi thấy hook `[title] ask`. | TODO |
 | B33 | Docs: `ATHANOR.md`, `MEMORY.md`, `RULES.md`, vault, graphify, plan cũ | tất cả | Docs khớp code; vault không còn diff | TODO |
 
