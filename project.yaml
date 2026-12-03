@@ -29,7 +29,7 @@ framework:
 project:
   name: "Athanor"
   genre: "Run-based alchemy puzzle"
-  version: "0.5.0"
+  version: "0.6.0"
   stage: Production
   kind: game
   goal: hobby

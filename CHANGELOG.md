@@ -2,6 +2,22 @@
 
 Player-facing notes for each release of Athanor. Newest first.
 
+## 0.6.0 - 2026-12-03
+
+Release 2: the long run.
+
+### New
+- **A hundred depths.** A run now goes down to depth 100, each depth with its own name. Making a Worldseed still wins at once, at
+  any depth; reaching depth 100 without one ends the run.
+- **Landings.** Coming down to depth 10, 30 or 60 marks a landing. Next time, Begin offers to start from the deepest landing you
+  have reached, with the catalysts you carried there, or from the top.
+- **Events all the way down.** The events of the first depths now come at every depth.
+
+### Changed
+- **Six catalysts at most.** With six catalysts held, clearing a depth offers no more, and a gift from an event brings nothing.
+- **Targets.** The potency targets climb more gently, a little higher at each depth, so a strong bench can keep going.
+- **Hand of eight.** In a full hand, every card's name stays on its own card.
+
 ## 0.5.0 - 2026-12-03
 
 The first numbered release. It brings together Phase 5a (below, never published on its own), Release 1 and the work of the
