@@ -26,7 +26,7 @@ namespace Athanor.Game
         [SerializeField] Transform body;
         [SerializeField] Clickable goalsClick;
         [SerializeField] UiButton again, toTitle;
-        [SerializeField, Hint("Where the run's code line sits in the dialog (art px from its centre, y up): under the frame, on the shade.")] Vector2 codeAt = new Vector2(0, -108);
+        [SerializeField, Hint("Where the run's code line sits in the dialog (art px from its centre, y up): inside the frame, between the buttons and the edge; under the frame the candles and the hand show through.")] Vector2 codeAt = new Vector2(0, -93);
         Label codeLine;          // a copy of the goals line, made in Bind
         bool done, wired;
 
