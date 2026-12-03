@@ -207,6 +207,14 @@ namespace Athanor.Game
             skipAnswer = answer; skip.gameObject.SetActive(true);
         }
 
+        /// <summary>Offers the kept checkpoint (Release 2) with the dialog of the skip question; answer(true) = start at that depth, answer(false) = from the top.</summary>
+        public void AskCheckpoint(int depth, Action<bool> answer)
+        {
+            askLines[0].SetKey("ui.title.checkpoint_title"); askLines[1].SetKey("ui.title.checkpoint_body1", ("depth", depth)); askLines[2].SetKey("ui.title.checkpoint_body2");
+            skipTutorial.Text.SetKey("ui.title.from_top"); skipPlay.Text.SetKey("ui.title.from_depth", ("depth", depth));
+            skipAnswer = answer; skip.gameObject.SetActive(true);
+        }
+
         void AnswerSkip(bool play) { skip.gameObject.SetActive(false); var a = skipAnswer; skipAnswer = null; a?.Invoke(play); }
 
         // Vietnamese rows are 12 px, so the lines under the buttons sit 2 px higher (the 360 px edge leaves 2 px).

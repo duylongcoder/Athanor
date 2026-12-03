@@ -9,7 +9,7 @@ namespace Athanor.Game
     {
         public const string Key = "athanor.journal.v1", IntroKey = "athanor.intro.v1", ProfileKey = "athanor.profile.v1",
             TutorialKey = "athanor.tutorial.v1", SettingsKey = "athanor.settings.v1", RunKey = "athanor.run.v1",
-            WeekKey = "athanor.week.v1";     // a PlayerPrefs name, not a secret (gitleaks generic-api-key false positive) gitleaks:allow
+            WeekKey = "athanor.week.v1", CheckpointKey = "athanor.checkpoint.v1";     // a PlayerPrefs name, not a secret (gitleaks generic-api-key false positive) gitleaks:allow
 
         /// <summary>The saved journal; an empty one when nothing is saved or what is saved cannot be read.</summary>
         public static Journal LoadJournal()
@@ -49,10 +49,11 @@ namespace Athanor.Game
             PlayerPrefs.Save();
         }
 
-        /// <summary>Forgets goals, unlocks and stats. The journal is kept.</summary>
+        /// <summary>Forgets goals, unlocks and stats, and the checkpoint (it holds the unlocks of its time). The journal is kept.</summary>
         public static void ResetProfile()
         {
             PlayerPrefs.DeleteKey(ProfileKey);
+            PlayerPrefs.DeleteKey(CheckpointKey);
             PlayerPrefs.Save();
         }
 
@@ -97,6 +98,27 @@ namespace Athanor.Game
         public static void ClearRun()
         {
             PlayerPrefs.DeleteKey(RunKey);
+            PlayerPrefs.Save();
+        }
+
+        /// <summary>The kept checkpoint (Release 2); null when there is none or it cannot be read (it is then forgotten).</summary>
+        public static CheckpointData LoadCheckpoint()
+        {
+            var text = PlayerPrefs.GetString(CheckpointKey, "");
+            if (string.IsNullOrEmpty(text)) return null;
+            try { return JsonUtility.FromJson<CheckpointData>(text); }
+            catch (Exception e) { Debug.LogWarning("[save] checkpoint unreadable, forgetting it: " + e.Message); ClearCheckpoint(); return null; }
+        }
+
+        public static void StoreCheckpoint(CheckpointData checkpoint)
+        {
+            PlayerPrefs.SetString(CheckpointKey, JsonUtility.ToJson(checkpoint));
+            PlayerPrefs.Save();
+        }
+
+        public static void ClearCheckpoint()
+        {
+            PlayerPrefs.DeleteKey(CheckpointKey);
             PlayerPrefs.Save();
         }
 

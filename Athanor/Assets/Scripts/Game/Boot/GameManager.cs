@@ -158,7 +158,7 @@ namespace Athanor.Game
         TutorialManager tut;
         /// <summary>A replay of the tutorial: a throwaway journal and profile, nothing written to storage.</summary>
         bool sandbox => flow.Sandbox;
-        enum TitleChoice { Begin, HowToPlay, Intro, Continue, Weekly }
+        enum TitleChoice { Begin, HowToPlay, Intro, Continue, Weekly, Checkpoint }
         int weeklyWeek;          // the week whose run the title offered and the player took
         /// <summary>How many moves of the current run are saved (-1: none yet). The run is put down after every move (Save.StoreRun).</summary>
         int savedMoves = -1;
@@ -308,9 +308,9 @@ namespace Athanor.Game
                     SaveManager.Instance.SetIntroSeen(true);
                 }
                 // the first run is the tutorial when the save has never finished it and the journal is empty
-                bool resume = titleChoice == TitleChoice.Continue, weekly = titleChoice == TitleChoice.Weekly;
-                bool first = !resume && !Auto && TutorialGate.Plan(SaveManager.Instance.TutorialDone, Journal.KnownPairs.Count) == TutorialPlan.Run;
-                do { yield return PlayRun(first, resume, weekly); first = false; resume = false; weekly = false; } while (!abandoned && RunOver.Again);
+                bool resume = titleChoice == TitleChoice.Continue, weekly = titleChoice == TitleChoice.Weekly, landing = titleChoice == TitleChoice.Checkpoint;
+                bool first = !resume && !landing && !Auto && TutorialGate.Plan(SaveManager.Instance.TutorialDone, Journal.KnownPairs.Count) == TutorialPlan.Run;
+                do { yield return PlayRun(first, resume, weekly, landing); first = false; resume = false; weekly = false; landing = false; } while (!abandoned && RunOver.Again);
             }
         }
 
@@ -377,7 +377,22 @@ namespace Athanor.Game
                         int answer = 0; title.AskWeekly(WeeklyRun.CodeOf(Db, week), play => answer = play ? 1 : 2);
                         while (answer == 0) yield return null;
                         title.ClearBegin();
-                        if (answer == 1) { titleChoice = TitleChoice.Weekly; weeklyWeek = week; }
+                        if (answer == 1) { titleChoice = TitleChoice.Weekly; weeklyWeek = week; break; }
+                    }
+                    // a checkpoint kept from an earlier run (Release 2): start there, or from the top
+                    var landing = !Auto && TutorialGate.Plan(SaveManager.Instance.TutorialDone, Journal.KnownPairs.Count) == TutorialPlan.None ? Save.LoadCheckpoint() : null;
+                    if (landing != null)
+                    {
+                        var probe = RunSave.Restore(Db, landing.run, new Journal(), out var why);
+                        if (probe == null) { Debug.LogWarning("[save] the checkpoint cannot be replayed, forgetting it: " + why); Save.ClearCheckpoint(); }
+                        else
+                        {
+                            Dev.Hook("[title] ask checkpoint d" + probe.Depth);
+                            int answer = 0; title.AskCheckpoint(probe.Depth, go => answer = go ? 1 : 2);
+                            while (answer == 0) yield return null;
+                            title.ClearBegin();
+                            if (answer == 1) titleChoice = TitleChoice.Checkpoint;
+                        }
                     }
                     break;
                 }
@@ -389,7 +404,7 @@ namespace Athanor.Game
         }
 
         /// <summary>One run from the first trial to its summary, or (resume) the put-down run from where it was left, or (weekly) the run of the week. Starts and ends on a black screen.</summary>
-        IEnumerator PlayRun(bool tutorialRun = false, bool resume = false, bool weekly = false)
+        IEnumerator PlayRun(bool tutorialRun = false, bool resume = false, bool weekly = false, bool landing = false)
         {
             savedMoves = -1;
             descentTo = 0;
@@ -399,12 +414,19 @@ namespace Athanor.Game
                 Save.ClearRun();
                 resume = false;
             }
-            if (resume)
+            if (landing && Runs.Resume(Save.LoadCheckpoint()?.run, out var whyNot) == null)
+            {
+                Debug.LogWarning("[save] the checkpoint cannot be replayed, starting a new run: " + whyNot);
+                Save.ClearCheckpoint();
+                landing = false;
+            }
+            if (resume || landing)
             {
                 Progress.RefreshUnlocks();
                 tut = null;
-                Dev.Hook("[resume] d" + Run.Depth + " moves " + Run.Log.Count);
+                Dev.Hook((landing ? "[checkpoint] start d" : "[resume] d") + Run.Depth + " moves " + Run.Log.Count);
                 savedMoves = Run.Log.Count;
+                if (landing) Profile.RunStarted();      // a new attempt from the landing; the put-down run it replaces was already asked about
             }
             else
             {
@@ -687,8 +709,14 @@ namespace Athanor.Game
         {
             if (Run == null || sandbox || tut != null || Run.Log.Count == savedMoves) return;
             savedMoves = Run.Log.Count;
-            if (Run.Phase == RunPhase.Won || Run.Phase == RunPhase.Lost) Save.ClearRun();
-            else Save.StoreRun(RunSave.Capture(Run));
+            if (Run.Phase == RunPhase.Won || Run.Phase == RunPhase.Lost) { Save.ClearRun(); return; }
+            Save.StoreRun(RunSave.Capture(Run));
+            // Release 2: the start of a checkpoint depth is kept (the deepest one reached) for a later run to begin from
+            if (Checkpoint.JustReached(Run, Db))
+            {
+                var kept = Save.LoadCheckpoint();
+                if (kept == null || Checkpoint.Replaces(Run.Depth, kept.depth)) { Save.StoreCheckpoint(Checkpoint.Capture(Run)); Dev.Hook("[checkpoint] kept d" + Run.Depth); }
+            }
         }
 
         void Update()

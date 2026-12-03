@@ -57,6 +57,32 @@ namespace Athanor.Tests
         }
 
         [Test]
+        public void AskCheckpoint_TitlePrefab_NamesTheDepthAndFromDepthAnswersTrue()
+        {
+            var f = new PrefabFixture(TitlePrefab);
+            try
+            {
+                // Arrange
+                var view = f.Get<TitleView>();
+                view.Bind(new Settings(), TestFx.Make(f.Root.transform));
+                view.Open(0, 0, 0, 0);
+                bool? answer = null;
+                // Act
+                view.AskCheckpoint(30, go => answer = go);
+                var dialog = f.Root.transform.Find("Skip");
+                string texts = Texts(dialog);
+                dialog.Find("Button ui.title.skip_prompt_play").GetComponent<Clickable>().onClick();
+                // Assert
+                StringAssert.Contains(Loc.T("ui.title.checkpoint_title"), texts);
+                StringAssert.Contains(Loc.T("ui.title.checkpoint_body1", ("depth", 30)), texts);
+                StringAssert.Contains(Loc.T("ui.title.from_depth", ("depth", 30)), texts);
+                StringAssert.Contains(Loc.T("ui.title.from_top"), texts);
+                Assert.AreEqual(true, answer);
+            }
+            finally { f.Destroy(); }
+        }
+
+        [Test]
         public void Open_SomeGoalsDone_TheProgressLineNamesTheLevel()
         {
             var f = new PrefabFixture(TitlePrefab);

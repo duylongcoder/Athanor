@@ -36,7 +36,7 @@ namespace Athanor.Tests
     /// <summary>Takes the game's PlayerPrefs keys aside and gives the test a known start; Dispose puts the player's keys back.</summary>
     public sealed class PrefsSnapshot : IDisposable
     {
-        static readonly string[] Strings = { Save.Key, Save.ProfileKey, Save.SettingsKey, Save.RunKey };
+        static readonly string[] Strings = { Save.Key, Save.ProfileKey, Save.SettingsKey, Save.RunKey, Save.CheckpointKey };
         static readonly string[] Ints = { Save.IntroKey, Save.TutorialKey, Save.WeekKey };
         readonly Dictionary<string, string> strings = new Dictionary<string, string>();
         readonly Dictionary<string, int> ints = new Dictionary<string, int>();
