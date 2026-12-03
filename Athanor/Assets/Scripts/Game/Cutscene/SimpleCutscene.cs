@@ -395,7 +395,7 @@ namespace Athanor.Game
             raysOn = 1; embers = 1;
             yield return fx.Screen.FadeIn(ending.fadeIn);
             ClearSkip();
-            string[] text = { Loc.T("story.ending.1"), Loc.T("story.ending.2"), Loc.T("story.ending.3") };
+            string[] text = EndingLines(ultimate.id);
             for (int i = 0; i < text.Length; i++)
             {
                 yield return Type(lines[i], text[i]);
@@ -410,6 +410,19 @@ namespace Athanor.Game
             yield return Hold(ending.promptHold);
             prompt.Text = banner.Text = "";
             End();
+        }
+
+        /// <summary>The key of a WorldSeed's own second ending line (DECISIONS D09).</summary>
+        public static string SeedLineKey(string seedId) => "story.ending.2." + seedId;
+
+        /// <summary>
+        /// The three ending lines for the seed a win made (DECISIONS D09): lines 1 and 3 are shared, line 2 is the seed's own,
+        /// else the shared line 2 (a fixture's ultimate).
+        /// </summary>
+        public static string[] EndingLines(string seedId)
+        {
+            string own = SeedLineKey(seedId);
+            return new[] { Loc.T("story.ending.1"), Loc.T(Loc.Has(own) ? own : "story.ending.2"), Loc.T("story.ending.3") };
         }
 
         // ---- pieces --------------------------------------------------------------------------------

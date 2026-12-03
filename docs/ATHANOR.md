@@ -406,6 +406,7 @@ One line each. A decision is written here before it is relied on. Superseded and
 - 2026-11-27 (owner, planning session; plan `docs/superpowers/plans/2026-11-27-athanor-release1-impl.md`): **rarity follows tier.** Tier 0–1 Common, 2–3 Uncommon, 4–5 Rare, 6–7 Epic, 8–9 Legendary, 10–11 Mythic, 12 WorldSeed. Starters are tier 0 with `starter: true` and no rarity field; they unlock only through achievements and show no star.
 - 2026-11-27 (owner): **three world seeds**, Flowing, Burning, Keeping, one material each at tier 12, each fed by one of the recipe paths `033`, `034`, `054`.
 - 2026-11-27 (owner): **win and end.** Making any WorldSeed wins the run at once, at any depth. Depth 100 without one loses. The checkpoint rules (10/30/60) belong to Release 2.
+- 2026-12-03 (handover D10): the **ending** keeps `story.ending.1` and `.3` shared; line 2 is the made seed's own (`story.ending.2.<seed id>`, the lore-writer's sample lines, falls back to `story.ending.2`). The four dead ends (`thunder_heart`, `ossuary_crown`, `storm_philter`, `copper_sun`) stay score ends on purpose.
 - 2026-11-27 (owner): the **seed page** of the Journal stays locked until the first WorldSeed is made, then records only WorldSeeds. It uses a new profile key; old saves still load.
 - 2026-11-27 (owner): **window backgrounds** reuse `window_d1`…`window_d5`, random per run, consecutive depths may match. The transition's middle frame is `WindowView.ShowNight()`.
 - 2026-11-27 (owner): the **depth transition** keeps today's total duration. The UI slides out of the UI camera frame; the window goes night, then the new random picture; the depth name comes in. Tweens go through `Motion`.
@@ -546,13 +547,9 @@ Owner to confirm in the Editor Profiler (Play, reach the bench, idle 10 s: scrip
 
 Undecided or not done. None is decided by being listed.
 
-1. **Endings and the Worldseed frame** (the draft is marked *undecided*). Owner answers so far: several Ultimates, each its own
-   ending, no true / good / bad ending, endings equal in worth. The main session read the owner's G2 answer as covering world frame
-   Option 1 "Roots of worlds" and three seeds from the three existing recipe paths (flowing / burning / keeping), **to be
-   confirmed**. Undecided: **win at any depth, or depth 5 only** (it decides most of the ending text, needs a BalanceMatrix check, and
-   changes `MakingTheUltimate_WinsAtAnyDepth`); whether `story.ending.1` and `.3` stay shared with only line 2 per seed; whether
-   the Journal gets a "Planted" page (a profile shape change: bump the key and keep an old reader); the four dead-end tier-4
-   materials (`thunder_heart`, `ossuary_crown`, `storm_philter`, `copper_sun`). No content, rule or text changes until answered.
+1. ~~**Endings and the Worldseed frame**~~ closed 2026-12-03 (handover D10): three seeds and a win at any depth (owner 2026-11-27), line 2 of
+   the ending per seed, the seed page of the Journal, the four dead ends kept as score ends. Still open as ideas, not tasks: a fourth and
+   fifth seed from the dead ends, a visible trace of the planting.
 2. **Loops mockup** (dust / ember loops, old 5b-02): the owner's review, keep or revert the shipped loops.
 3. **G3 carry-overs:** the 7-scene intro storyboard assets (6 new, 30 frames; shares `cellar_stair` with the Descent), wider `LineBox`
    use, a Vietnamese text pass, the reduced-effects switch (not built). The owner's laptop frame-time figures were never given to the
@@ -643,5 +640,6 @@ of light low in the glass (still; the point flickers once in a long while). Pale
 order: the Keepers before you, the cellar is alive, what to do at the bottom (the pinned note reads "Plant it. Do not climb back.").
 They have one "Go on" option and no effect.
 
-**Draft, not binding:** the ending lines, seed names and the "Planted" Book line from the endings proposal. They are undecided
-(section 7, item 1); do not write them into `en.json` before the owner answers.
+**The ending lines** (handover D10): `story.ending.1` and `.3` are shared; line 2 is per seed. Flowing "It runs between your
+fingers and does not spill." · Burning "It burns without smoke, and does not burn you." · Keeping "It is heavy and cold, as if it
+meant to last." A new seed gets its own line 2 in the same voice (no substance named, no recipe explained, 48 characters at most).

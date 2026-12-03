@@ -58,10 +58,12 @@ namespace Athanor.Tests
 
         [Test] public void EveryDiscovery_ExceptKnownDeadEnds_IsUsedOrIsAWorldSeed()
         {
-            // the only dead ends are the four tier-4 results of the Phase 3 side branch
+            // the only dead ends are the four score ends of the Phase 3 side branch (tiers 10-11 since Release 1), kept on purpose
+            // (DECISIONS D10): each is still made by a recipe, so it is a discovery and a big ignite, only not a road to a seed
             var deadEnds = new[] { "thunder_heart", "ossuary_crown", "storm_philter", "copper_sun" };
             foreach (var m in data.materials.Where(m => m.tier >= 1 && Rarities.RarityOf(m) != Rarities.WorldSeed)) // a WorldSeed ends the web
                 Assert.AreEqual(deadEnds.Contains(m.id), db.RecipesContaining(m.id).Count == 0, m.id);
+            foreach (var id in deadEnds) Assert.IsTrue(data.recipes.Any(r => r.result == id), id + " is made by no recipe");
         }
 
         [Test] public void Catalysts_InTheLoadedContent_Number26With9OfThemOpen()
