@@ -40,10 +40,10 @@ Mốc ban đầu (2026-12-03): EditMode 858/870 (lỗi 12), PlayMode 22/23 (lỗ
 
 | ID | Việc | Phụ thuộc | Tiêu chí hoàn thành | Trạng thái |
 |---|---|---|---|---|
-| B20 | Release 2: đường mục tiêu tới depth 100 và tên depth 6–100 | B10 | Luật trong Gameplay + content; thua ở depth 100 khi chưa có WorldSeed; balance report | TODO |
-| B21 | Release 2: checkpoint 10/30/60 | B20, B11 | Luật + màn chọn; test | TODO |
-| B22 | Release 2: bench 5×5 từ depth 11 và camera top-down khi chọn nguyên liệu | B20 | Luật bench kích thước động + UI; golden shot | TODO |
-| B23 | Release 2: rải event trên 100 depth | B20 | Mọi depth có pool event hợp lệ; test | TODO |
+| B20 | Release 2: đường mục tiêu tới depth 100 và tên depth 6–100 | B10 | Luật trong Gameplay + content; thua ở depth 100 khi chưa có WorldSeed; balance report | BLOCKED (D12: đường mục tiêu 6–100 và luật checkpoint chưa có, phụ thuộc đường dược lực owner đang chỉnh, §7 mục 13; đề xuất ở D12) |
+| B21 | Release 2: checkpoint 10/30/60 | B20, B11 | Luật + màn chọn; test | BLOCKED (D12: đường mục tiêu 6–100 và luật checkpoint chưa có, phụ thuộc đường dược lực owner đang chỉnh, §7 mục 13; đề xuất ở D12) |
+| B22 | Release 2: bench 5×5 từ depth 11 và camera top-down khi chọn nguyên liệu | B20 | Luật bench kích thước động + UI; golden shot | BLOCKED (D12: đường mục tiêu 6–100 và luật checkpoint chưa có, phụ thuộc đường dược lực owner đang chỉnh, §7 mục 13; đề xuất ở D12) |
+| B23 | Release 2: rải event trên 100 depth | B20 | Mọi depth có pool event hợp lệ; test | BLOCKED (D12: đường mục tiêu 6–100 và luật checkpoint chưa có, phụ thuộc đường dược lực owner đang chỉnh, §7 mục 13; đề xuất ở D12) |
 | B24 | Ending và 4 vật liệu tier 4 cụt đường | | Lời ending theo từng seed (en + vi); không còn vật liệu cụt ngoài chủ đích; test. Xong (D10): dòng 2 riêng mỗi seed (`story.ending.2.<seed>`, `SimpleCutscene.EndingLines`), 4 món cụt giữ làm đích điểm có chủ đích; `EndingLinesTests`, `ContentTests`; ATHANOR.md §4, §7.1, §8 cập nhật. Cảnh ending chưa chụp (xem checklist thủ công) | DONE |
 | B25 | Kiểm lại `tier_seeker`, event GiveDiscovery, phân tích `newcomer` theo 12 tier | | Ngưỡng đúng thang mới; test; trích số balance. Xong: ngưỡng `tier_seeker` và mọi event GiveDiscovery đã đúng thang 12 tier (không cần sửa content), có test giữ (`TierScaleTests`); `Sim` đã đếm theo dải rarity (thang 12 tier). Số balance: xem B31 | DONE |
 | B26 | Công tắc giảm hiệu ứng (tilt-shift, fog) trong Settings | | Setting lưu được; test; chuỗi en + vi. Xong (D09): `Settings.effects` (mặc định Bật, save cũ giữ Bật), dòng "Effects / Hiệu ứng" gọi `DepthSwitch.Set`, F8 đổi chính setting; `SettingsTests`, `SettingsScrollViewTests.EffectsRow_*`; EditMode 933/933; ảnh `production/qa/evidence/b26-effects/` | DONE |

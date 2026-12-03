@@ -90,3 +90,21 @@ Mỗi mục gồm bối cảnh, phương án, lý do và cách đảo ngược. 
 - **`LineBox`, phương án:** (a) bật cho mọi banner Crux tiếng Việt cỡ lớn; (b) giữ như hiện có (chỉ tên tầng ở Descent, khớp mock SPEC (f)), để lệch 2–7 px là khoảng hở đã chấp nhận (§7 mục 6).
 - **Chọn (b).** `LineBox` canh theo mock; các banner khác không có mock để so, đổi là đoán bằng mắt và làm lệch golden. Việc này nằm trong checklist kiểm tay của owner (xem banner tiếng Việt ở tổng kết, ending, Descent).
 - **Đảo ngược:** "hạt mầm" lại ở `story.ending.1`; `LineBox` bật trên label nào cũng chỉ là 1 cờ serialized.
+
+## D12 (2026-12-03): Release 2 (B20–B23) để BLOCKED, kèm đề xuất cho owner
+- **Bối cảnh:** owner đã quyết (2026-11-27): thắng bằng WorldSeed ở mọi depth, tới depth 100 mà chưa có seed thì thua, bench 5×5 từ depth 11, camera top-down khi chọn nguyên liệu, tên depth 6–100 do lore-writer viết, checkpoint 10/30/60 thuộc Release 2. Chưa có: đường mục tiêu depth 6–100 (plan Release 1 ghi rõ "100-depth score curve" là ngoài phạm vi), luật checkpoint, cách rải event.
+- **Vì sao chặn:**
+  - Mục tiêu hiện tại ×5 mỗi depth (300 … 37.500). Kéo dài thì 300·5^(d−1) tràn `long` từ depth 25, nên phải thiết kế đường mới.
+  - Đường đó đặt trên đường dược lực và cách rải tier, mà owner đang hỏi ý người khác để chỉnh (ATHANOR.md §4 2026-11-28, §7 mục 13).
+  - Tự đặt đường bây giờ là quyết hộ phần owner đã giữ lại, và một lần chỉnh dược lực sau đó sẽ làm nó sai.
+  - Luật checkpoint (được gì, mất gì, có lưu không) chưa có ở đâu.
+  - Bench 5×5 và camera top-down cần art mới và cần xem trên máy thật (cảm giác).
+- **Phương án đã cân:** (a) làm hết bằng giả định; (b) chỉ làm phần luật với đường tạm; (c) BLOCKED, ghi đề xuất.
+- **Chọn (c).** (a) và (b) đều cố định cân bằng của chế độ dài trước khi đường dược lực được chốt, và đụng 64 chỗ dùng `TileCount`/`Centre` trong 13 file của bản đã ổn định. Trụ cột "phiên ngắn và dài, dừng bất kỳ lúc nào" đã có đường chạy nhờ lưu run (B11); phiên dài thật sự chờ Release 2.
+- **Đề xuất cho owner (để mở khoá nhanh):**
+  1. **Đường mục tiêu:** giữ ×5 tới depth 5. Từ depth 6 tăng chậm dần, `target(d) = target(5) · g^(d−5)` với g khoảng 1,15–1,3 trong `GameRules` (không viết trong code). Chọn g bằng `balance-matrix` mở rộng: bot thông thạo tới được depth 30 trong khoảng 50% số seed, depth 60 trong khoảng 15%.
+  2. **Checkpoint 10/30/60:** tới đó thì chuyến được ghi mốc (`Profile`); chuyến sau có thể bắt đầu từ mốc cao nhất đã tới, với bộ mở khoá lúc đó. Hộp 2 nút giống Chuyến của tuần: [Từ đầu] / [Từ tầng n]. Run bắt đầu từ mốc không tính goal "thắng ở depth 1".
+  3. **Bench 5×5:** đổi `TileCount`/`Centre` thành giá trị theo depth trong `RunState` (test trước), sau đó tới view. Art cần ô 5×5 và khung mới.
+  4. **Event:** thêm `minDepth`/`maxDepth` 1–100 cho event; event hiện có tầng 1–5 trải theo tỉ lệ ra 1–100 (tầng 5 thành 60–100); có test "mọi depth có pool hợp lệ".
+  5. **Tên depth 6–100:** lore-writer viết pool 95 tên (en), localizer-vi dịch, owner duyệt như 9 dòng intro.
+- **Đảo ngược / mở khoá:** owner chốt đường dược lực (§7 mục 13) và trả lời 1–2 ở trên, rồi mở B20 → B23 theo thứ tự phụ thuộc.
