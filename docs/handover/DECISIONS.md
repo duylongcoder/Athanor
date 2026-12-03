@@ -24,3 +24,14 @@ Mỗi mục gồm bối cảnh, phương án, lý do và cách đảo ngược. 
 - **Cách dùng:** `Athanor > Write Golden Shots For This Renderer` (batch `Athanor.EditorShared.GoldenShots.WriteAllForThisRenderer`) tạo `golden/<RendererKey>/`. `Write Golden Shots` ghi vào thư mục mà máy đang so.
 - **Hệ quả:** một thay đổi hình ảnh có chủ đích phải ghi lại ở mọi renderer đã có thư mục.
 - **Đảo ngược:** xoá `golden/OpenGLCore-Intel/`; máy này lại so với baseline chung.
+
+## D05 (2026-12-03): Trộn tự do được giữ bằng hard rule, không bằng cân bằng từng món
+- **Bối cảnh:** định hướng yêu cầu trộn card/module không giới hạn, kiểm soát bằng invariant toàn cục. Code cũ chỉ giới hạn gián tiếp (run giữ tối đa 4 catalyst). Fuzz test với chồng catalyst lặp lại tìm ra 2 lỗi: (1) điểm tràn `long`, ra số âm; (2) aspect Cold có thể đóng ô trung tâm cả run.
+- **Phương án:** (a) giới hạn số catalyst/aspect giữ được; (b) cân lại từng hiệu ứng; (c) các hard rule toàn cục kèm test fuzz.
+- **Chọn:** (c). `RunInvariants` (Gameplay) định nghĩa H1–H8; `RunInvariantsTests` fuzz bằng seed cố định (chồng tới 120 catalyst, hệ số ô tới 1000, run do người chơi ngẫu nhiên lái).
+  - H1: một reaction ghi điểm trong `[0, 10^15]` (bão hoà, không tràn), tổng run cũng bão hoà.
+  - H2: một chuỗi tối đa 8 reaction. H3: số nguyên liệu còn trên bench = đã đặt − đã tiêu.
+  - H4: trials, redraws ≥ 0; tay ≥ `handMin`; rack ≤ `rackSize`; tối đa 3 ô đóng; ô trung tâm không bao giờ đóng.
+  - H5: satchel không xuống dưới một tay + 2. H8: lúc chơi luôn Ignite được. Thêm: run luôn kết thúc; cùng seed + cùng lựa chọn cho ra cùng run.
+- **Không đổi cân bằng:** trần 10^15 vượt xa mọi điểm của content hiện tại. Cold chỉ dời sang ô kế khi xúc xắc rơi đúng ô trung tâm, nên mọi lần bốc khác giữ nguyên (trace autoplay seed 11/22/33 không đổi).
+- **Đảo ngược:** bỏ `Saturate` và nhánh Cold trong `RunStart.PlaceAspect`; test fuzz sẽ đỏ lại.

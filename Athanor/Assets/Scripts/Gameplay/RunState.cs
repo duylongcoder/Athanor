@@ -260,7 +260,7 @@ namespace Athanor.Gameplay
             var dropped = new List<string>();
             foreach (var id in made) AddToRack(id, dropped);
             Bench.Clear();
-            Potency += gained;
+            Potency = gained >= long.MaxValue - Potency ? long.MaxValue : Potency + gained;   // hard rule H1: never wraps round
             if (discovered && Has(Effects.FreeDiscovery) && !freeDiscoveryUsed) freeDiscoveryUsed = true;   // this one costs no trial
             else TrialsLeft--;
 

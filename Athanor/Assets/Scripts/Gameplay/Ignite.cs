@@ -42,6 +42,9 @@ namespace Athanor.Gameplay
 
     public static class IgniteResolver
     {
+        /// <summary>Hard rule H1: one reaction never scores more than this, however many catalysts and tile multipliers stack.</summary>
+        public const long MaxReactionPotency = 1_000_000_000_000_000L;
+
         /// <summary>Occupied neighbouring pairs in reading order (a &lt; b).</summary>
         public static List<(int a, int b)> Pairs(Bench bench, bool diagonals) => Pairs(bench, BenchRules.Plain(diagonals));
 
@@ -153,7 +156,17 @@ namespace Athanor.Gameplay
             if (ctx.EmptyAtIgnite != null)
                 for (int t = 0; t < Bench.TileCount; t++)
                     if (rules.SeedBonus[t] > 0 && ctx.EmptyAtIgnite[t] && rules.Touch(hub, t)) bonus += rules.SeedBonus[t];
-            return (long)System.Math.Round(p) + bonus;
+            return Saturate(p, bonus);
+        }
+
+        /// <summary>Hard rule H1: a score is never negative and never above MaxReactionPotency, whatever was stacked (no overflow wraps round).</summary>
+        public static long Saturate(double p, long bonus)
+        {
+            if (double.IsNaN(p) || p < 0) p = 0;
+            if (p >= MaxReactionPotency) return MaxReactionPotency;
+            long whole = (long)System.Math.Round(p);
+            if (bonus < 0) bonus = 0;
+            return bonus >= MaxReactionPotency - whole ? MaxReactionPotency : whole + bonus;
         }
 
         /// <summary>

@@ -1,0 +1,211 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using Athanor.Gameplay;
+using NUnit.Framework;
+
+namespace Athanor.Tests
+{
+    /// <summary>
+    /// The hard rules (RunInvariants) hold whatever is mixed: any stack of catalysts, any tile multipliers, any bench, and whole runs
+    /// played by a player that picks at random. Every random choice comes from a fixed seed, so a failure names its seed.
+    /// </summary>
+    public class RunInvariantsTests
+    {
+        const int Cases = 400, Runs = 60, MoveGuard = 3000;
+
+        static ContentDb Db() => new ContentDb(TestContent.Load());
+
+        // ---- one reaction and one Ignite ------------------------------------------------------------
+
+        [Test]
+        public void Score_AnyStackOfCatalystsAndTileMultipliers_StaysInRange()
+        {
+            // Arrange
+            var db = Db();
+            var rng = new Rng(7);
+            for (int c = 0; c < Cases; c++)
+            {
+                var catalysts = RandomStack(db, rng, rng.Range(120));
+                var rules = RandomRules(rng);
+                var recipe = db.Recipes[rng.Range(db.Recipes.Count)];
+                var tiles = new[] { Bench.Centre, 1, 3, 5, 7 }.Take(recipe.items.Length).ToArray();
+                var ctx = new ScoreContext { Depth = 1 + rng.Range(100), Rules = rules, EmptyTiles = rng.Range(9), TripleFirst = rng.Range(2) == 0 };
+                // Act
+                long p = IgniteResolver.Score(db, recipe, tiles, true, true, 1 + rng.Range(8), catalysts, ctx);
+                // Assert
+                Assert.That(p, Is.InRange(0L, IgniteResolver.MaxReactionPotency), "case " + c + ", " + catalysts.Count + " catalysts");
+            }
+        }
+
+        [Test]
+        public void Resolve_AnyBenchAndAnyStack_EndsAndMakesNothingFromNothing()
+        {
+            // Arrange
+            var db = Db();
+            var rng = new Rng(11);
+            var ids = db.Materials.Select(m => m.id).ToArray();
+            for (int c = 0; c < Cases; c++)
+            {
+                var bench = new Bench();
+                for (int t = 0; t < Bench.TileCount; t++) if (rng.Range(4) != 0) bench.Tiles[t] = ids[rng.Range(ids.Length)];
+                var catalysts = RandomStack(db, rng, rng.Range(40));
+                var ctx = new ScoreContext { Depth = 1 + rng.Range(100), Rules = RandomRules(rng) };
+                // Act
+                var r = IgniteResolver.Resolve(bench, db, new Journal(), new HashSet<string>(), catalysts, ctx);
+                var outcome = new IgniteOutcome { Events = r.Events, Gained = r.Events.Sum(e => e.Potency), Final = r.Final };
+                // Assert
+                Assert.IsNull(RunInvariants.CheckIgnite(outcome, bench.Count), "case " + c);
+            }
+        }
+
+        // ---- whole runs -----------------------------------------------------------------------------
+
+        [Test]
+        public void Run_RandomPlayerEveryUnlock_KeepsEveryHardRuleAndEnds()
+        {
+            var db = Db();
+            for (int seed = 1; seed <= Runs; seed++)
+            {
+                // Act
+                var trace = PlayRandom(db, seed, Unlocks.All(db), out var broken, out var ended);
+                // Assert
+                Assert.IsNull(broken, "seed " + seed + ": " + broken);
+                Assert.IsTrue(ended, "seed " + seed + ": the run did not end within " + MoveGuard + " moves");
+            }
+        }
+
+        [Test]
+        public void Run_RandomPlayerFreshProfile_KeepsEveryHardRuleAndEnds()
+        {
+            var db = Db();
+            for (int seed = 101; seed <= 100 + Runs; seed++)
+            {
+                // Act
+                PlayRandom(db, seed, Unlocks.Fresh(db), out var broken, out var ended);
+                // Assert
+                Assert.IsNull(broken, "seed " + seed + ": " + broken);
+                Assert.IsTrue(ended, "seed " + seed);
+            }
+        }
+
+        [Test]
+        public void Run_SameSeedAndSameChoices_IsTheSameRun()
+        {
+            // Arrange
+            var db = Db();
+            for (int seed = 1; seed <= 10; seed++)
+            {
+                // Act
+                var a = PlayRandom(db, seed, Unlocks.All(db), out _, out _);
+                var b = PlayRandom(db, seed, Unlocks.All(db), out _, out _);
+                // Assert
+                Assert.AreEqual(a, b, "seed " + seed);
+            }
+        }
+
+        [Test]
+        public void Run_ScriptedPlayerEveryUnlock_KeepsEveryHardRule()
+        {
+            var db = Db();
+            for (int seed = 1; seed <= 20; seed++)
+            {
+                // Arrange
+                var run = new RunState(db, new Journal(), seed, 1, RunOptions.Full(Unlocks.All(db)));
+                var bot = new AutoPlayer(db);
+                // Act + Assert, after every move
+                for (int guard = 0; guard < 600 && !Over(run); guard++)
+                {
+                    if (bot.Decide(run) == AutoMove.ReadyToIgnite)
+                    {
+                        int placed = run.Bench.Count;
+                        Assert.IsNull(RunInvariants.CheckIgnite(run.Ignite(), placed), "seed " + seed);
+                    }
+                    Assert.IsNull(RunInvariants.Check(run, db), "seed " + seed);
+                }
+                Assert.IsTrue(Over(run), "seed " + seed);
+            }
+        }
+
+        // ---- helpers --------------------------------------------------------------------------------
+
+        static bool Over(RunState run) => run.Phase == RunPhase.Won || run.Phase == RunPhase.Lost;
+
+        /// <summary>Any catalysts of the content, repeats allowed (free mixing has no limit on count).</summary>
+        static List<CatalystData> RandomStack(ContentDb db, Rng rng, int n)
+        {
+            var list = new List<CatalystData>();
+            for (int i = 0; i < n; i++) list.Add(db.Catalysts[rng.Range(db.Catalysts.Count)]);
+            return list;
+        }
+
+        static BenchRules RandomRules(Rng rng)
+        {
+            var r = new BenchRules { Diagonals = rng.Range(3) == 0, HeatPlus = rng.Range(4), RiShift = rng.Range(7) - 3 };
+            for (int t = 0; t < Bench.TileCount; t++)
+            {
+                r.HubMult[t] = 1 + rng.Range(1000);
+                r.Heavy[t] = rng.Range(2) == 0;
+                r.RiBonus[t] = rng.Range(4);
+                r.SeedBonus[t] = rng.Range(50);
+            }
+            return r;
+        }
+
+        /// <summary>
+        /// A player that chooses at random: any offer, any event option, redraws now and then, and lays a random part of its hand.
+        /// Checks the hard rules after every move. Returns a trace of the run (for the determinism test).
+        /// </summary>
+        static string PlayRandom(ContentDb db, int seed, Unlocks unlocks, out string broken, out bool ended)
+        {
+            var run = new RunState(db, new Journal(), seed, 1, RunOptions.Full(unlocks));
+            var rng = new Rng(seed * 31 + 5);
+            var trace = new StringBuilder();
+            broken = RunInvariants.Check(run, db);
+            for (int move = 0; move < MoveGuard && broken == null && !Over(run); move++)
+            {
+                switch (run.Phase)
+                {
+                    case RunPhase.DepthCleared:
+                        var offer = run.CatalystOffer;
+                        run.ChooseCatalyst(offer.Count == 0 ? null : offer[rng.Range(offer.Count)].id);
+                        break;
+                    case RunPhase.AspectOffer:
+                        run.ChooseAspect(run.AspectOffer[rng.Range(run.AspectOffer.Count)].Data.id);
+                        break;
+                    case RunPhase.EventOffer:
+                        run.ChooseEventOption(rng.Range(run.EventOptions.Count));
+                        break;
+                    case RunPhase.Playing:
+                        if (rng.Range(6) == 0 && run.Redraw()) break;
+                        LayRandom(run, rng);
+                        int placed = run.Bench.Count;
+                        broken = RunInvariants.CheckIgnite(run.Ignite(), placed);
+                        break;
+                }
+                trace.Append(run.Phase).Append(' ').Append(run.Depth).Append(' ').Append(run.Potency).Append(' ').Append(string.Join(",", run.Hand)).Append('\n');
+                if (broken == null) broken = RunInvariants.Check(run, db);
+            }
+            ended = Over(run);
+            return trace.ToString();
+        }
+
+        /// <summary>Puts a random number of hand cards on random open tiles, then makes sure two of them touch.</summary>
+        static void LayRandom(RunState run, Rng rng)
+        {
+            var open = Enumerable.Range(0, Bench.TileCount).Where(t => !run.Rules.Blocked[t]).ToList();
+            rng.Shuffle(open);
+            int n = 2 + rng.Range(System.Math.Max(1, run.Hand.Count - 1));
+            foreach (int t in open)
+            {
+                if (n == 0 || run.Hand.Count == 0) break;
+                if (run.Place(rng.Range(run.Hand.Count), t)) n--;
+            }
+            if (run.CanIgnite) return;
+            for (int t = 0; t < Bench.TileCount; t++) run.Unplace(t);
+            for (int a = 0; a < Bench.TileCount; a++)
+                foreach (int b in run.Rules.Around(a))
+                    if (!run.Rules.Blocked[a] && !run.Rules.Blocked[b] && run.Place(0, a) && run.Place(0, b)) return;
+        }
+    }
+}

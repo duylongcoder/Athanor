@@ -131,7 +131,15 @@ namespace Athanor.Gameplay
             if (data.effect == AspectEffects.OpenBench) free = free.Where(t => t == 0 || t == 2 || t == 6 || t == 8).ToList();
             if (data.effect == AspectEffects.Cold && CountBlocked() >= MaxBlocked) return null;   // never shut the bench down
             if (free.Count == 0) return null;
-            inst.Tiles = new[] { free[aspectRng.Range(free.Count)] };
+            int at = aspectRng.Range(free.Count);
+            // hard rule H4: Cold never shuts the centre (the 5-item recipes need it). The roll is the same as before; only a roll that
+            // lands on the centre moves to the next free tile, so every other offer is unchanged.
+            if (data.effect == AspectEffects.Cold && free[at] == Bench.Centre)
+            {
+                if (free.Count == 1) return null;
+                at = (at + 1) % free.Count;
+            }
+            inst.Tiles = new[] { free[at] };
             if (data.effect == AspectEffects.Attuned)
             {
                 var kinds = (Kind[])Enum.GetValues(typeof(Kind));
