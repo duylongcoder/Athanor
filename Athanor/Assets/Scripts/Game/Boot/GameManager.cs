@@ -244,6 +244,7 @@ namespace Athanor.Game
             toast.Bind(fx);
             pause.Bind(Settings);
             pause.CanOpen = CanPause;
+            pause.RunCode = RunCode;
             pause.Opened += OnPauseOpened;
             pause.Closed += OnPauseClosed;
             pause.QuitConfirmed += AbandonRun;
@@ -398,9 +399,12 @@ namespace Athanor.Game
             {
                 // what the profile has unlocked is fixed when the run starts: an item won during it joins the next one
                 var unlocks = Progress.RefreshUnlocks();
+                int seed = tutorialRun ? tutorial.Sequence.seed : Runs.NextSeed();
+                // a "?seed=" code in the address: the run it names, with the unlocks it carries (the same run for every player)
+                if (!tutorialRun && Runs.TakePageCode(out int codeSeed, out var codeUnlocks)) { seed = codeSeed; unlocks = codeUnlocks; Dev.Hook("[seed] page code " + seed); }
                 var options = tutorialRun ? tutorial.Sequence.Options(unlocks) : RunOptions.Full(unlocks);
                 options.LastLore = Profile.LastLore;
-                Runs.Begin(options, tutorialRun ? tutorial.Sequence.seed : Runs.NextSeed());
+                Runs.Begin(options, seed);
                 if (tutorialRun) { Run.Deal(tutorial.Sequence.Trial(0).Hand); tut = tutorial; } else tut = null;
                 Profile.RunStarted();
             }
@@ -519,6 +523,12 @@ namespace Athanor.Game
         }
 
         /// <summary>A pause may open only while the bench is the player's: not in a cutscene, an offer, the descent or the same frame Esc closed a screen.</summary>
+        /// <summary>
+        /// The code that names this run for anyone (SeedCode); null in the tutorial and the sandbox, and for the run the tutorial
+        /// hands over (its first hand was dealt by script, which a code cannot carry). Asked when the pause opens and at the run's end.
+        /// </summary>
+        string RunCode() => Run != null && tut == null && !sandbox && !Run.Log.Any(a => a.kind == RunActionKind.Deal) ? SeedCode.Of(Db, Run) : null;
+
         bool CanPause() => flow.CanPause(Bench != null && Bench.InputEnabled, Run != null && Run.Phase == RunPhase.Playing)
             && Time.frameCount != escGuardFrame;
 
@@ -650,6 +660,7 @@ namespace Athanor.Game
             ToastGoals(earned);
             flow.Enter(FlowState.RunOver);
             Dev.Hook("[runover] " + (won ? "won" : "lost"));
+            RunOver.ShowCode(RunCode());
             yield return RunOver.Show(won, Run, Journal, Db, goalsThisRun);
             runEnded = true;
         }

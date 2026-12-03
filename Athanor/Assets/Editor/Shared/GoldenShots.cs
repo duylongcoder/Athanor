@@ -314,12 +314,16 @@ namespace Athanor.EditorShared
         return go;
     }
 
+    /// <summary>The run code the pause and run-over shots show: a fixed one, so a content change does not move the pictures.</summary>
+    const string SampleCode = "7KQ2-M9XA-0C4T";
+
     static GameObject RunOver(bool won)
     {
         var go = Instance(Views + "RunOver.prefab");
         var view = go.GetComponent<RunOverView>();
         view.Bind();
         view.ShowDepth(won, 4, Db().FinalDepth);
+        view.ShowCode(SampleCode);
         return go;
     }
 
@@ -328,6 +332,7 @@ namespace Athanor.EditorShared
         var go = Instance(Views + "Pause.prefab");
         var menu = go.GetComponent<PauseMenu>();
         menu.Bind(new Settings());
+        menu.RunCode = () => SampleCode;
         menu.Open();
         if (quitQuestion) Click(go.transform.Find("Pause menu").Find("Button ui.pause.quit"));
         return go;

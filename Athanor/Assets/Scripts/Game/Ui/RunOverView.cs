@@ -26,6 +26,8 @@ namespace Athanor.Game
         [SerializeField] Transform body;
         [SerializeField] Clickable goalsClick;
         [SerializeField] UiButton again, toTitle;
+        [SerializeField, Hint("Where the run's code line sits in the dialog (art px from its centre, y up): under the frame, on the shade.")] Vector2 codeAt = new Vector2(0, -108);
+        Label codeLine;          // a copy of the goals line, made in Bind
         bool done, wired;
 
         /// <summary>Hooks the clicks. GameManager calls it once at start; a test calls it after instantiating the prefab.</summary>
@@ -35,6 +37,13 @@ namespace Athanor.Game
             wired = true;
             goalsClick.onClick = OnGoals;
             again.Bind(); toTitle.Bind();       // the buttons' own Awake runs only when the dialog first opens
+            codeLine = Instantiate(goalsLine, goalsLine.transform.parent);
+            codeLine.name = "Run code";
+            var copied = codeLine.GetComponent<Clickable>();
+            if (copied != null) copied.enabled = false;      // the goals line is a link; its copy is only words
+            codeLine.transform.localPosition = codeAt;
+            codeLine.Color = names[1].Color;                  // plain words, not the link's colour
+            codeLine.gameObject.SetActive(false);
             again.Clicked += PickAgain;
             toTitle.Clicked += PickTitle;
         }
@@ -69,6 +78,13 @@ namespace Athanor.Game
             if (won) names[0].SetKey("ui.runover.planted_at", ("n", depth));
             else names[0].SetKey("ui.runover.depth_reached");
             values[0].Text = won ? "" : Loc.T("ui.common.of", ("a", depth), ("b", finalDepth));
+        }
+
+        /// <summary>Shows the run's code (SeedCode) under the dialog, so the run can be shared; null shows none (tutorial, sandbox).</summary>
+        public void ShowCode(string code)
+        {
+            codeLine.gameObject.SetActive(code != null);
+            if (code != null) codeLine.SetKey("ui.run.code", ("code", code));
         }
 
         /// <summary>The seed a win made, for the ending and this screen: the one the run recorded (Burning, Keeping, Flowing), else the content's ultimate (a fixture win).</summary>

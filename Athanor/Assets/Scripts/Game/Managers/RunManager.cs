@@ -27,6 +27,24 @@ namespace Athanor.Game
             return seedOverride != 0 ? seedOverride : System.Environment.TickCount * 31 + runs;
         }
 
+        bool pageCodeTaken;
+
+        /// <summary>
+        /// The run named by the page address's "?seed=" code (SeedCode), once per page load: the first run that is not the tutorial
+        /// plays it. False when there is none, it was taken, or it is not a code of this version (a warning says so).
+        /// </summary>
+        public bool TakePageCode(out int seed, out Unlocks unlocks)
+        {
+            seed = 0; unlocks = null;
+            if (pageCodeTaken) return false;
+            pageCodeTaken = true;
+            string code = SeedCode.FromUrl(Application.absoluteURL);
+            if (code == null) return false;
+            if (SeedCode.TryDecode(ContentManager.Instance.Db, code, out seed, out unlocks)) return true;
+            Debug.LogWarning("[seed] not a run code of this version, playing a fresh run: " + code);
+            return false;
+        }
+
         /// <summary>Starts a run at depth 1 on the player's journal.</summary>
         public RunState Begin(RunOptions options, int seed)
         {

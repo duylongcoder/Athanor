@@ -20,6 +20,8 @@ namespace Athanor.Game
         public event Action Opened, Closed;
         /// <summary>Whether a pause may open now (the bench is the player's, no cutscene; the tutorial can be paused and left). Null means yes.</summary>
         public Func<bool> CanOpen;
+        /// <summary>The run's code to show under the settings (SeedCode), or null to show none (tutorial, sandbox). Asked each time the menu opens.</summary>
+        public Func<string> RunCode;
 
         public bool IsOpen => menu != null && (menu.gameObject.activeSelf || confirm.gameObject.activeSelf);
         public bool Confirming => confirm != null && confirm.gameObject.activeSelf;
@@ -33,6 +35,7 @@ namespace Athanor.Game
         [SerializeField] UiButton resume, sfx, music, vibration, howTo, quit, quitYes, quitNo;
         [SerializeField] Label howToHint;
         [SerializeField] Clickable outside;
+        Label codeLine;          // a copy of the hint, made in Bind: the run's code, at the dialog's foot
         Settings settings;
         bool wired;
 
@@ -44,6 +47,8 @@ namespace Athanor.Game
             wired = true;
             outside.onClick = Close;                        // a click outside resumes
             resume.Bind(); sfx.Bind(); music.Bind(); vibration.Bind(); howTo.Bind(); quit.Bind(); quitYes.Bind(); quitNo.Bind();   // their Awake runs only when the menu first opens
+            codeLine = Instantiate(howToHint, howToHint.transform.parent);
+            codeLine.name = "Run code";
             resume.ClickCue = null;                          // Close plays ui.back
             vibration.ClickCue = Cue.UiToggle;
             sfx.ClickCue = music.ClickCue = null;            // the step plays ui.click itself, at the new level
@@ -72,6 +77,12 @@ namespace Athanor.Game
             sfx.transform.position = Px.Mid(layout.settingsX, top + layout.sfxDy, UiButton.W, UiButton.H);
             music.transform.position = Px.Mid(layout.settingsX, top + layout.musicDy, UiButton.W, UiButton.H);
             vibration.transform.position = Px.Mid(layout.settingsX, top + layout.vibDy, UiButton.W, UiButton.H);
+            // the code is the dialog's foot: centred between the columns, below Quit by twice the hint's drop under How to play
+            string code = RunCode?.Invoke();
+            codeLine.gameObject.SetActive(code != null);
+            if (code == null) return;
+            codeLine.SetKey("ui.run.code", ("code", code));
+            codeLine.transform.position = Px.At((layout.buttonX + layout.settingsX + UiButton.W) / 2f, top + layout.quitDy + 2 * (layout.hintDy - layout.howToDy));
         }
 
         /// <summary>Opens the menu and stops time. False when a pause is not allowed now or one is already open.</summary>

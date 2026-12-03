@@ -62,6 +62,7 @@
     {"key": "ui.pause.quit_body1", "text": "Chuyến được lưu, đi tiếp ở trang chủ.", "en": "It is saved: Continue on the title."},
     {"key": "ui.pause.quit_body2", "text": "Sổ tay vẫn được giữ.", "en": "Your journal is kept."},
     {"key": "ui.pause.quit_confirm", "text": "Rời đi", "en": "Leave"},
+    {"key": "ui.run.code", "text": "Mã chuyến {code}", "en": "Run code {code}"},
     {"key": "ui.hud.depth", "text": "Tầng {n}", "en": "Depth {n}"},
     {"key": "ui.hud.potency", "text": "DƯỢC LỰC", "en": "POTENCY"},
     {"key": "ui.hud.no_target", "text": "KHÔNG CHỈ TIÊU", "en": "NO TARGET"},

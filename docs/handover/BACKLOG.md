@@ -33,7 +33,7 @@ Mốc ban đầu (2026-12-03): EditMode 858/870 (lỗi 12), PlayMode 22/23 (lỗ
 | B05 | 6 file `__pycache__` bị git theo dõi, chạy lint là bẩn cây | | Bỏ theo dõi, thêm gitignore | DONE |
 | B10 | Hard rules (global invariants) cho trộn tự do: điểm không âm/không tràn, chuỗi luôn dừng, rack/satchel/trials trong giới hạn, cùng seed cho cùng run | | Test fuzz seed cố định trên mọi catalyst + aspect; vi phạm thì sửa ở Gameplay | DONE |
 | B11 | Lưu và tiếp tục run ("pause bất kỳ lúc nào", thoát không mất) | B10 | Snapshot `RunState` khứ hồi đúng; Title có "Continue"; thoát từ pause giữ run; test EditMode + PlayMode (`RunSaveTests`, `RunSaveStoreTests`, `ResumeRunTests`; EditMode 892/892, PlayMode 24/24) | DONE |
-| B12 | Seed chia sẻ được | B11 | Mã seed 2 chiều; hiện ở pause và run summary; chơi theo mã qua `?seed=`; cùng mã cho cùng run | TODO |
+| B12 | Seed chia sẻ được | B11 | Mã seed 2 chiều; hiện ở pause và run summary; chơi theo mã qua `?seed=`; cùng mã cho cùng run. Xong: `SeedCode` (CRC-5), "Mã chuyến" ở pause và màn tổng kết, `?seed=`; `SeedCodeTests`, `Run_SameSeedEmptyOrFullJournal_DrawsTheSameRun`; EditMode 909/909, PlayMode 24/24; ảnh `production/qa/evidence/b12-run-code/` | DONE |
 | B13 | Mở khoá theo cấp và event xoay vòng | | Đối chiếu hệ goals/event hiện có; quyết định ghi ở DECISIONS; có test cho quy tắc xoay vòng | TODO |
 
 ## P2: hoàn thiện
@@ -52,7 +52,7 @@ Mốc ban đầu (2026-12-03): EditMode 858/870 (lỗi 12), PlayMode 22/23 (lỗ
 | B29 | `UnassignedReferenceException` TMP font trong build log | | Tìm nguyên nhân; sửa hoặc ghi rõ | TODO |
 | B30 | Version và release notes | B11, B12 | `project.yaml`, `bundleVersion`, `CHANGELOG.md` khớp | TODO |
 | B31 | 6 balance report + dung lượng release build sau DOTween/âm thanh | B10–B25 | Số liệu mới trong docs; build ≤ 14.000.000 B | TODO |
-| B32 | Web checks (`webtest`, `autoplay`, `loadsmoke`, `mainhd2d`, `descents`) và evidence | B31 | Chạy exit 0, ảnh giữ lại | TODO |
+| B32 | Web checks (`webtest`, `autoplay`, `loadsmoke`, `mainhd2d`, `descents`) và evidence | B31 | Chạy exit 0, ảnh giữ lại. Cập nhật `tools/web/webtest.mjs`: sau B11/B13, Begin có thể hiện hộp hỏi (run đang dở, chuyến của tuần); bấm nút trái (Chuyến mới) khi thấy hook `[title] ask`. | TODO |
 | B33 | Docs: `ATHANOR.md`, `MEMORY.md`, `RULES.md`, vault, graphify, plan cũ | tất cả | Docs khớp code; vault không còn diff | TODO |
 
 ## Cần con người
