@@ -66,6 +66,16 @@ try {
     await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 });
     await pump(wait);
   };
+  // Begin: since B11/B13 it may first ask (a run is waiting / the run of the week; the "[title] ask" hooks, development builds).
+  // Each asks with the same two-button dialog: take the left button, New run, so every Begin here starts a fresh run.
+  const NEW_RUN = [248, 238];
+  const begin = async (wait = 1500) => {
+    const from = logs.length;
+    await click(320, 227, 600);
+    for (let i = 0; i < 4 && !logs.slice(from).some((l) => l.includes('[title] ask')); i++) await pump(250);
+    const ask = logs.slice(from).find((l) => l.includes('[title] ask'));
+    if (ask) { console.log('begin asked:', ask.slice(0, 80), '-> New run'); await click(...NEW_RUN, wait); } else await pump(Math.max(0, wait - 600));
+  };
   const load = async (how) => {
     const t0 = Date.now();
     await (how === 'reload' ? send('Page.reload') : send('Page.navigate', { url }));
@@ -172,7 +182,8 @@ try {
     await step('5_4c_catalyst_parts', read);
     await step('5_5_done', read);
     const all = lines.join('\n');
-    for (const need of t === 'a' ? ['Base 20', 'x2', '40', '240'] : ['40', '240']) if (!all.includes(need)) throw new Error('tutorial popups lack ' + need);
+    // the numbers of Athanor/Assets/Tests/PlayMode/Baselines/tutorial_trace.txt (12-tier scale): Steam Wisp 33 x2 = 66, chain step 2 = 276
+    for (const need of t === 'a' ? ['Base 33', 'x2', '66', '276'] : ['66', '276']) if (!all.includes(need)) throw new Error('tutorial popups lack ' + need);
     console.log(`tutorial ${t}: ${lines.length} steps`);
   };
 
@@ -184,7 +195,7 @@ try {
   await size(1000, 700); console.log('canvas 1000x700:', await canvas());
   await shot('a02_title_1000x700');
   await size(1280, 720);
-  await click(320, 227, 1500);                       // Begin
+  await begin(1500);                                 // Begin
   await shot('a03_intro');
   for (let i = 0; i < 40 && tutLogs().length === 0; i++) await click(60, 180, 450);  // through the intro, up to the first tutorial step
   await playTutorial('a');
@@ -303,7 +314,7 @@ try {
   await shot('c03_goals_after_damage');
   await click(8, 200, 700);
   const c04From = logs.length;
-  await click(320, 227, 1000);                       // Begin: the intro has been seen, so straight to the first depth
+  await begin(1000);                                 // Begin: the intro has been seen, so straight to the first depth
   await startOfDepth('c04', c04From);
   await shot('c05_bench_after_damage');
   console.log('errors after C:', errorsSoFar());
@@ -331,7 +342,7 @@ try {
     await click(...QUIT, 800); await shot(tag + '_confirm');
     await doQuit(tag);
   };
-  const beginRun = async (tag) => { const from = logs.length; await click(320, 227, 1500); await sleep(5000); await startOfDepth(tag, from); await settled(); };   // Begin: intro seen, so the aspect offer
+  const beginRun = async (tag) => { const from = logs.length; await begin(1500); await sleep(5000); await startOfDepth(tag, from); await settled(); };   // Begin: intro seen, so the aspect offer
   // the language survives a damaged save (the choice is its own file): read it from the [loc] hook, else from the first shot
   const setLang = async (want) => {
     for (let k = 0; k < 2; k++) {

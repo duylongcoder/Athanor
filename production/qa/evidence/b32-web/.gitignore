@@ -1,0 +1,24 @@
+# B32 web checks: the full run is ~65 MB of PNGs, kept on disk; only these shots go into git (DECISIONS D15).
+*.png
+!loadsmoke/title.png
+!mainhd2d/hud-bench-640x360.png
+!mainhd2d/tiles-card-selected-640x360.png
+!webtest/a01_title_1280.png
+!webtest/a_06_1_6_potency_parts.png
+!webtest/a_22_3_4_chain.png
+!webtest/a_31_5_5_done.png
+!webtest/b04_reset_asks.png
+!webtest/d01_settings_en.png
+!webtest/d02_settings_vi.png
+!webtest/e01_pause_menu_en.png
+!webtest/e02_resumed.png
+!webtest/e16_pause_menu_vi.png
+!webtest/e17_quit_confirm_vi.png
+!webtest/e19_title_vi_after_quit.png
+!autoplay/q1_end.png
+!autoplay/q1_end_before_fix.png
+!autoplay/q2_goals_from_summary.png
+!descents/d1_intro_en_1_3.png
+!descents/b2_bench_en.png
+!descents/c2_choice_en.png
+!descents/d2_en_6.png

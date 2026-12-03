@@ -8,14 +8,13 @@ The first numbered release. It brings together Phase 5a (below, never published 
 handover (`docs/handover/BACKLOG.md`).
 
 ### New
-- **Stop any time, carry on later.** Your run is saved after every move. Leave it from the pause menu (or just close the tab),
-  and Begin on the title offers to continue it where you were, or to start a new one.
+- **Stop any time, carry on later.** Your run is saved after every move. Quit to the title from the pause menu (or just close the
+  tab), and Begin on the title offers to continue it where you were, or to start a new one.
 - **Run codes.** The pause menu and the run summary show a short code for the run you are playing. Anyone who opens the game
   with `?seed=<code>` in the address plays the same run: the same draws, the same events.
 - **Run of the week.** Once a week (from Monday, 00:00 UTC) Begin offers a run that is the same for everyone. Take it, or play
   a new run as usual.
-- **Your level.** The title shows your level next to your Journal and goals. Each goal you complete raises it by one, and
-  each one opens something new.
+- **Your level.** The title shows your level next to your Journal and goals. Each goal you complete raises it by one.
 - **Three Worldseeds, three endings.** Making any of the three Worldseeds wins the run. Each has its own colour and its own
   line in the ending, and the Journal keeps a page of the seeds you have planted.
 - **Twelve tiers and six rarities.** Materials now run from Common to Mythic, with stars in the Journal, the offers and your hand.
@@ -24,8 +23,8 @@ handover (`docs/handover/BACKLOG.md`).
 - **The intro** is a short comic of seven panels.
 
 ### Changed
-- **Leave keeps your run.** The pause menu's Quit is now Leave: the run is put away and waits on the title. It used to be
-  thrown away.
+- **Quitting keeps your run.** Quit to title in the pause menu now asks "Leave this run?", and Leave puts the run away to
+  wait on the title. It used to be thrown away.
 - **Depth transition.** Between depths the bench slides away, the window goes dark, and the next depth comes in with its name.
 - **Tutorial.** Each step lights only what it names and waits for that click.
 - **Download size:** the game now downloads at 13.4 MiB (it was 10.2 MiB), most of it the new sound, music and effects.

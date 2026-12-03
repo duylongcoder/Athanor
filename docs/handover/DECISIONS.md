@@ -125,3 +125,9 @@ Mỗi mục gồm bối cảnh, phương án, lý do và cách đảo ngược. 
 - **Phương án:** (a) 1.0.0, theo `bundleVersion`; (b) 0.5.0, bước tiếp theo sau 0.4.0; (c) giữ 0.4.0 và chỉ đặt `bundleVersion`.
 - **Chọn (b).** Release 2 (chế độ dài, B20–B23) chưa làm và build đang vượt trần (D13), nên chưa phải 1.0. 0.4.0 đã là con số của bản trước các tính năng lưu run, mã chuyến, chuyến của tuần. Mục Phase 5a gộp vào 0.5.0 (giữ nguyên nội dung, đổi tiêu đề) vì nó chưa từng phát hành riêng. Dòng dung lượng trong changelog ghi số đo thật (13.4 MiB), đúng cả khi owner chọn nâng trần ở D13. Chưa tạo tag (tag và push là việc của owner).
 - **Đảo ngược:** đổi lại `project.yaml` `project.version` và `PlayerSettings.bundleVersion` (qua Editor, Project Settings > Player > Version), đổi tiêu đề mục trong `CHANGELOG.md`.
+
+## D15 (2026-12-03): evidence web của B32 chỉ đưa ảnh tiêu biểu vào git
+- **Bối cảnh:** 5 web check của B32 sinh khoảng 65 MB ảnh (webtest 129, autoplay 40, descents và các check khác). Cả thư mục `production/qa/evidence` trong git hiện khoảng 21 MB. Luật bằng chứng: ảnh phải "giữ lại" (còn trên đĩa khi đóng việc).
+- **Phương án:** (a) commit hết; (b) commit một bộ chọn lọc, phần còn lại giữ trên đĩa và bỏ qua bằng `.gitignore` riêng của thư mục; (c) không commit ảnh nào.
+- **Chọn (b).** (a) làm repo nặng gấp 4 vì ảnh chạy lại được bất cứ lúc nào bằng lệnh trong `SUMMARY.md`; (c) không để lại gì cho người review trên máy khác. 23 ảnh (title, tutorial, settings, pause en/vi, quit, resume, tổng kết trước/sau sửa, descent, HD2D) cùng mọi `console.txt`/`report.json` vào git.
+- **Đảo ngược:** xoá `production/qa/evidence/b32-web/.gitignore` rồi `git add` thư mục đó.
