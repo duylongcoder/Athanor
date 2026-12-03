@@ -30,3 +30,6 @@ aliases: []
 
 ## Used by
 [[GoldenShots]], [[JournalShots]], [[SettingsScrollTool]], [[StarShots]]
+
+## Tested by
+[[GoldenShotTests]]

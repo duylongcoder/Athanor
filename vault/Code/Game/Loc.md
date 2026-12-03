@@ -48,4 +48,4 @@ aliases: []
 [[BenchView]], [[CardView]], [[CatalystChoiceView]], [[EditorGlobals]], [[EventView]], [[Fonts]], [[GameManager]], [[GoalToast]], [[GoalsView]], [[GoldenShots]], [[HudView]], [[IgniteSequence]], [[JournalShots]], [[JournalView]], [[Label]], [[LocalizationManager]], [[PauseMenu]], [[ReactionCutscene]], [[RunOverView]], [[SettingsScrollTool]], [[SimpleCutscene]], [[StarShots]], [[TitleView]], [[TutorialManager]], [[Wording]]
 
 ## Tested by
-[[HotPathTests]], [[IntroPanelTests]], [[JournalSeedPageTests]], [[JournalViewPagingTests]], [[LabelLineBoxTests]], [[LocTests]], [[NoteTextTests]], [[PrefabBakeTests]], [[RunOverDepthTests]], [[StaticResetTests]]
+[[GoldenShotTests]], [[HotPathTests]], [[IntroPanelTests]], [[JournalSeedPageTests]], [[JournalViewPagingTests]], [[LabelLineBoxTests]], [[LocTests]], [[NoteTextTests]], [[PrefabBakeTests]], [[RunOverDepthTests]], [[StaticResetTests]]

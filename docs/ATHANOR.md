@@ -564,8 +564,7 @@ Undecided or not done. None is decided by being listed.
    on some banners, tight Vietnamese catalyst lines and tall buttons; fog grain judged by eye only; no Legendary material exists so a
    Legendary Journal frame was never shot (do not add one for a screenshot); the lost-run summary is covered by tests only.
 7. ~~**Singletons left:** `ScreenFx.I` and `Sparks.I`~~ closed in Phase 7 Task 7: both are passed through `Bind` as an `FxRefs` (GameManager builds it from its `screenFx` and `sparks` fields).
-8. **Leftover DepthTest tools:** `tools/web/depthmatrix.sh`, `depthprobe.mjs`, `depthshimmer.py`, `depthshimmer.sh` still exist
-   although the prototype they measured is gone; the Phase 6 spec called for deleting them.
+8. ~~**Leftover DepthTest tools**~~ closed 2026-12-03 (handover B28): `depthmatrix.sh`, `depthprobe.mjs`, `depthshimmer.py`, `depthshimmer.sh` deleted.
 9. **studio-tests were removed** in Phase 6. The framework skills `skill-test` and `skill-improve` are left in place, but their
    fixtures are gone.
 10. ~~**Remaining Phase 6 work:** graphify of `Athanor/` (Task 30); EditMode ends at 0 failed and 0 skipped~~ closed in Phase 7: the graphify map is committed and EditMode ends at 0 failed, 0 skipped (section 6).

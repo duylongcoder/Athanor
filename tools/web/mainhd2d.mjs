@@ -159,7 +159,7 @@ try {
         return bufs;
       };
       // pixels that differ between two PNG captures are counted by the size/bytes of the base64 only as a coarse signal; the
-      // pictures are the evidence (compare them by eye or with tools/web/depthshimmer.py)
+      // pictures are the evidence (compare them by eye)
       if (sc === 'sway') {
         report.sway = { note: 'bursts of 4 pictures 250 ms apart; sway is on by default; the Settings toggle is on the title screen' };
         await burst('on');

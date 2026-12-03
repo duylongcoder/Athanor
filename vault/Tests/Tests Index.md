@@ -5,7 +5,7 @@ tags: [moc/tests]
 ---
 
 # Tests
-764 test methods in 80 files. Run: `unity test Athanor --mode EditMode`.
+768 test methods in 80 files. Run: `unity test Athanor --mode EditMode`.
 
 - [[ChainTests]] — 26 tests · covers [[Bench]], [[ChainPlan]], [[ChainPlanner]], [[ContentDb]]
 - [[ContentAssetTests]] — 1 tests · covers [[ContentAssets]]
@@ -36,6 +36,7 @@ tags: [moc/tests]
 - [[DepthLayerTests]] — 9 tests · covers [[ArtLibrary]], [[DepthLayer]], [[DepthMath]], [[Px]]
 - [[DepthLookTests]] — 14 tests · covers [[DepthLook]], [[WindowView]]
 - [[DescentTimelineTests]] — 3 tests · covers [[Bench]], [[BenchView]], [[DepthRig]], [[DescentBanner]], [[FxRefs]], [[ScreenFx]], [[SimpleCutscene]], [[Sparks]]
+- [[GoldenShotTests]] — 3 tests · covers [[GoldenShots]], [[Loc]], [[ViewCapture]]
 - [[HotPathTests]] — 18 tests · covers [[Art]], [[BenchView]], [[CardView]], [[Clickable]], [[ContentAssets]], [[ContentDb]], [[Dust]], [[EventView]]
 - [[HudTests]] — 3 tests · covers [[ContentAssets]], [[ContentDb]], [[HudView]], [[Journal]], [[RunOptions]], [[RunPhase]], [[RunState]], [[Unlocks]]
 - [[IgniteSequenceTests]] — 1 tests · covers [[IgniteSequence]]
@@ -70,7 +71,7 @@ tags: [moc/tests]
 - [[StaticResetTests]] — 9 tests · covers [[Art]], [[AudioMute]], [[DepthRig]], [[EditorGlobals]], [[Haptics]], [[Loc]], [[Palette]], [[PointerInput]]
 - [[TutorialAreaTests]] — 2 tests · covers [[TutorialRect]]
 - [[TutorialFlowTests]] — 12 tests · covers [[AutoPlayer]], [[Bench]], [[ContentAssets]], [[ContentDb]], [[Journal]], [[Profile]], [[Px]], [[RunOptions]]
-- [[TutorialStepsBakeTests]] — 7 tests · covers [[ContentAssets]], [[ContentDb]], [[JournalView]], [[TutorialManager]], [[TutorialRect]], [[TutorialRegion]]
+- [[TutorialStepsBakeTests]] — 8 tests · covers [[ContentAssets]], [[ContentDb]], [[JournalView]], [[TutorialManager]], [[TutorialRect]], [[TutorialRegion]]
 - [[TutorialTests]] — 18 tests · covers [[Bench]], [[ContentData]], [[ContentDb]], [[Effects]], [[IgniteOutcome]], [[Journal]], [[ReactionEvent]], [[RunOptions]]
 - [[ManagerBootTests]] — 4 tests · covers [[ContentManager]], [[FlowState]], [[GameManager]], [[Journal]], [[LocalizationManager]], [[Profile]], [[ProgressManager]], [[RunManager]]
 - [[SingletonTests]] — 4 tests · covers [[Singleton]], [[Singletons]]

@@ -1571,8 +1571,8 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | Dev | property | Available | 12 | public static bool Available |
 | Dev | method | Hook | 14 | public static void Hook(string line) |
 | Fonts | method | FontFor | 13 | public static TMP_FontAsset FontFor(FontKind kind) |
-| Fonts | method | SizeFor | 21 | public static float SizeFor(FontKind kind, int size) |
-| Fonts | method | HalfLeading | 28 | public static int HalfLeading(UnityEngine.TextCore.FaceInfo face, float size) |
+| Fonts | method | SizeFor | 22 | public static float SizeFor(FontKind kind, int size) |
+| Fonts | method | HalfLeading | 29 | public static int HalfLeading(UnityEngine.TextCore.FaceInfo face, float size) |
 | FontKind | value | Title | 7 | Title |
 | FontKind | value | Body | 7 | Body |
 | FontKind | value | Name | 7 | Name |
@@ -2282,6 +2282,9 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | DescentTimelineTests | method | SlideAndClose_AtTheEnd_LeaveEverythingAtRest | 49 | public void SlideAndClose_AtTheEnd_LeaveEverythingAtRest() |
 | GameTestSetup | method | Inject | 10 | public void Inject() |
 | GoldenShotTests | method | Render_Shot_MatchesTheGoldenImage | 11 | public void Render_Shot_MatchesTheGoldenImage(string name) |
+| GoldenShotTests | method | GoldenDir_RendererHasItsOwnFolder_UsesThatFolder | 24 | public void GoldenDir_RendererHasItsOwnFolder_UsesThatFolder() |
+| GoldenShotTests | method | GoldenDir_RendererHasNoFolder_UsesTheSharedFolder | 35 | public void GoldenDir_RendererHasNoFolder_UsesTheSharedFolder() |
+| GoldenShotTests | method | RendererKeyOf_VendorWithPunctuation_KeepsLettersAndDigitsOnly | 46 | public void RendererKeyOf_VendorWithPunctuation_KeepsLettersAndDigitsOnly() |
 | HotPathTests | method | DestroyMade | 19 | public void DestroyMade() |
 | HotPathTests | method | Tick_IdleHud_AllocatesNothing | 43 | public void Tick_IdleHud_AllocatesNothing() |
 | HotPathTests | method | Tick_PotencyUnchanged_KeepsTheSameText | 52 | public void Tick_PotencyUnchanged_KeepsTheSameText() |
@@ -2589,12 +2592,13 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | TutorialStepsBakeTests | field | BaselinePath | 19 | public const string BaselinePath = |
 | TutorialStepsBakeTests | property | AllStepIds | 22 | public static readonly string[] AllStepIds = |
 | TutorialStepsBakeTests | method | EveryStepId_UsedByTheScript_ExistsInTheSequence | 40 | public void EveryStepId_UsedByTheScript_ExistsInTheSequence() |
-| TutorialStepsBakeTests | method | EveryStep_TextKey_HasEnglishAndVietnamese | 57 | public void EveryStep_TextKey_HasEnglishAndVietnamese() |
-| TutorialStepsBakeTests | method | EveryStep_Areas_HaveAHoleAndEveryFixedRegionHasASize | 70 | public void EveryStep_Areas_HaveAHoleAndEveryFixedRegionHasASize() |
-| TutorialStepsBakeTests | method | HoleOf_EveryRegion_IsNamedAfterIt | 81 | public void HoleOf_EveryRegion_IsNamedAfterIt() |
-| TutorialStepsBakeTests | method | SlotOf_BenchRegion_IsItsTileIndex | 91 | public void SlotOf_BenchRegion_IsItsTileIndex() |
-| TutorialStepsBakeTests | method | EveryStep_Rects_EqualTheBaseline | 98 | public void EveryStep_Rects_EqualTheBaseline() |
-| TutorialStepsBakeTests | method | ClickRules_PassFlags_MatchTheOldBehaviour | 116 | public void ClickRules_PassFlags_MatchTheOldBehaviour() |
+| TutorialStepsBakeTests | method | StepsShownWithoutAHub_InTheScript_NeverLightTheEventHub | 57 | public void StepsShownWithoutAHub_InTheScript_NeverLightTheEventHub() |
+| TutorialStepsBakeTests | method | EveryStep_TextKey_HasEnglishAndVietnamese | 73 | public void EveryStep_TextKey_HasEnglishAndVietnamese() |
+| TutorialStepsBakeTests | method | EveryStep_Areas_HaveAHoleAndEveryFixedRegionHasASize | 86 | public void EveryStep_Areas_HaveAHoleAndEveryFixedRegionHasASize() |
+| TutorialStepsBakeTests | method | HoleOf_EveryRegion_IsNamedAfterIt | 97 | public void HoleOf_EveryRegion_IsNamedAfterIt() |
+| TutorialStepsBakeTests | method | SlotOf_BenchRegion_IsItsTileIndex | 107 | public void SlotOf_BenchRegion_IsItsTileIndex() |
+| TutorialStepsBakeTests | method | EveryStep_Rects_EqualTheBaseline | 114 | public void EveryStep_Rects_EqualTheBaseline() |
+| TutorialStepsBakeTests | method | ClickRules_PassFlags_MatchTheOldBehaviour | 132 | public void ClickRules_PassFlags_MatchTheOldBehaviour() |
 | TutorialTests | method | Satchel_Take_PullsANamedCard_FromDrawOrDiscard | 19 | public void Satchel_Take_PullsANamedCard_FromDrawOrDiscard() |
 | TutorialTests | method | Deal_ReplacesTheStartingHand_AndKeepsTheSatchelWhole | 47 | public void Deal_ReplacesTheStartingHand_AndKeepsTheSatchelWhole() |
 | TutorialTests | method | Deal_AfterMakingADiscovery_KeepsTheRack | 57 | public void Deal_AfterMakingADiscovery_KeepsTheRack() |
