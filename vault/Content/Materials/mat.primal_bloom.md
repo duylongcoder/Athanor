@@ -3,16 +3,16 @@ generated: true
 type: material
 id: primal_bloom
 kind: Plant
-tier: 1
+tier: 2
 reactivity: 10
 rarity: -
 locked: false
 aliases: [Primal Bloom]
-tags: [content/material, kind/Plant, tier/1]
+tags: [content/material, kind/Plant, tier/2]
 ---
 
 # Primal Bloom
-`primal_bloom` · **Plant** · tier 1 · reaction index 10 · glow `#f890b8`
+`primal_bloom` · **Plant** · tier 2 · reaction index 10 · glow `#f890b8`
 
 ## Made by
 - [[mat.glowmoss|Glowmoss]] + [[mat.sunbloom|Sunbloom]] + [[mat.deep_tear|Deep Tear]] + [[mat.moondust|Moondust]] + [[mat.bone_ash|Bone Ash]] → [[mat.primal_bloom|Primal Bloom]]

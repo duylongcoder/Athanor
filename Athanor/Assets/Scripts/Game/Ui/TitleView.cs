@@ -1,19 +1,23 @@
 using System;
-using Athanor.Core;
+using Athanor.Gameplay;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Athanor.Game
 {
-    /// <summary>The title, shown over the candlelit workshop.</summary>
+    /// <summary>The title, shown over the candlelit workshop. Runs after PointerInput, so a press and a release are seen in their own frame.</summary>
+    [DefaultExecutionOrder(10)]
     public sealed class TitleView : MonoBehaviour
     {
         const int O = 420;
         public bool BeginPressed { get; private set; }
-        /// <summary>How to play or Watch intro was pressed (GameFlow reads them while the title waits).</summary>
+        /// <summary>How to play or Watch intro was pressed (GameManager reads them while the title waits).</summary>
         public bool HowToPressed { get; private set; }
         public bool IntroPressed { get; private set; }
         /// <summary>Forgets a Begin that was answered by the skip question.</summary>
         public void ClearBegin() => BeginPressed = false;
+        /// <summary>Presses Begin as a click would (PlayMode tests).</summary>
+        public void RequestBegin() => PressBegin();
         public event Action JournalClicked, GoalsClicked, ResetConfirmed, SettingsClosed;
         /// <summary>The Settings panel or the "erase progress?" question is up: the buttons under it do nothing.</summary>
         public bool Asking => (confirm != null && confirm.gameObject.activeSelf) || (skip != null && skip.gameObject.activeSelf) || (panel != null && panel.gameObject.activeSelf);
@@ -28,12 +32,29 @@ namespace Athanor.Game
         [SerializeField] UiButton eraseNo, eraseYes, skipTutorial, skipPlay, back;
         // Settings panel parts
         [SerializeField] Label langValue, vibValue, swayLabel, swayValue, resetLabel, vibLabel, langLabel;
+        [SerializeField] Label sfxLabel, sfxNumber, musicLabel, musicNumber;
         [SerializeField] SpriteRenderer divider2, swayBox, swayFill, vibFill, vibBox;
-        [SerializeField] SpriteRenderer[] cellEdge = new SpriteRenderer[3], cellFill = new SpriteRenderer[3];
-        [SerializeField] Transform[] cell = new Transform[3];
-        [SerializeField] Clickable[] cellHit = new Clickable[3];       // 0 Vibration, 1 Language, 2 Sway
+        [SerializeField] SpriteRenderer[] cellEdge = new SpriteRenderer[5], cellFill = new SpriteRenderer[5];
+        [SerializeField] Transform[] cell = new Transform[5];
+        [SerializeField] Clickable[] cellHit = new Clickable[5];       // the Row indexes below: Vibration, Language, Sway, Sound effects, Music (Dev mode is added at run time)
         [SerializeField] Clickable settingsOutside, resetLink;
-        readonly bool[] cellOver = new bool[3];
+        /// <summary>The Settings viewport: a SpriteMask over the rows' box. The rows' sprites show only inside it.</summary>
+        [SerializeField] SpriteMask viewport;
+        /// <summary>The scroll bar: a 1 px track and a 3 px thumb, shown only when the rows overflow.</summary>
+        [SerializeField] SpriteRenderer barTrack, barThumb;
+        /// <summary>The volume rows' ten pips each: 0-9 Sound effects, 10-19 Music.</summary>
+        [SerializeField] SpriteRenderer[] pips = new SpriteRenderer[20];
+        const int RowVib = 0, RowLang = 1, RowSway = 2, RowSfx = 3, RowMusic = 4, RowDev = 5, Rows = 6;
+        const int Pips = 10;
+        readonly bool[] cellOver = new bool[Rows];
+        // the Dev mode row: cloned from the Camera sway row when Dev.Available (RowDev of the cell arrays)
+        Label devLabel, devValue; SpriteRenderer devBox, devFill;
+        // per row: its label and its value (or number) text, and for the check-box rows the box and the tick
+        readonly Label[] rowLabel = new Label[Rows], rowValue = new Label[Rows];
+        readonly SpriteRenderer[] rowBox = new SpriteRenderer[Rows], rowTick = new SpriteRenderer[Rows];
+        readonly int[] order = new int[Rows];       // the shown rows, top to bottom
+        int shown, scroll;
+        readonly ScrollDrag drag = new ScrollDrag();
         [SerializeField] Label[] outline = new Label[4];
         /// <summary>The title's positions and colours (art px, y down), stored in Title.prefab.</summary>
         [Serializable]
@@ -45,10 +66,13 @@ namespace Athanor.Game
             public float progressY, progressYVi, creditY, creditYVi;
             /// <summary>The erase link's colour at rest and pointed at; the settings cells' fill at rest and pointed at, and how far the fill is inset.</summary>
             public Color resetRest, resetOver, cellRest, cellOver; public float cellInset;
-            /// <summary>The settings rows: pitch and first row's drop with and without the Vibration row, the lower divider's left, width and height and its drop, the erase link's drop.</summary>
-            public float pitch, pitchNoVib, firstRow, firstRowNoVib, dividerX, dividerW, dividerH, dividerY, dividerYNoVib, resetY, resetYNoVib;
+            /// <summary>The settings rows: pitch and first row's drop, the lower divider's left, width and height and its drop, the erase link's drop.</summary>
+            public float pitch, firstRow, dividerX, dividerW, dividerH, dividerY, resetY;
             /// <summary>Inside a row: label left, label and value drops, value left, check box inset and size, its fill's inset and size.</summary>
             public float labelX, labelDy, valueDy, valueDx, boxInset, boxSize, fillInset, fillSize;
+            /// <summary>The scroll viewport (left and top from the panel, width, height), the bar's left from the panel and its width, the thumb's least height,
+            /// the wheel step, the drag slop (all art px), a volume number's centre from the cell's left, and the pips' pitch.</summary>
+            public float viewX, viewY, viewW, viewH, barX, barW, barMin, wheelStep, dragSlop, numberDx, pipStep;
         }
         /// <summary>The title's motion: logo fade-in, the sub-title's delay and fade, the glow's colour, base, swing and speed.</summary>
         [Serializable]
@@ -68,7 +92,7 @@ namespace Athanor.Game
         FxRefs fx;
 
         /// <summary>Takes the player's settings (the title edits them and raises SettingsClosed when the panel closes) and hooks every
-        /// click. GameFlow calls it once at start.</summary>
+        /// click. GameManager calls it once at start.</summary>
         public void Bind(Settings playerSettings, FxRefs effects)
         {
             if (effects == null) throw new System.ArgumentNullException(nameof(effects));
@@ -79,6 +103,8 @@ namespace Athanor.Game
             // their Awake runs only when a hidden dialog first opens
             begin.Bind(); journal.Bind(); goals.Bind(); howTo.Bind(); settingsButton.Bind(); watchIntro.Bind();
             eraseNo.Bind(); eraseYes.Bind(); skipTutorial.Bind(); skipPlay.Bind(); back.Bind();
+            journal.ClickCue = goals.ClickCue = back.ClickCue = null;     // Journal and Goals play ui.open, CloseSettings ui.back
+            settingsButton.ClickCue = Cue.UiOpen;
             begin.Clicked += PressBegin;
             journal.Clicked += PressJournal;
             goals.Clicked += PressGoals;
@@ -91,15 +117,30 @@ namespace Athanor.Game
             skipPlay.Clicked += PlayTutorial;
             back.Clicked += CloseSettings;
             settingsOutside.onClick = CloseSettings;                        // a click outside closes
-            cellHit[0].onClick = ToggleVibration;
-            cellHit[1].onClick = ToggleLanguage;
-            cellHit[2].onClick = ToggleSway;
+            if (Dev.Available) BuildDevRow();
+            // a press that became a drag changes no value
+            cellHit[RowVib].onClick = Tap(ToggleVibration);
+            cellHit[RowLang].onClick = Tap(ToggleLanguage);
+            cellHit[RowSway].onClick = Tap(ToggleSway);
+            cellHit[RowSfx].onClick = Tap(StepSfx);
+            cellHit[RowMusic].onClick = Tap(StepMusic);
+            if (cellHit.Length > RowDev) cellHit[RowDev].onClick = Tap(ToggleDev);
             for (int i = 0; i < cellHit.Length; i++)
             {
                 int k = i;
-                cellHit[k].onEnter = () => { cellOver[k] = true; PaintCell(k); };
+                cellHit[k].onEnter = () => { cellOver[k] = !drag.Dragging; PaintCell(k); };
                 cellHit[k].onExit = () => { cellOver[k] = false; PaintCell(k); };
             }
+            MapRows();
+            // a volume number is centred on its pips (the face and its shadow), whatever the font's own ascent
+            foreach (var n in new[] { sfxNumber, musicNumber })
+            {
+                n.main.verticalAlignment = TMPro.VerticalAlignmentOptions.Middle; n.main.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+                if (n.shadow != null) { n.shadow.verticalAlignment = TMPro.VerticalAlignmentOptions.Middle; n.shadow.rectTransform.pivot = new Vector2(0.5f, 0.5f); }
+            }
+            barTrack.color = Art.Palette.edge; barThumb.color = Art.Palette.gold;
+            viewport.transform.position = Px.Mid(panelBox.x + layout.viewX, panelBox.y + layout.viewY, layout.viewW, layout.viewH);
+            viewport.transform.localScale = new Vector3(layout.viewW / Px.DotSize, layout.viewH / Px.DotSize, 1);
             resetLink.onClick = AskErase;
             resetLink.onEnter = () => resetLabel.Color = layout.resetOver;
             resetLink.onExit = () => resetLabel.Color = layout.resetRest;
@@ -153,8 +194,12 @@ namespace Athanor.Game
 
         // ---- Settings panel ----------------------------------------------------------------------
 
-        const int P = O + 20, PX = 160, PY = 75, CellX = 300, CellW = 150, CellH = 26;
-        const float CellMid = CellX + CellW / 2f;
+        const int P = O + 20;
+        /// <summary>The panel's top-left corner and the value cells' left edge, width and height (art px), stored in Title.prefab.</summary>
+        [Serializable]
+        public struct PanelBox { public int x, y, cellX, cellW, cellH; }
+        [SerializeField] PanelBox panelBox;
+        float CellMid => panelBox.cellX + panelBox.cellW / 2f;
 
         void PaintCell(int i)
         {
@@ -162,64 +207,192 @@ namespace Athanor.Game
             cellFill[i].color = cellOver[i] ? layout.cellOver : layout.cellRest;
         }
 
-        void PlaceCell(int i, float rowY)
+        /// <summary>Wraps a click so it does nothing when the press turned into a drag.</summary>
+        Action Tap(Action click) => () => { if (!drag.Dragging) click(); };
+
+        /// <summary>The cell's box and its hit area, which is the part of the cell inside the viewport (none: the hit is off).</summary>
+        void PlaceCell(int i, int rowY)
         {
-            cellEdge[i].transform.position = Px.Mid(CellX, rowY, CellW, CellH);
-            float fillW = CellW - 2 * layout.cellInset, fillH = CellH - 2 * layout.cellInset;
-            cellFill[i].transform.position = Px.Mid(CellX + layout.cellInset, rowY + layout.cellInset, fillW, fillH);
-            cellHit[i].transform.position = Px.Mid(CellX, rowY, CellW, CellH);
+            cellEdge[i].transform.position = Px.Mid(panelBox.cellX, rowY, panelBox.cellW, panelBox.cellH);
+            float fillW = panelBox.cellW - 2 * layout.cellInset, fillH = panelBox.cellH - 2 * layout.cellInset;
+            cellFill[i].transform.position = Px.Mid(panelBox.cellX + layout.cellInset, rowY + layout.cellInset, fillW, fillH);
+            bool hit = ScrollRows.Clip(rowY, panelBox.cellH, ViewTop, layout.viewH, out float top, out float h);
+            cellHit[i].enabled = hit;
+            if (!hit) return;
+            cellHit[i].transform.position = Px.Mid(panelBox.cellX, top, panelBox.cellW, h);
+            cellHit[i].size = new Vector2(panelBox.cellW, h); cellHit[i].offset = Vector2.zero;
         }
 
-        /// <summary>Lays out the rows (Camera sway, Vibration where the device can, Language) and writes the values.</summary>
+        float ViewTop => panelBox.y + layout.viewY;
+        /// <summary>The gap between the viewport's top and the first row (also below the last): 2 art px.</summary>
+        int Pad => Mathf.RoundToInt(layout.firstRow - layout.viewY);
+        int Pitch => Mathf.RoundToInt(layout.pitch);
+        int MaxScroll => ScrollRows.Max(shown, Pitch, Pad, Mathf.RoundToInt(layout.viewH));
+
+        /// <summary>Adds the Dev mode row as a copy of the Camera sway row, so the prefab stays as shipped and a release build has no trace of it.</summary>
+        void BuildDevRow()
+        {
+            var parent = cell[RowSway].parent;
+            devLabel = Instantiate(swayLabel, parent); devLabel.SetKey("ui.settings.dev");
+            devValue = Instantiate(swayValue, parent);
+            devBox = Instantiate(swayBox, parent); devFill = Instantiate(swayFill, parent);
+            var c = Instantiate(cell[RowSway], parent);
+            int e = cellEdge[RowSway].transform.GetSiblingIndex(), f = cellFill[RowSway].transform.GetSiblingIndex(), h = cellHit[RowSway].transform.GetSiblingIndex();
+            Array.Resize(ref cell, Rows); Array.Resize(ref cellEdge, Rows); Array.Resize(ref cellFill, Rows); Array.Resize(ref cellHit, Rows);
+            cell[RowDev] = c;
+            cellEdge[RowDev] = c.GetChild(e).GetComponent<SpriteRenderer>();
+            cellFill[RowDev] = c.GetChild(f).GetComponent<SpriteRenderer>();
+            cellHit[RowDev] = c.GetChild(h).GetComponent<Clickable>();
+        }
+
+        void MapRows()
+        {
+            rowLabel[RowVib] = vibLabel; rowLabel[RowLang] = langLabel; rowLabel[RowSway] = swayLabel; rowLabel[RowSfx] = sfxLabel; rowLabel[RowMusic] = musicLabel; rowLabel[RowDev] = devLabel;
+            rowValue[RowVib] = vibValue; rowValue[RowLang] = langValue; rowValue[RowSway] = swayValue; rowValue[RowSfx] = sfxNumber; rowValue[RowMusic] = musicNumber; rowValue[RowDev] = devValue;
+            rowBox[RowVib] = vibBox; rowBox[RowSway] = swayBox; rowBox[RowDev] = devBox;
+            rowTick[RowVib] = vibFill; rowTick[RowSway] = swayFill; rowTick[RowDev] = devFill;
+        }
+
+        /// <summary>Lists the rows (Language, Sound effects, Music, Camera sway, then Vibration where the device can and Dev mode in dev builds), clamps the
+        /// scroll to them and writes every value.</summary>
         void RefreshSettings()
         {
             if (panel == null) return;
-            bool vib = Haptics.Supported;
-            float pitch = vib ? layout.pitch : layout.pitchNoVib, row = PY + (vib ? layout.firstRow : layout.firstRowNoVib);
-            // the third row pushes the lower divider and the erase link down
-            divider2.transform.position = Px.Mid(PX + layout.dividerX, PY + (vib ? layout.dividerY : layout.dividerYNoVib), layout.dividerW, layout.dividerH);
-            resetLabel.transform.position = Px.At(layout.centerX, PY + (vib ? layout.resetY : layout.resetYNoVib));
-            PlaceRow(2, row, swayLabel, swayBox, swayFill, swayValue, settings.sway);
-            row += pitch;
-            cell[0].gameObject.SetActive(vib); vibLabel.gameObject.SetActive(vib); vibBox.gameObject.SetActive(vib);
-            vibFill.gameObject.SetActive(vib && settings.haptics); vibValue.gameObject.SetActive(vib);
-            if (vib)
-            {
-                PlaceRow(0, row, vibLabel, vibBox, vibFill, vibValue, settings.haptics);
-                row += pitch;
-            }
-            langLabel.transform.position = Px.At(layout.labelX, row + layout.labelDy);
-            PlaceCell(1, row);
-            langValue.transform.position = Px.At(CellMid, row + layout.valueDy);
+            shown = 0;
+            order[shown++] = RowLang; order[shown++] = RowSfx; order[shown++] = RowMusic; order[shown++] = RowSway;
+            if (Haptics.Supported) order[shown++] = RowVib;
+            if (devBox != null) order[shown++] = RowDev;
+            scroll = ScrollRows.Clamp(scroll, MaxScroll);
             langValue.Text = Loc.NativeName;
-            for (int i = 0; i < 3; i++) PaintCell(i);
+            WriteToggle(RowSway, settings.sway); WriteToggle(RowVib, settings.haptics);
+            if (devBox != null) WriteToggle(RowDev, settings.devMode);
+            WriteVolume(RowSfx); WriteVolume(RowMusic);
+            LayoutRows();
         }
 
-        /// <summary>One on/off row: label, cell, check box and its On or Off word.</summary>
-        void PlaceRow(int i, float row, Label label, SpriteRenderer box, SpriteRenderer fill, Label value, bool on)
+        /// <summary>Puts every shown row at its place for the current scroll (no value is written): the viewport and the lower parts do not move.</summary>
+        void LayoutRows()
         {
-            label.transform.position = Px.At(layout.labelX, row + layout.labelDy);
-            PlaceCell(i, row);
-            box.transform.position = Px.Mid(CellX + layout.boxInset, row + layout.boxInset, layout.boxSize, layout.boxSize);
-            fill.transform.position = Px.Mid(CellX + layout.fillInset, row + layout.fillInset, layout.fillSize, layout.fillSize);
-            fill.gameObject.SetActive(on);
-            value.transform.position = Px.At(CellX + layout.valueDx, row + layout.valueDy);
-            value.SetKey(on ? "ui.settings.on" : "ui.settings.off");
+            divider2.transform.position = Px.Mid(panelBox.x + layout.dividerX, panelBox.y + layout.dividerY, layout.dividerW, layout.dividerH);
+            resetLabel.transform.position = Px.At(layout.centerX, panelBox.y + layout.resetY);
+            for (int i = 0; i < Rows; i++)
+            {
+                bool on = false;
+                for (int k = 0; k < shown; k++) if (order[k] == i) on = true;
+                if (devBox == null && i == RowDev) continue;
+                cell[i].gameObject.SetActive(on);
+                if (!on) { rowLabel[i].gameObject.SetActive(false); rowValue[i].gameObject.SetActive(false); }
+                if (rowBox[i] != null) rowBox[i].gameObject.SetActive(on);
+                if (rowTick[i] != null && !on) rowTick[i].gameObject.SetActive(false);
+                if (i == RowSfx || i == RowMusic) for (int p = 0; p < Pips; p++) pips[(i - RowSfx) * Pips + p].gameObject.SetActive(on);
+            }
+            int pitch = Pitch, view = Mathf.RoundToInt(layout.viewH);
+            for (int k = 0; k < shown; k++)
+            {
+                int i = order[k], top = Mathf.RoundToInt(panelBox.y + layout.firstRow) + k * pitch - scroll;
+                PlaceCell(i, top);
+                rowLabel[i].transform.position = Px.At(layout.labelX, top + layout.labelDy);
+                // text is not clipped by the mask: a row's words show only while the whole row is inside the viewport
+                bool whole = ScrollRows.Inside(top, panelBox.cellH, ViewTop, view);
+                rowLabel[i].gameObject.SetActive(whole); rowValue[i].gameObject.SetActive(whole);
+                if (i == RowLang) rowValue[i].transform.position = Px.At(CellMid, top + layout.valueDy);
+                else if (i == RowSfx || i == RowMusic)
+                {
+                    rowValue[i].transform.position = Px.At(panelBox.cellX + layout.numberDx, top + layout.fillInset + layout.fillSize / 2f);
+                    for (int p = 0; p < Pips; p++)
+                        pips[(i - RowSfx) * Pips + p].transform.position = Px.Mid(panelBox.cellX + layout.valueDx + p * layout.pipStep, top + layout.fillInset, layout.fillSize, layout.fillSize);
+                }
+                else
+                {
+                    rowBox[i].transform.position = Px.Mid(panelBox.cellX + layout.boxInset, top + layout.boxInset, layout.boxSize, layout.boxSize);
+                    rowTick[i].transform.position = Px.Mid(panelBox.cellX + layout.fillInset, top + layout.fillInset, layout.fillSize, layout.fillSize);
+                    rowValue[i].transform.position = Px.At(panelBox.cellX + layout.valueDx, top + layout.valueDy);
+                }
+            }
+            for (int i = 0; i < cell.Length; i++) PaintCell(i);
+            PlaceBar();
         }
 
-        void ToggleSway() { settings.sway = !settings.sway; RefreshSettings(); }
+        /// <summary>The scroll bar: a track the height of the viewport less 2 px at each end and a thumb that travels it; hidden when nothing scrolls.</summary>
+        void PlaceBar()
+        {
+            int max = MaxScroll, view = Mathf.RoundToInt(layout.viewH), pad = Pad;
+            bool bar = max > 0;
+            barTrack.gameObject.SetActive(bar); barThumb.gameObject.SetActive(bar);
+            if (!bar) return;
+            int track = view - 2 * pad, top = Mathf.RoundToInt(panelBox.y + layout.viewY) + pad;
+            int thumb = ScrollRows.ThumbH(track, view, shown * Pitch + pad, Mathf.RoundToInt(layout.barMin));
+            float mid = panelBox.x + layout.barX + (layout.barW - 1) / 2f;
+            barTrack.transform.position = Px.Mid(mid, top, 1, track);
+            barTrack.transform.localScale = new Vector3(1 / Px.DotSize, track / Px.DotSize, 1);
+            barThumb.transform.position = Px.Mid(panelBox.x + layout.barX, top + ScrollRows.ThumbTop(track, thumb, scroll, max), layout.barW, thumb);
+            barThumb.transform.localScale = new Vector3(layout.barW / Px.DotSize, thumb / Px.DotSize, 1);
+        }
 
-        void OpenSettings() { RefreshSettings(); panel.gameObject.SetActive(true); }
+        /// <summary>One on/off row's text and tick.</summary>
+        void WriteToggle(int i, bool on)
+        {
+            if (rowValue[i] == null) return;
+            rowTick[i].gameObject.SetActive(on && IsShown(i));
+            rowValue[i].SetKey(on ? "ui.settings.on" : "ui.settings.off");
+        }
+
+        bool IsShown(int row) { for (int k = 0; k < shown; k++) if (order[k] == row) return true; return false; }
+
+        /// <summary>A volume row's number and its ten pips: gold up to the level, dark after.</summary>
+        void WriteVolume(int i)
+        {
+            int level = i == RowSfx ? settings.sfx : settings.music;
+            rowValue[i].Text = level.ToString();
+            for (int p = 0; p < Pips; p++) pips[(i - RowSfx) * Pips + p].color = p < level ? Art.Palette.gold : Art.Palette.edge;
+        }
+
+        void ToggleSway() { Sfx.Play(Cue.UiToggle); settings.sway = !settings.sway; RefreshSettings(); }
+
+        /// <summary>One press of the Sound effects row: +1, 10 wraps to 0. Applies at once and clicks at the new level; saved when the panel closes.</summary>
+        public void StepSfx()
+        {
+            settings.sfx = Next(settings.sfx);
+            Sfx.Volume = settings.sfx;
+            Sfx.Play(Cue.UiClick);
+            WriteVolume(RowSfx);
+        }
+
+        /// <summary>One press of the Music row: +1, 10 wraps to 0. The music player reads <c>Settings.music</c> and fades to it; the click is the sound-effects level.</summary>
+        public void StepMusic()
+        {
+            settings.music = Next(settings.music);
+            Sfx.Play(Cue.UiClick);
+            WriteVolume(RowMusic);
+        }
+
+        static int Next(int volume) => (Settings.MaxVolume < volume + 1) ? 0 : volume + 1;
+
+        void ToggleDev() { Sfx.Play(Cue.UiToggle); settings.devMode = !settings.devMode; RefreshSettings(); }
+
+        /// <summary>How far the rows are scrolled (0..the most the rows allow).</summary>
+        public int Scroll => scroll;
+
+        /// <summary>Scrolls the rows to this offset (clamped), as the wheel or a drag does.</summary>
+        public void ScrollTo(int offset)
+        {
+            scroll = ScrollRows.Clamp(offset, MaxScroll);
+            LayoutRows();
+        }
+
+        void OpenSettings() { scroll = 0; drag.Press(0, 0, 0); drag.Release(); RefreshSettings(); panel.gameObject.SetActive(true); }
 
         void CloseSettings()
         {
             if (confirm.gameObject.activeSelf) return;
             panel.gameObject.SetActive(false);
+            Sfx.Play(Cue.UiBack);
             SettingsClosed?.Invoke();
         }
 
         void ToggleVibration()
         {
+            Sfx.Play(Cue.UiToggle);
             settings.haptics = !settings.haptics;
             Haptics.Enabled = settings.haptics;
             if (settings.haptics) Haptics.Pulse(Haptics.Discovery);      // the toggle pulses once when turned on
@@ -229,6 +402,7 @@ namespace Athanor.Game
         /// <summary>A tap anywhere on the value: English and Vietnamese take turns. Applies at once.</summary>
         void ToggleLanguage()
         {
+            Sfx.Play(Cue.UiToggle);
             string next = Loc.Vi ? Loc.English : Loc.Vietnamese;
             settings.language = next;
             Dev.Hook("[loc] " + next);
@@ -255,8 +429,33 @@ namespace Athanor.Game
 
         public void Close() => gameObject.SetActive(false);
 
+        /// <summary>The wheel (anywhere over the dialog) and a press-drag on the viewport scroll the rows; the thumb only shows where they are.</summary>
+        void ScrollInput()
+        {
+            int max = MaxScroll;
+            if (max <= 0 || confirm.gameObject.activeSelf) return;
+            var w = PointerInput.World;
+            float x = w.x + Px.W / 2f, y = Px.H / 2f - w.y;
+            int now = scroll;
+            var mouse = Mouse.current;
+            if (mouse != null && x >= panelBox.x && x < panelBox.x + 320 && y >= panelBox.y && y < panelBox.y + 210)
+                now = ScrollRows.Wheel(now, mouse.scroll.ReadValue().y, Mathf.RoundToInt(layout.wheelStep), max);
+            float vx = panelBox.x + layout.viewX, vy = ViewTop;
+            if (PointerInput.Down && x >= vx && x < vx + layout.viewW && y >= vy && y < vy + layout.viewH) drag.Press(x, y, scroll);
+            if (drag.Held)
+            {
+                if (PointerInput.Held) now = drag.Move(x, y, Mathf.RoundToInt(layout.dragSlop), max, now);
+                else drag.Release();
+            }
+            if (drag.Dragging) for (int i = 0; i < cellOver.Length; i++) if (cellOver[i]) { cellOver[i] = false; PaintCell(i); }
+            if (now == scroll) return;
+            scroll = now;
+            LayoutRows();
+        }
+
         void Update()
         {
+            if (panel.gameObject.activeSelf) ScrollInput();
             age += Time.deltaTime;
             float k = Mathf.Clamp01(age / timing.fadeIn), pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * timing.glowSpeed);
             logo.Alpha = k; sub.Alpha = Mathf.Clamp01((age - timing.subDelay) / timing.subFade);

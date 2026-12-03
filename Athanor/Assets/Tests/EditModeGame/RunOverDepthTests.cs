@@ -1,5 +1,6 @@
+using System.Linq;
 using System.Reflection;
-using Athanor.Core;
+using Athanor.Gameplay;
 using Athanor.Game;
 using NUnit.Framework;
 using UnityEditor;
@@ -16,6 +17,14 @@ namespace Athanor.Tests
     {
         PrefabFixture fixture;
         RunOverView view;
+
+        [Test] public void ReactionsText_CountsLikeTheJournal_NoSeedRecipes()
+        {
+            var db = new ContentDb(ContentAssets.Data());
+            var book = new Journal();
+            foreach (var r in db.Recipes) book.Learn(r.items);                       // everything known, seed recipes included
+            Assert.AreEqual(Loc.T("ui.common.of", ("a", 84), ("b", 84)), RunOverView.ReactionsText(book, db));
+        }
 
         [SetUp] public void Build()
         {
@@ -34,7 +43,7 @@ namespace Athanor.Tests
         // labels under a hidden view do not hear Loc.Changed in edit mode; run the same rewrite the label runs on a language change
         static void Relabel(Label l) => typeof(Label).GetMethod("Relabel", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(l, null);
 
-        static readonly int Final = new ContentDb(JsonUtility.FromJson<ContentData>(Resources.Load<TextAsset>("content").text)).FinalDepth;
+        static readonly int Final = new ContentDb(ContentAssets.Data()).FinalDepth;
 
         static string Of(int n) => Loc.T("ui.common.of", ("a", n), ("b", Final));
 

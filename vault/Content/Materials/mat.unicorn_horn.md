@@ -3,16 +3,16 @@ generated: true
 type: material
 id: unicorn_horn
 kind: Beast
-tier: 2
+tier: 6
 reactivity: 3
 rarity: -
 locked: false
 aliases: [Unicorn Horn]
-tags: [content/material, kind/Beast, tier/2]
+tags: [content/material, kind/Beast, tier/6]
 ---
 
 # Unicorn Horn
-`unicorn_horn` · **Beast** · tier 2 · reaction index 3 · glow `#f890b8`
+`unicorn_horn` · **Beast** · tier 6 · reaction index 3 · glow `#f890b8`
 
 ## Made by
 - [[mat.pixie_wing|Pixie Wing]] + [[mat.moonpetal|Moonpetal]] → [[mat.unicorn_horn|Unicorn Horn]] _(heat ≥ 10)_

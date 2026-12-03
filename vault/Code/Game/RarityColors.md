@@ -19,7 +19,7 @@ aliases: []
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public Color common, uncommon, rare, legendary` | 10 |  |
+| field | `public Color common, uncommon, rare, epic, legendary, mythic` | 10 |  |
 
 ## Used by
 [[Palette]]

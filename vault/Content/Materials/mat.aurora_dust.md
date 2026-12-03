@@ -3,16 +3,16 @@ generated: true
 type: material
 id: aurora_dust
 kind: Powder
-tier: 3
+tier: 7
 reactivity: 8
 rarity: -
 locked: false
 aliases: [Aurora Dust]
-tags: [content/material, kind/Powder, tier/3]
+tags: [content/material, kind/Powder, tier/7]
 ---
 
 # Aurora Dust
-`aurora_dust` · **Powder** · tier 3 · reaction index 8 · glow `#6ee6c8`
+`aurora_dust` · **Powder** · tier 7 · reaction index 8 · glow `#6ee6c8`
 
 ## Made by
 - [[mat.unicorn_horn|Unicorn Horn]] + [[mat.storm_glass|Storm Glass]] → [[mat.aurora_dust|Aurora Dust]] _(heat ≥ 14)_

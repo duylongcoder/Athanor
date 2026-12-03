@@ -389,15 +389,16 @@ function azoth() {
   s.px(12, 16, R.gold[4]); sparkle(s, 19, 5, '#ffffff'); s.px(4, 7, '#c8fff4'); s.px(20, 12, '#7cdcd4');
   return s;
 }
-function worldseed() {
-  const s = spr(), M = ['#7a6a3a', '#d4c080', '#fff0b0', '#ffffff', '#ffffff'], G = R.green;
-  const ring = (front) => { for (let a = 0; a < 6.283; a += 0.03) { const x = 12 + Math.cos(a) * 10.5, y = 15 + Math.sin(a) * 3.6; if ((Math.sin(a) > 0) === front) s.px(x, y, Math.cos(a) < -0.3 ? R.teal[4] : Math.cos(a) < 0.5 ? R.teal[3] : R.blue[3]); } };
+/** The three world seeds share one silhouette; the ring and the sprout carry the colour (rc: [far, mid, near] palettes, sprout: palette). */
+function worldseed(rc = [R.teal[4], R.teal[3], R.blue[3]], G = R.green) {
+  const s = spr(), M = ['#7a6a3a', '#d4c080', '#fff0b0', '#ffffff', '#ffffff'];
+  const ring = (front) => { for (let a = 0; a < 6.283; a += 0.03) { const x = 12 + Math.cos(a) * 10.5, y = 15 + Math.sin(a) * 3.6; if ((Math.sin(a) > 0) === front) s.px(x, y, Math.cos(a) < -0.3 ? rc[0] : Math.cos(a) < 0.5 ? rc[1] : rc[2]); } };
   ring(false);
   s.ell(12, 13.5, 5.6, 7.6, (nx, ny) => { const l = -nx * 0.6 - ny * 0.55 + 0.25; return ny < -0.75 && Math.abs(nx) > 0.55 ? null : M[l > 0.75 ? 4 : l > 0.35 ? 3 : l > -0.1 ? 2 : l > -0.5 ? 1 : 0]; });
   s.line(12, 8, 12, 19, M[1]); s.px(12, 13, R.gold[3]); s.px(12, 14, R.gold[3]);
   ring(true);
   s.line(12, 6, 12, 2, G[3]); s.poly([[12, 4], [8, 1], [7, 4], [10, 5]], G[4]); s.poly([[12, 3], [16, 0], [17, 3], [14, 4]], G[3]);
-  sparkle(s, 4, 6, '#ffffff'); sparkle(s, 20, 21, R.teal[4]); s.px(20, 5, '#ffffff'); s.px(3, 20, R.gold[4]);
+  sparkle(s, 4, 6, '#ffffff'); sparkle(s, 20, 21, rc[0]); s.px(20, 5, '#ffffff'); s.px(3, 20, R.gold[4]);
   return s.outline();
 }
 
@@ -506,11 +507,14 @@ function bone(P, band) {
 const withSparks = (s, c = '#ffffff') => { sparkle(s, 18, 5, c); s.px(5, 6, c); s.px(20, 12, c); return s; };
 
 const pale = ['#3a4a6a', '#8fa8d0', '#c8d8f0', '#e8f4ff', '#ffffff'];
-/** Material id (as in content.json) => builder returning a 24x24 Spr. */
+/** Material id (as in Assets/Content/Materials) => builder returning a 24x24 Spr. */
 const ICONS = {
   ember_coal: emberCoal, iron_ore: () => ore(R.stone, R.iron, R.orange[2]), starmetal_ore: () => ore(R.dark, R.blue, '#ffffff'),
   gold_ingot: () => ingot(R.gold), sky_iron: () => ingot(R.iron, R.blue[3]), quicksilver, sun_amalgam: sunAmalgam, living_gold: livingGold,
-  humstone: () => crystals(R.violet), frost_salt: () => cubes(R.blue), cinnabar, storm_glass: stormGlass, star_shard: starShard, seer_s_orb: seerOrb, worldseed,
+  humstone: () => crystals(R.violet), frost_salt: () => cubes(R.blue), cinnabar, storm_glass: stormGlass, star_shard: starShard, seer_s_orb: seerOrb,
+  worldseed_flowing: () => worldseed(),
+  worldseed_burning: () => worldseed([R.orange[4], R.orange[3], R.red[3]], R.orange),
+  worldseed_keeping: () => worldseed([R.gold[4], R.gold[3], R.green[3]], R.green),
   sulfur: () => bowlPowder(R.gold), moondust: () => pouch(R.blue, R.wood), bone_ash: () => ashPile(R.ash), aurora_dust: auroraDust,
   heaven_s_ash: () => { const s = ashPile(pale, false); sparkle(s, 12, 8, '#ffffff'); s.px(6, 12, '#ffffff'); s.px(18, 13, '#e8f4ff'); s.px(4, 16, '#c8d8f0'); return s; },
   deep_tear: () => potionRound(R.teal), dragon_blood: () => potionTall(R.red), verdant_tonic: () => potionFlask(R.green), lifewater,

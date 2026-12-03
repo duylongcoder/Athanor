@@ -12,21 +12,21 @@ aliases: []
 # JournalCell
 
 `public sealed class JournalCell` : `MonoBehaviour`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Ui/JournalCell.cs:10-15`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Ui/JournalCell.cs:8-12`
 
-> One cell of the journal's grid: the material's icon with its click. An Uncommon or better starting material also gets a star at the cell's corner; that row is made when the cell is set up (5 of the 81 cells), not baked into every cell.
+> One cell of the journal's grid: the material's icon with its click. No star: a starter has no rarity, and the page's title band names it.
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public SpriteRenderer icon` | 12 |  |
-| field | `public Clickable click` | 13 |  |
+| field | `public SpriteRenderer icon` | 10 |  |
+| field | `public Clickable click` | 11 |  |
 
 ## Uses
-[[Clickable]], [[RarityStars]]
+[[Clickable]]
 
 ## Used by
-[[JournalView]], [[TutorialController]], [[TutorialStepsMigration]], [[ViewRef]]
+[[JournalView]], [[TutorialManager]], [[TutorialRect]], [[TutorialRegion]]
 
 ## Tested by
-[[PrefabBakeTests]]
+[[JournalSeedPageTests]], [[JournalViewPagingTests]], [[PrefabBakeTests]]

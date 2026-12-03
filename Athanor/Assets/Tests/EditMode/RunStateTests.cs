@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Athanor.Core;
+using Athanor.Gameplay;
 using NUnit.Framework;
 
 namespace Athanor.Tests
@@ -39,6 +39,22 @@ namespace Athanor.Tests
             Assert.AreEqual(5, r.Hand.Count); Assert.AreEqual(4, r.TrialsLeft); Assert.AreEqual(2, r.RedrawsLeft);
             Assert.AreEqual(300, r.Target); Assert.AreEqual(1, r.Depth); Assert.AreEqual(RunPhase.Playing, r.Phase);
             Assert.AreEqual(0, r.Potency);
+        }
+
+        [Test] public void Cheat_ClearDepth_PutsPotencyAtTarget_AndTheNextIgniteIsTheNormalPath()
+        {
+            var r = new RunState(new ContentDb(TestContent.Load()), new Journal(), 1);
+            Assert.IsTrue(r.Cheat(DevCheat.ClearDepth));
+            Assert.AreEqual(r.Target, r.Potency);
+            Assert.AreEqual(RunPhase.Playing, r.Phase);
+        }
+
+        [Test] public void Cheat_AddTrialsAndRedraws_AddThree()
+        {
+            var r = new RunState(new ContentDb(TestContent.Load()), new Journal(), 1);
+            int t = r.TrialsLeft, d = r.RedrawsLeft;
+            Assert.IsTrue(r.Cheat(DevCheat.AddTrials)); Assert.IsTrue(r.Cheat(DevCheat.AddRedraws));
+            Assert.AreEqual(t + 3, r.TrialsLeft); Assert.AreEqual(d + 3, r.RedrawsLeft);
         }
 
         [Test] public void Place_Then_Unplace_ReturnsCard()
@@ -284,6 +300,131 @@ namespace Athanor.Tests
             var r = RunWith(Custom(Far, "x"), 1, "a", "b");
             PlaceId(r, "a", 0); PlaceId(r, "b", 1);
             Assert.AreEqual(RunPhase.Won, r.Ignite().PhaseAfter);
+        }
+
+        /// <summary>Tiny content plus three tier 12 world seeds (a+b, a+c, b+c) and a tier 11 result (a+d); no single ultimate id is named.</summary>
+        static ContentData SeedContent()
+        {
+            var d = Custom(Far, "");
+            d.materials = d.materials.Concat(new[]
+            {
+                TestContent.Mat("w1", "Crystal", 12), TestContent.Mat("w2", "Crystal", 12), TestContent.Mat("w3", "Crystal", 12), TestContent.Mat("m11", "Crystal", 11),
+            }).ToArray();
+            d.recipes = new[] { TestContent.Rec("a", "b", "w1"), TestContent.Rec("a", "c", "w2"), TestContent.Rec("b", "c", "w3"), TestContent.Rec("a", "d", "m11") };
+            d.rules.potencyByTier = new long[] { 0, 20, 60, 180, 500, 1500, 4500, 13500, 40500, 121500, 364500, 1093500, 3280500 };
+            return d;
+        }
+
+        [TestCase("a", "b")] [TestCase("a", "c")] [TestCase("b", "c")]
+        public void MakingAnyWorldSeed_AtDepthOne_WinsTheRun(string first, string second)
+        {
+            var r = RunWith(SeedContent(), 1, first, second);
+            PlaceId(r, first, 0); PlaceId(r, second, 1);
+            Assert.AreEqual(RunPhase.Won, r.Ignite().PhaseAfter);
+        }
+
+        // ---- which seed ended the run, and the profile's planted set ----------------------------------
+
+        static RunState WonBySeed(string first, string second, ContentData d = null)
+        {
+            var r = RunWith(d ?? SeedContent(), 1, first, second);
+            PlaceId(r, first, 0); PlaceId(r, second, 1);
+            Assert.AreEqual(RunPhase.Won, r.Ignite().PhaseAfter);
+            return r;
+        }
+
+        [TestCase("a", "b", "w1")] [TestCase("a", "c", "w2")] [TestCase("b", "c", "w3")]
+        public void RunState_MadeSeed_IsTheWorldSeedThatEndedTheRun(string first, string second, string seed)
+        {
+            Assert.AreEqual(seed, WonBySeed(first, second).MadeSeed);
+        }
+
+        [Test] public void RunState_MadeSeed_IsNullBeforeAWin_AndForALowTierNamedUltimate()
+        {
+            var r = RunWith(SeedContent(), 1, "a", "d");
+            Assert.IsNull(r.MadeSeed);
+            PlaceId(r, "a", 0); PlaceId(r, "d", 1); r.Ignite();
+            Assert.IsNull(r.MadeSeed);
+            Assert.IsNull(WonBySeed("a", "b", Custom(Far, "x")).MadeSeed);     // x is tier 1, named ultimate: wins but is no WorldSeed
+        }
+
+        [TestCase("a", "b", "w1")] [TestCase("a", "c", "w2")] [TestCase("b", "c", "w3")]
+        public void Profile_FirstWinBySeed_PlantsItOnce_AndUnlocksThePage(string first, string second, string seed)
+        {
+            var p = new Profile();
+            Assert.IsFalse(p.PlantedAny);
+            p.RunEnded(WonBySeed(first, second));
+            CollectionAssert.AreEqual(new[] { seed }, p.Planted);
+            Assert.IsTrue(p.PlantedAny);
+            p.RunEnded(WonBySeed(first, second));                               // the same seed again
+            CollectionAssert.AreEqual(new[] { seed }, p.Planted);
+            Assert.AreEqual(2, p.RunsWon);
+        }
+
+        [Test] public void Profile_Planted_KeepsTheOrderOfFirstPlanting()
+        {
+            var p = new Profile();
+            p.RunEnded(WonBySeed("b", "c")); p.RunEnded(WonBySeed("a", "b")); p.RunEnded(WonBySeed("b", "c"));
+            CollectionAssert.AreEqual(new[] { "w3", "w1" }, p.Planted);
+        }
+
+        [Test] public void Profile_ALostRun_OrALowTierWin_PlantsNothing()
+        {
+            var p = new Profile();
+            p.RunEnded(WonBySeed("a", "b", Custom(Far, "x")));
+            Assert.AreEqual(1, p.RunsWon);
+            Assert.IsFalse(p.PlantedAny);
+            CollectionAssert.IsEmpty(p.Planted);
+        }
+
+        [Test] public void Profile_Planted_RoundTripsThroughData_AndAnOldSaveLoadsEmpty()
+        {
+            var db = new ContentDb(SeedContent());
+            var p = new Profile(); p.RunEnded(WonBySeed("a", "c"));
+            var q = Profile.FromData(p.ToData(), db);
+            CollectionAssert.AreEqual(new[] { "w2" }, q.Planted);
+            var old = new ProfileData { rewardSeed = 5, runsWon = 3 };        // no planted field at all
+            var o = Profile.FromData(old, db);
+            CollectionAssert.IsEmpty(o.Planted); Assert.IsFalse(o.PlantedAny); Assert.AreEqual(3, o.RunsWon);
+        }
+
+        [Test] public void Profile_FromData_KeepsOnlyWorldSeeds_Once()
+        {
+            var db = new ContentDb(SeedContent());
+            var d = new ProfileData { rewardSeed = 5, planted = new[] { "w3", "m11", "a", "gone", "", null, "w3", "w1" } };
+            CollectionAssert.AreEqual(new[] { "w3", "w1" }, Profile.FromData(d, db).Planted);
+        }
+
+        [Test] public void MakingATierElevenResult_AtDepthOne_DoesNotWinTheRun()
+        {
+            var r = RunWith(SeedContent(), 1, "a", "d");
+            PlaceId(r, "a", 0); PlaceId(r, "d", 1);
+            Assert.AreNotEqual(RunPhase.Won, r.Ignite().PhaseAfter);
+        }
+
+        [Test] public void ContentDb_IsUltimate_IsTheWorldSeedRarity_ElseTheNamedId()
+        {
+            var db = new ContentDb(SeedContent());
+            CollectionAssert.AreEquivalent(new[] { "w1", "w2", "w3" }, new[] { "w1", "w2", "w3", "m11", "x", "y", "a" }.Where(db.IsUltimate));
+            Assert.IsFalse(db.IsUltimate(null)); Assert.IsFalse(db.IsUltimate("nope"));
+            Assert.IsTrue(new ContentDb(Custom(Far, "x")).IsUltimate("x"));   // a fixture can still name its own
+        }
+
+        [Test] public void Bot_KnowingOnlyTheWayToOneWorldSeed_Wins()
+        {
+            var d = SeedContent();
+            d.recipes = new[] { TestContent.Rec("b", "c", "w3") };
+            var db = new ContentDb(d);
+            var bot = new AutoPlayer(db);
+            Assert.IsTrue(bot.KnowsTheWay);
+            int wins = 0;
+            for (int seed = 1; seed <= 20; seed++)
+            {
+                var r = new RunState(db, FullJournal(db), seed);
+                for (int i = 0; i < 40 && r.Phase != RunPhase.Won && r.Phase != RunPhase.Lost; i++) bot.Step(r);
+                if (r.Phase == RunPhase.Won) wins++;
+            }
+            Assert.Greater(wins, 10);
         }
 
         static Journal FullJournal(ContentDb db) => Sim.FullJournal(db);

@@ -12,7 +12,7 @@ aliases: []
 # IgniteSequence.Timing
 
 `public struct IgniteSequence.Timing`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Boot/IgniteSequence.cs:22-51` · Nested in [[IgniteSequence]]
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Boot/IgniteSequence.cs:22-53` · Nested in [[IgniteSequence]]
 
 > Paces, waits and durations, in seconds unless the name says otherwise.
 
@@ -33,3 +33,4 @@ aliases: []
 | field | `public float rackWaitKept, rackWaitNone` | 46 | The wait after the flights: with something kept (times end pace), and without. |
 | field | `public float lostText` | 48 | How long the "lost" text of a dropped item floats. |
 | field | `public float rackTrailChance` | 50 | Chance per frame of a trail spark on a flying icon. |
+| field | `public float bigHold` | 52 | The held beat before the burst of a big reaction (times pace). |

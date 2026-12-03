@@ -3,16 +3,16 @@ generated: true
 type: material
 id: pixie_wing
 kind: Beast
-tier: 1
+tier: 2
 reactivity: 7
 rarity: -
 locked: false
 aliases: [Pixie Wing]
-tags: [content/material, kind/Beast, tier/1]
+tags: [content/material, kind/Beast, tier/2]
 ---
 
 # Pixie Wing
-`pixie_wing` · **Beast** · tier 1 · reaction index 7 · glow `#f890b8`
+`pixie_wing` · **Beast** · tier 2 · reaction index 7 · glow `#f890b8`
 
 ## Made by
 - [[mat.sunbloom|Sunbloom]] + [[mat.moondust|Moondust]] → [[mat.pixie_wing|Pixie Wing]]

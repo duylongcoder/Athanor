@@ -3,16 +3,16 @@ generated: true
 type: material
 id: quickfire
 kind: Potion
-tier: 2
+tier: 5
 reactivity: 8
 rarity: -
 locked: false
 aliases: [Quickfire]
-tags: [content/material, kind/Potion, tier/2]
+tags: [content/material, kind/Potion, tier/5]
 ---
 
 # Quickfire
-`quickfire` · **Potion** · tier 2 · reaction index 8 · glow `#ee6a3c`
+`quickfire` · **Potion** · tier 5 · reaction index 8 · glow `#ee6a3c`
 
 ## Made by
 - [[mat.spark_quartz|Spark Quartz]] + [[mat.ember_coal|Ember Coal]] → [[mat.quickfire|Quickfire]] _(heat ≥ 10)_

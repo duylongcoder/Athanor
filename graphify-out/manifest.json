@@ -1,800 +1,1268 @@
 {
   "Athanor/Assets/Art/Fx/Sheets/collect-burst.json": {
-    "mtime": 1794793289.8586483,
-    "seen": 1795055287.830076,
+    "mtime": 1795448319.7055793,
+    "seen": 1795628483.623905,
     "ast_hash": "889f0321809950edaccded05944fe197",
     "semantic_hash": "889f0321809950edaccded05944fe197"
   },
   "Athanor/Assets/Art/Fx/Sheets/holy-pillar.json": {
-    "mtime": 1794793289.8596485,
-    "seen": 1795055287.83008,
+    "mtime": 1795448319.7059317,
+    "seen": 1795628483.623907,
     "ast_hash": "ff526befd570ea68f713bea77d39b7c3",
     "semantic_hash": "ff526befd570ea68f713bea77d39b7c3"
   },
   "Athanor/Assets/Art/Fx/Sheets/implosion.json": {
-    "mtime": 1794793289.8596485,
-    "seen": 1795055287.8300824,
+    "mtime": 1795448319.706771,
+    "seen": 1795628483.623907,
     "ast_hash": "08fce9b7655cbef2d46707baf9c3543f",
     "semantic_hash": "08fce9b7655cbef2d46707baf9c3543f"
   },
   "Athanor/Assets/Art/Fx/Sheets/poof.json": {
-    "mtime": 1794793289.8606484,
-    "seen": 1795055287.8300843,
+    "mtime": 1795448319.707548,
+    "seen": 1795628483.623908,
     "ast_hash": "3bbb5c868acbe8486569a4250f65066d",
     "semantic_hash": "3bbb5c868acbe8486569a4250f65066d"
   },
   "Athanor/Assets/Editor/ArtLibraryBuilder.cs": {
-    "mtime": 1795050660.6333401,
-    "seen": 1795055287.8300862,
-    "ast_hash": "cb0a5343d858426ea8ddca95577bb805",
-    "semantic_hash": "cb0a5343d858426ea8ddca95577bb805"
+    "mtime": 1795622883.0644665,
+    "seen": 1795628483.6239092,
+    "ast_hash": "48d24c5b426ab6d126e11aaa3f9aa150",
+    "semantic_hash": "48d24c5b426ab6d126e11aaa3f9aa150"
   },
   "Athanor/Assets/Editor/AtlasBuilder.cs": {
-    "mtime": 1795050660.6333401,
-    "seen": 1795055287.8300877,
-    "ast_hash": "d862442c73b256a0a7526d0df328a706",
-    "semantic_hash": "d862442c73b256a0a7526d0df328a706"
+    "mtime": 1795622883.0623925,
+    "seen": 1795628483.6239092,
+    "ast_hash": "9356929e234e3b8734a3c051dcd229cc",
+    "semantic_hash": "9356929e234e3b8734a3c051dcd229cc"
+  },
+  "Athanor/Assets/Editor/Balance/BalanceReports.cs": {
+    "mtime": 1795622883.0657086,
+    "seen": 1795628483.6239092,
+    "ast_hash": "2b02375067fb84c2b282780950b938b8",
+    "semantic_hash": "2b02375067fb84c2b282780950b938b8"
+  },
+  "Athanor/Assets/Editor/CheckSprites.cs": {
+    "mtime": 1795622883.06209,
+    "seen": 1795628483.62391,
+    "ast_hash": "55faf76fa144f5a027951b9eb5011b80",
+    "semantic_hash": "55faf76fa144f5a027951b9eb5011b80"
+  },
+  "Athanor/Assets/Editor/Content/ContentInspectors.cs": {
+    "mtime": 1795787367.1585853,
+    "seen": 1795798066.336069,
+    "ast_hash": "fa5e47a556a4c0b6f01a395a039c1597",
+    "semantic_hash": "fa5e47a556a4c0b6f01a395a039c1597"
+  },
+  "Athanor/Assets/Editor/FixCandleImport.cs": {
+    "mtime": 1795622883.0634642,
+    "seen": 1795628483.62391,
+    "ast_hash": "8ca3a34d3c1e0484e08bd1872de91c80",
+    "semantic_hash": "8ca3a34d3c1e0484e08bd1872de91c80"
   },
   "Athanor/Assets/Editor/FlipbookImporter.cs": {
-    "mtime": 1795050660.6333401,
-    "seen": 1795055287.8300896,
+    "mtime": 1795622883.0641801,
+    "seen": 1795628483.623911,
     "ast_hash": "08d4d5dcdb2fb745c16e7bb1763cc3af",
     "semantic_hash": "08d4d5dcdb2fb745c16e7bb1763cc3af"
   },
   "Athanor/Assets/Editor/FontBuilder.cs": {
-    "mtime": 1794793289.8606484,
-    "seen": 1795055287.830091,
-    "ast_hash": "912ff4b8bf827732a48d1d81fe3a891b",
-    "semantic_hash": "912ff4b8bf827732a48d1d81fe3a891b"
+    "mtime": 1795622883.0632033,
+    "seen": 1795628483.623911,
+    "ast_hash": "7e23fa8a59ae6683831ccf45d9ff8b5a",
+    "semantic_hash": "7e23fa8a59ae6683831ccf45d9ff8b5a"
   },
   "Athanor/Assets/Editor/LayoutData.cs": {
-    "mtime": 1794995182.9845626,
-    "seen": 1795055287.830093,
+    "mtime": 1795622883.062668,
+    "seen": 1795628483.6239119,
     "ast_hash": "16877c676b9fe3743c1bccc2f914cc37",
     "semantic_hash": "16877c676b9fe3743c1bccc2f914cc37"
   },
+  "Athanor/Assets/Editor/ManagerInspectors.cs": {
+    "mtime": 1795625816.2613184,
+    "seen": 1795628483.6239119,
+    "ast_hash": "7b9ed0e2412e6814660de6cc06bb8484",
+    "semantic_hash": "7b9ed0e2412e6814660de6cc06bb8484"
+  },
+  "Athanor/Assets/Editor/Migration/ManagerSceneMigration.cs": {
+    "mtime": 1795624249.904432,
+    "seen": 1795628483.623913,
+    "ast_hash": "7e00570bbe33dc9e075f6152214dee90",
+    "semantic_hash": "7e00570bbe33dc9e075f6152214dee90"
+  },
+  "Athanor/Assets/Editor/Shared/ContentAssets.cs": {
+    "mtime": 1795622883.0670435,
+    "seen": 1795628483.623913,
+    "ast_hash": "542a5cb1e8863f5c5064c55e73268daa",
+    "semantic_hash": "542a5cb1e8863f5c5064c55e73268daa"
+  },
+  "Athanor/Assets/Editor/Shared/ContentSnapshot.cs": {
+    "mtime": 1795622883.0664868,
+    "seen": 1795628483.623914,
+    "ast_hash": "ac80c5bd12b0e5be27d8b101b222ebf7",
+    "semantic_hash": "ac80c5bd12b0e5be27d8b101b222ebf7"
+  },
   "Athanor/Assets/Editor/Shared/EditorGlobals.cs": {
-    "mtime": 1794963567.774799,
-    "seen": 1795055287.8300943,
-    "ast_hash": "87c23beb1c21865e3450a756e42f0056",
-    "semantic_hash": "87c23beb1c21865e3450a756e42f0056"
+    "mtime": 1795622883.0675075,
+    "seen": 1795628483.623914,
+    "ast_hash": "34c8d810ea78de001b512354d68b1ff7",
+    "semantic_hash": "34c8d810ea78de001b512354d68b1ff7"
+  },
+  "Athanor/Assets/Editor/Shared/GoldenShots.cs": {
+    "mtime": 1795784307.5594997,
+    "seen": 1795798066.336076,
+    "ast_hash": "476efd55c98671bb90533dc1fc67092e",
+    "semantic_hash": "476efd55c98671bb90533dc1fc67092e"
+  },
+  "Athanor/Assets/Editor/Shared/Reserialize.cs": {
+    "mtime": 1795622883.0659616,
+    "seen": 1795628483.623915,
+    "ast_hash": "5be7cfea8f13757c468cd4281cbb51d3",
+    "semantic_hash": "5be7cfea8f13757c468cd4281cbb51d3"
+  },
+  "Athanor/Assets/Editor/Shared/ViewCapture.cs": {
+    "mtime": 1795622883.0667892,
+    "seen": 1795628483.623915,
+    "ast_hash": "9cc1cf0a170e54a985d7b234bfd56fdc",
+    "semantic_hash": "9cc1cf0a170e54a985d7b234bfd56fdc"
+  },
+  "Athanor/Assets/Editor/Simulation/Sim.cs": {
+    "mtime": 1795805592.7953458,
+    "seen": 1795808571.267591,
+    "ast_hash": "2d24f1e91636279421fe2161a5ef390c",
+    "semantic_hash": "2d24f1e91636279421fe2161a5ef390c"
   },
   "Athanor/Assets/Editor/SpriteImportRules.cs": {
-    "mtime": 1794878264.29009,
-    "seen": 1795055287.8300958,
-    "ast_hash": "520884d7728ec5d6bfcd9ce00c3474f3",
-    "semantic_hash": "520884d7728ec5d6bfcd9ce00c3474f3"
+    "mtime": 1795622883.0647933,
+    "seen": 1795628483.6239161,
+    "ast_hash": "9730185198dcf89c86bea924bff96bb9",
+    "semantic_hash": "9730185198dcf89c86bea924bff96bb9"
   },
-  "Athanor/Assets/Editor/ViewCapture.cs": {
-    "mtime": 1794992488.6024802,
-    "seen": 1795055287.830098,
-    "ast_hash": "505e6801832b7dc98c1b46f4cd44d5d6",
-    "semantic_hash": "505e6801832b7dc98c1b46f4cd44d5d6"
+  "Athanor/Assets/Editor/TutorialSequenceEditor.cs": {
+    "mtime": 1795625481.332811,
+    "seen": 1795628483.6239161,
+    "ast_hash": "37a5ff190084adc25cc9b2af0119796c",
+    "semantic_hash": "37a5ff190084adc25cc9b2af0119796c"
   },
   "Athanor/Assets/Editor/WebBuild.cs": {
-    "mtime": 1795050660.6333401,
-    "seen": 1795055287.8300993,
+    "mtime": 1795622883.0639527,
+    "seen": 1795628483.6239161,
     "ast_hash": "4685979b3ba8db7b89a8d4961a50792c",
     "semantic_hash": "4685979b3ba8db7b89a8d4961a50792c"
   },
   "Athanor/Assets/Editor/layout.json": {
-    "mtime": 1794533494.1149876,
-    "seen": 1795055287.830101,
+    "mtime": 1795016395.5996256,
+    "seen": 1795628483.623917,
     "ast_hash": "565dd8b1d93f08142011a234a25c71e5",
     "semantic_hash": "565dd8b1d93f08142011a234a25c71e5"
   },
-  "Athanor/Assets/Resources/content.json": {
-    "mtime": 1794793289.8616483,
-    "seen": 1795055287.8301027,
-    "ast_hash": "3c75d4063207edda91f29033f89185a1",
-    "semantic_hash": "3c75d4063207edda91f29033f89185a1"
-  },
   "Athanor/Assets/Resources/lang/en.json": {
-    "mtime": 1794963526.388083,
-    "seen": 1795055287.8301044,
-    "ast_hash": "57dd55d629c4c03a489730f4dff1fd94",
-    "semantic_hash": "57dd55d629c4c03a489730f4dff1fd94"
+    "mtime": 1795797777.95536,
+    "seen": 1795798066.3360808,
+    "ast_hash": "b4f58197033a251a1d611e6884f4b12d",
+    "semantic_hash": "b4f58197033a251a1d611e6884f4b12d"
   },
   "Athanor/Assets/Resources/lang/vi.json": {
-    "mtime": 1794963526.388083,
-    "seen": 1795055287.8301058,
-    "ast_hash": "6853d0320562a0513f189d250599bcd0",
-    "semantic_hash": "6853d0320562a0513f189d250599bcd0"
-  },
-  "Athanor/Assets/Scripts/Core/AutoPlayer.cs": {
-    "mtime": 1794532306.495879,
-    "seen": 1795055287.8301077,
-    "ast_hash": "d0bbf35e6dabe4107833e4c1bd65eb9a",
-    "semantic_hash": "d0bbf35e6dabe4107833e4c1bd65eb9a"
-  },
-  "Athanor/Assets/Scripts/Core/BenchRules.cs": {
-    "mtime": 1794532306.495879,
-    "seen": 1795055287.8301091,
-    "ast_hash": "fe1f4d0548d282ce039ef567c5d6bd94",
-    "semantic_hash": "fe1f4d0548d282ce039ef567c5d6bd94"
-  },
-  "Athanor/Assets/Scripts/Core/Chain.cs": {
-    "mtime": 1794532306.495879,
-    "seen": 1795055287.8301108,
-    "ast_hash": "edb18d5281b2e2226f9c249563c1efed",
-    "semantic_hash": "edb18d5281b2e2226f9c249563c1efed"
-  },
-  "Athanor/Assets/Scripts/Core/ContentData.cs": {
-    "mtime": 1794793289.8626485,
-    "seen": 1795055287.8301122,
-    "ast_hash": "a2ecb7ab849bf4f5dde85f05140328c6",
-    "semantic_hash": "a2ecb7ab849bf4f5dde85f05140328c6"
-  },
-  "Athanor/Assets/Scripts/Core/ContentDb.cs": {
-    "mtime": 1794793289.8626485,
-    "seen": 1795055287.8301141,
-    "ast_hash": "3a1d1fb2c6b36b1cf505bdd1412a00b9",
-    "semantic_hash": "3a1d1fb2c6b36b1cf505bdd1412a00b9"
-  },
-  "Athanor/Assets/Scripts/Core/Ignite.cs": {
-    "mtime": 1794532306.495879,
-    "seen": 1795055287.8301172,
-    "ast_hash": "44259aad00209f6a5033ad65579dd129",
-    "semantic_hash": "44259aad00209f6a5033ad65579dd129"
-  },
-  "Athanor/Assets/Scripts/Core/Journal.cs": {
-    "mtime": 1794532306.495879,
-    "seen": 1795055287.830119,
-    "ast_hash": "9aac7214bef291ef013f10e6fb80361a",
-    "semantic_hash": "9aac7214bef291ef013f10e6fb80361a"
-  },
-  "Athanor/Assets/Scripts/Core/Lang.cs": {
-    "mtime": 1795052286.26911,
-    "seen": 1795055287.8301206,
-    "ast_hash": "5b62e39fa8f8d35feec13990729d3421",
-    "semantic_hash": "5b62e39fa8f8d35feec13990729d3421"
-  },
-  "Athanor/Assets/Scripts/Core/Profile.cs": {
-    "mtime": 1794793289.8626485,
-    "seen": 1795055287.830122,
-    "ast_hash": "487b503050e0cd0070222ee4797cdcb7",
-    "semantic_hash": "487b503050e0cd0070222ee4797cdcb7"
-  },
-  "Athanor/Assets/Scripts/Core/RunStart.cs": {
-    "mtime": 1794793289.8626485,
-    "seen": 1795055287.8301234,
-    "ast_hash": "c70e8bb188a44656662b125406625bf5",
-    "semantic_hash": "c70e8bb188a44656662b125406625bf5"
-  },
-  "Athanor/Assets/Scripts/Core/RunState.cs": {
-    "mtime": 1794793289.8636484,
-    "seen": 1795055287.830125,
-    "ast_hash": "a2310f3dd68d9df8446ada513d3811a5",
-    "semantic_hash": "a2310f3dd68d9df8446ada513d3811a5"
-  },
-  "Athanor/Assets/Scripts/Core/Satchel.cs": {
-    "mtime": 1794793289.8636484,
-    "seen": 1795055287.8301265,
-    "ast_hash": "2e5799bc5e7216f0777d0b33f52b8ca5",
-    "semantic_hash": "2e5799bc5e7216f0777d0b33f52b8ca5"
-  },
-  "Athanor/Assets/Scripts/Core/ScoreParts.cs": {
-    "mtime": 1794793289.8636484,
-    "seen": 1795055287.8301284,
-    "ast_hash": "5c5ff39fbf1a76a97229569b313b4a80",
-    "semantic_hash": "5c5ff39fbf1a76a97229569b313b4a80"
-  },
-  "Athanor/Assets/Scripts/Core/Settings.cs": {
-    "mtime": 1794963526.389083,
-    "seen": 1795055287.8301299,
-    "ast_hash": "f92d83a424cb1b6e6b350319327148a6",
-    "semantic_hash": "f92d83a424cb1b6e6b350319327148a6"
-  },
-  "Athanor/Assets/Scripts/Core/Tutorial.cs": {
-    "mtime": 1795052286.26911,
-    "seen": 1795055287.8301318,
-    "ast_hash": "8edc4a4fd8bdbb5ef9c5744fd9983699",
-    "semantic_hash": "8edc4a4fd8bdbb5ef9c5744fd9983699"
+    "mtime": 1795831725.4830263,
+    "seen": 1795831945.9898372,
+    "ast_hash": "04f0eb5431ea95453ac77b58bd9a3ea8",
+    "semantic_hash": "04f0eb5431ea95453ac77b58bd9a3ea8"
   },
   "Athanor/Assets/Scripts/Game/Bench/BenchView.cs": {
-    "mtime": 1795050660.6343403,
-    "seen": 1795055287.8301332,
-    "ast_hash": "d8adb2a1be0000263ad083220ba61bca",
-    "semantic_hash": "d8adb2a1be0000263ad083220ba61bca"
+    "mtime": 1795790556.515303,
+    "seen": 1795798066.3360808,
+    "ast_hash": "7f1dd9259bfb5edd2b95e6e03b4ba567",
+    "semantic_hash": "7f1dd9259bfb5edd2b95e6e03b4ba567"
   },
   "Athanor/Assets/Scripts/Game/Bench/CardView.cs": {
-    "mtime": 1795050660.6353402,
-    "seen": 1795055287.8301349,
-    "ast_hash": "ec1ec10f4c1413e9e3f5ac18c5988b01",
-    "semantic_hash": "ec1ec10f4c1413e9e3f5ac18c5988b01"
+    "mtime": 1795790556.5151668,
+    "seen": 1795798066.336082,
+    "ast_hash": "f66659935ad38bcf4e7b0ff56ebc665f",
+    "semantic_hash": "f66659935ad38bcf4e7b0ff56ebc665f"
   },
   "Athanor/Assets/Scripts/Game/Bench/Dust.cs": {
-    "mtime": 1794793250.0086784,
-    "seen": 1795055287.8301365,
-    "ast_hash": "f5e88bfa1eab287989430ca261a0880e",
-    "semantic_hash": "f5e88bfa1eab287989430ca261a0880e"
+    "mtime": 1795622883.0908988,
+    "seen": 1795628483.623918,
+    "ast_hash": "932fd9c41115573241e69726d06bd5af",
+    "semantic_hash": "932fd9c41115573241e69726d06bd5af"
   },
   "Athanor/Assets/Scripts/Game/Bench/HudView.cs": {
-    "mtime": 1794994640.5344713,
-    "seen": 1795055287.83014,
-    "ast_hash": "0baa603e86e38a1ebd7c06ffeb00cfd4",
-    "semantic_hash": "0baa603e86e38a1ebd7c06ffeb00cfd4"
+    "mtime": 1795803768.205319,
+    "seen": 1795808571.267597,
+    "ast_hash": "b509a43fab6a0b494436d39cc7be7e65",
+    "semantic_hash": "b509a43fab6a0b494436d39cc7be7e65"
   },
   "Athanor/Assets/Scripts/Game/Bench/LinkView.cs": {
-    "mtime": 1795050660.6353402,
-    "seen": 1795055287.830142,
-    "ast_hash": "2ed5c86af53a2cf83225ae6025acae8a",
-    "semantic_hash": "2ed5c86af53a2cf83225ae6025acae8a"
+    "mtime": 1795622883.0916612,
+    "seen": 1795628483.623919,
+    "ast_hash": "013696e95350bf96759cc58a689982c8",
+    "semantic_hash": "013696e95350bf96759cc58a689982c8"
   },
   "Athanor/Assets/Scripts/Game/Bench/TileView.cs": {
-    "mtime": 1795050660.6353402,
-    "seen": 1795055287.8301435,
-    "ast_hash": "0047dcfbaee6896a90c4e96d0620bcd7",
-    "semantic_hash": "0047dcfbaee6896a90c4e96d0620bcd7"
+    "mtime": 1795784276.8875165,
+    "seen": 1795798066.336084,
+    "ast_hash": "6f1aa8e10be53bc41d97502bad65d476",
+    "semantic_hash": "6f1aa8e10be53bc41d97502bad65d476"
   },
-  "Athanor/Assets/Scripts/Game/Boot/GameFlow.cs": {
-    "mtime": 1795050660.6353402,
-    "seen": 1795055287.8301451,
-    "ast_hash": "f686b9853e5fbc59ef7d388cdd22828e",
-    "semantic_hash": "f686b9853e5fbc59ef7d388cdd22828e"
+  "Athanor/Assets/Scripts/Game/Boot/GameManager.cs": {
+    "mtime": 1795803768.2057781,
+    "seen": 1795808571.2675982,
+    "ast_hash": "269e82fb9cf8e8a92697759c343c1c4d",
+    "semantic_hash": "269e82fb9cf8e8a92697759c343c1c4d"
+  },
+  "Athanor/Assets/Scripts/Game/Boot/IgniteSequence.cs": {
+    "mtime": 1795784276.8880658,
+    "seen": 1795798066.336084,
+    "ast_hash": "1ab34a4a2308ec3ba84b1e27a2299395",
+    "semantic_hash": "1ab34a4a2308ec3ba84b1e27a2299395"
   },
   "Athanor/Assets/Scripts/Game/Boot/Save.cs": {
-    "mtime": 1795050660.6353402,
-    "seen": 1795055287.8301468,
-    "ast_hash": "cd4aeb4dce89b7cf8533b13decef5651",
-    "semantic_hash": "cd4aeb4dce89b7cf8533b13decef5651"
+    "mtime": 1795625203.2145007,
+    "seen": 1795628483.6239202,
+    "ast_hash": "dbeae6b464f752af0038ca2e90c15c7e",
+    "semantic_hash": "dbeae6b464f752af0038ca2e90c15c7e"
   },
   "Athanor/Assets/Scripts/Game/Cutscene/Cutscene.cs": {
-    "mtime": 1795050660.6353402,
-    "seen": 1795055287.8301485,
+    "mtime": 1795622883.1004226,
+    "seen": 1795628483.623921,
     "ast_hash": "486a9fad88f9c8eb2be97967919a5e1c",
     "semantic_hash": "486a9fad88f9c8eb2be97967919a5e1c"
   },
   "Athanor/Assets/Scripts/Game/Cutscene/DepthLook.cs": {
-    "mtime": 1794793289.8646486,
-    "seen": 1795055287.8301501,
-    "ast_hash": "983c6c409d44adb4ddf33cc0ce1a9d6f",
-    "semantic_hash": "983c6c409d44adb4ddf33cc0ce1a9d6f"
+    "mtime": 1795792998.8059504,
+    "seen": 1795798066.336085,
+    "ast_hash": "df6058362b81cbbbd2e8669c61ec1c52",
+    "semantic_hash": "df6058362b81cbbbd2e8669c61ec1c52"
   },
   "Athanor/Assets/Scripts/Game/Cutscene/ReactionCutscene.cs": {
-    "mtime": 1795050660.6353402,
-    "seen": 1795055287.8301518,
-    "ast_hash": "bd09a5d4332df15a8c3cbb8dd24c5762",
-    "semantic_hash": "bd09a5d4332df15a8c3cbb8dd24c5762"
+    "mtime": 1795622883.100629,
+    "seen": 1795628483.623921,
+    "ast_hash": "7581f44221aa8b52c417b21479e21a6d",
+    "semantic_hash": "7581f44221aa8b52c417b21479e21a6d"
   },
   "Athanor/Assets/Scripts/Game/Cutscene/SimpleCutscene.cs": {
-    "mtime": 1795052286.27011,
-    "seen": 1795055287.830154,
-    "ast_hash": "31eb6e96400cdb6db730eac13b08eff5",
-    "semantic_hash": "31eb6e96400cdb6db730eac13b08eff5"
-  },
-  "Athanor/Assets/Scripts/Game/Cutscene/TutorialController.cs": {
-    "mtime": 1795050660.6363404,
-    "seen": 1795055287.8301558,
-    "ast_hash": "7c09698ed60657a01e01f47d3dafdc07",
-    "semantic_hash": "7c09698ed60657a01e01f47d3dafdc07"
+    "mtime": 1795803768.2055838,
+    "seen": 1795808571.267602,
+    "ast_hash": "7d329a7041eee11b8128bb2b15641423",
+    "semantic_hash": "7d329a7041eee11b8128bb2b15641423"
   },
   "Athanor/Assets/Scripts/Game/Cutscene/WindowView.cs": {
-    "mtime": 1795052286.27011,
-    "seen": 1795055287.8301573,
-    "ast_hash": "31d3101ab9d4eaa21e093419bc8c94d7",
-    "semantic_hash": "31d3101ab9d4eaa21e093419bc8c94d7"
+    "mtime": 1795792998.806385,
+    "seen": 1795798066.336087,
+    "ast_hash": "c1be841802d486c979bb557d1e3c02af",
+    "semantic_hash": "c1be841802d486c979bb557d1e3c02af"
   },
   "Athanor/Assets/Scripts/Game/Depth/CameraSway.cs": {
-    "mtime": 1794963526.390083,
-    "seen": 1795055287.830159,
-    "ast_hash": "6a1c9136306e60e7a3a443ba9d7e394d",
-    "semantic_hash": "6a1c9136306e60e7a3a443ba9d7e394d"
+    "mtime": 1795622883.0941148,
+    "seen": 1795628483.6239219,
+    "ast_hash": "49776fc2a3cd2711324f9c55f7253a9d",
+    "semantic_hash": "49776fc2a3cd2711324f9c55f7253a9d"
   },
   "Athanor/Assets/Scripts/Game/Depth/DepthLayer.cs": {
-    "mtime": 1794963526.390083,
-    "seen": 1795055287.8301604,
+    "mtime": 1795622883.0948021,
+    "seen": 1795628483.6239228,
     "ast_hash": "2ae83b8a91ae2e90acc4a4c163700892",
     "semantic_hash": "2ae83b8a91ae2e90acc4a4c163700892"
   },
   "Athanor/Assets/Scripts/Game/Depth/DepthMath.cs": {
-    "mtime": 1795050660.6363404,
-    "seen": 1795055287.8301623,
-    "ast_hash": "2054f76570ed787ff6d57f33c66aa9ee",
-    "semantic_hash": "2054f76570ed787ff6d57f33c66aa9ee"
+    "mtime": 1795622883.093607,
+    "seen": 1795628483.6239228,
+    "ast_hash": "b2a7055348c0114ca60add2dcb5a6d71",
+    "semantic_hash": "b2a7055348c0114ca60add2dcb5a6d71"
   },
   "Athanor/Assets/Scripts/Game/Depth/DepthMood.cs": {
-    "mtime": 1795050660.6363404,
-    "seen": 1795055287.8301637,
-    "ast_hash": "b71e9ffbc0fb19b0b7d2afae9141c503",
-    "semantic_hash": "b71e9ffbc0fb19b0b7d2afae9141c503"
+    "mtime": 1795622883.094991,
+    "seen": 1795628483.6239228,
+    "ast_hash": "d8d465cd1152545c74851e1f9b6b139d",
+    "semantic_hash": "d8d465cd1152545c74851e1f9b6b139d"
   },
   "Athanor/Assets/Scripts/Game/Depth/DepthRig.cs": {
-    "mtime": 1794963526.391083,
-    "seen": 1795055287.8301654,
-    "ast_hash": "4c06105158395fc7f5bade991c1a27d0",
-    "semantic_hash": "4c06105158395fc7f5bade991c1a27d0"
+    "mtime": 1795622883.0938349,
+    "seen": 1795628483.623924,
+    "ast_hash": "92a682773aa96eb599232767b4d9c7db",
+    "semantic_hash": "92a682773aa96eb599232767b4d9c7db"
   },
   "Athanor/Assets/Scripts/Game/Depth/DepthStage.cs": {
-    "mtime": 1795050660.6363404,
-    "seen": 1795055287.830167,
-    "ast_hash": "bfe5132a6dff5ae307701ec38ece4cd5",
-    "semantic_hash": "bfe5132a6dff5ae307701ec38ece4cd5"
+    "mtime": 1795622883.093049,
+    "seen": 1795628483.623924,
+    "ast_hash": "7320ed52b6cfd3dcbeb372ee8c0c2098",
+    "semantic_hash": "7320ed52b6cfd3dcbeb372ee8c0c2098"
   },
   "Athanor/Assets/Scripts/Game/Depth/DepthSwitch.cs": {
-    "mtime": 1794963526.391083,
-    "seen": 1795055287.8301685,
+    "mtime": 1795622883.093402,
+    "seen": 1795628483.623924,
     "ast_hash": "6d3671eb9b1c2f89081f484ae51a891e",
     "semantic_hash": "6d3671eb9b1c2f89081f484ae51a891e"
   },
   "Athanor/Assets/Scripts/Game/Depth/DepthTable.cs": {
-    "mtime": 1794878264.29009,
-    "seen": 1795055287.8301704,
-    "ast_hash": "0ebfbaa4634cbc485ee72441dc4a270a",
-    "semantic_hash": "0ebfbaa4634cbc485ee72441dc4a270a"
-  },
-  "Athanor/Assets/Scripts/Game/Depth/DepthTestControls.cs": {
-    "mtime": 1794882452.7067494,
-    "seen": 1795055287.8301718,
-    "ast_hash": "50a82317bdbb63e6557913c2997a99e2",
-    "semantic_hash": "50a82317bdbb63e6557913c2997a99e2"
+    "mtime": 1795622883.0932317,
+    "seen": 1795628483.623925,
+    "ast_hash": "0a84d33946ff386069279e20fbf6c1ae",
+    "semantic_hash": "0a84d33946ff386069279e20fbf6c1ae"
   },
   "Athanor/Assets/Scripts/Game/Depth/DepthTiltShiftFeature.cs": {
-    "mtime": 1794882452.7047493,
-    "seen": 1795055287.8301737,
+    "mtime": 1795622883.0944633,
+    "seen": 1795628483.623925,
     "ast_hash": "b268b233341e2e8fb49164e85eb86af3",
     "semantic_hash": "b268b233341e2e8fb49164e85eb86af3"
   },
   "Athanor/Assets/Scripts/Game/Depth/FogSheet.cs": {
-    "mtime": 1794899442.6001086,
-    "seen": 1795055287.8301752,
-    "ast_hash": "fe4d9d070b4bd92052b45a9361ff7c55",
-    "semantic_hash": "fe4d9d070b4bd92052b45a9361ff7c55"
+    "mtime": 1795622883.094309,
+    "seen": 1795628483.623925,
+    "ast_hash": "2057d0090726be46dd8e173982e13213",
+    "semantic_hash": "2057d0090726be46dd8e173982e13213"
   },
   "Athanor/Assets/Scripts/Game/Depth/TiltShift.cs": {
-    "mtime": 1794882452.7037494,
-    "seen": 1795055287.8301768,
-    "ast_hash": "8cde53efbe19fd9f0471b5e3cd605721",
-    "semantic_hash": "8cde53efbe19fd9f0471b5e3cd605721"
+    "mtime": 1795622883.0946095,
+    "seen": 1795628483.623925,
+    "ast_hash": "d601b9e9fd8a799755ccf1a546d53c96",
+    "semantic_hash": "d601b9e9fd8a799755ccf1a546d53c96"
+  },
+  "Athanor/Assets/Scripts/Game/Fx/BurstSpec.cs": {
+    "mtime": 1795622883.0967703,
+    "seen": 1795628483.623926,
+    "ast_hash": "04f64623cdad19771519a1acf2d72861",
+    "semantic_hash": "04f64623cdad19771519a1acf2d72861"
   },
   "Athanor/Assets/Scripts/Game/Fx/Flame.cs": {
-    "mtime": 1794532306.497879,
-    "seen": 1795055287.8301785,
+    "mtime": 1795622883.0957692,
+    "seen": 1795628483.623926,
     "ast_hash": "027a1d8f689066e0f51db51c5484b0d7",
     "semantic_hash": "027a1d8f689066e0f51db51c5484b0d7"
   },
   "Athanor/Assets/Scripts/Game/Fx/Flipbook.cs": {
-    "mtime": 1794532306.497879,
-    "seen": 1795055287.8301802,
+    "mtime": 1795622883.0956273,
+    "seen": 1795628483.623926,
     "ast_hash": "b1c19b2ddc946fbc2e272bd7a860bb58",
     "semantic_hash": "b1c19b2ddc946fbc2e272bd7a860bb58"
   },
   "Athanor/Assets/Scripts/Game/Fx/FlipbookSheet.cs": {
-    "mtime": 1794532306.497879,
-    "seen": 1795055287.8301816,
+    "mtime": 1795622883.0951347,
+    "seen": 1795628483.623927,
     "ast_hash": "097858c41cb872a15b34f69bb26c4a71",
     "semantic_hash": "097858c41cb872a15b34f69bb26c4a71"
   },
   "Athanor/Assets/Scripts/Game/Fx/Fx.cs": {
-    "mtime": 1794963567.776799,
-    "seen": 1795055287.8301833,
+    "mtime": 1795622883.0959077,
+    "seen": 1795628483.623927,
     "ast_hash": "b7af8e90642da4e4c5cd9fed42c47aee",
     "semantic_hash": "b7af8e90642da4e4c5cd9fed42c47aee"
   },
+  "Athanor/Assets/Scripts/Game/Fx/FxRefs.cs": {
+    "mtime": 1795622883.0962045,
+    "seen": 1795628483.623927,
+    "ast_hash": "db9b9864be02ebe89aae3c3197e6fb87",
+    "semantic_hash": "db9b9864be02ebe89aae3c3197e6fb87"
+  },
   "Athanor/Assets/Scripts/Game/Fx/ScreenFx.cs": {
-    "mtime": 1795050660.6363404,
-    "seen": 1795055287.8301847,
-    "ast_hash": "dad28e3aba60e5c4df424bbfa9641e7d",
-    "semantic_hash": "dad28e3aba60e5c4df424bbfa9641e7d"
+    "mtime": 1795801442.4453332,
+    "seen": 1795808571.2676108,
+    "ast_hash": "3ec87bc17b7a6b154b2faa79392869e0",
+    "semantic_hash": "3ec87bc17b7a6b154b2faa79392869e0"
   },
   "Athanor/Assets/Scripts/Game/Fx/SparkMesh.cs": {
-    "mtime": 1794963567.776799,
-    "seen": 1795055287.8301866,
-    "ast_hash": "987e5d8f795c43971b5aa17cd3b0d516",
-    "semantic_hash": "987e5d8f795c43971b5aa17cd3b0d516"
+    "mtime": 1795622883.0964062,
+    "seen": 1795628483.623928,
+    "ast_hash": "e63c581e27f9f08e1e10531cc1ccd38d",
+    "semantic_hash": "e63c581e27f9f08e1e10531cc1ccd38d"
   },
   "Athanor/Assets/Scripts/Game/Fx/SparkParticles.cs": {
-    "mtime": 1795052286.27011,
-    "seen": 1795055287.8301892,
-    "ast_hash": "e2c10e4cf6747e8f02aedbb83490835e",
-    "semantic_hash": "e2c10e4cf6747e8f02aedbb83490835e"
+    "mtime": 1795622883.0965986,
+    "seen": 1795628483.623928,
+    "ast_hash": "7520567caf606851c2afbe499a478287",
+    "semantic_hash": "7520567caf606851c2afbe499a478287"
   },
   "Athanor/Assets/Scripts/Game/Fx/Sparks.cs": {
-    "mtime": 1795052286.26911,
-    "seen": 1795055287.830191,
-    "ast_hash": "607785f8be140934791afa8305ad5df7",
-    "semantic_hash": "607785f8be140934791afa8305ad5df7"
+    "mtime": 1795622883.0954986,
+    "seen": 1795628483.623929,
+    "ast_hash": "0f4407ae5acee59f21c41412d8f4bbaa",
+    "semantic_hash": "0f4407ae5acee59f21c41412d8f4bbaa"
+  },
+  "Athanor/Assets/Scripts/Game/Managers/ContentManager.cs": {
+    "mtime": 1795622920.9043314,
+    "seen": 1795628483.623929,
+    "ast_hash": "3be68258388f4af5ba6b5fb1f564fb21",
+    "semantic_hash": "3be68258388f4af5ba6b5fb1f564fb21"
+  },
+  "Athanor/Assets/Scripts/Game/Managers/LocalizationManager.cs": {
+    "mtime": 1795622920.9089863,
+    "seen": 1795628483.623929,
+    "ast_hash": "430339134e68371596d0e4d83921193c",
+    "semantic_hash": "430339134e68371596d0e4d83921193c"
+  },
+  "Athanor/Assets/Scripts/Game/Managers/ProgressManager.cs": {
+    "mtime": 1795622920.9112544,
+    "seen": 1795628483.6239302,
+    "ast_hash": "694d1b1c794c3087c1d5538b72588f5f",
+    "semantic_hash": "694d1b1c794c3087c1d5538b72588f5f"
+  },
+  "Athanor/Assets/Scripts/Game/Managers/RunManager.cs": {
+    "mtime": 1795622955.158227,
+    "seen": 1795628483.6239302,
+    "ast_hash": "3acb49188d4991881e593b2c186b0b93",
+    "semantic_hash": "3acb49188d4991881e593b2c186b0b93"
+  },
+  "Athanor/Assets/Scripts/Game/Managers/SaveManager.cs": {
+    "mtime": 1795622920.9066808,
+    "seen": 1795628483.6239302,
+    "ast_hash": "ab8935c9811ab3e1b4fe85823e25e1b8",
+    "semantic_hash": "ab8935c9811ab3e1b4fe85823e25e1b8"
+  },
+  "Athanor/Assets/Scripts/Game/Managers/Singleton.cs": {
+    "mtime": 1795630694.8150575,
+    "seen": 1795697861.971754,
+    "ast_hash": "f3c4de5fe37d7c3a0afb9b4f2d10cc89",
+    "semantic_hash": "f3c4de5fe37d7c3a0afb9b4f2d10cc89"
   },
   "Athanor/Assets/Scripts/Game/Support/Anim.cs": {
-    "mtime": 1794793250.0096784,
-    "seen": 1795055287.8301926,
-    "ast_hash": "9428441f9af170915169cbb0eaad62c7",
-    "semantic_hash": "9428441f9af170915169cbb0eaad62c7"
+    "mtime": 1795784307.2712553,
+    "seen": 1795798066.3360991,
+    "ast_hash": "21155cf321592933d2ca84eae313ab35",
+    "semantic_hash": "21155cf321592933d2ca84eae313ab35"
   },
   "Athanor/Assets/Scripts/Game/Support/Art.cs": {
-    "mtime": 1794963567.776799,
-    "seen": 1795055287.8301942,
-    "ast_hash": "438d7d2234a362d9906443113ca49b4d",
-    "semantic_hash": "438d7d2234a362d9906443113ca49b4d"
+    "mtime": 1795622883.1002169,
+    "seen": 1795628483.623931,
+    "ast_hash": "56352f04a4efe5125dd1688ae5444f69",
+    "semantic_hash": "56352f04a4efe5125dd1688ae5444f69"
   },
   "Athanor/Assets/Scripts/Game/Support/ArtLibrary.cs": {
-    "mtime": 1795050660.6363404,
-    "seen": 1795055287.8301957,
+    "mtime": 1795622883.098599,
+    "seen": 1795628483.623931,
     "ast_hash": "9ec272cb6b490cf8d7ff5c2b32ff034c",
     "semantic_hash": "9ec272cb6b490cf8d7ff5c2b32ff034c"
   },
   "Athanor/Assets/Scripts/Game/Support/AudioMute.cs": {
-    "mtime": 1794793289.8646486,
-    "seen": 1795055287.8301973,
-    "ast_hash": "e88c6f30c5b8060c431cb9f2aee23938",
-    "semantic_hash": "e88c6f30c5b8060c431cb9f2aee23938"
+    "mtime": 1795622883.098732,
+    "seen": 1795628483.623932,
+    "ast_hash": "37c06d356acb73a2643a7baf6e638b1a",
+    "semantic_hash": "37c06d356acb73a2643a7baf6e638b1a"
   },
   "Athanor/Assets/Scripts/Game/Support/Clickable.cs": {
-    "mtime": 1794532306.497879,
-    "seen": 1795055287.830199,
-    "ast_hash": "d641fb0a36ed1f220fe76155fe2fdaca",
-    "semantic_hash": "d641fb0a36ed1f220fe76155fe2fdaca"
+    "mtime": 1795622883.0972571,
+    "seen": 1795628483.623932,
+    "ast_hash": "86ddf984d122a034107a86880604ef22",
+    "semantic_hash": "86ddf984d122a034107a86880604ef22"
   },
   "Athanor/Assets/Scripts/Game/Support/Dev.cs": {
-    "mtime": 1794793289.8656485,
-    "seen": 1795055287.8302007,
-    "ast_hash": "2e922328198c83b6c32eb273254b60de",
-    "semantic_hash": "2e922328198c83b6c32eb273254b60de"
+    "mtime": 1795622883.0981085,
+    "seen": 1795628483.623932,
+    "ast_hash": "aa3924db69864fef9af042f9d75e0915",
+    "semantic_hash": "aa3924db69864fef9af042f9d75e0915"
   },
   "Athanor/Assets/Scripts/Game/Support/Fonts.cs": {
-    "mtime": 1795050660.6363404,
-    "seen": 1795055287.8302023,
+    "mtime": 1795703209.1031206,
+    "seen": 1795703909.456157,
     "ast_hash": "d9b24de1ed3506b5decc9b0fa8837f7f",
     "semantic_hash": "d9b24de1ed3506b5decc9b0fa8837f7f"
   },
   "Athanor/Assets/Scripts/Game/Support/Haptics.cs": {
-    "mtime": 1794793289.8656485,
-    "seen": 1795055287.830204,
-    "ast_hash": "0504e1a6a6b51c96e5c84ed8841f0812",
-    "semantic_hash": "0504e1a6a6b51c96e5c84ed8841f0812"
+    "mtime": 1795622883.097118,
+    "seen": 1795628483.6239328,
+    "ast_hash": "b282ce96a8333a1fa644e0e67b79228c",
+    "semantic_hash": "b282ce96a8333a1fa644e0e67b79228c"
   },
   "Athanor/Assets/Scripts/Game/Support/KindColors.cs": {
-    "mtime": 1794532306.497879,
-    "seen": 1795055287.8302054,
+    "mtime": 1795622883.0992842,
+    "seen": 1795628483.6239328,
     "ast_hash": "c0fb67325f7d151062766c12ee67d5c3",
     "semantic_hash": "c0fb67325f7d151062766c12ee67d5c3"
   },
   "Athanor/Assets/Scripts/Game/Support/Label.cs": {
-    "mtime": 1795050660.6363404,
-    "seen": 1795055287.8302069,
+    "mtime": 1795622883.0998738,
+    "seen": 1795628483.623934,
     "ast_hash": "830e740f95c2cc70a0deaad82a982135",
     "semantic_hash": "830e740f95c2cc70a0deaad82a982135"
   },
   "Athanor/Assets/Scripts/Game/Support/Loc.cs": {
-    "mtime": 1794963567.7777991,
-    "seen": 1795055287.8302088,
-    "ast_hash": "c78918651b53b00e7d3f7c7e695accfc",
-    "semantic_hash": "c78918651b53b00e7d3f7c7e695accfc"
+    "mtime": 1795622883.0976062,
+    "seen": 1795628483.623934,
+    "ast_hash": "86311b99f48c8d07b64fb58d3aae33b6",
+    "semantic_hash": "86311b99f48c8d07b64fb58d3aae33b6"
   },
   "Athanor/Assets/Scripts/Game/Support/Motion.cs": {
-    "mtime": 1794793250.0096784,
-    "seen": 1795055287.8302102,
-    "ast_hash": "65cd245a3afbaf835af178ea33e11e17",
-    "semantic_hash": "65cd245a3afbaf835af178ea33e11e17"
+    "mtime": 1795784248.6238673,
+    "seen": 1795798066.336104,
+    "ast_hash": "3cd7e50e557be8deba1a37da68a7bce4",
+    "semantic_hash": "3cd7e50e557be8deba1a37da68a7bce4"
+  },
+  "Athanor/Assets/Scripts/Game/Support/Palette.cs": {
+    "mtime": 1795790556.515375,
+    "seen": 1795798066.3361049,
+    "ast_hash": "736a364f686690fba24fd550866f1262",
+    "semantic_hash": "736a364f686690fba24fd550866f1262"
   },
   "Athanor/Assets/Scripts/Game/Support/PointerInput.cs": {
-    "mtime": 1795050660.6363404,
-    "seen": 1795055287.8302119,
-    "ast_hash": "b8d2a9198fb7f1eadbbf4e7feed63646",
-    "semantic_hash": "b8d2a9198fb7f1eadbbf4e7feed63646"
+    "mtime": 1795622883.0996788,
+    "seen": 1795628483.623935,
+    "ast_hash": "5bc8c0eb312bf4b9d0b3c7b389cc8d4a",
+    "semantic_hash": "5bc8c0eb312bf4b9d0b3c7b389cc8d4a"
   },
   "Athanor/Assets/Scripts/Game/Support/Px.cs": {
-    "mtime": 1794532306.497879,
-    "seen": 1795055287.8302135,
-    "ast_hash": "940e6cfb061b1e6ca2cd4bbae35b4067",
-    "semantic_hash": "940e6cfb061b1e6ca2cd4bbae35b4067"
+    "mtime": 1795622883.0982833,
+    "seen": 1795628483.623935,
+    "ast_hash": "7c1877ac446094ebefe44ac5723af566",
+    "semantic_hash": "7c1877ac446094ebefe44ac5723af566"
   },
   "Athanor/Assets/Scripts/Game/Support/RarityStars.cs": {
-    "mtime": 1795050660.6373403,
-    "seen": 1795055287.8302155,
-    "ast_hash": "af881f214d0a52f7126bcde1de8dd39b",
-    "semantic_hash": "af881f214d0a52f7126bcde1de8dd39b"
+    "mtime": 1795804191.414595,
+    "seen": 1795808571.2676249,
+    "ast_hash": "aacc74c614c76d57aa18c20fcd0f7bee",
+    "semantic_hash": "aacc74c614c76d57aa18c20fcd0f7bee"
   },
   "Athanor/Assets/Scripts/Game/Support/Spawn.cs": {
-    "mtime": 1795050660.6373403,
-    "seen": 1795055287.830217,
-    "ast_hash": "11b46429b1fd5fe52349b95700d6efe4",
-    "semantic_hash": "11b46429b1fd5fe52349b95700d6efe4"
+    "mtime": 1795622883.0994816,
+    "seen": 1795628483.623936,
+    "ast_hash": "4fed667ce98017f715ac7d9ae80709da",
+    "semantic_hash": "4fed667ce98017f715ac7d9ae80709da"
   },
   "Athanor/Assets/Scripts/Game/Support/TileData.cs": {
-    "mtime": 1795050660.6373403,
-    "seen": 1795055287.8302186,
+    "mtime": 1795622883.1000376,
+    "seen": 1795628483.6239371,
     "ast_hash": "309f09f41a1070f330e9f705a3f745c8",
     "semantic_hash": "309f09f41a1070f330e9f705a3f745c8"
   },
   "Athanor/Assets/Scripts/Game/Support/Wording.cs": {
-    "mtime": 1794793289.8656485,
-    "seen": 1795055287.8302202,
-    "ast_hash": "eb2e54be255306bd84ef7ac61a2db1fb",
-    "semantic_hash": "eb2e54be255306bd84ef7ac61a2db1fb"
+    "mtime": 1795790556.5156202,
+    "seen": 1795798066.336107,
+    "ast_hash": "4709d83762a8463b36ccb732122ae042",
+    "semantic_hash": "4709d83762a8463b36ccb732122ae042"
+  },
+  "Athanor/Assets/Scripts/Game/Tutorial/TutorialHole.cs": {
+    "mtime": 1795624801.8740082,
+    "seen": 1795628483.6239371,
+    "ast_hash": "5b88f274ac3751611c88e052b481dfb3",
+    "semantic_hash": "5b88f274ac3751611c88e052b481dfb3"
+  },
+  "Athanor/Assets/Scripts/Game/Tutorial/TutorialManager.cs": {
+    "mtime": 1795702494.5978363,
+    "seen": 1795703909.4561641,
+    "ast_hash": "30d5ed1c9570395ee44bd94231590aaa",
+    "semantic_hash": "30d5ed1c9570395ee44bd94231590aaa"
+  },
+  "Athanor/Assets/Scripts/Game/Tutorial/TutorialSequence.cs": {
+    "mtime": 1795624402.1528466,
+    "seen": 1795628483.623938,
+    "ast_hash": "3a7309324c183bb09b45ea33955821c7",
+    "semantic_hash": "3a7309324c183bb09b45ea33955821c7"
+  },
+  "Athanor/Assets/Scripts/Game/Tutorial/TutorialSettings.cs": {
+    "mtime": 1795622883.1019118,
+    "seen": 1795628483.623938,
+    "ast_hash": "f7dacda8390700beb1ead40c9f05b029",
+    "semantic_hash": "f7dacda8390700beb1ead40c9f05b029"
+  },
+  "Athanor/Assets/Scripts/Game/Tutorial/TutorialTypes.cs": {
+    "mtime": 1795702504.5080884,
+    "seen": 1795703909.456165,
+    "ast_hash": "b9779a642ed72eb139ea656c63fa2558",
+    "semantic_hash": "b9779a642ed72eb139ea656c63fa2558"
   },
   "Athanor/Assets/Scripts/Game/Ui/CatalystChoiceView.cs": {
-    "mtime": 1794982047.1463206,
-    "seen": 1795055287.830222,
-    "ast_hash": "1637f27ae6563700272d98ecd4da1d6e",
-    "semantic_hash": "1637f27ae6563700272d98ecd4da1d6e"
+    "mtime": 1795784276.88706,
+    "seen": 1795798066.33611,
+    "ast_hash": "c1e5cd4ef6bd93a31e22a570cad42c93",
+    "semantic_hash": "c1e5cd4ef6bd93a31e22a570cad42c93"
   },
   "Athanor/Assets/Scripts/Game/Ui/EventView.cs": {
-    "mtime": 1794977295.1683464,
-    "seen": 1795055287.8302233,
-    "ast_hash": "c63af2569b4a0550622b00ead12b4619",
-    "semantic_hash": "c63af2569b4a0550622b00ead12b4619"
+    "mtime": 1795784276.886835,
+    "seen": 1795798066.33611,
+    "ast_hash": "dab6d80759555c7b74231da155ef7105",
+    "semantic_hash": "dab6d80759555c7b74231da155ef7105"
   },
   "Athanor/Assets/Scripts/Game/Ui/GoalRow.cs": {
-    "mtime": 1794987870.2919195,
-    "seen": 1795055287.830226,
+    "mtime": 1795622883.0900915,
+    "seen": 1795628483.62394,
     "ast_hash": "c633a797cc1761ee9a07ce1f56a54d58",
     "semantic_hash": "c633a797cc1761ee9a07ce1f56a54d58"
   },
   "Athanor/Assets/Scripts/Game/Ui/GoalToast.cs": {
-    "mtime": 1794970064.5425458,
-    "seen": 1795055287.8302276,
-    "ast_hash": "7a7cdbb6abfd032548e65a075abad38b",
-    "semantic_hash": "7a7cdbb6abfd032548e65a075abad38b"
+    "mtime": 1795622883.0902553,
+    "seen": 1795628483.62394,
+    "ast_hash": "65bcc1385508157e3701eeaa0f857730",
+    "semantic_hash": "65bcc1385508157e3701eeaa0f857730"
   },
   "Athanor/Assets/Scripts/Game/Ui/GoalsView.cs": {
-    "mtime": 1794989303.605664,
-    "seen": 1795055287.8302293,
-    "ast_hash": "d79bdf047c5d6f1148cf3fe69182b6d1",
-    "semantic_hash": "d79bdf047c5d6f1148cf3fe69182b6d1"
+    "mtime": 1795626102.2815661,
+    "seen": 1795628483.62394,
+    "ast_hash": "d29b94ea8e38847ae3d03a57fc2d459b",
+    "semantic_hash": "d29b94ea8e38847ae3d03a57fc2d459b"
   },
   "Athanor/Assets/Scripts/Game/Ui/JournalCell.cs": {
-    "mtime": 1794991600.9982,
-    "seen": 1795055287.8302307,
-    "ast_hash": "47cba5dadab5585d38bd8896a6cf2770",
-    "semantic_hash": "47cba5dadab5585d38bd8896a6cf2770"
+    "mtime": 1795790543.414137,
+    "seen": 1795798066.336112,
+    "ast_hash": "76370ffe324a1d08e3c2d05966b248b4",
+    "semantic_hash": "76370ffe324a1d08e3c2d05966b248b4"
   },
   "Athanor/Assets/Scripts/Game/Ui/JournalView.cs": {
-    "mtime": 1794991857.181059,
-    "seen": 1795055287.8302326,
-    "ast_hash": "f8583e96ca31c2012ecf7ea1ce621be3",
-    "semantic_hash": "f8583e96ca31c2012ecf7ea1ce621be3"
+    "mtime": 1795801494.6620173,
+    "seen": 1795808571.2676322,
+    "ast_hash": "f8ab887863a6a6f601625dee2d9578f8",
+    "semantic_hash": "f8ab887863a6a6f601625dee2d9578f8"
   },
   "Athanor/Assets/Scripts/Game/Ui/PauseMenu.cs": {
-    "mtime": 1794984929.1923978,
-    "seen": 1795055287.830234,
-    "ast_hash": "25e55fea61bffb29567036de9d1f37b9",
-    "semantic_hash": "25e55fea61bffb29567036de9d1f37b9"
+    "mtime": 1795622883.089945,
+    "seen": 1795628483.6239412,
+    "ast_hash": "34be278729628448ee466b880d5ce7f6",
+    "semantic_hash": "34be278729628448ee466b880d5ce7f6"
   },
   "Athanor/Assets/Scripts/Game/Ui/RunOverView.cs": {
-    "mtime": 1794965038.1267462,
-    "seen": 1795055287.8302357,
-    "ast_hash": "0371cb59cf5b78b6340f5625cfca3f71",
-    "semantic_hash": "0371cb59cf5b78b6340f5625cfca3f71"
+    "mtime": 1795794947.6180112,
+    "seen": 1795798066.336113,
+    "ast_hash": "a73c5d3cda0be0888f0740ca1303ff28",
+    "semantic_hash": "a73c5d3cda0be0888f0740ca1303ff28"
   },
   "Athanor/Assets/Scripts/Game/Ui/TitleView.cs": {
-    "mtime": 1794993438.10032,
-    "seen": 1795055287.8302374,
-    "ast_hash": "ca760e4a9836e4c154cc663fc83ee080",
-    "semantic_hash": "ca760e4a9836e4c154cc663fc83ee080"
+    "mtime": 1795626252.347692,
+    "seen": 1795628483.623942,
+    "ast_hash": "8e2f9b52eaf7b0692a48cd4832fbaafa",
+    "semantic_hash": "8e2f9b52eaf7b0692a48cd4832fbaafa"
   },
   "Athanor/Assets/Scripts/Game/Ui/Tooltip.cs": {
-    "mtime": 1795050660.6373403,
-    "seen": 1795055287.830239,
-    "ast_hash": "33c62dc940b6acdb7b163ff4000e1521",
-    "semantic_hash": "33c62dc940b6acdb7b163ff4000e1521"
+    "mtime": 1795625956.5959888,
+    "seen": 1795628483.623942,
+    "ast_hash": "6e3a666e382188a4ee250a0480919a35",
+    "semantic_hash": "6e3a666e382188a4ee250a0480919a35"
   },
   "Athanor/Assets/Scripts/Game/Ui/UiButton.cs": {
-    "mtime": 1795050660.6373403,
-    "seen": 1795055287.8302405,
-    "ast_hash": "5ea81e459f79c64252328f1cab7aa843",
-    "semantic_hash": "5ea81e459f79c64252328f1cab7aa843"
+    "mtime": 1795622883.0892987,
+    "seen": 1795628483.6239429,
+    "ast_hash": "25c0c9835877116385b57bede1363a9c",
+    "semantic_hash": "25c0c9835877116385b57bede1363a9c"
+  },
+  "Athanor/Assets/Scripts/Gameplay/AutoPlayer.cs": {
+    "mtime": 1795788252.5707555,
+    "seen": 1795798066.336115,
+    "ast_hash": "c15abcedb53e4aa30d64e6543a7c184a",
+    "semantic_hash": "c15abcedb53e4aa30d64e6543a7c184a"
+  },
+  "Athanor/Assets/Scripts/Gameplay/BenchRules.cs": {
+    "mtime": 1795830425.087854,
+    "seen": 1795831945.989871,
+    "ast_hash": "af6b36fadbc6a07b56273190cbed19f6",
+    "semantic_hash": "af6b36fadbc6a07b56273190cbed19f6"
+  },
+  "Athanor/Assets/Scripts/Gameplay/Chain.cs": {
+    "mtime": 1795622883.0680513,
+    "seen": 1795628483.623944,
+    "ast_hash": "d6e5a3711164d044fdfbfb53c5dbffd1",
+    "semantic_hash": "d6e5a3711164d044fdfbfb53c5dbffd1"
+  },
+  "Athanor/Assets/Scripts/Gameplay/Content/AspectDefinition.cs": {
+    "mtime": 1795622883.073973,
+    "seen": 1795628483.623944,
+    "ast_hash": "993e9dab019e3410b6e5417d000cdcdb",
+    "semantic_hash": "993e9dab019e3410b6e5417d000cdcdb"
+  },
+  "Athanor/Assets/Scripts/Gameplay/Content/CatalystDefinition.cs": {
+    "mtime": 1795622883.0737603,
+    "seen": 1795628483.623944,
+    "ast_hash": "02ceca763a6fe67ea0c479036e3748f1",
+    "semantic_hash": "02ceca763a6fe67ea0c479036e3748f1"
+  },
+  "Athanor/Assets/Scripts/Gameplay/Content/ContentDatabase.cs": {
+    "mtime": 1795622883.0746725,
+    "seen": 1795628483.623945,
+    "ast_hash": "4e6ee48376b40af0933f3ca2d3c5de18",
+    "semantic_hash": "4e6ee48376b40af0933f3ca2d3c5de18"
+  },
+  "Athanor/Assets/Scripts/Gameplay/Content/ContentEnums.cs": {
+    "mtime": 1795622883.075171,
+    "seen": 1795628483.623945,
+    "ast_hash": "be39b5143acf12bcb4bdb21fda998b28",
+    "semantic_hash": "be39b5143acf12bcb4bdb21fda998b28"
+  },
+  "Athanor/Assets/Scripts/Gameplay/Content/ContentValidation.cs": {
+    "mtime": 1795628406.9370897,
+    "seen": 1795628483.623945,
+    "ast_hash": "c254b4321f2475f036d20f058a697ead",
+    "semantic_hash": "c254b4321f2475f036d20f058a697ead"
+  },
+  "Athanor/Assets/Scripts/Gameplay/Content/EventDefinition.cs": {
+    "mtime": 1795622883.074885,
+    "seen": 1795628483.623946,
+    "ast_hash": "3abcdf1d2875b13b99ea6848726861e9",
+    "semantic_hash": "3abcdf1d2875b13b99ea6848726861e9"
+  },
+  "Athanor/Assets/Scripts/Gameplay/Content/GameRules.cs": {
+    "mtime": 1795622883.0742037,
+    "seen": 1795628483.623946,
+    "ast_hash": "383d48f447462425e154d01f5b2e81c5",
+    "semantic_hash": "383d48f447462425e154d01f5b2e81c5"
+  },
+  "Athanor/Assets/Scripts/Gameplay/Content/GoalDefinition.cs": {
+    "mtime": 1795622883.0732772,
+    "seen": 1795628483.623946,
+    "ast_hash": "5cb73f2ef855e093ff669e7689d21371",
+    "semantic_hash": "5cb73f2ef855e093ff669e7689d21371"
+  },
+  "Athanor/Assets/Scripts/Gameplay/Content/MaterialDefinition.cs": {
+    "mtime": 1795787357.6239438,
+    "seen": 1795798066.336119,
+    "ast_hash": "1c7a772acaef77cc99a9e72c2ef25e0e",
+    "semantic_hash": "1c7a772acaef77cc99a9e72c2ef25e0e"
+  },
+  "Athanor/Assets/Scripts/Gameplay/Content/RecipeDefinition.cs": {
+    "mtime": 1795622883.0744417,
+    "seen": 1795628483.623947,
+    "ast_hash": "dd4e6940e0aa43fde9acb727ec5746ef",
+    "semantic_hash": "dd4e6940e0aa43fde9acb727ec5746ef"
+  },
+  "Athanor/Assets/Scripts/Gameplay/ContentData.cs": {
+    "mtime": 1795792293.5380616,
+    "seen": 1795798066.3361201,
+    "ast_hash": "58417cb8047fff6cbaed3430715b7959",
+    "semantic_hash": "58417cb8047fff6cbaed3430715b7959"
+  },
+  "Athanor/Assets/Scripts/Gameplay/ContentDb.cs": {
+    "mtime": 1795788252.5697901,
+    "seen": 1795798066.3361201,
+    "ast_hash": "1c120ddae6e6901d19b6e878d4677e85",
+    "semantic_hash": "1c120ddae6e6901d19b6e878d4677e85"
+  },
+  "Athanor/Assets/Scripts/Gameplay/EffectOps.cs": {
+    "mtime": 1795622883.0727365,
+    "seen": 1795628483.623948,
+    "ast_hash": "56670eb115a70590c5c81f327a7193a7",
+    "semantic_hash": "56670eb115a70590c5c81f327a7193a7"
+  },
+  "Athanor/Assets/Scripts/Gameplay/Ignite.cs": {
+    "mtime": 1795830425.0882084,
+    "seen": 1795831945.989877,
+    "ast_hash": "342cefa37266129ecf036e5d9ac66842",
+    "semantic_hash": "342cefa37266129ecf036e5d9ac66842"
+  },
+  "Athanor/Assets/Scripts/Gameplay/Journal.cs": {
+    "mtime": 1795622883.0703325,
+    "seen": 1795628483.623948,
+    "ast_hash": "4e54d41862b1bacaf9e8a538e93b717b",
+    "semantic_hash": "4e54d41862b1bacaf9e8a538e93b717b"
+  },
+  "Athanor/Assets/Scripts/Gameplay/Lang.cs": {
+    "mtime": 1795622883.0700798,
+    "seen": 1795628483.623949,
+    "ast_hash": "f831be0faeead637b3a916aff3c77d70",
+    "semantic_hash": "f831be0faeead637b3a916aff3c77d70"
+  },
+  "Athanor/Assets/Scripts/Gameplay/LinkPair.cs": {
+    "mtime": 1795622883.0717494,
+    "seen": 1795628483.623949,
+    "ast_hash": "e592c5bcf01767239df8486912de651a",
+    "semantic_hash": "e592c5bcf01767239df8486912de651a"
+  },
+  "Athanor/Assets/Scripts/Gameplay/Profile.cs": {
+    "mtime": 1795803491.2903156,
+    "seen": 1795808571.267644,
+    "ast_hash": "3ecb3fcbbcbd14163804d046cea5fe0c",
+    "semantic_hash": "3ecb3fcbbcbd14163804d046cea5fe0c"
+  },
+  "Athanor/Assets/Scripts/Gameplay/RunStart.cs": {
+    "mtime": 1795830425.0880427,
+    "seen": 1795831945.98988,
+    "ast_hash": "b5325f4a7560586f997a280c205cb38f",
+    "semantic_hash": "b5325f4a7560586f997a280c205cb38f"
+  },
+  "Athanor/Assets/Scripts/Gameplay/RunState.cs": {
+    "mtime": 1795792293.5374987,
+    "seen": 1795798066.336124,
+    "ast_hash": "4394dbac157b970633e31317b11ab369",
+    "semantic_hash": "4394dbac157b970633e31317b11ab369"
+  },
+  "Athanor/Assets/Scripts/Gameplay/Satchel.cs": {
+    "mtime": 1795622883.071504,
+    "seen": 1795628483.62395,
+    "ast_hash": "956a01bbd2c521864d4787a45fe61cfd",
+    "semantic_hash": "956a01bbd2c521864d4787a45fe61cfd"
+  },
+  "Athanor/Assets/Scripts/Gameplay/ScoreParts.cs": {
+    "mtime": 1795622883.072533,
+    "seen": 1795628483.6239512,
+    "ast_hash": "6e0074909812b38371d9d87d72e668dc",
+    "semantic_hash": "6e0074909812b38371d9d87d72e668dc"
+  },
+  "Athanor/Assets/Scripts/Gameplay/ScreenFlow.cs": {
+    "mtime": 1795622883.0686302,
+    "seen": 1795628483.6239512,
+    "ast_hash": "74b26f07dacc3f602e4c1f2fe3dfe3d6",
+    "semantic_hash": "74b26f07dacc3f602e4c1f2fe3dfe3d6"
+  },
+  "Athanor/Assets/Scripts/Gameplay/Settings.cs": {
+    "mtime": 1795622883.0729964,
+    "seen": 1795628483.6239512,
+    "ast_hash": "32d2f2da3c9c1b315603528f7b6b55f8",
+    "semantic_hash": "32d2f2da3c9c1b315603528f7b6b55f8"
+  },
+  "Athanor/Assets/Scripts/Gameplay/Tutorial.cs": {
+    "mtime": 1795625203.206652,
+    "seen": 1795628483.623952,
+    "ast_hash": "7b0c332c3a801d0fa0b9fd71705f415c",
+    "semantic_hash": "7b0c332c3a801d0fa0b9fd71705f415c"
   },
   "Athanor/Assets/Tests/EditMode/ChainTests.cs": {
-    "mtime": 1795050660.6383402,
-    "seen": 1795055287.8302422,
-    "ast_hash": "d75c8e7e6fab4a1e33950ec630f0baeb",
-    "semantic_hash": "d75c8e7e6fab4a1e33950ec630f0baeb"
+    "mtime": 1795622883.0868683,
+    "seen": 1795628483.623952,
+    "ast_hash": "6b1f465fa08ef4dbe4c2cc650b2e5854",
+    "semantic_hash": "6b1f465fa08ef4dbe4c2cc650b2e5854"
+  },
+  "Athanor/Assets/Tests/EditMode/ContentAssetTests.cs": {
+    "mtime": 1795622883.083796,
+    "seen": 1795628483.623952,
+    "ast_hash": "c501e5ed5aeb77707141de0749d72b84",
+    "semantic_hash": "c501e5ed5aeb77707141de0749d72b84"
+  },
+  "Athanor/Assets/Tests/EditMode/ContentDatabaseTests.cs": {
+    "mtime": 1795622883.0861485,
+    "seen": 1795628483.6239529,
+    "ast_hash": "8579f8f95d6e616bcc95154fe094a6f7",
+    "semantic_hash": "8579f8f95d6e616bcc95154fe094a6f7"
+  },
+  "Athanor/Assets/Tests/EditMode/ContentEnumTests.cs": {
+    "mtime": 1795622883.085929,
+    "seen": 1795628483.6239529,
+    "ast_hash": "62579ee8b342749ecbff2f77204bab87",
+    "semantic_hash": "62579ee8b342749ecbff2f77204bab87"
+  },
+  "Athanor/Assets/Tests/EditMode/ContentSnapshotTests.cs": {
+    "mtime": 1795622883.086353,
+    "seen": 1795628483.6239529,
+    "ast_hash": "9a73284d4a668caed9dab30179ba6029",
+    "semantic_hash": "9a73284d4a668caed9dab30179ba6029"
   },
   "Athanor/Assets/Tests/EditMode/ContentTests.cs": {
-    "mtime": 1795050660.6383402,
-    "seen": 1795055287.8302436,
-    "ast_hash": "5df7001ea7997189d15064b468af940a",
-    "semantic_hash": "5df7001ea7997189d15064b468af940a"
+    "mtime": 1795801494.6616766,
+    "seen": 1795808571.2676501,
+    "ast_hash": "3e5907d1bcb6bd6332d56c18b1a976fb",
+    "semantic_hash": "3e5907d1bcb6bd6332d56c18b1a976fb"
+  },
+  "Athanor/Assets/Tests/EditMode/ContentValidationTests.cs": {
+    "mtime": 1795625787.529485,
+    "seen": 1795628483.6239538,
+    "ast_hash": "cf5879a118bcaa03ebf82f72dd69cdb1",
+    "semantic_hash": "cf5879a118bcaa03ebf82f72dd69cdb1"
   },
   "Athanor/Assets/Tests/EditMode/IgniteTests.cs": {
-    "mtime": 1795050660.6383402,
-    "seen": 1795055287.8302455,
-    "ast_hash": "3bf989cd70ad81ec91edd1ed74a10023",
-    "semantic_hash": "3bf989cd70ad81ec91edd1ed74a10023"
+    "mtime": 1795622883.0853157,
+    "seen": 1795628483.6239538,
+    "ast_hash": "68db882899486ee05ed4ba17e44d7541",
+    "semantic_hash": "68db882899486ee05ed4ba17e44d7541"
   },
   "Athanor/Assets/Tests/EditMode/LangTests.cs": {
-    "mtime": 1795052286.27011,
-    "seen": 1795055287.8302472,
-    "ast_hash": "0758099c5af6bfec2057cd897957a1dd",
-    "semantic_hash": "0758099c5af6bfec2057cd897957a1dd"
+    "mtime": 1795622883.0842664,
+    "seen": 1795628483.623955,
+    "ast_hash": "1fed6b85615f5c43d0520a8c31d26716",
+    "semantic_hash": "1fed6b85615f5c43d0520a8c31d26716"
   },
   "Athanor/Assets/Tests/EditMode/LoreTests.cs": {
-    "mtime": 1795050660.6383402,
-    "seen": 1795055287.8302486,
-    "ast_hash": "7b1eed23afea74bdb06e93abc4bcb48e",
-    "semantic_hash": "7b1eed23afea74bdb06e93abc4bcb48e"
+    "mtime": 1795622883.0845172,
+    "seen": 1795628483.623955,
+    "ast_hash": "de79ebb8bdaef67e55c0d9a50e3d23be",
+    "semantic_hash": "de79ebb8bdaef67e55c0d9a50e3d23be"
   },
   "Athanor/Assets/Tests/EditMode/Phase3Tests.cs": {
-    "mtime": 1795050660.6393404,
-    "seen": 1795055287.8302505,
-    "ast_hash": "11922a7dcea78651e215c66cc0ef7e3e",
-    "semantic_hash": "11922a7dcea78651e215c66cc0ef7e3e"
+    "mtime": 1795830425.0876267,
+    "seen": 1795831945.989887,
+    "ast_hash": "ce5beb25b412a8eed16dcda8a77442fe",
+    "semantic_hash": "ce5beb25b412a8eed16dcda8a77442fe"
   },
   "Athanor/Assets/Tests/EditMode/RarityReportTests.cs": {
-    "mtime": 1795050660.6393404,
-    "seen": 1795055287.830252,
-    "ast_hash": "d6e4ae3481d8089cf61cb65200fd14bb",
-    "semantic_hash": "d6e4ae3481d8089cf61cb65200fd14bb"
+    "mtime": 1795622883.083622,
+    "seen": 1795628483.623956,
+    "ast_hash": "c2b4e707d6b1edd384ae7a10421bb5e0",
+    "semantic_hash": "c2b4e707d6b1edd384ae7a10421bb5e0"
   },
   "Athanor/Assets/Tests/EditMode/RarityTests.cs": {
-    "mtime": 1794793289.8676486,
-    "seen": 1795055287.8302536,
-    "ast_hash": "500fa004fb60cd729fb35f4a9f3f4283",
-    "semantic_hash": "500fa004fb60cd729fb35f4a9f3f4283"
+    "mtime": 1795797743.334978,
+    "seen": 1795798066.336134,
+    "ast_hash": "6aadbf3ae7ba594b74a3edee3a333a9d",
+    "semantic_hash": "6aadbf3ae7ba594b74a3edee3a333a9d"
   },
   "Athanor/Assets/Tests/EditMode/RoleSimTests.cs": {
-    "mtime": 1795050660.6393404,
-    "seen": 1795055287.8302553,
-    "ast_hash": "37f72746d092f94dace16091d8a19778",
-    "semantic_hash": "37f72746d092f94dace16091d8a19778"
+    "mtime": 1795622883.0882993,
+    "seen": 1795628483.623956,
+    "ast_hash": "52527b7bf4697b11ba7a291b72ed824d",
+    "semantic_hash": "52527b7bf4697b11ba7a291b72ed824d"
+  },
+  "Athanor/Assets/Tests/EditMode/RulesTests.cs": {
+    "mtime": 1795789466.86224,
+    "seen": 1795798066.336135,
+    "ast_hash": "11b311efecef1991d50290db24299f4a",
+    "semantic_hash": "11b311efecef1991d50290db24299f4a"
   },
   "Athanor/Assets/Tests/EditMode/RunStateTests.cs": {
-    "mtime": 1795050660.6393404,
-    "seen": 1795055287.830257,
-    "ast_hash": "cf64f25ecfcc7c655e70c283829bafdf",
-    "semantic_hash": "cf64f25ecfcc7c655e70c283829bafdf"
+    "mtime": 1795797743.3367598,
+    "seen": 1795798066.336135,
+    "ast_hash": "98cd7c228463c39bb5c2423e595f3cdc",
+    "semantic_hash": "98cd7c228463c39bb5c2423e595f3cdc"
   },
   "Athanor/Assets/Tests/EditMode/SatchelTests.cs": {
-    "mtime": 1795050660.6393404,
-    "seen": 1795055287.8302584,
-    "ast_hash": "62ae1c3935ca268123a9f4be98451186",
-    "semantic_hash": "62ae1c3935ca268123a9f4be98451186"
+    "mtime": 1795622883.0840225,
+    "seen": 1795628483.623957,
+    "ast_hash": "041e74c371db14ccb0340f996a7431a9",
+    "semantic_hash": "041e74c371db14ccb0340f996a7431a9"
+  },
+  "Athanor/Assets/Tests/EditMode/ScreenFlowTests.cs": {
+    "mtime": 1795622883.087329,
+    "seen": 1795628483.623958,
+    "ast_hash": "5883bc1d93b55af7d5fabd5cb0d7a3c0",
+    "semantic_hash": "5883bc1d93b55af7d5fabd5cb0d7a3c0"
   },
   "Athanor/Assets/Tests/EditMode/SettingsTests.cs": {
-    "mtime": 1794963526.393083,
-    "seen": 1795055287.8302603,
-    "ast_hash": "be8068d6b76353234a589234a21cb937",
-    "semantic_hash": "be8068d6b76353234a589234a21cb937"
-  },
-  "Athanor/Assets/Tests/EditMode/Sim.cs": {
-    "mtime": 1795050660.6393404,
-    "seen": 1795055287.8302617,
-    "ast_hash": "ff44db48e11b8e5e33b0797c00918232",
-    "semantic_hash": "ff44db48e11b8e5e33b0797c00918232"
+    "mtime": 1795622883.085655,
+    "seen": 1795628483.623958,
+    "ast_hash": "a43b277210711992a9eccf216bd3bad9",
+    "semantic_hash": "a43b277210711992a9eccf216bd3bad9"
   },
   "Athanor/Assets/Tests/EditMode/TestContent.cs": {
-    "mtime": 1794532306.4998791,
-    "seen": 1795055287.8302636,
-    "ast_hash": "289e64fc14da15808c7f2d6a38560fa6",
-    "semantic_hash": "289e64fc14da15808c7f2d6a38560fa6"
-  },
-  "Athanor/Assets/Tests/EditMode/TutorialTests.cs": {
-    "mtime": 1795050660.6403403,
-    "seen": 1795055287.830265,
-    "ast_hash": "457d6f22b0825793c898af44a111e1f6",
-    "semantic_hash": "457d6f22b0825793c898af44a111e1f6"
+    "mtime": 1795622883.0875158,
+    "seen": 1795628483.623958,
+    "ast_hash": "9a2ee97cb20942a99351967caf0def73",
+    "semantic_hash": "9a2ee97cb20942a99351967caf0def73"
   },
   "Athanor/Assets/Tests/EditModeGame/AutoHookTests.cs": {
-    "mtime": 1794793289.8676486,
-    "seen": 1795055287.8302667,
-    "ast_hash": "0b07c89b0aa995562155bf13dcfc6a83",
-    "semantic_hash": "0b07c89b0aa995562155bf13dcfc6a83"
+    "mtime": 1795622883.0792425,
+    "seen": 1795628483.623959,
+    "ast_hash": "1af3b57566b7dc26c6ed88886a37a607",
+    "semantic_hash": "1af3b57566b7dc26c6ed88886a37a607"
+  },
+  "Athanor/Assets/Tests/EditModeGame/Baselines/tutorial_lit_baseline.json": {
+    "mtime": 1795791086.2244036,
+    "seen": 1795798066.336137,
+    "ast_hash": "dd0a35463e0fd22b3a418f0fbf54d2c2",
+    "semantic_hash": "dd0a35463e0fd22b3a418f0fbf54d2c2"
   },
   "Athanor/Assets/Tests/EditModeGame/ChoiceHookTests.cs": {
-    "mtime": 1794982055.2092986,
-    "seen": 1795055287.8302684,
-    "ast_hash": "ac73bad8a5045bb37c8fcdedf4e05314",
-    "semantic_hash": "ac73bad8a5045bb37c8fcdedf4e05314"
+    "mtime": 1795784276.889205,
+    "seen": 1795798066.336138,
+    "ast_hash": "89803d00228bdea1ea57987766e7dcf9",
+    "semantic_hash": "89803d00228bdea1ea57987766e7dcf9"
   },
   "Athanor/Assets/Tests/EditModeGame/DepthClickTests.cs": {
-    "mtime": 1795050660.6403403,
-    "seen": 1795055287.83027,
-    "ast_hash": "814d01e51111b7dfb85a1463660abf89",
-    "semantic_hash": "814d01e51111b7dfb85a1463660abf89"
+    "mtime": 1795622883.0794458,
+    "seen": 1795628483.62396,
+    "ast_hash": "d7fa3210f7e716917bf0aebccbb2ee7f",
+    "semantic_hash": "d7fa3210f7e716917bf0aebccbb2ee7f"
+  },
+  "Athanor/Assets/Tests/EditModeGame/DepthFixture.cs": {
+    "mtime": 1795622883.081322,
+    "seen": 1795628483.62396,
+    "ast_hash": "54f72a5e21c758384d3405e810d95551",
+    "semantic_hash": "54f72a5e21c758384d3405e810d95551"
   },
   "Athanor/Assets/Tests/EditModeGame/DepthLayerTests.cs": {
-    "mtime": 1795050660.6403403,
-    "seen": 1795055287.8302715,
-    "ast_hash": "eb013457c3ac0cf903af55ee15fc2bd4",
-    "semantic_hash": "eb013457c3ac0cf903af55ee15fc2bd4"
+    "mtime": 1795622883.0778856,
+    "seen": 1795628483.62396,
+    "ast_hash": "2372328f9881722eba352ecc9def00cc",
+    "semantic_hash": "2372328f9881722eba352ecc9def00cc"
   },
   "Athanor/Assets/Tests/EditModeGame/DepthLookTests.cs": {
-    "mtime": 1794793289.8676486,
-    "seen": 1795055287.830273,
-    "ast_hash": "e4786595fec6a49cf4aebf9c03f9a581",
-    "semantic_hash": "e4786595fec6a49cf4aebf9c03f9a581"
+    "mtime": 1795801508.8066244,
+    "seen": 1795808571.267661,
+    "ast_hash": "18f2910b258ee94d8bcdc40dc739a3e0",
+    "semantic_hash": "18f2910b258ee94d8bcdc40dc739a3e0"
   },
   "Athanor/Assets/Tests/EditModeGame/GameTestSetup.cs": {
-    "mtime": 1794963567.778799,
-    "seen": 1795055287.8302748,
-    "ast_hash": "15c4ac6892dd4f91920f691b3622b36a",
-    "semantic_hash": "15c4ac6892dd4f91920f691b3622b36a"
+    "mtime": 1795622883.077671,
+    "seen": 1795628483.623961,
+    "ast_hash": "04834a0e168d8dd711f973a974424df1",
+    "semantic_hash": "04834a0e168d8dd711f973a974424df1"
+  },
+  "Athanor/Assets/Tests/EditModeGame/GoldenShotTests.cs": {
+    "mtime": 1795622883.0800455,
+    "seen": 1795628483.623961,
+    "ast_hash": "8f11960d95bef23b0f7728436be7e08c",
+    "semantic_hash": "8f11960d95bef23b0f7728436be7e08c"
+  },
+  "Athanor/Assets/Tests/EditModeGame/HotPathTests.cs": {
+    "mtime": 1795622883.0774705,
+    "seen": 1795628483.6239622,
+    "ast_hash": "43dcc608a1b9ac34c95704a1d4ae8f7d",
+    "semantic_hash": "43dcc608a1b9ac34c95704a1d4ae8f7d"
   },
   "Athanor/Assets/Tests/EditModeGame/HudTests.cs": {
-    "mtime": 1795050660.6403403,
-    "seen": 1795055287.8302763,
-    "ast_hash": "55d8c7b0d84ec194f261ab93956843f7",
-    "semantic_hash": "55d8c7b0d84ec194f261ab93956843f7"
+    "mtime": 1795622883.0785155,
+    "seen": 1795628483.6239622,
+    "ast_hash": "14507634f6e67c73f656d359d9f36fe8",
+    "semantic_hash": "14507634f6e67c73f656d359d9f36fe8"
   },
   "Athanor/Assets/Tests/EditModeGame/LabelLineBoxTests.cs": {
-    "mtime": 1795050660.6403403,
-    "seen": 1795055287.830278,
+    "mtime": 1795622883.0762618,
+    "seen": 1795628483.6239622,
     "ast_hash": "2563cb7e796e25f7813deffa78f738dd",
     "semantic_hash": "2563cb7e796e25f7813deffa78f738dd"
   },
+  "Athanor/Assets/Tests/EditModeGame/LayoutPinTests.cs": {
+    "mtime": 1795794523.887508,
+    "seen": 1795798066.336144,
+    "ast_hash": "ee0378a5e4b8c85ae89a8d99747ab0ff",
+    "semantic_hash": "ee0378a5e4b8c85ae89a8d99747ab0ff"
+  },
   "Athanor/Assets/Tests/EditModeGame/LocTests.cs": {
-    "mtime": 1794963567.778799,
-    "seen": 1795055287.8302796,
-    "ast_hash": "81d1fbf9cf0d57fc246744a7bc467518",
-    "semantic_hash": "81d1fbf9cf0d57fc246744a7bc467518"
+    "mtime": 1795622883.081125,
+    "seen": 1795628483.6239629,
+    "ast_hash": "0129df053a564d0603f532ece04d5caf",
+    "semantic_hash": "0129df053a564d0603f532ece04d5caf"
   },
   "Athanor/Assets/Tests/EditModeGame/MainDepthTests.cs": {
-    "mtime": 1795050660.6403403,
-    "seen": 1795055287.8302813,
-    "ast_hash": "e0fe5700dfe0e5dc7cfa079b28c0df79",
-    "semantic_hash": "e0fe5700dfe0e5dc7cfa079b28c0df79"
+    "mtime": 1795622883.079001,
+    "seen": 1795628483.6239629,
+    "ast_hash": "40471d2228e541aa8fc9e487cafb51b5",
+    "semantic_hash": "40471d2228e541aa8fc9e487cafb51b5"
   },
   "Athanor/Assets/Tests/EditModeGame/MainDevHookTests.cs": {
-    "mtime": 1794963526.393083,
-    "seen": 1795055287.830283,
-    "ast_hash": "50cc2c23827fd7d30c95829c57f0406b",
-    "semantic_hash": "50cc2c23827fd7d30c95829c57f0406b"
+    "mtime": 1795622883.0758824,
+    "seen": 1795628483.6239638,
+    "ast_hash": "953188268a0f78804d6debe5a628f83c",
+    "semantic_hash": "953188268a0f78804d6debe5a628f83c"
   },
   "Athanor/Assets/Tests/EditModeGame/MainSceneFixture.cs": {
-    "mtime": 1795050660.6403403,
-    "seen": 1795055287.8302846,
-    "ast_hash": "cf4e61a1a2b764331ff5f052c872e940",
-    "semantic_hash": "cf4e61a1a2b764331ff5f052c872e940"
+    "mtime": 1795622883.0767086,
+    "seen": 1795628483.6239638,
+    "ast_hash": "4eae0a8d655689ff7532c3b088eebd18",
+    "semantic_hash": "4eae0a8d655689ff7532c3b088eebd18"
   },
   "Athanor/Assets/Tests/EditModeGame/MotionTests.cs": {
-    "mtime": 1795050660.6403403,
-    "seen": 1795055287.830286,
-    "ast_hash": "a09babcb58ccb80e8cb50b250b3fb8c0",
-    "semantic_hash": "a09babcb58ccb80e8cb50b250b3fb8c0"
+    "mtime": 1795784307.9028711,
+    "seen": 1795798066.3361459,
+    "ast_hash": "2b0dc3be902281cf02da58d23951e1d2",
+    "semantic_hash": "2b0dc3be902281cf02da58d23951e1d2"
+  },
+  "Athanor/Assets/Tests/EditModeGame/NoteTextTests.cs": {
+    "mtime": 1795622883.0787487,
+    "seen": 1795628483.623965,
+    "ast_hash": "f410a7d2fa350a98045d1714782777ec",
+    "semantic_hash": "f410a7d2fa350a98045d1714782777ec"
   },
   "Athanor/Assets/Tests/EditModeGame/PauseTests.cs": {
-    "mtime": 1795050660.6403403,
-    "seen": 1795055287.830288,
-    "ast_hash": "5286107dd0a52bb1a218e46e43f048a9",
-    "semantic_hash": "5286107dd0a52bb1a218e46e43f048a9"
+    "mtime": 1795625185.1607888,
+    "seen": 1795628483.623965,
+    "ast_hash": "4b1a7e058904e0592fb4830282155b28",
+    "semantic_hash": "4b1a7e058904e0592fb4830282155b28"
   },
   "Athanor/Assets/Tests/EditModeGame/PrefabBakeTests.cs": {
-    "mtime": 1795050660.6403403,
-    "seen": 1795055287.8302894,
-    "ast_hash": "56d15b41625fb1b30dea70a5f43c1bf4",
-    "semantic_hash": "56d15b41625fb1b30dea70a5f43c1bf4"
+    "mtime": 1795790632.395884,
+    "seen": 1795798066.3361468,
+    "ast_hash": "260492e9fff9c7edb71b5dc0c20ec1d6",
+    "semantic_hash": "260492e9fff9c7edb71b5dc0c20ec1d6"
   },
   "Athanor/Assets/Tests/EditModeGame/PrefabFixture.cs": {
-    "mtime": 1794993221.2684023,
-    "seen": 1795055287.830291,
-    "ast_hash": "aa20e7808685e611e33d9a8119682e20",
-    "semantic_hash": "aa20e7808685e611e33d9a8119682e20"
+    "mtime": 1795622883.0820162,
+    "seen": 1795628483.623966,
+    "ast_hash": "011a48dd8fc60a3210ffade76ff4f1b1",
+    "semantic_hash": "011a48dd8fc60a3210ffade76ff4f1b1"
   },
   "Athanor/Assets/Tests/EditModeGame/RunOverDepthTests.cs": {
-    "mtime": 1794964541.5924218,
-    "seen": 1795055287.8302927,
-    "ast_hash": "27aa9c518aeafb320f028578e1e4070c",
-    "semantic_hash": "27aa9c518aeafb320f028578e1e4070c"
+    "mtime": 1795794965.5814219,
+    "seen": 1795798066.336148,
+    "ast_hash": "82e6fe8d0e452a8d2ff51c649679facf",
+    "semantic_hash": "82e6fe8d0e452a8d2ff51c649679facf"
   },
   "Athanor/Assets/Tests/EditModeGame/SaveTests.cs": {
-    "mtime": 1795050660.6403403,
-    "seen": 1795055287.8302944,
-    "ast_hash": "e5961bab411906ae9adf0826613cda3f",
-    "semantic_hash": "e5961bab411906ae9adf0826613cda3f"
+    "mtime": 1795792283.4783003,
+    "seen": 1795798066.336148,
+    "ast_hash": "827522f5db6a5a2794dc756d6ffd1cba",
+    "semantic_hash": "827522f5db6a5a2794dc756d6ffd1cba"
   },
   "Athanor/Assets/Tests/EditModeGame/SceneBakeTests.cs": {
-    "mtime": 1795050660.6413405,
-    "seen": 1795055287.8302958,
-    "ast_hash": "9d25945af2cf1fd65ca080dc2f53de4e",
-    "semantic_hash": "9d25945af2cf1fd65ca080dc2f53de4e"
+    "mtime": 1795624801.8597307,
+    "seen": 1795628483.623967,
+    "ast_hash": "b1ccf176432d67feed8dbad8aafe957b",
+    "semantic_hash": "b1ccf176432d67feed8dbad8aafe957b"
   },
   "Athanor/Assets/Tests/EditModeGame/SettingsHapticsTests.cs": {
-    "mtime": 1794793289.8686485,
-    "seen": 1795055287.8302977,
-    "ast_hash": "3f51a4758b231e956bfc4c2245cdf093",
-    "semantic_hash": "3f51a4758b231e956bfc4c2245cdf093"
+    "mtime": 1795622883.0760744,
+    "seen": 1795628483.623967,
+    "ast_hash": "8ca784a890876a916c625ed722281d09",
+    "semantic_hash": "8ca784a890876a916c625ed722281d09"
   },
   "Athanor/Assets/Tests/EditModeGame/SparksTests.cs": {
-    "mtime": 1794963567.779799,
-    "seen": 1795055287.8302991,
+    "mtime": 1795622883.082539,
+    "seen": 1795628483.623968,
     "ast_hash": "984407fcbe65e7055fc21e05d3f818f3",
     "semantic_hash": "984407fcbe65e7055fc21e05d3f818f3"
   },
+  "Athanor/Assets/Tests/EditModeGame/StaticResetTests.cs": {
+    "mtime": 1795622883.081806,
+    "seen": 1795628483.623968,
+    "ast_hash": "32b971090b5f564be165380001473789",
+    "semantic_hash": "32b971090b5f564be165380001473789"
+  },
+  "Athanor/Assets/Tests/EditModeGame/TestFx.cs": {
+    "mtime": 1795622883.0754137,
+    "seen": 1795628483.623968,
+    "ast_hash": "7b90315dbd5241375ebad7ad3f7574e8",
+    "semantic_hash": "7b90315dbd5241375ebad7ad3f7574e8"
+  },
+  "Athanor/Assets/Tests/EditModeGame/TutorialAreaTests.cs": {
+    "mtime": 1795625485.0334148,
+    "seen": 1795628483.623969,
+    "ast_hash": "9a44f2ca29a56f879cb33a3af7ce8b48",
+    "semantic_hash": "9a44f2ca29a56f879cb33a3af7ce8b48"
+  },
   "Athanor/Assets/Tests/EditModeGame/TutorialFlowTests.cs": {
-    "mtime": 1794793289.8686485,
-    "seen": 1795055287.830301,
-    "ast_hash": "5043c13bd862187e268deb92a6572221",
-    "semantic_hash": "5043c13bd862187e268deb92a6572221"
+    "mtime": 1795790039.1771111,
+    "seen": 1795798066.3361511,
+    "ast_hash": "08fed90487502d8348a7c2aae61b89ac",
+    "semantic_hash": "08fed90487502d8348a7c2aae61b89ac"
+  },
+  "Athanor/Assets/Tests/EditModeGame/TutorialStepsBakeTests.cs": {
+    "mtime": 1795625203.206412,
+    "seen": 1795628483.623969,
+    "ast_hash": "19a64fb2c46476f860021e19419abb79",
+    "semantic_hash": "19a64fb2c46476f860021e19419abb79"
+  },
+  "Athanor/Assets/Tests/EditModeGame/TutorialTests.cs": {
+    "mtime": 1795790039.1769855,
+    "seen": 1795798066.3361511,
+    "ast_hash": "fdbdfd24da5b2a11bf9de1c773a9583f",
+    "semantic_hash": "fdbdfd24da5b2a11bf9de1c773a9583f"
+  },
+  "Athanor/Assets/Tests/PlayMode/AutoplayTraceTests.cs": {
+    "mtime": 1795784293.6956267,
+    "seen": 1795798066.336152,
+    "ast_hash": "8a3a8ac175e8d76f8f39d0ceb39cfbe2",
+    "semantic_hash": "8a3a8ac175e8d76f8f39d0ceb39cfbe2"
+  },
+  "Athanor/Assets/Tests/PlayMode/ManagerBootTests.cs": {
+    "mtime": 1795797768.4442875,
+    "seen": 1795798066.336153,
+    "ast_hash": "dd9549cbc4676358569276a3a1abec61",
+    "semantic_hash": "dd9549cbc4676358569276a3a1abec61"
+  },
+  "Athanor/Assets/Tests/PlayMode/PlayModeKit.cs": {
+    "mtime": 1795622883.0831745,
+    "seen": 1795628483.623971,
+    "ast_hash": "67e616974ae70ec5b5e1b0e3025ecebb",
+    "semantic_hash": "67e616974ae70ec5b5e1b0e3025ecebb"
+  },
+  "Athanor/Assets/Tests/PlayMode/SingletonTests.cs": {
+    "mtime": 1795624249.9043114,
+    "seen": 1795628483.623971,
+    "ast_hash": "4df51cafcb036eb17b456c67b140cc83",
+    "semantic_hash": "4df51cafcb036eb17b456c67b140cc83"
+  },
+  "Athanor/Assets/Tests/PlayMode/TutorialTraceTests.cs": {
+    "mtime": 1795624801.8672495,
+    "seen": 1795628483.623971,
+    "ast_hash": "5ea231acdcd3c834bb324216cf1463ed",
+    "semantic_hash": "5ea231acdcd3c834bb324216cf1463ed"
+  },
+  "Athanor/Assets/Editor/IntroSceneTool.cs": {
+    "mtime": 1795794457.8787787,
+    "seen": 1795798066.336072,
+    "ast_hash": "4892c511cea4211c6039bfa4bc43325f",
+    "semantic_hash": "4892c511cea4211c6039bfa4bc43325f"
+  },
+  "Athanor/Assets/Editor/JournalPrefabTool.cs": {
+    "mtime": 1795792581.0352101,
+    "seen": 1795798066.336072,
+    "ast_hash": "8c373e3f5ea8c3b89fba42aa7b3dc912",
+    "semantic_hash": "8c373e3f5ea8c3b89fba42aa7b3dc912"
+  },
+  "Athanor/Assets/Editor/Shared/JournalShots.cs": {
+    "mtime": 1795792676.1729681,
+    "seen": 1795798066.336077,
+    "ast_hash": "af87c7d3be1839c4812e16da817ecea1",
+    "semantic_hash": "af87c7d3be1839c4812e16da817ecea1"
+  },
+  "Athanor/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleUtils.cs": {
+    "mtime": 1795784500.6694446,
+    "seen": 1795798066.3360798,
+    "ast_hash": "44f3cc265538b67ba35b1ecde07f430c",
+    "semantic_hash": "44f3cc265538b67ba35b1ecde07f430c"
+  },
+  "Athanor/Assets/Scripts/Game/Cutscene/DescentTimeline.cs": {
+    "mtime": 1795793348.4498696,
+    "seen": 1795798066.336086,
+    "ast_hash": "9a6bc14fc1eba879e0aed586dc60f98a",
+    "semantic_hash": "9a6bc14fc1eba879e0aed586dc60f98a"
+  },
+  "Athanor/Assets/Scripts/Game/Cutscene/IntroTimeline.cs": {
+    "mtime": 1795794432.7050734,
+    "seen": 1795798066.336086,
+    "ast_hash": "1941f27b0a93d1ef0a17fc987b1e5085",
+    "semantic_hash": "1941f27b0a93d1ef0a17fc987b1e5085"
+  },
+  "Athanor/Assets/Scripts/Gameplay/JournalPages.cs": {
+    "mtime": 1795803491.29055,
+    "seen": 1795808571.267643,
+    "ast_hash": "9c8e9de1669f758bdd6fdee70e496ec6",
+    "semantic_hash": "9c8e9de1669f758bdd6fdee70e496ec6"
+  },
+  "Athanor/Assets/Tests/EditMode/JournalPagesTests.cs": {
+    "mtime": 1795803445.0342126,
+    "seen": 1795808571.267651,
+    "ast_hash": "6e5f745013056d62c2709348d044a23c",
+    "semantic_hash": "6e5f745013056d62c2709348d044a23c"
+  },
+  "Athanor/Assets/Tests/EditModeGame/DescentTimelineTests.cs": {
+    "mtime": 1795801667.8476348,
+    "seen": 1795808571.267661,
+    "ast_hash": "cc14f90edef60eada874f1e89712f17f",
+    "semantic_hash": "cc14f90edef60eada874f1e89712f17f"
+  },
+  "Athanor/Assets/Tests/EditModeGame/IntroPanelTests.cs": {
+    "mtime": 1795797743.341765,
+    "seen": 1795798066.336142,
+    "ast_hash": "1bab8f927ce60a90f2bb88b53e30c54f",
+    "semantic_hash": "1bab8f927ce60a90f2bb88b53e30c54f"
+  },
+  "Athanor/Assets/Tests/EditModeGame/JournalRecipeIconTests.cs": {
+    "mtime": 1795797743.3442004,
+    "seen": 1795798066.336142,
+    "ast_hash": "179aac504f5af42a7ddccd8239794b43",
+    "semantic_hash": "179aac504f5af42a7ddccd8239794b43"
+  },
+  "Athanor/Assets/Tests/EditModeGame/JournalSeedPageTests.cs": {
+    "mtime": 1795801494.6621525,
+    "seen": 1795808571.267664,
+    "ast_hash": "86bc772398a4e720459dffdfd9ccd432",
+    "semantic_hash": "86bc772398a4e720459dffdfd9ccd432"
+  },
+  "Athanor/Assets/Tests/EditModeGame/JournalViewPagingTests.cs": {
+    "mtime": 1795791628.6462336,
+    "seen": 1795798066.336143,
+    "ast_hash": "8503211f8a732f218c897ff3036aa082",
+    "semantic_hash": "8503211f8a732f218c897ff3036aa082"
+  },
+  "Athanor/Assets/Tests/PlayMode/DescentTests.cs": {
+    "mtime": 1795803717.1160858,
+    "seen": 1795808571.267678,
+    "ast_hash": "3eb41f13a577b14abe65c0c7ca796dde",
+    "semantic_hash": "3eb41f13a577b14abe65c0c7ca796dde"
+  },
+  "Athanor/Assets/Tests/PlayMode/IntroTests.cs": {
+    "mtime": 1795797768.444371,
+    "seen": 1795798066.336153,
+    "ast_hash": "2d07c3f0bbfe33484164736cb122cb48",
+    "semantic_hash": "2d07c3f0bbfe33484164736cb122cb48"
+  },
+  "Athanor/Assets/Tests/PlayMode/WinReloadTests.cs": {
+    "mtime": 1795795660.2229552,
+    "seen": 1795798066.336155,
+    "ast_hash": "284fa78ac49eff394399805de302a3ce",
+    "semantic_hash": "284fa78ac49eff394399805de302a3ce"
+  },
+  "Athanor/Assets/Editor/RarityStarsTool.cs": {
+    "mtime": 1795804191.4174325,
+    "seen": 1795808571.267586,
+    "ast_hash": "7210edf93dd65e90c51757a481fc1797",
+    "semantic_hash": "7210edf93dd65e90c51757a481fc1797"
+  },
+  "Athanor/Assets/Editor/Shared/StarShots.cs": {
+    "mtime": 1795804311.8305535,
+    "seen": 1795808571.2675898,
+    "ast_hash": "02c83da82abc16432c8e095eaac66386",
+    "semantic_hash": "02c83da82abc16432c8e095eaac66386"
+  },
+  "Athanor/Assets/Tests/EditMode/TierThresholdTests.cs": {
+    "mtime": 1795806711.0080528,
+    "seen": 1795808571.267657,
+    "ast_hash": "325a2e3b46e767108807a218c4dd2ec3",
+    "semantic_hash": "325a2e3b46e767108807a218c4dd2ec3"
+  },
+  "Athanor/Assets/Tests/EditModeGame/RarityStarsTests.cs": {
+    "mtime": 1795804219.502576,
+    "seen": 1795808571.26767,
+    "ast_hash": "b6d2b7db65a184762872e5cfaf5fe21d",
+    "semantic_hash": "b6d2b7db65a184762872e5cfaf5fe21d"
   }
 }

@@ -3,23 +3,25 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
-using Athanor.Core;
+using Athanor.Gameplay;
 using Athanor.Game;
-using PrimeTween;
+using DG.Tweening;
 using UnityEditor;
 using UnityEngine;
 
-/// <summary>
-/// The golden shots: one picture of every view in a fixed, seeded state, in English and Vietnamese. Each view is built the way its
-/// prefab test builds it (instantiate, Bind, Show / Open), never through Update, so a shot holds no Time.time, no Random and no
-/// running animation: tweens are completed (Tween.CompleteAll) rather than waited for. Phase 7 compares every task against these.
-/// </summary>
-public static class GoldenShots
+namespace Athanor.EditorShared
+{
+    /// <summary>
+    /// The golden shots: one picture of every view in a fixed, seeded state, in English and Vietnamese. Each view is built the way its
+    /// prefab test builds it (instantiate, Bind, Show / Open), never through Update, so a shot holds no Time.time, no Random and no
+    /// running animation: tweens are completed (DOTween.CompleteAll) rather than waited for. Phase 7 compares every task against these.
+    /// </summary>
+    public static class GoldenShots
 {
     const string Views = "Assets/Prefabs/Views/";
     static readonly string[] Shots =
     {
-        "title", "title.settings", "title.askskip", "bench.tutorial", "bench.crowded", "journal.fresh", "journal.known", "goals.fresh",
+        "title", "title.settings", "title.askskip", "bench.tutorial", "bench.crowded", "bench.dev", "journal.fresh", "journal.known", "goals.fresh",
         "choice.three", "event.options", "event.outcome", "runover.won", "runover.lost", "pause.menu", "pause.quit", "toast.one",
     };
 
@@ -55,12 +57,12 @@ public static class GoldenShots
         var root = Build(name);
         try
         {
-            Tween.CompleteAll();
+            DOTween.CompleteAll();
             return ViewCapture.RenderAsShown(root);
         }
         finally
         {
-            Tween.StopAll();
+            DOTween.KillAll();
             Time.timeScale = 1f;
             foreach (var m in root.GetComponentsInChildren<MonoBehaviour>(true))
                 m.GetType().GetMethod("OnDestroy", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.DeclaredOnly)?.Invoke(m, null);
@@ -77,6 +79,7 @@ public static class GoldenShots
             case "title.askskip": return Title(t => t.AskSkip(_ => { }));
             case "bench.tutorial": return BenchTutorial();
             case "bench.crowded": return BenchCrowded();
+            case "bench.dev": return BenchDev();
             case "journal.fresh": return JournalShot(new Journal());
             case "journal.known": return JournalShot(KnownJournal());
             case "goals.fresh": return Goals();
@@ -118,7 +121,7 @@ public static class GoldenShots
         return (GameObject)PrefabUtility.InstantiatePrefab(prefab);
     }
 
-    static ContentDb Db() => new ContentDb(JsonUtility.FromJson<ContentData>(AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Resources/content.json").text));
+    static ContentDb Db() => new ContentDb(ContentAssets.Data());
 
     static void Click(Component c) => c.GetComponent<Clickable>().onClick();
 
@@ -158,8 +161,9 @@ public static class GoldenShots
     static GameObject BenchTutorial()
     {
         var db = Db();
-        var run = new RunState(db, new Journal(), TutorialScript.Seed, 1, TutorialScript.Options(Unlocks.Fresh(db)));
-        run.Deal(TutorialScript.Reaction.Hand);
+        var seq = AssetDatabase.LoadAssetAtPath<TutorialSequence>("Assets/Content/Tutorial/Tutorial.asset");
+        var run = new RunState(db, new Journal(), seq.seed, 1, seq.Options(Unlocks.Fresh(db)));
+        run.Deal(seq.Trial(0).Hand);
         return BenchWith(run, new Journal(), db);
     }
 
@@ -184,6 +188,14 @@ public static class GoldenShots
         Set(run, "riShift", 2); Set(run, "handDelta", -1); Set(run, "tripleFirst", true);
         typeof(RunState).GetMethod("RebuildRules", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(run, null);
         return BenchWith(run, new Journal(), db);
+    }
+
+    /// <summary>The crowded bench with the dev-mode cheat menu open under the Catalysts.</summary>
+    static GameObject BenchDev()
+    {
+        var go = BenchCrowded();
+        DevPanel.Create(go.GetComponent<BenchView>().Hud.transform).OpenNow();
+        return go;
     }
 
     static Journal KnownJournal()
@@ -228,12 +240,12 @@ public static class GoldenShots
         };
         var choose = view.Choose("title", "line", cards, _ => { });
         choose.MoveNext();
-        Tween.CompleteAll();              // the deal is over: the cards are home
+        DOTween.CompleteAll();              // the deal is over: the cards are home
         choose.MoveNext();
         return go;
     }
 
-    /// <summary>The first event in content.json a fresh run meets at depth 1.</summary>
+    /// <summary>The first event in the content assets a fresh run meets at depth 1.</summary>
     static RunState EventRun()
     {
         var db = Db();
@@ -243,7 +255,7 @@ public static class GoldenShots
             var run = new RunState(db, new Journal(), 1, 1, options);
             if (run.Phase == RunPhase.EventOffer) return run;
         }
-        throw new InvalidOperationException("no event in content.json opens a fresh run at depth 1");
+        throw new InvalidOperationException("no event in the content opens a fresh run at depth 1");
     }
 
     static GameObject EventShot(bool outcome)
@@ -255,7 +267,7 @@ public static class GoldenShots
         int last = run.EventOptions.Count - 1;      // the walk-on option: no gain, so no screen flash
         var show = view.Show(run, null);
         show.MoveNext();
-        Tween.CompleteAll();                        // slide-in done
+        DOTween.CompleteAll();                        // slide-in done
         if (!outcome) return go;
         show.MoveNext();
         Click(view.OptionLabel(last).GetComponentInParent<Clickable>());
@@ -295,3 +307,4 @@ public static class GoldenShots
         return go;
     }
 }
+} // namespace Athanor.Editor.Shared

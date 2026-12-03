@@ -1,0 +1,28 @@
+[intro] 1
+[start] ready
+[ignite] d1 +224 =224 Playing sulfur,mandrake
+[ignite] d1 +224 =448 DepthCleared steam_wisp,moonpetal
+[descent] 2
+[choice] 1
+[start] ready
+[ignite] d2 +156 =156 Playing dragon_blood,moonpetal
+[ignite] d2 +872 =1028 Playing sky_iron,gold_ingot,wyrm_ichor
+[ignite] d2 +2202 =3230 DepthCleared phoenix_feather,steam_wisp,pixie_wing,unicorn_horn
+[descent] 3
+[choice] 2
+[start] ready
+[ignite] d3 +1252 =1252 Playing frost_salt,storm_glass,verdant_tonic
+[ignite] d3 +1866 =3118 Playing sulfur,aurora_dust,dusk_cap,lifewater
+[ignite] d3 +32 =3150 Playing frost_salt
+[ignite] d3 +8694 =11844 DepthCleared heaven_s_ash
+[descent] 4
+[choice] 3
+[start] ready
+[ignite] d4 +702 =702 Playing hearth_glass,verdant_tonic
+[ignite] d4 +426 =1128 Playing storm_glass
+[ignite] d4 +276 =1404 Playing dragon_blood,quicksilver
+[ignite] d4 +8800 =10204 Playing everflame,pixie_wing
+[ignite] d4 +1092 =11296 Playing mandrake,dusk_cap,nightshade_ink
+[ignite] d4 +461 =11757 Playing frost_salt,verdant_tonic,lifewater
+[ignite] d4 +6092 =17849 Won worldseed_burning,dusk_cap
+[runover] won

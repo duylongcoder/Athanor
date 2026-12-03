@@ -39,7 +39,7 @@ aliases: []
 | method | `public void Tick(float deltaTime)` | 124 | One frame of the tile. An empty tile nobody points at writes nothing; a material's ring pulse is the only thing written every frame. |
 
 ## Uses
-[[Anim]], [[Art]], [[BurstSpec]], [[FxRefs]], [[Motion]], [[Palette]], [[Px]], [[Sparks]]
+[[Anim]], [[Art]], [[BurstSpec]], [[Fade]], [[FxRefs]], [[Motion]], [[Palette]], [[Px]], [[Sparks]]
 
 ## Used by
 [[BenchView]]

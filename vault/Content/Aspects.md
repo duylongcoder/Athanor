@@ -12,7 +12,7 @@ tags: [moc/content]
 | [[asp.anchor_tile|Anchor Tile]] | `Anchor` | Tile | Cheap |  | A discovery placed here comes back to the rack after the Ignite. |
 | [[asp.heated_tile|Heated Tile]] | `Heated` | Tile | Cheap |  | A material on this tile counts 3 more Reaction Index. |
 | [[asp.echo_tile|Echo Tile]] | `Echo` | Tile | Cheap |  | What a hub on this tile makes also goes to the rack as a copy. |
-| [[asp.attuned_tile|Attuned Tile]] | `Attuned` | Tile | Cheap |  | A hub here whose recipe uses the attuned kind scores as one tier higher. |
+| [[asp.attuned_tile|Attuned Tile]] | `Attuned` | Tile | Cheap |  | A hub here whose recipe uses the attuned kind scores as three tiers higher. |
 | [[asp.seed_tile|Seed Tile]] | `Seed` | Tile | Cheap |  | Left empty, it gives 40 potency to every reaction whose hub touches it. |
 | [[asp.fallow_tile|Fallow Tile]] | `Fallow` | Tile | Cheap |  | Left empty at Ignite, it draws you one more material. |
 | [[asp.heavy_tile|Heavy Tile]] | `Heavy` | Tile | Cheap |  | A reaction whose hub is on this tile counts one chain step higher. |

@@ -3,16 +3,16 @@ generated: true
 type: material
 id: salt_of_ages
 kind: Powder
-tier: 3
+tier: 8
 reactivity: 5
 rarity: -
 locked: false
 aliases: [Salt of Ages]
-tags: [content/material, kind/Powder, tier/3]
+tags: [content/material, kind/Powder, tier/8]
 ---
 
 # Salt of Ages
-`salt_of_ages` · **Powder** · tier 3 · reaction index 5 · glow `#e0f6ff`
+`salt_of_ages` · **Powder** · tier 8 · reaction index 5 · glow `#e0f6ff`
 
 ## Made by
 - [[mat.lye|Lye]] + [[mat.blue_vitriol|Blue Vitriol]] + [[mat.moonpetal|Moonpetal]] → [[mat.salt_of_ages|Salt of Ages]] _(heat ≥ 14)_

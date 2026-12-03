@@ -38,7 +38,7 @@ aliases: []
 [[Art]], [[FontKind]], [[Fonts]], [[Loc]]
 
 ## Used by
-[[BenchView]], [[Card]], [[CardView]], [[CatalystChoiceView]], [[EventView]], [[GoalRow]], [[GoalToast]], [[GoalsView]], [[HudView]], [[JournalView]], [[Motion]], [[PauseMenu]], [[ReactionCutscene]], [[Row]], [[RunOverView]], [[SimpleCutscene]], [[Spawn]], [[TitleView]], [[Tooltip]], [[TutorialAreaEditor]], [[TutorialController]], [[UiButton]]
+[[BenchView]], [[Card]], [[CardView]], [[CatalystChoiceView]], [[EventView]], [[EventView.Row]], [[GoalRow]], [[GoalToast]], [[GoalsView]], [[HudView]], [[IntroSceneTool]], [[JournalPrefabTool]], [[JournalShots]], [[JournalView]], [[Motion]], [[PauseMenu]], [[ReactionCutscene]], [[RunOverView]], [[SettingsScrollTool]], [[SimpleCutscene]], [[Spawn]], [[TitleView]], [[Tooltip]], [[TutorialManager]], [[TutorialSequenceEditor]], [[UiButton]]
 
 ## Tested by
-[[HotPathTests]], [[LabelLineBoxTests]], [[LayoutPinTests]], [[PrefabBakeTests]], [[RunOverDepthTests]], [[SceneBakeTests]]
+[[HotPathTests]], [[IntroPanelTests]], [[JournalRecipeIconTests]], [[JournalSeedPageTests]], [[JournalViewPagingTests]], [[LabelLineBoxTests]], [[LayoutPinTests]], [[PrefabBakeTests]], [[RunOverDepthTests]], [[SceneBakeTests]], [[SettingsScrollViewTests]]

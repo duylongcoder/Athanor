@@ -3,16 +3,16 @@ generated: true
 type: material
 id: steam_wisp
 kind: Beast
-tier: 1
+tier: 3
 reactivity: 8
 rarity: -
 locked: false
 aliases: [Steam Wisp]
-tags: [content/material, kind/Beast, tier/1]
+tags: [content/material, kind/Beast, tier/3]
 ---
 
 # Steam Wisp
-`steam_wisp` · **Beast** · tier 1 · reaction index 8 · glow `#a8fff4`
+`steam_wisp` · **Beast** · tier 3 · reaction index 8 · glow `#a8fff4`
 
 ## Made by
 - [[mat.ember_coal|Ember Coal]] + [[mat.deep_tear|Deep Tear]] → [[mat.steam_wisp|Steam Wisp]]

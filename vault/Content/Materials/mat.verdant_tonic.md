@@ -3,16 +3,16 @@ generated: true
 type: material
 id: verdant_tonic
 kind: Potion
-tier: 1
+tier: 3
 reactivity: 5
 rarity: -
 locked: false
 aliases: [Verdant Tonic]
-tags: [content/material, kind/Potion, tier/1]
+tags: [content/material, kind/Potion, tier/3]
 ---
 
 # Verdant Tonic
-`verdant_tonic` · **Potion** · tier 1 · reaction index 5 · glow `#8ad04a`
+`verdant_tonic` · **Potion** · tier 3 · reaction index 5 · glow `#8ad04a`
 
 ## Made by
 - [[mat.deep_tear|Deep Tear]] + [[mat.glowmoss|Glowmoss]] → [[mat.verdant_tonic|Verdant Tonic]]

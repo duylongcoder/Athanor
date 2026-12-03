@@ -3,16 +3,16 @@ generated: true
 type: material
 id: gold_ingot
 kind: Metal
-tier: 2
+tier: 4
 reactivity: 2
 rarity: -
 locked: false
 aliases: [Gold Ingot]
-tags: [content/material, kind/Metal, tier/2]
+tags: [content/material, kind/Metal, tier/4]
 ---
 
 # Gold Ingot
-`gold_ingot` · **Metal** · tier 2 · reaction index 2 · glow `#f8d250`
+`gold_ingot` · **Metal** · tier 4 · reaction index 2 · glow `#f8d250`
 
 ## Made by
 - [[mat.sky_iron|Sky Iron]] + [[mat.sulfur|Sulfur]] → [[mat.gold_ingot|Gold Ingot]] _(heat ≥ 10)_

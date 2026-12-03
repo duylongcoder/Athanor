@@ -8,7 +8,7 @@ using UnityEditor.U2D.Sprites;
 using UnityEngine;
 
 /// <summary>
-/// Turns each pixelfx sheet in Assets/Art/Fx/Sheets (name.png + name.json, exported from pixelfx)
+/// Turns each pixelfx or beanfx sheet in Assets/Art/Fx/Sheets (name.png + name.json, exported from pixelfx)
 /// into sliced sprites and a FlipbookSheet asset, then adds them to the art library so Fx.Spawn(name) can play them.
 /// </summary>
 public static class FlipbookImporter
@@ -18,8 +18,9 @@ public static class FlipbookImporter
     // the parts of a pixelfx sheet's JSON that are used
     [Serializable] class Box { public int x, y, w, h; }
     [Serializable] class Frame { public Box frame; public int duration; }
-    [Serializable] class Info { public bool loop; public float[] pivot; }
-    [Serializable] class Meta { public Info pixelfx; }
+    [Serializable] class Info { public bool loop; public float fps; public float[] pivot; }
+    // beanfx sheets carry meta.beanfx (and a compatibility meta.pixelfx); the older pixelfx sheets only the latter
+    [Serializable] class Meta { public Info beanfx; public Info pixelfx; public Info Use => beanfx != null && beanfx.pivot != null ? beanfx : pixelfx; }
     [Serializable] class Sheet { public Frame[] frames; public Meta meta; }
 
     [MenuItem("Athanor/Import Effect Sheets")]
@@ -37,7 +38,7 @@ public static class FlipbookImporter
             importer.GetSourceTextureWidthAndHeight(out _, out int height);
 
             // slice: the JSON counts y down from the top, Unity counts up from the bottom
-            var pivot = data.meta != null && data.meta.pixelfx != null ? data.meta.pixelfx.pivot : null;
+            var pivot = data.meta?.Use?.pivot;
             var rects = new List<SpriteRect>();
             for (int i = 0; i < data.frames.Length; i++)
             {
@@ -64,7 +65,7 @@ public static class FlipbookImporter
             if (sheet == null) { sheet = ScriptableObject.CreateInstance<FlipbookSheet>(); AssetDatabase.CreateAsset(sheet, assetPath); }
             sheet.frames = AssetDatabase.LoadAllAssetsAtPath(png).OfType<Sprite>().OrderBy(s => s.name).ToArray();
             sheet.durations = data.frames.Select(f => Mathf.Max(1, f.duration) / 1000f).ToArray();
-            sheet.loop = data.meta != null && data.meta.pixelfx != null && data.meta.pixelfx.loop;
+            sheet.loop = data.meta?.Use != null && data.meta.Use.loop;
             EditorUtility.SetDirty(sheet);
             done.Add(name + " (" + sheet.frames.Length + " frames)");
         }

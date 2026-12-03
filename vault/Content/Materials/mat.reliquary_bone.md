@@ -3,16 +3,16 @@ generated: true
 type: material
 id: reliquary_bone
 kind: Beast
-tier: 3
+tier: 8
 reactivity: 3
 rarity: -
 locked: false
 aliases: [Reliquary Bone]
-tags: [content/material, kind/Beast, tier/3]
+tags: [content/material, kind/Beast, tier/8]
 ---
 
 # Reliquary Bone
-`reliquary_bone` · **Beast** · tier 3 · reaction index 3 · glow `#f890b8`
+`reliquary_bone` · **Beast** · tier 8 · reaction index 3 · glow `#f890b8`
 
 ## Made by
 - [[mat.scarab_amulet|Scarab Amulet]] + [[mat.marrow|Marrow]] + [[mat.hollow_bone|Hollow Bone]] → [[mat.reliquary_bone|Reliquary Bone]] _(heat ≥ 14)_

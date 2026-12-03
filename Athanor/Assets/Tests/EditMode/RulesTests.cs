@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using NUnit.Framework;
-using Athanor.Core;
+using Athanor.Gameplay;
 
 namespace Athanor.Tests
 {
@@ -29,7 +29,7 @@ namespace Athanor.Tests
             Assert.AreEqual(1, r.pouchCards);
             Assert.AreEqual(2, r.firstReactionMult);
             CollectionAssert.AreEqual(new[] { 1, 3, 5 }, r.aspectDepths);
-            CollectionAssert.AreEqual(new long[] { 0, 20, 60, 180, 500, 1500 }, r.potencyByTier);
+            CollectionAssert.AreEqual(new long[] { 0, 16, 23, 33, 48, 69, 99, 144, 207, 299, 483, 690, 1500 }, r.potencyByTier);
         }
 
         [Test]
@@ -172,7 +172,7 @@ namespace Athanor.Tests
         public void BasePotency_TableDoubled_IsDoubled()
         {
             // Arrange
-            var db = Db(r => r.potencyByTier = new long[] { 0, 40, 120, 360, 1000, 3000 });
+            var db = Db(r => r.potencyByTier = new long[] { 0, 40, 120, 360, 1000, 3000, 9000, 27000, 81000, 243000, 729000, 2187000, 6561000 });
 
             // Act
             var potency = db.BasePotency(2);

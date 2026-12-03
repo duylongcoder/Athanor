@@ -5,7 +5,7 @@ tags: [moc/skills]
 ---
 
 # Skills (slash commands)
-78 skills in `.claude/skills/`.
+81 skills in `.claude/skills/`.
 
 - `/adopt` — Brownfield audit — do existing artifacts actually work? Numbered migration plan. Unlike /project-stage-detect, checks compliance not existence.
 - `/architecture-decision` — Create an ADR documenting a technical decision: context, alternatives considered, consequences.
@@ -36,6 +36,7 @@ tags: [moc/skills]
 - `/hotfix` — Emergency fix bypassing normal sprint process — hotfix branch, approvals tracked, backport verified, full audit trail.
 - `/launch-checklist` — Launch readiness across every department: code, content, store, marketing, community, infrastructure, legal, go/no-go sign-offs.
 - `/localize` — Localization pipeline — find hardcoded strings, extract string tables, cultural review, VO, RTL, enforce string freeze.
+- `/log-change` — Record a finished task group in MEMORY.md, regenerate the vault and remind the graphify rebuild. Use at the end of every task group.
 - `/map-systems` — Decompose a concept into individual systems, map dependencies, prioritize design order, create the systems index.
 - `/milestone-review` — Milestone progress review — completeness, quality metrics, risk, go/no-go recommendation. At checkpoints or before a deadline.
 - `/next-step` — Names the one next step: make a game, change it after play, grow it, or the next studio-mode step. Use when asked what to do next, or stuck.
@@ -45,6 +46,7 @@ tags: [moc/skills]
 - `/playtest-report` — Structured playtest report template, or turn existing playtest notes into structured feedback.
 - `/project-settings` — Shows or changes a project setting and where its value comes from. Use to check or set one.
 - `/project-stage-detect` — Analyze project state, detect stage, identify gaps, recommend next steps. 'Where are we in development?'
+- `/prompt-master` — Generates optimized prompts for AI tools. Activates only when the user explicitly asks to write, fix, improve, or adapt a prompt for a specific AI tool (LLM, Cu
 - `/propagate-design-change` — Finds architecture decisions (ADRs) made stale by a changed GDD and walks through resolving each. Use when the user changed a number or rule in a GDD and asks w
 - `/prototype` — Asks a few questions, writes a one-page brief, builds a playable browser game as one HTML folder it plays and screenshots; with an engine set, a throwaway engin
 - `/qa-plan` — QA test plan for a sprint — classifies stories by Logic/Integration/Visual/UI, covers automated tests, manual cases, smoke scope.
@@ -54,6 +56,7 @@ tags: [moc/skills]
 - `/retrospective` — Sprint or milestone retrospective from completed work, velocity, blockers. Actionable insights for the next iteration.
 - `/reverse-document` — Writes missing design or architecture docs, or a game's brief, from code. Use when code or prototypes have no docs.
 - `/review-all-gdds` — Holistic cross-GDD review — contradictions between systems, dominant strategies, economic imbalance, cognitive overload, pillar drift.
+- `/scene-refresh` — Refresh Main.unity and the view prefabs to the latest setup through the Unity CLI, revert batch-save drift, and prove nothing a player sees changed. Use after a
 - `/scope-check` — Scope creep check — current scope versus the original plan. Flags additions, quantifies bloat, recommends cuts. 'Any scope creep?' Finishing a game from its bri
 - `/security-audit` — Security audit — save tampering, cheat vectors, network exploits, data exposure, input validation. Before public or multiplayer release.
 - `/settings` — Old name of /project-settings. Prints one line, then runs /project-settings.

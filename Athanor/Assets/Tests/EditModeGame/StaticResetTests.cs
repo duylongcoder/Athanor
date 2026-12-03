@@ -64,6 +64,15 @@ namespace Athanor.Tests
         }
 
         [Test]
+        public void ResetStatics_Sfx_RestoresVolumeAndClearsSink()
+        {
+            Sfx.Volume = 3; Sfx.Sink = (_, _, _) => { };
+            Sfx.ResetStatics();
+            Assert.AreEqual(8, Sfx.Volume);
+            Assert.IsNull(Sfx.Sink);
+        }
+
+        [Test]
         public void ResetStatics_AudioMute_RestoresUnmuted()
         {
             AudioMute.Sink = _ => { };

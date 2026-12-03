@@ -3,17 +3,19 @@ generated: true
 type: test
 file: Athanor/Assets/Tests/EditMode/RunStateTests.cs
 tags: [test]
-count: 31
+count: 44
 ---
 
 # RunStateTests
-`Athanor/Assets/Tests/EditMode/RunStateTests.cs` — 31 tests
+`Athanor/Assets/Tests/EditMode/RunStateTests.cs` — 44 tests
 
 ## Covers
-[[AutoMove]], [[AutoPlayer]], [[Bench]], [[ContentData]], [[ContentDb]], [[Effects]], [[IgniteOutcome]], [[Journal]], [[RunPhase]], [[RunState]]
+[[AutoMove]], [[AutoPlayer]], [[Bench]], [[ContentData]], [[ContentDb]], [[DevCheat]], [[Effects]], [[IgniteOutcome]], [[Journal]], [[Profile]], [[ProfileData]], [[RunPhase]], [[RunState]], [[RunStats]], [[Sim]]
 
 ## Tests
 - `NewRun_Has5Cards_4Trials_2Redraws_Target300`
+- `Cheat_ClearDepth_PutsPotencyAtTarget_AndTheNextIgniteIsTheNormalPath`
+- `Cheat_AddTrialsAndRedraws_AddThree`
 - `Place_Then_Unplace_ReturnsCard`
 - `Place_OnOccupiedTile_False`
 - `CanIgnite_False_WithoutAdjacentPair`
@@ -37,6 +39,17 @@ count: 31
 - `Redraw_AfterMakingADiscovery_KeepsDiscoveries`
 - `FullRack_SeveralResults_StaysAt12_AndDropsTheWeakest`
 - `MakingTheUltimate_AtDepthOne_WinsAtAnyDepth`
+- `MakingAnyWorldSeed_AtDepthOne_WinsTheRun`
+- `RunState_MadeSeed_IsTheWorldSeedThatEndedTheRun`
+- `RunState_MadeSeed_IsNullBeforeAWin_AndForALowTierNamedUltimate`
+- `Profile_FirstWinBySeed_PlantsItOnce_AndUnlocksThePage`
+- `Profile_Planted_KeepsTheOrderOfFirstPlanting`
+- `Profile_ALostRun_OrALowTierWin_PlantsNothing`
+- `Profile_Planted_RoundTripsThroughData_AndAnOldSaveLoadsEmpty`
+- `Profile_FromData_KeepsOnlyWorldSeeds_Once`
+- `MakingATierElevenResult_AtDepthOne_DoesNotWinTheRun`
+- `ContentDb_IsUltimate_IsTheWorldSeedRarity_ElseTheNamedId`
+- `Bot_KnowingOnlyTheWayToOneWorldSeed_Wins`
 - `Bot_PlacesFiveItemCombo_WithTheLiveliestOnTheCentre`
 - `Bot_WithARecipeAskingForCompany_GivesItTheCompanyItNeeds`
 - `Bot_WithAMadeDiscoveryAskingForCompany_GivesItTheCompanyItNeeds`

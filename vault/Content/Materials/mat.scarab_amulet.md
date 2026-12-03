@@ -3,16 +3,16 @@ generated: true
 type: material
 id: scarab_amulet
 kind: Metal
-tier: 2
+tier: 5
 reactivity: 3
 rarity: -
 locked: false
 aliases: [Scarab Amulet]
-tags: [content/material, kind/Metal, tier/2]
+tags: [content/material, kind/Metal, tier/5]
 ---
 
 # Scarab Amulet
-`scarab_amulet` · **Metal** · tier 2 · reaction index 3 · glow `#8ad04a`
+`scarab_amulet` · **Metal** · tier 5 · reaction index 3 · glow `#8ad04a`
 
 ## Made by
 - [[mat.carapace|Carapace]] + [[mat.copper_filings|Copper Filings]] → [[mat.scarab_amulet|Scarab Amulet]] _(heat ≥ 10)_
