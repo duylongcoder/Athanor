@@ -119,3 +119,9 @@ Mỗi mục gồm bối cảnh, phương án, lý do và cách đảo ngược. 
 - **Chọn: không tự làm cách nào.** (a) là nới một check để qua (CLAUDE.md: "never weaken a check"); (b) và (d) đổi cái người chơi thấy/nghe mà owner đã chốt; (c) đổi yêu cầu hosting. Cả 4 là quyết định của owner. Phần balance của B31 đã xong (số ở SUMMARY.md); phần dung lượng để BLOCKED.
 - **Khuyến nghị:** (a) với trần mới 14,250,000 B (dư ~225 KB), ghi lý do "VFX và intro 2026-12-01" ở §4; nếu muốn giữ trần, thử (b) trên riêng `implosion` (sheet tăng nhiều nhất, 69 KB → 339 KB PNG) và so ảnh trước/sau.
 - **Đảo ngược / mở khoá:** owner chọn; với (a) sửa con số ở ATHANOR.md §6 và §4; với (b) đổi ghi đè WebGL trong `.meta` qua Editor rồi build lại và đo.
+
+## D14 (2026-12-03): bản phát hành đầu tiên có số là 0.5.0
+- **Bối cảnh:** B30. `project.yaml` ghi 0.4.0, `bundleVersion` của player là 1.0 (giá trị mặc định của Unity, chưa ai đặt), `CHANGELOG.md` chỉ có mục nháp Phase 5a chưa từng phát hành. ATHANOR.md §6 ghi "owner đặt version"; bàn giao giao B30 cho tôi.
+- **Phương án:** (a) 1.0.0, theo `bundleVersion`; (b) 0.5.0, bước tiếp theo sau 0.4.0; (c) giữ 0.4.0 và chỉ đặt `bundleVersion`.
+- **Chọn (b).** Release 2 (chế độ dài, B20–B23) chưa làm và build đang vượt trần (D13), nên chưa phải 1.0. 0.4.0 đã là con số của bản trước các tính năng lưu run, mã chuyến, chuyến của tuần. Mục Phase 5a gộp vào 0.5.0 (giữ nguyên nội dung, đổi tiêu đề) vì nó chưa từng phát hành riêng. Dòng dung lượng trong changelog ghi số đo thật (13.4 MiB), đúng cả khi owner chọn nâng trần ở D13. Chưa tạo tag (tag và push là việc của owner).
+- **Đảo ngược:** đổi lại `project.yaml` `project.version` và `PlayerSettings.bundleVersion` (qua Editor, Project Settings > Player > Version), đổi tiêu đề mục trong `CHANGELOG.md`.

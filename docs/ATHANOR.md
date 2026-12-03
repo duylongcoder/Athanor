@@ -538,8 +538,9 @@ Profiler's GC Alloc column reads); `Continuous_DustSparksAndFlame_...` does the 
 PointerInput, GameManager, TitleView, DepthRig and the cutscene views were read, not measured (no input device or run in a batch test).
 Owner to confirm in the Editor Profiler (Play, reach the bench, idle 10 s: script updates 0 B GC Alloc).
 
-**Release steps.** Version is `project.yaml` `project.version` (0.4.0); the owner sets it. Player-facing notes go in `CHANGELOG.md`
-(the Phase 5a entry is still a DRAFT). Tag, then `release-gate` builds, measures and web-tests.
+**Release steps.** Version is `project.yaml` `project.version` and the player's `bundleVersion` in ProjectSettings, kept equal (0.5.0 since
+2026-12-03, handover D14). Player-facing notes go in `CHANGELOG.md` (entry 0.5.0, which folds in Phase 5a). Tag, then `release-gate`
+builds, measures and web-tests.
 
 ---
 
@@ -554,7 +555,7 @@ Undecided or not done. None is decided by being listed.
 3. **G3 carry-overs** (closed 2026-12-03, handover D09 and D11: the intro art is in, the Vietnamese pass is done, the Effects switch is built; `LineBox` stays on the Descent name only until there is a mock for another banner): the 7-scene intro storyboard assets (6 new, 30 frames; shares `cellar_stair` with the Descent), wider `LineBox`
    use, a Vietnamese text pass, the reduced-effects switch (not built). The owner's laptop frame-time figures were never given to the
    record; the only numbers are the Intel UHD 630 ones (Main 16.7 ms at 2x, 20.5 ms at 3x).
-4. **Version string and release notes** for the Phase 5 build are not done; `project.yaml` stays 0.4.0 and the changelog entry is a draft.
+4. ~~**Version string and release notes**~~ closed 2026-12-03 (handover D14): 0.5.0 in `project.yaml` and `bundleVersion`, `CHANGELOG.md` entry 0.5.0. No tag yet (tagging and pushing are the owner's).
 5. **Remote branch** `origin/feature/2.5D_test-phase-4` is merged and can go; only on the owner's command.
 6. **Accepted test gaps:** shake click 25/45 in the harness (latency, not a bug); 1x HUD garble seen only in software rendering
    (SwiftShader) and not on release with a GPU; depth 5 descent frames not photographed; Vietnamese half-leading offsets of 2 to 7 px
