@@ -23,7 +23,7 @@ namespace Athanor.EditorShared
     {
         "title", "title.settings", "title.askskip", "bench.tutorial", "bench.crowded", "bench.dev", "journal.fresh", "journal.known", "goals.fresh",
         "choice.three", "event.options", "event.outcome", "runover.won", "runover.lost", "pause.menu", "pause.quit", "toast.one",
-        "title.weekly", "title.progress", "title.settings.end",
+        "title.weekly", "title.progress", "title.settings.end", "bench.hand8",
     };
 
     /// <summary>The shot names, in the order they are written.</summary>
@@ -123,6 +123,7 @@ namespace Athanor.EditorShared
             case "bench.tutorial": return BenchTutorial();
             case "bench.crowded": return BenchCrowded();
             case "bench.dev": return BenchDev();
+            case "bench.hand8": return BenchHand8();
             case "journal.fresh": return JournalShot(new Journal());
             case "journal.known": return JournalShot(KnownJournal());
             case "goals.fresh": return Goals();
@@ -230,6 +231,16 @@ namespace Athanor.EditorShared
         }
         Set(run, "riShift", 2); Set(run, "handDelta", -1); Set(run, "tripleFirst", true);
         typeof(RunState).GetMethod("RebuildRules", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(run, null);
+        return BenchWith(run, new Journal(), db);
+    }
+
+    /// <summary>A hand of eight starting materials (an aspect's "+2 cards each hand" and more): the cards overlap the most (B34).</summary>
+    static GameObject BenchHand8()
+    {
+        var db = Db();
+        var run = new RunState(db, new Journal(), 5);
+        Set(run, "handDelta", 8 - run.HandSize);
+        typeof(RunState).GetMethod("FillHand", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(run, null);
         return BenchWith(run, new Journal(), db);
     }
 
