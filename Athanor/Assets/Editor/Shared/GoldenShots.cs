@@ -28,15 +28,54 @@ namespace Athanor.EditorShared
     /// <summary>The shot names, in the order they are written.</summary>
     public static IEnumerable<string> Names() => Shots;
 
-    /// <summary><repo>/production/qa/evidence/phase7/baseline/golden/&lt;name&gt;.&lt;lang&gt;.png</summary>
-    public static string PathOf(string name, string lang)
+    /// <summary><repo>/production/qa/evidence/phase7/baseline/golden</summary>
+    public static string SharedDir
     {
-        var repo = Directory.GetParent(Directory.GetParent(Application.dataPath).FullName).FullName;
-        return Path.Combine(repo, "production", "qa", "evidence", "phase7", "baseline", "golden", name + "." + lang + ".png");
+        get
+        {
+            var repo = Directory.GetParent(Directory.GetParent(Application.dataPath).FullName).FullName;
+            return Path.Combine(repo, "production", "qa", "evidence", "phase7", "baseline", "golden");
+        }
     }
 
+    /// <summary>
+    /// The name of this machine's renderer, e.g. "Vulkan-Intel". Two GPUs (or drivers) rasterise the same scene a few pixels apart, so a
+    /// renderer may keep its own copy of the goldens in SharedDir/&lt;key&gt;; the comparison stays exact (0 %).
+    /// </summary>
+    public static string RendererKey => RendererKeyOf(SystemInfo.graphicsDeviceType.ToString(), SystemInfo.graphicsDeviceVendor);
+
+    /// <summary>Device type and vendor, letters and digits only, joined by a dash.</summary>
+    public static string RendererKeyOf(string deviceType, string vendor)
+    {
+        var sb = new System.Text.StringBuilder(deviceType).Append('-');
+        foreach (var c in vendor ?? "") if (char.IsLetterOrDigit(c)) sb.Append(c);
+        return sb.ToString();
+    }
+
+    /// <summary>The folder of this renderer's goldens when it has one, else the shared folder (the recorded originals).</summary>
+    public static string GoldenDir(string shared, string rendererKey, Func<string, bool> dirExists)
+    {
+        var own = Path.Combine(shared, rendererKey);
+        return dirExists(own) ? own : shared;
+    }
+
+    /// <summary>The golden picture of a shot for this renderer: SharedDir/[RendererKey/]&lt;name&gt;.&lt;lang&gt;.png</summary>
+    public static string PathOf(string name, string lang) =>
+        Path.Combine(GoldenDir(SharedDir, RendererKey, Directory.Exists), name + "." + lang + ".png");
+
+    /// <summary>Re-records the goldens this renderer is compared against (its own folder if it has one, else the shared one).</summary>
     [MenuItem("Athanor/Write Golden Shots")]
-    public static void WriteAll()
+    public static void WriteAll() => Write();
+
+    /// <summary>Gives this renderer a folder of its own and records every golden into it. Look at the pictures before committing them.</summary>
+    [MenuItem("Athanor/Write Golden Shots For This Renderer")]
+    public static void WriteAllForThisRenderer()
+    {
+        Directory.CreateDirectory(Path.Combine(SharedDir, RendererKey));
+        Write();
+    }
+
+    static void Write()
     {
         EditorGlobals.Inject();
         try

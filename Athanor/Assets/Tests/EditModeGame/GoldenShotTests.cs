@@ -19,5 +19,36 @@ namespace Athanor.Tests
             }
             Loc.Set(Loc.English);
         }
+
+        [Test]
+        public void GoldenDir_RendererHasItsOwnFolder_UsesThatFolder()
+        {
+            // Arrange
+            const string shared = "golden";
+            // Act
+            var dir = GoldenShots.GoldenDir(shared, "Vulkan-Intel", d => d == System.IO.Path.Combine(shared, "Vulkan-Intel"));
+            // Assert
+            Assert.AreEqual(System.IO.Path.Combine(shared, "Vulkan-Intel"), dir);
+        }
+
+        [Test]
+        public void GoldenDir_RendererHasNoFolder_UsesTheSharedFolder()
+        {
+            // Arrange
+            const string shared = "golden";
+            // Act
+            var dir = GoldenShots.GoldenDir(shared, "Metal-Apple", d => false);
+            // Assert
+            Assert.AreEqual(shared, dir);
+        }
+
+        [Test]
+        public void RendererKeyOf_VendorWithPunctuation_KeepsLettersAndDigitsOnly()
+        {
+            // Act
+            var key = GoldenShots.RendererKeyOf("OpenGLCore", "Intel Inc. (R)");
+            // Assert
+            Assert.AreEqual("OpenGLCore-IntelIncR", key);
+        }
     }
 }
