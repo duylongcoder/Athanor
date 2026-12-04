@@ -1,0 +1,23 @@
+id,text_en,text_vi,stat,target,reward_kind,reward_rarity,bucket_items,goals_sharing_bucket
+g_depth2,Reach depth 2,Xuống tầng 2,depthReached,2,starter,Uncommon,copper_filings grave_beetle salt_crystal,3
+g_runs3,Start 3 runs,Bắt đầu 3 chuyến,runsStarted,3,starter,Uncommon,copper_filings grave_beetle salt_crystal,3
+g_ignite25,Ignite 25 times,Đốt lửa 25 lần,ignites,25,starter,Uncommon,copper_filings grave_beetle salt_crystal,3
+g_combo4,Make a 4-combo,Tạo combo 4,comboLargest,4,starter,Rare,hollow_bone lightning_sand,2
+g_journal20,Find 20 journal entries,Tìm 20 mục Sổ tay,journalEntries,20,starter,Rare,hollow_bone lightning_sand,2
+g_chain3,Make a chain of 3,Tạo chuỗi 3,chainLongest,3,catalyst,Uncommon,eureka_lens hearth_habit quiet_bench second_wind tier_seeker,5
+g_journal10,Find 10 journal entries,Tìm 10 mục Sổ tay,journalEntries,10,catalyst,Uncommon,eureka_lens hearth_habit quiet_bench second_wind tier_seeker,5
+g_depth3,Reach depth 3,Xuống tầng 3,depthReached,3,catalyst,Uncommon,eureka_lens hearth_habit quiet_bench second_wind tier_seeker,5
+g_runs10,Start 10 runs,Bắt đầu 10 chuyến,runsStarted,10,catalyst,Uncommon,eureka_lens hearth_habit quiet_bench second_wind tier_seeker,5
+g_ignite100,Ignite 100 times,Đốt lửa 100 lần,ignites,100,catalyst,Uncommon,eureka_lens hearth_habit quiet_bench second_wind tier_seeker,5
+g_depth4,Reach depth 4,Xuống tầng 4,depthReached,4,catalyst,Rare,cascade crooked_mirror deep_satchel descent resonant_slab salvage tinkers_eye warm_bench,8
+g_runs25,Start 25 runs,Bắt đầu 25 chuyến,runsStarted,25,catalyst,Rare,cascade crooked_mirror deep_satchel descent resonant_slab salvage tinkers_eye warm_bench,8
+g_ignite300,Ignite 300 times,Đốt lửa 300 lần,ignites,300,catalyst,Rare,cascade crooked_mirror deep_satchel descent resonant_slab salvage tinkers_eye warm_bench,8
+g_chain4,Make a chain of 4,Tạo chuỗi 4,chainLongest,4,catalyst,Rare,cascade crooked_mirror deep_satchel descent resonant_slab salvage tinkers_eye warm_bench,8
+g_combo5,Make a 5-combo,Tạo combo 5,comboLargest,5,catalyst,Rare,cascade crooked_mirror deep_satchel descent resonant_slab salvage tinkers_eye warm_bench,8
+g_journal30,Find 30 journal entries,Tìm 30 mục Sổ tay,journalEntries,30,catalyst,Rare,cascade crooked_mirror deep_satchel descent resonant_slab salvage tinkers_eye warm_bench,8
+g_big1500,"Score 1,500 in one Ignite",Đạt 1.500 trong một lần Đốt lửa,bestIgnite,1500,catalyst,Rare,cascade crooked_mirror deep_satchel descent resonant_slab salvage tinkers_eye warm_bench,8
+g_win1,Win a run,Thắng 1 chuyến,runsWon,1,catalyst,Rare,cascade crooked_mirror deep_satchel descent resonant_slab salvage tinkers_eye warm_bench,8
+g_win5,Win 5 runs,Thắng 5 chuyến,runsWon,5,catalyst,Legendary,bottomless_satchel hourglass last_breath philosophers_fire,4
+g_noredraw,Win without a redraw,Thắng mà không đổi bài,wonNoRedraw,1,catalyst,Legendary,bottomless_satchel hourglass last_breath philosophers_fire,4
+g_ignite1000,"Ignite 1,000 times",Đốt lửa 1.000 lần,ignites,1000,catalyst,Legendary,bottomless_satchel hourglass last_breath philosophers_fire,4
+g_journalfull,Complete the journal,Hoàn thành Sổ tay,journalComplete,1,catalyst,Legendary,bottomless_satchel hourglass last_breath philosophers_fire,4

@@ -1,0 +1,13 @@
+MATRIX pouch mode 2
+MATRIX fresh                                        wins 0/200 (0%), avg depth 3.33, lost at 1..5: 2 12 106 79 1
+MATRIX fresh + all catalysts                        wins 1/200 (0%), avg depth 3.49, lost at 1..5: 2 13 72 110 2
+MATRIX fresh + all starters                         wins 0/200 (0%), avg depth 3.42, lost at 1..5: 0 4 109 86 1
+MATRIX half                                         wins 0/200 (0%), avg depth 3.54, lost at 1..5: 1 5 84 106 4
+MATRIX full                                         wins 2/200 (1%), avg depth 3.57, lost at 1..5: 0 3 85 108 2
+MATRIX fresh +aspects+events                        wins 1/200 (0%), avg depth 3.55, lost at 1..5: 1 9 74 112 3
+MATRIX fresh + all catalysts +aspects+events        wins 11/200 (5%), avg depth 3.65, lost at 1..5: 1 11 62 112 3
+MATRIX fresh + all starters +aspects+events         wins 1/200 (0%), avg depth 3.63, lost at 1..5: 0 5 71 117 6
+MATRIX half +aspects+events                         wins 4/200 (2%), avg depth 3.68, lost at 1..6: 1 6 62 120 6 1
+MATRIX full +aspects+events                         wins 8/200 (4%), avg depth 3.76, lost at 1..6: 0 3 71 109 8 1
+MATRIX fresh, aspects only                          wins 1/200 (0%), avg depth 3.55, lost at 1..5: 1 9 74 112 3
+MATRIX fresh, events only                           wins 0/200 (0%), avg depth 3.33, lost at 1..5: 2 12 106 79 1

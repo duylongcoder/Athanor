@@ -5,10 +5,10 @@
       "lit": [
         {
           "serializedVersion": "2",
-          "x": 200.0,
-          "y": 133.0,
-          "width": 240.0,
-          "height": 106.0
+          "x": 170.0,
+          "y": 130.0,
+          "width": 300.0,
+          "height": 120.0
         }
       ]
     },
@@ -40,13 +40,6 @@
           "y": 284.0,
           "width": 392.0,
           "height": 76.0
-        },
-        {
-          "serializedVersion": "2",
-          "x": 284.0,
-          "y": 164.0,
-          "width": 72.0,
-          "height": 44.0
         },
         {
           "serializedVersion": "2",
@@ -277,7 +270,21 @@
           "serializedVersion": "2",
           "x": 207.0,
           "y": 164.0,
-          "width": 226.0,
+          "width": 72.0,
+          "height": 44.0
+        },
+        {
+          "serializedVersion": "2",
+          "x": 284.0,
+          "y": 164.0,
+          "width": 72.0,
+          "height": 44.0
+        },
+        {
+          "serializedVersion": "2",
+          "x": 361.0,
+          "y": 164.0,
+          "width": 72.0,
           "height": 44.0
         }
       ]
@@ -311,7 +318,7 @@
       "lit": [
         {
           "serializedVersion": "2",
-          "x": 52.0,
+          "x": 133.0,
           "y": 74.0,
           "width": 27.0,
           "height": 27.0
@@ -342,7 +349,7 @@
       "lit": [
         {
           "serializedVersion": "2",
-          "x": 106.0,
+          "x": 160.0,
           "y": 74.0,
           "width": 27.0,
           "height": 27.0

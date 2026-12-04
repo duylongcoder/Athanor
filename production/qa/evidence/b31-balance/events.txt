@@ -1,0 +1,22 @@
+EVENT no event           wins 137/200
+EVENT cracked_altar      Choice  at every depth 1 to 4: 160/200 (116%)
+EVENT tilted_workbench   Choice  at every depth 1 to 5: 156/200 (113%)
+EVENT old_ledger         Choice  at every depth 2 to 5: 136/200 (99%)
+EVENT hungry_furnace     Choice  at every depth 2 to 5: 112/200 (81%)
+EVENT dripping_well      Gamble  at every depth 1 to 5: 136/200 (99%); once, at d1 146/200 (106%), d2 142/200 (103%), d3 150/200 (109%), d4 145/200 (105%), d5 138/200 (100%)
+EVENT shifting_bench     Gamble  at every depth 2 to 5: 136/200 (99%); once, at d2 136/200 (99%), d3 136/200 (99%), d4 137/200 (100%), d5 137/200 (100%)
+EVENT smugglers_crate    Gamble  at every depth 3 to 5: 149/200 (108%); once, at d3 151/200 (110%), d4 132/200 (96%), d5 137/200 (100%)
+EVENT forgotten_satchel  Find    at every depth 1 to 3: 162/200 (118%)
+EVENT glinting_seam      Find    at every depth 3 to 5: 147/200 (107%)
+EVENT sealed_shrine      Shrine  at every depth 2 to 5: 138/200 (100%)
+EVENT quiet_shrine       Shrine  at every depth 3 to 5: 136/200 (99%)
+EVENT damp_air           Hazard  at every depth 2 to 5: 127/200 (92%); once, at d2 139/200 (101%), d3 142/200 (103%), d4 117/200 (85%), d5 132/200 (96%)
+EVENT falling_grit       Hazard  at every depth 2 to 5: 115/200 (83%); once, at d2 151/200 (110%), d3 129/200 (94%), d4 113/200 (82%), d5 135/200 (98%)
+EVENT cold_draft         Hazard  at every depth 3 to 5: 77/200 (56%); once, at d3 105/200 (76%), d4 99/200 (72%), d5 134/200 (97%)
+EVENT warm_stone         Boon    at every depth 1 to 5: 149/200 (108%)
+EVENT quiet_room         Lore    at every depth 1 to 5: 136/200 (99%)
+EVENT names_in_wall      Lore    at every depth 1 to 2: 136/200 (99%)
+EVENT warm_roots         Lore    at every depth 3 to 4: 136/200 (99%)
+EVENT pinned_note        Lore    at every depth 5 to 5: 137/200 (100%)
+RANDOM fresh  wins 0/200, ended at depth 1..5: 178 22 0 0 0
+RANDOM full   wins 0/200, ended at depth 1..5: 176 24 0 0 0

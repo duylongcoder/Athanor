@@ -1,0 +1,11 @@
+{'testcasecount': '957', 'result': 'Failed(Child)', 'total': '957', 'passed': '955', 'failed': '2', 'inconclusive': '0', 'skipped': '0', 'duration': '143.5180664', 'start-time': '2026-12-04 02:52:04Z'}
+--- Failed Athanor.Tests.GoldenShotTests.Render_Shot_MatchesTheGoldenImage("runover.lost")
+runover.lost.en
+  Expected: 0.0f
+  But was:  0.140625f
+at Athanor.Tests.GoldenShotTests.Render_Shot_MatchesTheGoldenImage (System.String name) [0x0004e] in /home/long.caoduy@nccsoft.office/Desktop/Athanor/Athanor/Assets/Tests/EditModeGame/GoldenShotTests.cs:18
+--- Failed Athanor.Tests.GoldenShotTests.Render_Shot_MatchesTheGoldenImage("bench.hand8")
+no golden image for bench.hand8.en
+  Expected: not null
+  But was:  null
+at Athanor.Tests.GoldenShotTests.Render_Shot_MatchesTheGoldenImage (System.String name) [0x00032] in /home/long.caoduy@nccsoft.office/Desktop/Athanor/Athanor/Assets/Tests/EditModeGame/GoldenShotTests.cs:17

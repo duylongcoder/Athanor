@@ -3,38 +3,80 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
-using Athanor.Core;
+using Athanor.Gameplay;
 using Athanor.Game;
-using PrimeTween;
+using DG.Tweening;
 using UnityEditor;
 using UnityEngine;
 
-/// <summary>
-/// The golden shots: one picture of every view in a fixed, seeded state, in English and Vietnamese. Each view is built the way its
-/// prefab test builds it (instantiate, Bind, Show / Open), never through Update, so a shot holds no Time.time, no Random and no
-/// running animation: tweens are completed (Tween.CompleteAll) rather than waited for. Phase 7 compares every task against these.
-/// </summary>
-public static class GoldenShots
+namespace Athanor.EditorShared
+{
+    /// <summary>
+    /// The golden shots: one picture of every view in a fixed, seeded state, in English and Vietnamese. Each view is built the way its
+    /// prefab test builds it (instantiate, Bind, Show / Open), never through Update, so a shot holds no Time.time, no Random and no
+    /// running animation: tweens are completed (DOTween.CompleteAll) rather than waited for. Phase 7 compares every task against these.
+    /// </summary>
+    public static class GoldenShots
 {
     const string Views = "Assets/Prefabs/Views/";
     static readonly string[] Shots =
     {
-        "title", "title.settings", "title.askskip", "bench.tutorial", "bench.crowded", "journal.fresh", "journal.known", "goals.fresh",
+        "title", "title.settings", "title.askskip", "bench.tutorial", "bench.crowded", "bench.dev", "journal.fresh", "journal.known", "goals.fresh",
         "choice.three", "event.options", "event.outcome", "runover.won", "runover.lost", "pause.menu", "pause.quit", "toast.one",
+        "title.weekly", "title.progress", "title.settings.end", "bench.hand8",
     };
 
     /// <summary>The shot names, in the order they are written.</summary>
     public static IEnumerable<string> Names() => Shots;
 
-    /// <summary><repo>/production/qa/evidence/phase7/baseline/golden/&lt;name&gt;.&lt;lang&gt;.png</summary>
-    public static string PathOf(string name, string lang)
+    /// <summary><repo>/production/qa/evidence/phase7/baseline/golden</summary>
+    public static string SharedDir
     {
-        var repo = Directory.GetParent(Directory.GetParent(Application.dataPath).FullName).FullName;
-        return Path.Combine(repo, "production", "qa", "evidence", "phase7", "baseline", "golden", name + "." + lang + ".png");
+        get
+        {
+            var repo = Directory.GetParent(Directory.GetParent(Application.dataPath).FullName).FullName;
+            return Path.Combine(repo, "production", "qa", "evidence", "phase7", "baseline", "golden");
+        }
     }
 
+    /// <summary>
+    /// The name of this machine's renderer, e.g. "Vulkan-Intel". Two GPUs (or drivers) rasterise the same scene a few pixels apart, so a
+    /// renderer may keep its own copy of the goldens in SharedDir/&lt;key&gt;; the comparison stays exact (0 %).
+    /// </summary>
+    public static string RendererKey => RendererKeyOf(SystemInfo.graphicsDeviceType.ToString(), SystemInfo.graphicsDeviceVendor);
+
+    /// <summary>Device type and vendor, letters and digits only, joined by a dash.</summary>
+    public static string RendererKeyOf(string deviceType, string vendor)
+    {
+        var sb = new System.Text.StringBuilder(deviceType).Append('-');
+        foreach (var c in vendor ?? "") if (char.IsLetterOrDigit(c)) sb.Append(c);
+        return sb.ToString();
+    }
+
+    /// <summary>The folder of this renderer's goldens when it has one, else the shared folder (the recorded originals).</summary>
+    public static string GoldenDir(string shared, string rendererKey, Func<string, bool> dirExists)
+    {
+        var own = Path.Combine(shared, rendererKey);
+        return dirExists(own) ? own : shared;
+    }
+
+    /// <summary>The golden picture of a shot for this renderer: SharedDir/[RendererKey/]&lt;name&gt;.&lt;lang&gt;.png</summary>
+    public static string PathOf(string name, string lang) =>
+        Path.Combine(GoldenDir(SharedDir, RendererKey, Directory.Exists), name + "." + lang + ".png");
+
+    /// <summary>Re-records the goldens this renderer is compared against (its own folder if it has one, else the shared one).</summary>
     [MenuItem("Athanor/Write Golden Shots")]
-    public static void WriteAll()
+    public static void WriteAll() => Write();
+
+    /// <summary>Gives this renderer a folder of its own and records every golden into it. Look at the pictures before committing them.</summary>
+    [MenuItem("Athanor/Write Golden Shots For This Renderer")]
+    public static void WriteAllForThisRenderer()
+    {
+        Directory.CreateDirectory(Path.Combine(SharedDir, RendererKey));
+        Write();
+    }
+
+    static void Write()
     {
         EditorGlobals.Inject();
         try
@@ -55,12 +97,12 @@ public static class GoldenShots
         var root = Build(name);
         try
         {
-            Tween.CompleteAll();
+            DOTween.CompleteAll();
             return ViewCapture.RenderAsShown(root);
         }
         finally
         {
-            Tween.StopAll();
+            DOTween.KillAll();
             Time.timeScale = 1f;
             foreach (var m in root.GetComponentsInChildren<MonoBehaviour>(true))
                 m.GetType().GetMethod("OnDestroy", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.DeclaredOnly)?.Invoke(m, null);
@@ -74,9 +116,14 @@ public static class GoldenShots
         {
             case "title": return Title(t => { });
             case "title.settings": return Title(t => Click(t.transform.Find("Button ui.title.settings")));
+            case "title.settings.end": return Title(t => { Click(t.transform.Find("Button ui.title.settings")); t.ScrollTo(500); });
             case "title.askskip": return Title(t => t.AskSkip(_ => { }));
+            case "title.weekly": return Title(t => t.AskWeekly(SampleCode, _ => { }));
+            case "title.progress": return Title(t => t.Progress(12, 80, 4, 22, 5));
             case "bench.tutorial": return BenchTutorial();
             case "bench.crowded": return BenchCrowded();
+            case "bench.dev": return BenchDev();
+            case "bench.hand8": return BenchHand8();
             case "journal.fresh": return JournalShot(new Journal());
             case "journal.known": return JournalShot(KnownJournal());
             case "goals.fresh": return Goals();
@@ -118,7 +165,7 @@ public static class GoldenShots
         return (GameObject)PrefabUtility.InstantiatePrefab(prefab);
     }
 
-    static ContentDb Db() => new ContentDb(JsonUtility.FromJson<ContentData>(AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Resources/content.json").text));
+    static ContentDb Db() => new ContentDb(ContentAssets.Data());
 
     static void Click(Component c) => c.GetComponent<Clickable>().onClick();
 
@@ -158,8 +205,9 @@ public static class GoldenShots
     static GameObject BenchTutorial()
     {
         var db = Db();
-        var run = new RunState(db, new Journal(), TutorialScript.Seed, 1, TutorialScript.Options(Unlocks.Fresh(db)));
-        run.Deal(TutorialScript.Reaction.Hand);
+        var seq = AssetDatabase.LoadAssetAtPath<TutorialSequence>("Assets/Content/Tutorial/Tutorial.asset");
+        var run = new RunState(db, new Journal(), seq.seed, 1, seq.Options(Unlocks.Fresh(db)));
+        run.Deal(seq.Trial(0).Hand);
         return BenchWith(run, new Journal(), db);
     }
 
@@ -184,6 +232,24 @@ public static class GoldenShots
         Set(run, "riShift", 2); Set(run, "handDelta", -1); Set(run, "tripleFirst", true);
         typeof(RunState).GetMethod("RebuildRules", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(run, null);
         return BenchWith(run, new Journal(), db);
+    }
+
+    /// <summary>A hand of eight starting materials (an aspect's "+2 cards each hand" and more): the cards overlap the most (B34).</summary>
+    static GameObject BenchHand8()
+    {
+        var db = Db();
+        var run = new RunState(db, new Journal(), 5);
+        Set(run, "handDelta", 8 - run.HandSize);
+        typeof(RunState).GetMethod("FillHand", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(run, null);
+        return BenchWith(run, new Journal(), db);
+    }
+
+    /// <summary>The crowded bench with the dev-mode cheat menu open under the Catalysts.</summary>
+    static GameObject BenchDev()
+    {
+        var go = BenchCrowded();
+        DevPanel.Create(go.GetComponent<BenchView>().Hud.transform).OpenNow();
+        return go;
     }
 
     static Journal KnownJournal()
@@ -228,12 +294,12 @@ public static class GoldenShots
         };
         var choose = view.Choose("title", "line", cards, _ => { });
         choose.MoveNext();
-        Tween.CompleteAll();              // the deal is over: the cards are home
+        DOTween.CompleteAll();              // the deal is over: the cards are home
         choose.MoveNext();
         return go;
     }
 
-    /// <summary>The first event in content.json a fresh run meets at depth 1.</summary>
+    /// <summary>The first event in the content assets a fresh run meets at depth 1.</summary>
     static RunState EventRun()
     {
         var db = Db();
@@ -243,7 +309,7 @@ public static class GoldenShots
             var run = new RunState(db, new Journal(), 1, 1, options);
             if (run.Phase == RunPhase.EventOffer) return run;
         }
-        throw new InvalidOperationException("no event in content.json opens a fresh run at depth 1");
+        throw new InvalidOperationException("no event in the content opens a fresh run at depth 1");
     }
 
     static GameObject EventShot(bool outcome)
@@ -255,7 +321,7 @@ public static class GoldenShots
         int last = run.EventOptions.Count - 1;      // the walk-on option: no gain, so no screen flash
         var show = view.Show(run, null);
         show.MoveNext();
-        Tween.CompleteAll();                        // slide-in done
+        DOTween.CompleteAll();                        // slide-in done
         if (!outcome) return go;
         show.MoveNext();
         Click(view.OptionLabel(last).GetComponentInParent<Clickable>());
@@ -263,12 +329,16 @@ public static class GoldenShots
         return go;
     }
 
+    /// <summary>The run code the pause and run-over shots show: a fixed one, so a content change does not move the pictures.</summary>
+    const string SampleCode = "7KQ2-M9XA-0C4T";
+
     static GameObject RunOver(bool won)
     {
         var go = Instance(Views + "RunOver.prefab");
         var view = go.GetComponent<RunOverView>();
         view.Bind();
         view.ShowDepth(won, 4, Db().FinalDepth);
+        view.ShowCode(SampleCode);
         return go;
     }
 
@@ -277,6 +347,7 @@ public static class GoldenShots
         var go = Instance(Views + "Pause.prefab");
         var menu = go.GetComponent<PauseMenu>();
         menu.Bind(new Settings());
+        menu.RunCode = () => SampleCode;
         menu.Open();
         if (quitQuestion) Click(go.transform.Find("Pause menu").Find("Button ui.pause.quit"));
         return go;
@@ -295,3 +366,4 @@ public static class GoldenShots
         return go;
     }
 }
+} // namespace Athanor.Editor.Shared

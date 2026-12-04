@@ -1,8 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Athanor.Core;
-using PrimeTween;
+using Athanor.Gameplay;
+using DG.Tweening;
 using UnityEngine;
 
 namespace Athanor.Game
@@ -208,7 +208,7 @@ namespace Athanor.Game
         {
             var label = Spawn.Text(transform, text, 0, 0, small ? FontKind.Tiny : FontKind.Title, small ? 8 : 16, color, 170, Align.Centre, layout.floatShadow);
             // it rises the whole time and fades over the last 30 %
-            yield return Sequence.Create()
+            yield return Motion.Seq()
                 .Group(Motion.Move(label.transform, from + layout.floatLiftFrom, from + layout.floatLiftTo, seconds, Ease.OutCubic))
                 .Insert(0.7f * seconds, Motion.Fade(label, 1, 0, 0.3f * seconds))
                 .ToYieldInstruction();
@@ -261,6 +261,7 @@ namespace Athanor.Game
         {
             if (!run.Place(hand, tile)) return false;
             Dev.Hook(PlaceLine(tile));
+            Sfx.Play(Cue.BenchPlace);
             return true;
         }
 
@@ -268,6 +269,7 @@ namespace Athanor.Game
         {
             if (!run.Unplace(tile)) return false;
             Dev.Hook(UnplaceLine(tile));
+            Sfx.Play(Cue.BenchRemove);
             return true;
         }
 
@@ -427,7 +429,7 @@ namespace Athanor.Game
                         foreach (var s in slots) if (s.handIndex == over.handIndex) anchor = s.pos;
                         foreach (var c in cards) if (c.handIndex == over.handIndex) anchor = c.home + layout.cardTipLift;   // above the card
                         clear = 16;
-                        if (m.tier == 0) rarity = Rarities.Of(m.rarity);
+                        // a starter has no rarity, so no rarity row in its tip
                     }
                     break;
                 }

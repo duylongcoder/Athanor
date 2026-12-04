@@ -1,0 +1,84 @@
+id,name,kind,tier,rarity,base_potency,reaction_index,starter,locked,unlock_bucket,is_worldseed,recipes_making,recipes_using,min_reactions_from_starters,glow,made_by,used_in
+bone_ash,Bone Ash,Powder,0,Starter,0,5,True,False,,False,0,10,0,,,Dusk Cap | Forge Slag | Hearth Glass | Lye | Mandrake | Marrow | Ossuary Dust | Primal Bloom | Sulfur | Verdigris
+copper_filings,Copper Filings,Metal,0,Starter,0,5,True,True,Uncommon,False,0,3,0,#ffa63a,,Bronze | Scarab Amulet | Verdigris
+deep_tear,Deep Tear,Potion,0,Starter,0,4,True,False,,False,0,10,0,#6ee6c8,,Brine | Dragon Blood | Frost Salt | Marrow | Primal Bloom | Steam Wisp | Verdant Tonic | Witch Salve | Wyrm Ichor
+ember_coal,Ember Coal,Ore,0,Starter,0,9,True,False,,False,0,7,0,#ff6a1e,,Forge Slag | Hearth Glass | Quickfire | Sky Iron | Steam Wisp | Sulfur | Thunder Ingot
+glowmoss,Glowmoss,Plant,0,Starter,0,2,True,False,,False,0,8,0,#6ee6c8,,Dream Spore | Dusk Cap | Grave Lantern | Moonpetal | Primal Bloom | Verdant Tonic | Witch Salve
+grave_beetle,Grave Beetle,Beast,0,Starter,0,4,True,True,Uncommon,False,0,4,0,,,Carapace | Marrow | Ossuary Dust
+hollow_bone,Hollow Bone,Beast,0,Starter,0,1,True,True,Rare,False,0,3,0,,,Carapace | Marrow | Ossuary Dust
+iron_ore,Iron Ore,Ore,0,Starter,0,3,True,False,,False,0,5,0,,,Carapace | Dragon Scale | Forge Slag | Quicksilver | Sky Iron
+lightning_sand,Lightning Sand,Powder,0,Starter,0,10,True,True,Rare,False,0,2,0,#fff6b8,,Spark Quartz | Static Dust
+moondust,Moondust,Powder,0,Starter,0,7,True,False,,False,0,10,0,#7cc0f8,,Dream Spore | Forge Slag | Frost Salt | Hearth Glass | Moonpetal | Pixie Wing | Primal Bloom | Quicksilver | Starmetal Ore | Static Dust
+salt_crystal,Salt Crystal,Crystal,0,Starter,0,5,True,True,Uncommon,False,0,3,0,#e0f6ff,,Blue Vitriol | Brine | Spark Quartz
+sunbloom,Sunbloom,Plant,0,Starter,0,6,True,False,,False,0,7,0,#ffa63a,,Dream Spore | Mandrake | Marrow | Pixie Wing | Primal Bloom | Verdant Tonic | Wyrm Ichor
+wyrm_fang,Wyrm Fang,Beast,0,Starter,0,8,True,False,,False,0,5,0,,,Chimera Hide | Dragon Blood | Dragon Scale | Dusk Cap | Wyrm Ichor
+brine,Brine,Potion,1,Common,16,3,False,False,,False,1,2,1,#6ee6c8,Salt Crystal + Deep Tear,Blue Vitriol | Lye
+carapace,Carapace,Beast,1,Common,16,2,False,False,,False,2,2,1,,Grave Beetle + Iron Ore | Hollow Bone + Grave Beetle,Ossuary Dust | Scarab Amulet
+dragon_blood,Dragon Blood,Potion,1,Common,16,10,False,False,,False,1,1,1,#ee6a3c,Wyrm Fang + Deep Tear,Basilisk Eye
+dragon_scale,Dragon Scale,Beast,1,Common,16,2,False,False,,False,1,2,1,,Wyrm Fang + Iron Ore,Basilisk Eye | Chimera Hide
+dusk_cap,Dusk Cap,Plant,1,Common,16,1,False,False,,False,2,2,1,#c486f4,Glowmoss + Bone Ash | Wyrm Fang + Glowmoss,Nightshade Ink | Witch Salve
+forge_slag,Forge Slag,Ore,1,Common,16,1,False,False,,False,1,2,1,#e06a1c,Ember Coal + Iron Ore + Bone Ash + Moondust,Cinnabar | Thunderstone
+frost_salt,Frost Salt,Crystal,1,Common,16,2,False,False,,False,1,2,1,#7cc0f8,Deep Tear + Moondust,Humstone | Storm Glass
+hearth_glass,Hearth Glass,Crystal,1,Common,16,6,False,False,,False,1,1,1,#ffa63a,Ember Coal + Moondust + Bone Ash,Storm Glass
+mandrake,Mandrake,Plant,2,Uncommon,23,3,False,False,,False,1,2,1,,Sunbloom + Bone Ash,Lifewater | Witch Salve
+marrow,Marrow,Potion,2,Uncommon,23,3,False,False,,False,2,1,1,#f890b8,Hollow Bone + Sunbloom | Grave Beetle + Bone Ash + Deep Tear,Ossuary Dust
+moonpetal,Moonpetal,Plant,2,Uncommon,23,4,False,False,,False,1,3,1,#7cc0f8,Glowmoss + Moondust,Humstone | Ossuary Dust | Unicorn Horn
+pixie_wing,Pixie Wing,Beast,2,Uncommon,23,7,False,False,,False,1,2,1,#f890b8,Sunbloom + Moondust,Chimera Hide | Unicorn Horn
+primal_bloom,Primal Bloom,Plant,2,Uncommon,23,10,False,False,,False,1,2,1,#f890b8,Glowmoss + Sunbloom + Deep Tear + Moondust + Bone Ash,Green Bronze | Lifewater
+quicksilver,Quicksilver,Metal,2,Uncommon,23,6,False,False,,False,1,2,1,,Iron Ore + Moondust,Cinnabar | Nightshade Ink
+sky_iron,Sky Iron,Metal,2,Uncommon,23,3,False,False,,False,1,4,1,,Ember Coal + Iron Ore,Bronze | Gold Ingot | Starmetal Ore | Thunder Ingot
+spark_quartz,Spark Quartz,Crystal,3,Uncommon,33,8,False,False,,False,1,2,1,#fff6b8,Lightning Sand + Salt Crystal,Quickfire | Tempest Glass
+static_dust,Static Dust,Powder,3,Uncommon,33,9,False,False,,False,1,2,1,#fff6b8,Lightning Sand + Moondust,Tempest Glass | Thunderstone
+steam_wisp,Steam Wisp,Beast,3,Uncommon,33,8,False,False,,False,1,3,1,#a8fff4,Ember Coal + Deep Tear,Storm Glass | Thunder Ingot
+sulfur,Sulfur,Powder,3,Uncommon,33,9,False,False,,False,1,2,1,,Ember Coal + Bone Ash,Cinnabar | Gold Ingot
+verdant_tonic,Verdant Tonic,Potion,3,Uncommon,33,5,False,False,,False,2,2,1,#8ad04a,Deep Tear + Glowmoss | Sunbloom + Deep Tear,Lifewater
+verdigris,Verdigris,Powder,3,Uncommon,33,6,False,False,,False,1,2,1,#8ad04a,Copper Filings + Bone Ash,Blue Vitriol
+wyrm_ichor,Wyrm Ichor,Potion,3,Uncommon,33,4,False,False,,False,1,1,1,#8ad04a,Wyrm Fang + Deep Tear + Sunbloom,Cinnabar
+basilisk_eye,Basilisk Eye,Beast,4,Rare,48,6,False,False,,False,1,2,3,#8ad04a,Dragon Blood + Dragon Scale,Seer's Orb
+blue_vitriol,Blue Vitriol,Crystal,4,Rare,48,5,False,False,,False,2,1,2,#7cc0f8,Verdigris + Brine | Salt Crystal + Verdigris,Salt of Ages
+bronze,Bronze,Metal,4,Rare,48,4,False,False,,False,1,3,2,#ffa63a,Copper Filings + Sky Iron,Green Bronze | Stormcaller Rod | Titan Alloy
+chimera_hide,Chimera Hide,Beast,4,Rare,48,7,False,False,,False,1,1,3,#ee6a3c,Dragon Scale + Pixie Wing + Wyrm Fang,Phoenix Feather
+cinnabar,Cinnabar,Crystal,4,Rare,48,7,False,False,,False,2,2,3,#ee6a3c,Quicksilver + Sulfur | Wyrm Ichor + Forge Slag,Red Tincture | Sun Amalgam
+gold_ingot,Gold Ingot,Metal,4,Rare,48,2,False,False,,False,1,3,3,#f8d250,Sky Iron + Sulfur,Phoenix Feather | Sun Amalgam | Titan Alloy
+humstone,Humstone,Crystal,4,Rare,48,5,False,False,,False,1,3,3,#c486f4,Frost Salt + Moonpetal,Star Shard | Void Pearl
+lifewater,Lifewater,Potion,5,Rare,69,1,False,False,,False,2,3,3,#8ad04a,Mandrake + Verdant Tonic | Primal Bloom + Verdant Tonic,Dream Spore | Phoenix Feather | Red Tincture
+lye,Lye,Potion,5,Rare,69,7,False,False,,False,1,2,2,#a8fff4,Brine + Bone Ash,Reliquary Bone | Salt of Ages
+nightshade_ink,Nightshade Ink,Potion,5,Rare,69,8,False,False,,False,1,2,3,#c486f4,Dusk Cap + Quicksilver,Dream Spore | Seer's Orb
+ossuary_dust,Ossuary Dust,Powder,5,Rare,69,6,False,False,,False,2,2,2,#e0f6ff,Marrow + Bone Ash + Carapace | Grave Beetle + Moonpetal + Hollow Bone,Grave Lantern | Reliquary Bone
+quickfire,Quickfire,Potion,5,Rare,69,8,False,False,,False,1,2,2,#ee6a3c,Spark Quartz + Ember Coal,Ball Lightning | Phoenix Feather
+scarab_amulet,Scarab Amulet,Metal,5,Rare,69,3,False,False,,False,1,2,2,#8ad04a,Carapace + Copper Filings,Grave Lantern | Reliquary Bone
+starmetal_ore,Starmetal Ore,Ore,5,Rare,69,4,False,False,,False,1,2,2,#7cc0f8,Sky Iron + Moondust,Star Shard | Titan Alloy
+storm_glass,Storm Glass,Crystal,6,Epic,99,9,False,False,,False,2,2,3,#7cc0f8,Steam Wisp + Frost Salt | Hearth Glass + Steam Wisp,Aurora Dust | Void Pearl
+tempest_glass,Tempest Glass,Crystal,6,Epic,99,10,False,False,,False,1,1,3,#c486f4,Spark Quartz + Static Dust,Stormcaller Rod
+thunder_ingot,Thunder Ingot,Metal,6,Epic,99,10,False,False,,False,1,1,3,#7cc0f8,Sky Iron + Steam Wisp + Ember Coal,Star Shard
+thunderstone,Thunderstone,Ore,6,Epic,99,9,False,False,,False,1,1,3,#7cc0f8,Static Dust + Forge Slag,Ball Lightning
+unicorn_horn,Unicorn Horn,Beast,6,Epic,99,3,False,False,,False,1,2,3,#f890b8,Pixie Wing + Moonpetal,Aurora Dust | Azoth
+witch_salve,Witch Salve,Potion,6,Epic,99,3,False,False,,False,1,1,3,#c486f4,Mandrake + Dusk Cap + Deep Tear + Glowmoss,Seer's Orb
+aurora_dust,Aurora Dust,Powder,7,Epic,144,8,False,False,,False,1,4,7,#6ee6c8,Unicorn Horn + Storm Glass,Heaven's Ash | Philosopher's Salt | Storm Philter
+ball_lightning,Ball Lightning,Potion,7,Epic,144,10,False,False,,False,1,3,6,#fff6b8,Quickfire + Thunderstone,Everflame | Storm Philter | Thunder Heart
+dream_spore,Dream Spore,Plant,7,Epic,144,7,False,False,,False,1,1,7,#f890b8,Lifewater + Nightshade Ink + Glowmoss + Sunbloom + Moondust,Chrysopoeia
+grave_lantern,Grave Lantern,Crystal,7,Epic,144,4,False,False,,False,1,1,5,#8ad04a,Ossuary Dust + Scarab Amulet + Glowmoss,Ossuary Crown
+green_bronze,Green Bronze,Metal,7,Epic,144,7,False,False,,False,1,1,4,#8ad04a,Bronze + Primal Bloom,Copper Sun
+phoenix_feather,Phoenix Feather,Beast,8,Legendary,207,10,False,False,,False,2,4,6,#ffa63a,Quickfire + Lifewater | Chimera Hide + Gold Ingot,Chrysopoeia | Everflame | Thunder Heart
+red_tincture,Red Tincture,Potion,8,Legendary,207,3,False,False,,False,1,3,7,#ee6a3c,Cinnabar + Lifewater,Azoth | Everflame | Philosopher's Salt
+reliquary_bone,Reliquary Bone,Beast,8,Legendary,207,3,False,False,,False,1,2,7,#f890b8,Scarab Amulet + Ossuary Dust + Lye,Heaven's Ash | Ossuary Crown
+salt_of_ages,Salt of Ages,Powder,8,Legendary,207,5,False,False,,False,1,2,5,#e0f6ff,Lye + Blue Vitriol,Philosopher's Salt | Storm Philter
+seer_s_orb,Seer's Orb,Crystal,8,Legendary,207,2,False,False,,False,2,1,7,#c486f4,Basilisk Eye + Nightshade Ink | Witch Salve + Basilisk Eye,Living Gold
+star_shard,Star Shard,Crystal,9,Legendary,299,6,False,False,,False,2,2,6,#fff6b8,Starmetal Ore + Humstone | Thunder Ingot + Humstone,Azoth | Heaven's Ash
+stormcaller_rod,Stormcaller Rod,Metal,9,Legendary,299,9,False,False,,False,1,1,6,#7cc0f8,Tempest Glass + Bronze,Thunder Heart
+sun_amalgam,Sun Amalgam,Metal,9,Legendary,299,5,False,False,,False,1,3,7,#f8d250,Gold Ingot + Cinnabar,Chrysopoeia | Copper Sun | Living Gold
+titan_alloy,Titan Alloy,Metal,9,Legendary,299,9,False,False,,False,1,2,8,#ffa63a,Gold Ingot + Starmetal Ore + Bronze,Chrysopoeia | Living Gold
+void_pearl,Void Pearl,Crystal,9,Legendary,299,1,False,False,,False,1,3,7,#8a3fc8,Storm Glass + Humstone,Azoth | Living Gold | Ossuary Crown
+azoth,Azoth,Potion,10,Mythic,483,7,False,False,,False,2,1,11,#a8fff4,Star Shard + Red Tincture | Void Pearl + Unicorn Horn,Flowing Worldseed
+chrysopoeia,Chrysopoeia,Metal,10,Mythic,483,2,False,False,,False,2,2,14,#f8d250,Sun Amalgam + Phoenix Feather | Dream Spore + Titan Alloy,Burning Worldseed | Keeping Worldseed
+copper_sun,Copper Sun,Crystal,10,Mythic,483,6,False,False,,False,1,0,12,#ffa63a,Green Bronze + Sun Amalgam,
+everflame,Everflame,Potion,10,Mythic,483,9,False,False,,False,2,1,13,#ffa63a,Phoenix Feather + Red Tincture | Phoenix Feather + Ball Lightning,Burning Worldseed
+heaven_s_ash,Heaven's Ash,Powder,10,Mythic,483,1,False,False,,False,2,2,14,#e0f6ff,Star Shard + Aurora Dust | Aurora Dust + Reliquary Bone,Burning Worldseed | Flowing Worldseed
+living_gold,Living Gold,Metal,11,Mythic,690,4,False,False,,False,2,2,15,#f8d250,Seer's Orb + Sun Amalgam | Void Pearl + Titan Alloy,Flowing Worldseed | Keeping Worldseed
+ossuary_crown,Ossuary Crown,Metal,11,Mythic,690,2,False,False,,False,1,0,20,#c486f4,Reliquary Bone + Grave Lantern + Void Pearl,
+philosopher_s_salt,Philosopher's Salt,Powder,11,Mythic,690,6,False,False,,False,1,1,20,#ee6a3c,Red Tincture + Aurora Dust + Salt of Ages,Keeping Worldseed
+storm_philter,Storm Philter,Potion,11,Mythic,690,8,False,False,,False,1,0,19,#7cc0f8,Ball Lightning + Salt of Ages + Aurora Dust,
+thunder_heart,Thunder Heart,Beast,11,Mythic,690,10,False,False,,False,1,0,19,#fff6b8,Stormcaller Rod + Ball Lightning + Phoenix Feather,
+worldseed_burning,Burning Worldseed,Crystal,12,WorldSeed,1500,10,False,False,,True,1,0,42,#ff993d,Everflame + Heaven's Ash + Chrysopoeia,
+worldseed_flowing,Flowing Worldseed,Crystal,12,WorldSeed,1500,10,False,False,,True,1,0,41,#7ddbd4,Azoth + Living Gold + Heaven's Ash,
+worldseed_keeping,Keeping Worldseed,Crystal,12,WorldSeed,1500,10,False,False,,True,1,0,50,#d4bf80,Philosopher's Salt + Chrysopoeia + Living Gold,

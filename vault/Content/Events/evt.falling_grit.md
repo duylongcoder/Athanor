@@ -4,14 +4,14 @@ type: event
 id: falling_grit
 event_type: Hazard
 min_depth: 2
-max_depth: 5
+max_depth: 100
 weight: 1
 aliases: [Falling Grit]
 tags: [content/event, event/hazard]
 ---
 
 # Falling Grit
-_Hazard_ · depth 2–5 · weight 1
+_Hazard_ · depth 2–100 · weight 1
 
 Grit falls from the roots onto the bench.
 

@@ -3,14 +3,14 @@ generated: true
 type: test
 file: Athanor/Assets/Tests/EditMode/Phase3Tests.cs
 tags: [test]
-count: 98
+count: 99
 ---
 
 # Phase3Tests
-`Athanor/Assets/Tests/EditMode/Phase3Tests.cs` — 98 tests
+`Athanor/Assets/Tests/EditMode/Phase3Tests.cs` — 99 tests
 
 ## Covers
-[[AspectEffects]], [[AutoMove]], [[AutoPlayer]], [[Bench]], [[BenchRules]], [[ChainPlanner]], [[ContentData]], [[ContentDb]], [[Effects]], [[Fx]], [[IgniteOutcome]], [[IgniteResolver]], [[Journal]], [[Kind]], [[LinkPair]], [[Ops]], [[Profile]], [[ProfileData]], [[Rarities]], [[Rng]], [[RunOptions]], [[RunPhase]], [[RunState]], [[ScoreContext]], [[StatIds]], [[Unlocks]]
+[[AspectEffects]], [[AutoMove]], [[AutoPlayer]], [[Bench]], [[BenchRules]], [[ChainPlanner]], [[ContentData]], [[ContentDb]], [[DevCheat]], [[Effects]], [[Fx]], [[IgniteOutcome]], [[IgniteResolver]], [[Journal]], [[Kind]], [[LinkPair]], [[Ops]], [[Profile]], [[ProfileData]], [[Rarities]], [[Rng]], [[RunOptions]], [[RunPhase]], [[RunState]], [[ScoreContext]], [[StatIds]], [[Unlocks]]
 
 ## Tests
 - `Phase2Recipes_AreAllStillThere_Unchanged`
@@ -18,7 +18,7 @@ count: 98
 - `FreshProfile_WithNothingUnlocked_ReachesOnlyThePhase2Recipes`
 - `Phase2Content_WithNoPhase3Fields_LoadsWithEmptyGoalsAspectsAndEvents`
 - `Content_Has22Goals_16Aspects_16Events`
-- `Catalysts_ByRarity_4_10_8_4`
+- `Catalysts_ByRarity_4_10_8_0_4`
 - `GoalBudget_EveryBucket_HasExactlyAsManyGoalsAsLockedItems`
 - `Constructor_Accepts_OneGoalForOneLockedItem`
 - `Constructor_Throws_WhenGoalsOutnumberLockedItems`
@@ -106,6 +106,7 @@ count: 98
 - `Event_BlockTile_NeverShutsTheCentre`
 - `Event_BlockTile_FallsOnACornerTwiceAsOftenAsOnAnEdge`
 - `Event_CatalystGift_AndUpgrade`
+- `Event_CatalystGift_WithEverySlotHeld_IsASwapNotASecondCatalyst`
 - `Event_Upgrade_IsNotOffered_WithNothingToTradeUp`
 - `RealEvents_RespectTheirDepths_AndNeverOfferWhatCannotBePaid`
 - `AForcedEvent_IsMetAtEveryDepthItMayComeTo_AndAtNoOther`

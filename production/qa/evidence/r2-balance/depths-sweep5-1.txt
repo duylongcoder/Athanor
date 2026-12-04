@@ -1,0 +1,6 @@
+DEPTHS targets 300,1500,7500,37500 growth 1.02 fresh  avg depth 3.5, reached 5:5% 10:0% 20:0% 30:0% 40:0% 60:0% 100:0%, deepest 7
+DEPTHS targets 300,1500,7500,37500 growth 1.02 full   avg depth 3.5, reached 5:0% 10:0% 20:0% 30:0% 40:0% 60:0% 100:0%, deepest 4
+DEPTHS targets 300,1500,7500,37500 growth 1.02 with seeds: fresh+aspects+events wins 71%, no profile wins 75%
+DEPTHS targets 300,1500,7500,37500 growth 1.05 fresh  avg depth 3.5, reached 5:5% 10:0% 20:0% 30:0% 40:0% 60:0% 100:0%, deepest 7
+DEPTHS targets 300,1500,7500,37500 growth 1.05 full   avg depth 3.5, reached 5:0% 10:0% 20:0% 30:0% 40:0% 60:0% 100:0%, deepest 4
+DEPTHS targets 300,1500,7500,37500 growth 1.05 with seeds: fresh+aspects+events wins 71%, no profile wins 75%

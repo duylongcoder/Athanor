@@ -1,0 +1,14 @@
+# Linux baseline (2026-12-04): only these shots go into git (D15); the rest stays on disk.
+*.png
+!loadsmoke/title.png
+!mainhd2d/hud-bench-640x360.png
+!mainhd2d/tiles-card-selected-640x360.png
+!webtest/a01_title_1280.png
+!webtest/a_31_5_5_done.png
+!webtest/b04_reset_asks.png
+!webtest/e16_pause_menu_vi.png
+!webtest/e19_title_vi_after_quit.png
+!descents/d1_bench_en.png
+!descents/b4_bench_en.png
+!descents/c4_choice_en.png
+!autoplay/p000.png

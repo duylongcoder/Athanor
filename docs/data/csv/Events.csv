@@ -1,0 +1,28 @@
+id,name_en,name_vi,type,min_depth,max_depth,weight,options,text_en,text_vi
+cracked_altar,A Keepers' Altar,Bệ Thờ Thủ Hầm,Choice,5,100,2,2,A cracked altar to the Keepers asks for an offering.,"Một bệ thờ các Thủ Hầm, đã nứt, đòi một lễ vật."
+tilted_workbench,An Old Workbench,Bàn Chế Cũ,Choice,1,100,2,3,"Another Keeper's bench. Tilted, but roomy.","Bàn chế của một Thủ Hầm khác. Nghiêng, nhưng rộng."
+old_ledger,A Keeper's Ledger,Bản Ghi Của Thủ Hầm,Choice,2,100,2,2,A damp ledger lists what another Keeper tried.,Bản ghi ẩm chép lại những gì một Thủ Hầm khác đã thử.
+hungry_furnace,A Keeper's Furnace,Lò Của Thủ Hầm,Choice,2,100,2,2,"An old furnace gapes, still warm after all this time.","Một lò lửa cũ há miệng, bao lâu rồi vẫn còn ấm."
+dripping_well,A Dripping Well,Giếng Rỉ Nước,Gamble,1,100,2,2,Something glints at the bottom of a dripping well.,Có gì lấp lánh dưới đáy một giếng rỉ nước.
+shifting_bench,A Shifting Bench,Bàn Chế Xê Dịch,Gamble,2,100,2,2,Roots shift under the floor. The bench grinds.,Rễ cựa mình dưới nền. Bàn chế nghiến kèn kẹt.
+smugglers_crate,A Buried Crate,Thùng Hàng Bị Vùi,Gamble,3,100,2,2,"A crate, half swallowed by the roots.","Một thùng hàng, đã bị đám rễ nuốt mất một nửa."
+forgotten_satchel,A Forgotten Satchel,Túi Đồ Bỏ Quên,Find,5,100,2,2,"A satchel like yours, left on the stair.","Một túi đồ giống của bạn, bỏ lại trên bậc thang."
+glinting_seam,A Glinting Seam,Mạch Đá Lấp Lánh,Find,3,100,2,2,An old brew has set into the wall like ore.,"Một mẻ cũ đã đông lại trong vách, như quặng."
+sealed_shrine,A Sealed Shrine,Miếu Niêm Phong,Shrine,2,100,1,2,A shrine to the first Keeper hums at your catalysts.,Miếu thờ Thủ Hầm đầu tiên ngân lên với xúc tác của bạn.
+quiet_shrine,A Quiet Shrine,Miếu Lặng,Shrine,3,100,1,2,A quiet shrine. It has all the time you can give it.,Một miếu lặng. Nó có mọi thời gian bạn dành cho nó.
+damp_air,Damp Air,Hơi Ẩm,Hazard,2,100,1,1,Water seeps down from the stair. Everything cools.,Nước rỉ xuống từ bậc thang. Mọi thứ nguội đi.
+falling_grit,Falling Grit,Sạn Rơi,Hazard,2,100,1,1,Grit falls from the roots onto the bench.,Sạn rơi từ đám rễ xuống bàn chế.
+cold_draft,A Cold Draft,Gió Lùa Lạnh,Hazard,3,100,1,1,"A cold draft comes up the stair, through your pockets.","Gió lạnh lùa lên từ bậc thang, qua túi áo bạn."
+warm_stone,A Warm Stone,Hòn Đá Ấm,Boon,1,100,1,1,A stone in the wall is warm. Something grows behind it.,"Trong vách có một hòn đá ấm. Sau nó, có gì đang lớn."
+quiet_room,A Keeper's Room,Phòng Của Thủ Hầm,Lore,1,100,1,1,"A cot, a cup, a name scratched out. Dust turns slowly.","Một chõng, một chén, một cái tên bị gạch. Bụi xoay chậm."
+names_in_wall,Names in the Wall,Tên Khắc Trên Vách,Lore,5,5,1,1,"Names cut into the wall, one under another.","Những cái tên khắc vào vách, tên này dưới tên kia."
+warm_roots,Warm Roots,Rễ Ấm,Lore,10,10,1,1,"Roots push through the ceiling. They are warm, and hum.","Rễ đâm xuyên qua trần. Chúng ấm, và ngân khẽ."
+pinned_note,A Pinned Note,Mẩu Giấy Ghim,Lore,5,5,1,1,A note pinned to a bench: 'Plant it. Do not climb back.',Mẩu giấy ghim ở bàn chế: 'Gieo nó xuống. Đừng trở lên.'
+kindled_brazier,A Kindled Brazier,,Boon,5,100,1,1,"A brazier still burns by the stair, its coals fresh.",
+echoing_vault,An Echoing Vault,,Choice,5,100,2,2,Every sound comes back twice under this vault.,
+mirror_pool,A Mirror Pool,,Gamble,5,100,2,2,"A still pool shows the bench, not quite as it is.",
+roots_across_floor,Roots Across the Floor,,Boon,5,100,1,1,"Pale roots cross the floor, joining tile to tile.",
+cleared_floor,A Cleared Floor,,Choice,5,100,2,2,"Someone swept this floor bare. Room to work, at a price.",
+keepers_mark,A Keeper's Mark,,Choice,5,100,2,2,"A Keeper's sign is cut into the bench, still sharp.",
+cold_snap,Cold Snap,,Hazard,5,100,1,1,The air turns sharp and the bench frosts over.,
+heavy_air,Heavy Air,,Hazard,5,100,1,1,The air is thick here; every move takes effort.,

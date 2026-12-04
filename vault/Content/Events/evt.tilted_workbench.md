@@ -4,14 +4,14 @@ type: event
 id: tilted_workbench
 event_type: Choice
 min_depth: 1
-max_depth: 5
+max_depth: 100
 weight: 2
 aliases: [An Old Workbench]
 tags: [content/event, event/choice]
 ---
 
 # An Old Workbench
-_Choice_ · depth 1–5 · weight 2
+_Choice_ · depth 1–100 · weight 2
 
 Another Keeper's bench. Tilted, but roomy.
 

@@ -1,4 +1,4 @@
-using Athanor.Core;
+using Athanor.Gameplay;
 using UnityEngine;
 
 namespace Athanor.Game
@@ -7,6 +7,8 @@ namespace Athanor.Game
     public sealed class CardView : MonoBehaviour
     {
         public const int W = 74, H = 70;
+        /// <summary>The lettering of a fanned card starts at least this far inside the card's left edge (the frame's border), never over the card before.</summary>
+        public const float TextInset = 2;
         public int handIndex;
         public string id;
         public Vector3 home;              // world position of the card's centre when at rest
@@ -51,7 +53,8 @@ namespace Athanor.Game
             line2.gameObject.SetActive(b != null);
             if (b != null) { line2.Text = b; line2.Lines = 2; }
             kind.Text = Loc.Upper(Loc.Kind(m.kind)); kind.Color = Px.Hex(KindColors.Of(m.kind));
-            stars.Show(m.rarity);
+            var rarity = Rarities.RarityOf(m);      // a starter has none: no star
+            if (rarity == "") stars.Show(0, Color.white); else stars.Show(rarity);
             shownOrder = -1; SetOrder(order);       // -1: apply the order whatever the card showed before
             shownAlpha = float.NaN;                 // the label colours were just reset: Tick writes the alpha again
         }
@@ -63,10 +66,10 @@ namespace Athanor.Game
         /// </summary>
         public void Fan(float visible, int front)
         {
-            // Never so far that the name starts off the card's left edge, over the card before. (Up to the edge itself:
-            // in a hand of six an eight-letter name is as wide as the part of the card that shows.)
+            // Never so far that the lettering starts outside this card's border, over the card before (this card is drawn on
+            // top of it). A name wider than the part that shows runs under the next card, which covers it (B34). Floor: Slide rounds.
             float widest = Mathf.Max(line1.Width, line2.gameObject.activeSelf ? line2.Width : 0, kind.Width);
-            shift = slid = Mathf.Max(0, Mathf.Min((W - visible) / 2f, W / 2f + 1 - widest / 2f));
+            shift = slid = Mathf.Max(0, Mathf.Min((W - visible) / 2f, Mathf.Floor(W / 2f - TextInset - widest / 2f)));
             frontOrder = front;
             Slide();
         }

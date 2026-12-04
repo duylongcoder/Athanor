@@ -1,5 +1,5 @@
 using System;
-using Athanor.Core;
+using Athanor.Gameplay;
 using UnityEngine;
 
 namespace Athanor.Game
@@ -160,14 +160,18 @@ namespace Athanor.Game
 
         /// <summary>
         /// Everything except the potency number, which is animated separately. keepRedraw leaves the Redraw button and its
-        /// counter as they are: GameFlow.Resolve passes it while an Ignite plays out, so they do not show the outcome early.
+        /// counter as they are: GameManager.Resolve passes it while an Ignite plays out, so they do not show the outcome early.
+        /// atDepth names the next depth while the run still stands on the cleared one (the descent shows the bench arrived, before the
+        /// catalyst is chosen): its number, name and target, no leftovers of the old depth's event, potency 0; the rest is the run's as it is.
         /// </summary>
-        public void Show(RunState run, ContentDb db, Journal journal, bool inputEnabled, bool keepRedraw = false)
+        public void Show(RunState run, ContentDb db, Journal journal, bool inputEnabled, bool keepRedraw = false, int atDepth = 0)
         {
-            depth.Text = Loc.T("ui.hud.depth", ("n", run.Depth));
-            depthName.Text = Loc.DepthName(db, run.Depth);
-            targetValue = run.Target;
-            target.Text = run.Target > 0 ? "/ " + Number(run.Target) : Loc.T("ui.hud.no_target");
+            int at = atDepth > 0 ? atDepth : run.Depth;
+            long aim = atDepth > 0 ? db.TargetFor(at) : run.Target;
+            depth.Text = Loc.T("ui.hud.depth", ("n", at));
+            depthName.Text = Loc.DepthName(db, at);
+            targetValue = aim;
+            target.Text = aim > 0 ? "/ " + Number(aim) : Loc.T("ui.hud.no_target");
             trials.Text = run.TrialsLeft.ToString();
             redraws.Text = run.RedrawsLeft.ToString();
             // the button follows the run, not inputEnabled: it stays lit while a reaction plays (clicks are gated in BenchView);
@@ -203,11 +207,15 @@ namespace Athanor.Game
             int line = 0; float top = run.Aspects.Count > 0 ? layout.noteTopAspects : layout.noteTop;
             foreach (var l in depthNote) l.Text = "";
             void Say(string text) { if (line < depthNote.Length) { depthNote[line].Text = text; depthNote[line].transform.position = Px.At(layout.noteX, top + line * Row); line++; } }
-            if (run.RiShift != 0) Say(Loc.T("ui.hud.depth_ri", ("n", run.RiShift)));
-            if (run.HandDelta != 0) Say(Loc.P("ui.hud.depth_hand", run.HandDelta));
-            if (run.TripleFirst) Say(Loc.T("ui.hud.next_triple"));
-            journalCount.Text = journal.KnownPairs.Count + "/" + db.Recipes.Count;
+            if (atDepth == 0)
+            {
+                if (run.RiShift != 0) Say(Loc.T("ui.hud.depth_ri", ("n", run.RiShift)));
+                if (run.HandDelta != 0) Say(Loc.P("ui.hud.depth_hand", run.HandDelta));
+                if (run.TripleFirst) Say(Loc.T("ui.hud.next_triple"));
+            }
+            journalCount.Text = JournalPages.RecipesFound(db, journal) + "/" + JournalPages.RecipeTotal(db);
             canIgnite = inputEnabled && run.CanIgnite;
+            if (atDepth > 0) SetPotency(0, true);
         }
 
         public void SetPotency(long value, bool instant = false) { goal = value; if (instant) shown = value; }

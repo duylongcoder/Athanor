@@ -30,6 +30,7 @@
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 *.log
+*.log.meta
 
 # By default unity supports Blender asset imports, *.blend1 blender files do not need to be commited to version control.
 *.blend1
@@ -133,6 +134,8 @@ production/session-state/
 .scratch/
 .claude/agent-memory/
 .claude/worktrees/
+# Nested Claude worktrees inside the Unity project folder (the pattern above is anchored to the repo root)
+Athanor/.claude/
 # Obsidian: personal layout only; the vault notes themselves are committed
 .obsidian/workspace.json
 .obsidian/workspaces.json
@@ -155,3 +158,15 @@ production/session-logs/
 # 5b-06 shimmer GIFs (~16 MB), kept out of git by owner decision (phase-5-prep.md)
 production/qa/evidence/phase5/5b-06/shimmer/*.gif
 production/qa/evidence/phase6/task05/hd2d-2/console.txt
+
+# beanfx drafts, venvs and the pixelfx clone (2026-11-30, sound plan Task V / Task 2)
+/drafts/
+/.venv/
+/pixelfx/
+tools/sound/.venv/
+tools/sound/out/
+
+# Local test results of the handover runs (docs/handover/BACKLOG.md)
+/results/
+__pycache__/
+*.pyc

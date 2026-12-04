@@ -4,9 +4,9 @@ tags: [data, schema]
 ---
 # Data Design
 
-All shapes are plain `[Serializable]` classes in `ContentData.cs` ([[ContentData]], [[ContentDb]]), read by `JsonUtility` in Unity and `System.Text.Json` in the dotnet tests (so fields are public, no properties).
+The rules read plain `[Serializable]` classes in `ContentData.cs` ([[ContentData]], [[ContentDb]]; fields are public, no properties). The source of truth is one ScriptableObject asset per entry under `Athanor/Assets/Content` ([[ContentDatabase]], [[GameRules]], `MaterialDefinition` and the other `*Definition` types); `ContentDatabase.ToContentData()` builds the shape below, and `Athanor > Content > Write Snapshot` writes it to `tools/content/snapshot.json` for the tools that run outside Unity.
 
-## content.json  (`Athanor/Assets/Resources/content.json`)
+## Content shape  (the snapshot, `tools/content/snapshot.json`)
 | Key | Shape | Notes / validation ([[ContentDb]]) | Vault |
 |---|---|---|---|
 | `materials[]` | `{id,name,kind,tier,reactivity,glow,rarity?,locked?}` | `kind` ∈ [[Kind]]; `reactivity` 1–10 = Reaction Index; tier 0 = starting material; `rarity` Common/Uncommon/Rare, `locked` = won from a goal | [[Materials]] |
@@ -18,7 +18,7 @@ All shapes are plain `[Serializable]` classes in `ContentData.cs` ([[ContentData
 | `…outcomes[]` | `{weight,text,gain[]}`; effect = `{op,arg,amount,amount2}` | `op` ∈ [[Ops]] | |
 | `goals[]` | `{id,text,stat,target,rewardKind,rewardRarity}` | `stat` ∈ [[StatIds]]; loader fails if a reward bucket has more goals than locked items | [[Goals]] |
 | `rules` | flat object, see below | required; [[ContentDb]] throws without it and validates ranges | [[RulesData]] |
-| `depthTargets[]`, `depthNames[]`, `ultimate`, `noEventWeight` | ints / strings | 4 targets for 5 depths; `ultimate` = id of the last substance | [[Depths]] |
+| `depthTargets[]`, `targetGrowth`, `depthNames[]`, `ultimate`, `noEventWeight` | ints / float / strings | 100 names; 4 targets listed (300, 1500, 7500, 37500), then each depth ×`targetGrowth` (1.05, `ContentDb.TargetFor`, hard rule H10); `ultimate` = id of the last substance | [[Depths]] |
 
 ### `rules`  (the run's tuning numbers, type [[RulesData]])
 | Field | Meaning | Today |
@@ -30,12 +30,14 @@ All shapes are plain `[Serializable]` classes in `ContentData.cs` ([[ContentData
 | `redraws` | redraws per run | 2 |
 | `starterCopies` | copies of each starter material in the bench deck | 2 |
 | `offerSize` | catalyst cards offered after a depth | 3 |
+| `catalystSlots` | the most catalysts a run holds (hard rule H9) | 6 |
 | `rackSize` | bench rack slots | 12 |
 | `pouchCards` | cards the pouch adds to the hand | 1 |
 | `maxRi` | cap on a tile's Reaction Index | 13 |
 | `firstReactionMult` | multiplier on the first reaction of a trial | 2 |
 | `aspectDepths[]` | depths (1-based) at which the run offers an aspect | 1, 3, 5 |
-| `potencyByTier[]` | base potency by material tier (index = tier) | 0, 20, 60, 180, 500, 1500 |
+| `checkpointDepths[]` | depths where the run is kept as a landing (`Checkpoint`, `Save.CheckpointKey`) | 10, 30, 60 |
+| `potencyByTier[]` | base potency by material tier (index = tier) | 0, 16, 23, 33, 48, 69, 99, 144, 207, 299, 483, 690, 1500 (tiers 0 to 12; tier 12 = WorldSeed) |
 
 `ContentDb.ValidateRules` throws when the block is missing or out of range; the rules read it (`ContentDb.Rules`) and there is no code fallback.
 
@@ -59,7 +61,7 @@ Canvas `w:640,h:360`; `tiles[]` with `x,y,w` and `face{x,y,w,h}`; read through [
 ## Where a change goes
 | Change | Edit | Then |
 |---|---|---|
-| Recipe / material / balance | `content.json` | icon in `tools/art/icons.mjs`; `dotnet test tools/CoreTests`; read BalanceMatrix; rebuild vault |
+| Recipe / material / balance | the asset under `Assets/Content` (Inspector) | `Athanor > Content > Write Snapshot`; icon in `tools/art/icons.mjs`; `unity test`; `BalanceReports.RunBatch`; rebuild vault |
 | New catalyst/aspect effect | name list in `ContentData.cs` + handler in [[RunState]] / [[BenchRules]] / [[ChainPlanner]] | tests first; icon; vault |
 | New event op | `Ops` + the apply code in `RunStart.cs` | `EventReport` |
 | Player-visible text | `lang/en.json` and `lang/vi.json` together | `LangTests` |

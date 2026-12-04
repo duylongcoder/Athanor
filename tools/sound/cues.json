@@ -1,0 +1,82 @@
+{
+  "_doc": "One source for make_sfx.py, check.mjs and the Task 3 cue-table bake. length = ceiling in seconds (the WAV may be shorter, check.mjs allows +10 %). prio, minGap (s), jitter (pitch, +/- fraction) and volume (0..1, relative loudness; every WAV is normalised to the same peak) are the runtime values of SfxPlayer. recipe.layers: kind hit|whoosh|charge|tail|boom|hum|fall = beanfx sfx.py layers (voice retro|soft|real, element, weight, dur); tone|noise = small custom layers (f0,f1,wave,attack,decay,shape,dur,lp,hp,am{hz,depth}); every layer takes t, gain, rate (playback rate, >1 higher and shorter), cut (trim, s), repeat{n,every,jitter,gainVar}. A t or dur may be the string 'hit' or an expression with it, e.g. 'hit-0.1'. hit.json: a beanfx sheet JSON (repo-relative) whose meta.beanfx.act.hits[0].t gives the transient time of the cue; default (the sheet's peak, set 2026-11-30 wave B) is used while the JSON has no meta.beanfx, so the clip is identical before and after the sheet import. tail: a second time source ('tail' in an expression), the stinger's holy-pillar peak.",
+  "rate": 22050,
+  "budgetKiB": { "sfx": 270 },
+  "wavFactor": { "sfx": 2.206 },
+  "_budget": "ESTIMATE of the compressed build size = WAV bytes / wavFactor, calibrated on the 2026-12-01 build (Unity Vorbis at its quality floor, SFX 22,050 Hz: measured 259.7 KiB for 586,626 B of WAV). Budget (docs/ATHANOR.md section 4, D3 revised 2026-12-01): SFX 270 KiB. Real size is always the build.",
+  "cues": [
+    { "id": "ui.click", "length": 0.06, "prio": 1, "minGap": 0.04, "jitter": 0.03, "volume": 0.6, "recipe": { "layers": [ { "kind": "hit", "weight": "light", "voice": "soft", "cut": 0.06 } ] } },
+    { "id": "ui.back", "length": 0.08, "prio": 1, "minGap": 0.06, "jitter": 0.02, "volume": 0.6, "recipe": { "layers": [ { "kind": "hit", "weight": "light", "voice": "soft", "rate": 0.8, "cut": 0.08 } ] } },
+    { "id": "ui.toggle", "length": 0.07, "prio": 1, "minGap": 0.06, "jitter": 0.02, "volume": 0.6, "recipe": { "layers": [ { "kind": "hit", "weight": "light", "voice": "soft", "rate": 1.25, "cut": 0.07 } ] } },
+    { "id": "ui.open", "length": 0.2, "prio": 1, "minGap": 0.1, "jitter": 0, "volume": 0.5, "recipe": { "layers": [
+      { "kind": "noise", "dur": 0.08, "hp": 350, "lp": 2400, "attack": 0.012, "decay": 0.03, "repeat": { "n": 3, "every": 0.055, "jitter": 0.008, "gainVar": 0.35 } } ] } },
+    { "id": "bench.place", "length": 0.09, "prio": 2, "minGap": 0.03, "jitter": 0.04, "volume": 0.7, "recipe": { "layers": [ { "kind": "hit", "weight": "light", "voice": "retro", "cut": 0.09 } ] } },
+    { "id": "bench.remove", "length": 0.08, "prio": 2, "minGap": 0.03, "jitter": 0.04, "volume": 0.6, "recipe": { "layers": [ { "kind": "hit", "weight": "light", "voice": "retro", "rate": 1.35, "cut": 0.08 } ] } },
+    { "id": "bench.redraw", "length": 0.3, "prio": 2, "minGap": 0.2, "jitter": 0, "volume": 0.6, "recipe": { "layers": [
+      { "kind": "noise", "dur": 0.06, "hp": 600, "lp": 3800, "attack": 0.006, "decay": 0.02, "repeat": { "n": 6, "every": 0.042, "jitter": 0.008, "gainVar": 0.4 } },
+      { "kind": "hit", "weight": "light", "voice": "retro", "rate": 0.9, "cut": 0.05, "t": 0.2, "gain": 0.7 } ] } },
+    { "id": "bench.ignite", "length": 0.35, "prio": 3, "minGap": 0.3, "jitter": 0.02, "volume": 0.8, "recipe": { "element": "fire", "layers": [
+      { "kind": "charge", "voice": "retro", "dur": 0.2 },
+      { "kind": "hit", "weight": "heavy", "voice": "retro", "rate": 1.25, "t": 0.2, "cut": 0.15, "gain": 1.0 } ] } },
+    { "id": "react.pop", "length": 0.25, "prio": 4, "minGap": 0, "jitter": 0, "volume": 0.8, "hit": { "json": "Athanor/Assets/Art/Fx/Sheets/collect-burst.json", "path": "meta.beanfx.act.hits[0].t", "default": 0.0333 }, "recipe": { "element": "arcane", "layers": [
+      { "kind": "hit", "weight": "light", "voice": "retro", "t": "hit", "cut": 0.25 } ] } },
+    { "id": "react.combo", "length": 0.3, "prio": 4, "minGap": 0, "jitter": 0, "volume": 0.7, "recipe": { "element": "arcane", "layers": [
+      { "kind": "hit", "weight": "light", "voice": "retro", "rate": 1.5, "cut": 0.16 },
+      { "kind": "hit", "weight": "light", "voice": "retro", "rate": 1.9, "t": 0.1, "cut": 0.2 } ] } },
+    { "id": "react.big", "length": 0.7, "prio": 5, "minGap": 0, "jitter": 0, "volume": 0.9, "recipe": { "element": "arcane", "layers": [
+      { "kind": "hit", "weight": "heavy", "voice": "retro", "rate": 1.2 },
+      { "kind": "tail", "voice": "retro", "dur": 0.55, "t": 0.08, "gain": 0.6 } ] } },
+    { "id": "react.pull", "length": 0.2, "prio": 2, "minGap": 0, "jitter": 0.03, "volume": 0.4, "recipe": { "layers": [ { "kind": "whoosh", "voice": "soft", "dur": 0.2 } ] } },
+    { "id": "react.fizzle", "length": 0.25, "prio": 3, "minGap": 0.08, "jitter": 0.03, "volume": 0.6, "hit": { "json": "Athanor/Assets/Art/Fx/Sheets/poof.json", "path": "meta.beanfx.act.hits[0].t", "default": 0.1 }, "recipe": { "layers": [
+      { "kind": "noise", "dur": 0.15, "lp": 1400, "attack": 0.004, "decay": 0.07, "t": "hit" },
+      { "kind": "tone", "f0": 230, "f1": 120, "dur": 0.14, "attack": 0.004, "decay": 0.05, "t": "hit", "gain": 0.5 } ] } },
+    { "id": "react.hint", "length": 0.4, "prio": 3, "minGap": 0.2, "jitter": 0, "volume": 0.5, "recipe": { "layers": [
+      { "kind": "tone", "f0": 988, "f1": 988, "wave": "tri", "dur": 0.2, "attack": 0.004, "decay": 0.04 },
+      { "kind": "tone", "f0": 1319, "f1": 1319, "wave": "tri", "dur": 0.2, "attack": 0.004, "decay": 0.05, "t": 0.1, "gain": 0.65 },
+      { "kind": "noise", "dur": 0.1, "hp": 1500, "lp": 5000, "attack": 0.002, "decay": 0.015, "gain": 0.12 } ] } },
+    { "id": "react.sputter", "length": 0.3, "prio": 3, "minGap": 0.1, "jitter": 0.02, "volume": 0.6, "recipe": { "layers": [
+      { "kind": "noise", "dur": 0.12, "lp": 800, "attack": 0.004, "decay": 0.03, "repeat": { "n": 3, "every": 0.1, "jitter": 0.012, "gainVar": 0.3 } },
+      { "kind": "tone", "f0": 180, "f1": 95, "dur": 0.2, "attack": 0.01, "decay": 0.05, "gain": 0.4 } ] } },
+    { "id": "rack.collect", "length": 0.12, "prio": 2, "minGap": 0.06, "jitter": 0.04, "volume": 0.6, "recipe": { "element": "metal", "layers": [ { "kind": "hit", "weight": "light", "voice": "real", "cut": 0.12 } ] } },
+    { "id": "discover.stinger", "length": 3.0, "prio": 6, "minGap": 0, "jitter": 0, "volume": 1.0, "hit": { "json": "Athanor/Assets/Art/Fx/Sheets/implosion.json", "path": "meta.beanfx.act.hits[0].t", "default": 1.0 }, "tail": { "json": "Athanor/Assets/Art/Fx/Sheets/holy-pillar.json", "path": "meta.beanfx.act.hits[0].t", "default": 1.8667 }, "recipe": { "element": "arcane", "layers": [
+      { "kind": "charge", "voice": "retro", "dur": "hit", "t": 0, "gain": 0.7 },
+      { "kind": "hit", "weight": "heavy", "voice": "retro", "t": "hit", "gain": 1.0 },
+      { "kind": "tail", "voice": "retro", "dur": 1.8, "t": "hit+0.05", "gain": 0.55 },
+      { "kind": "tone", "f0": 784, "f1": 784, "dur": 1.2, "shape": "sin2", "t": "tail-0.6", "gain": 0.3 },
+      { "kind": "tone", "f0": 1175, "f1": 1175, "dur": 1.0, "shape": "sin2", "t": "tail-0.5", "gain": 0.12 } ] } },
+    { "id": "run.descend", "length": 1.2, "prio": 5, "minGap": 0, "jitter": 0, "volume": 0.9, "recipe": { "layers": [
+      { "kind": "whoosh", "voice": "soft", "dur": 0.8, "gain": 0.5 },
+      { "kind": "tone", "f0": 392, "f1": 262, "dur": 1.1, "shape": "sin2", "t": 0.05, "gain": 0.8 },
+      { "kind": "tone", "f0": 262, "f1": 175, "dur": 1.1, "shape": "sin2", "t": 0.2, "gain": 0.6 } ] } },
+    { "id": "run.win", "length": 1.5, "prio": 6, "minGap": 0, "jitter": 0, "volume": 0.9, "recipe": { "element": "arcane", "layers": [
+      { "kind": "tone", "f0": 392, "f1": 392, "dur": 0.4, "attack": 0.008, "decay": 0.09, "t": 0 },
+      { "kind": "tone", "f0": 494, "f1": 494, "dur": 0.4, "attack": 0.008, "decay": 0.09, "t": 0.15 },
+      { "kind": "tone", "f0": 587, "f1": 587, "dur": 0.5, "attack": 0.008, "decay": 0.1, "t": 0.3 },
+      { "kind": "tone", "f0": 784, "f1": 784, "dur": 1.05, "attack": 0.01, "decay": 0.22, "t": 0.45 },
+      { "kind": "tail", "voice": "soft", "dur": 0.9, "t": 0.5, "gain": 0.4 } ] } },
+    { "id": "run.lose", "length": 1.2, "prio": 6, "minGap": 0, "jitter": 0, "volume": 0.9, "recipe": { "layers": [
+      { "kind": "tone", "f0": 196, "f1": 131, "dur": 1.15, "shape": "sin2", "gain": 0.8 },
+      { "kind": "tone", "f0": 201, "f1": 135, "dur": 1.15, "shape": "sin2", "gain": 0.6 },
+      { "kind": "noise", "dur": 1.0, "lp": 420, "shape": "sin2", "t": 0.05, "gain": 0.25 } ] } },
+    { "id": "goal.toast", "length": 0.5, "prio": 3, "minGap": 0.3, "jitter": 0, "volume": 0.6, "recipe": { "layers": [
+      { "kind": "tone", "f0": 784, "f1": 784, "wave": "tri", "dur": 0.2, "attack": 0.004, "decay": 0.04 },
+      { "kind": "tone", "f0": 1175, "f1": 1175, "wave": "tri", "dur": 0.25, "attack": 0.004, "decay": 0.05, "t": 0.12, "gain": 0.8 } ] } },
+    { "id": "choice.pick", "length": 0.15, "prio": 2, "minGap": 0.06, "jitter": 0.03, "volume": 0.6, "recipe": { "layers": [
+      { "kind": "hit", "weight": "light", "voice": "soft", "rate": 1.1, "cut": 0.1 },
+      { "kind": "tone", "f0": 520, "f1": 700, "dur": 0.12, "attack": 0.004, "decay": 0.04, "gain": 0.5 } ] } },
+    { "id": "amb.drip", "length": 0.25, "prio": 1, "minGap": 0, "jitter": 0.12, "volume": 0.4, "recipe": { "layers": [
+      { "kind": "tone", "f0": 450, "f1": 1000, "dur": 0.12, "attack": 0.002, "decay": 0.03 },
+      { "kind": "tone", "f0": 400, "f1": 800, "dur": 0.1, "attack": 0.002, "decay": 0.025, "t": 0.14, "gain": 0.2 } ] } },
+    { "id": "amb.breath", "length": 1.2, "prio": 1, "minGap": 0, "jitter": 0, "volume": 0.35, "recipe": { "layers": [
+      { "kind": "tone", "f0": 110, "f1": 104, "dur": 1.2, "shape": "sin2" },
+      { "kind": "tone", "f0": 165, "f1": 156, "dur": 1.2, "shape": "sin2", "gain": 0.35 },
+      { "kind": "noise", "dur": 1.2, "lp": 380, "shape": "sin2", "gain": 0.3 } ] } },
+    { "id": "amb.root", "length": 0.9, "prio": 1, "minGap": 0, "jitter": 0.05, "volume": 0.4, "recipe": { "layers": [
+      { "kind": "tone", "f0": 96, "f1": 70, "wave": "saw", "dur": 0.9, "shape": "sin2", "lp": 520, "am": { "hz": 41, "depth": 0.85 } },
+      { "kind": "noise", "dur": 0.9, "hp": 120, "lp": 700, "shape": "sin2", "am": { "hz": 29, "depth": 0.9 }, "gain": 0.35 } ] } },
+    { "id": "amb.flicker", "length": 0.4, "prio": 1, "minGap": 0, "jitter": 0.04, "volume": 0.3, "recipe": { "layers": [
+      { "kind": "tone", "f0": 1760, "f1": 1760, "dur": 0.1, "attack": 0.006, "decay": 0.02 },
+      { "kind": "tone", "f0": 2349, "f1": 2349, "dur": 0.1, "attack": 0.006, "decay": 0.02, "t": 0.09, "gain": 0.6 },
+      { "kind": "tone", "f0": 1976, "f1": 1976, "dur": 0.12, "attack": 0.006, "decay": 0.025, "t": 0.2, "gain": 0.8 } ] } }
+  ]
+}

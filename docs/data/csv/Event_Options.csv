@@ -1,0 +1,48 @@
+event_id,option,label_en,label_vi,requires,cost,outcome_weight,outcome_chance,gain,outcome_text_en
+cracked_altar,1,Offer a discovery,Dâng một phát hiện,Rack,LoseRack 1,1,1.0,Trials 1,The altar drinks it in. Time slows.
+cracked_altar,2,Walk on,Đi tiếp,,,1,1.0,,You leave it be.
+tilted_workbench,1,Spread out,Bày rộng ra,Trial,Trials -1,1,1.0,Hand 2,"More room, less time."
+tilted_workbench,2,Steady it,Kê cho vững,,,1,1.0,Redraws 1,You wedge it level.
+tilted_workbench,3,Walk on,Đi tiếp,,,1,1.0,,You leave it be.
+old_ledger,1,Read it,Đọc nó,Redraw,Redraws -1,1,1.0,Hint,One line is still legible.
+old_ledger,2,Walk on,Đi tiếp,,,1,1.0,,You leave it be.
+hungry_furnace,1,Feed it a discovery,Cho nó một phát hiện,Rack,LoseRack 1,1,1.0,FirstTriple,It roars awake.
+hungry_furnace,2,Walk on,Đi tiếp,,,1,1.0,,You leave it be.
+dripping_well,1,Reach in,Thò tay vào,,,1,0.5,Trials 1,Your hand closes on a moment saved.
+dripping_well,1,Reach in,Thò tay vào,,,1,0.5,LoseCard 1,Something slips from your satchel into the dark.
+dripping_well,2,Walk on,Đi tiếp,,,1,1.0,,You leave it be.
+shifting_bench,1,Let it settle,Để nó yên vị,,,1,0.5,HeatTile 3,A tile settles over a warm root.
+shifting_bench,1,Let it settle,Để nó yên vị,,,1,0.5,BlockTile,A tile jams shut.
+shifting_bench,2,Walk on,Đi tiếp,,,1,1.0,,You leave it be.
+smugglers_crate,1,Open it,Mở ra,,,7,0.7,GiveDiscovery 1 9,Packed in straw: something useful.
+smugglers_crate,1,Open it,Mở ra,,,3,0.3,BlockTile,It spills grit across the bench.
+smugglers_crate,2,Walk on,Đi tiếp,,,1,1.0,,You leave it be.
+forgotten_satchel,1,Take what is inside,Lấy đồ bên trong,,,1,1.0,GiveDiscovery 1 6,"Someone's work, half finished."
+forgotten_satchel,2,Walk on,Đi tiếp,,,1,1.0,,You leave it be.
+glinting_seam,1,Pry it loose,Cạy nó ra,,,1,1.0,GiveDiscovery 4 9,It comes away whole.
+glinting_seam,2,Walk on,Đi tiếp,,,1,1.0,,You leave it be.
+sealed_shrine,1,Offer a catalyst,Dâng một xúc tác,Catalyst,,1,1.0,CatalystUpgrade,"It is returned, changed."
+sealed_shrine,2,Walk on,Đi tiếp,,,1,1.0,,You leave it be.
+quiet_shrine,1,Kneel a while,Quỳ một lúc,Trial,Trials -2,1,1.0,CatalystGift,Something is left in your hands.
+quiet_shrine,2,Walk on,Đi tiếp,,,1,1.0,,You leave it be.
+damp_air,1,Go on,Đi tiếp,,,1,1.0,RiShift -1,Nothing burns as it should.
+falling_grit,1,Go on,Đi tiếp,,,1,1.0,BlockTile,One tile is buried.
+cold_draft,1,Go on,Đi tiếp,,,1,1.0,Hand -1,You hold on to less.
+warm_stone,1,Lean the bench against it,Kê bàn chế sát vào,,,1,1.0,HeatTile 3,The warmth spreads into one tile.
+quiet_room,1,Go on,Đi tiếp,,,1,1.0,Nothing,"Nothing happens, and that is welcome."
+names_in_wall,1,Go on,Đi tiếp,,,1,1.0,Nothing,The last one is fresh. There is room below it.
+warm_roots,1,Go on,Đi tiếp,,,1,1.0,Nothing,You feel the hum in your teeth.
+pinned_note,1,Go on,Đi tiếp,,,1,1.0,Nothing,You fold it away.
+kindled_brazier,1,Lean in,,,,1,1.0,TempAspect kiln_tile 2,The heat settles into a tile for two depths.
+echoing_vault,1,Sing into it,,Redraw,Redraws -1,1,1.0,TempAspect echo_tile 2,The echo stays in one tile for two depths.
+echoing_vault,2,Walk on,,,,1,1.0,,You leave it be.
+mirror_pool,1,Look in,,,,3,0.6,TempAspect doubled_tile 1,Your reflection doubles a tile for one depth.
+mirror_pool,1,Look in,,,,2,0.4,TempAspect volatile_tile 1,The reflection breaks. One tile turns wild.
+mirror_pool,2,Walk on,,,,1,1.0,,You leave it be.
+roots_across_floor,1,Go on,,,,1,1.0,TempAspect bridge 2,The roots bridge two tiles for two depths.
+cleared_floor,1,Clear a space,,Rack,LoseRack 1,1,1.0,TempAspect open_bench 2,The bench opens up for two depths.
+cleared_floor,2,Walk on,,,,1,1.0,,You leave it be.
+keepers_mark,1,Trace it,,Trial,Trials -1,1,1.0,TempAspect attuned_tile 2,One tile tunes itself for two depths.
+keepers_mark,2,Walk on,,,,1,1.0,,You leave it be.
+cold_snap,1,Go on,,,,1,1.0,TempAspect cold_tile 1,A tile goes cold for this depth.
+heavy_air,1,Go on,,,,1,1.0,TempAspect heavy_tile 1,A tile grows heavy for this depth.

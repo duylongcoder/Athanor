@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
-using Athanor.Core;
+using Athanor.Gameplay;
 using NUnit.Framework;
 
 namespace Athanor.Tests
@@ -155,7 +155,11 @@ namespace Athanor.Tests
         [Test]
         public void SkippingALoreEvent_WhenPlayedWithAndWithoutIt_IsBalanceNeutral()
         {
-            var db = new ContentDb(TestContent.Load());
+            // the skip is the rule without a cadence (eventEvery 0 or 1); with one, the Lore seen last is left out of the draw
+            // instead, so a due depth still meets an event (EventCadenceTests)
+            var data = TestContent.Load();
+            data.rules.eventEvery = 0;
+            var db = new ContentDb(data);
             int skipped = 0;
             for (int seed = 1; seed <= 80; seed++)
             {

@@ -1,0 +1,15 @@
+result_rarity,lowest_input_rarity,recipes
+Common,Starter,10
+Uncommon,Starter,16
+Rare,Starter,9
+Rare,Common,5
+Rare,Uncommon,4
+Epic,Starter,4
+Epic,Common,3
+Epic,Uncommon,3
+Epic,Rare,1
+Epic,Epic,1
+Legendary,Rare,13
+Mythic,Epic,10
+Mythic,Legendary,5
+WorldSeed,Mythic,3

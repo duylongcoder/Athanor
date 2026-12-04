@@ -3,16 +3,16 @@ generated: true
 type: material
 id: verdigris
 kind: Powder
-tier: 1
+tier: 3
 reactivity: 6
 rarity: -
 locked: false
 aliases: [Verdigris]
-tags: [content/material, kind/Powder, tier/1]
+tags: [content/material, kind/Powder, tier/3]
 ---
 
 # Verdigris
-`verdigris` · **Powder** · tier 1 · reaction index 6 · glow `#8ad04a`
+`verdigris` · **Powder** · tier 3 · reaction index 6 · glow `#8ad04a`
 
 ## Made by
 - [[mat.copper_filings|Copper Filings]] + [[mat.bone_ash|Bone Ash]] → [[mat.verdigris|Verdigris]]

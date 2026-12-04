@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Athanor.Core;
+using Athanor.Gameplay;
 using UnityEngine;
 
 namespace Athanor.Game
@@ -13,7 +13,9 @@ namespace Athanor.Game
             {
                 case Rarities.Uncommon: return Art.Palette.rarityText.uncommon;
                 case Rarities.Rare: return Art.Palette.rarityText.rare;
+                case Rarities.Epic: return Art.Palette.rarityText.epic;
                 case Rarities.Legendary: return Art.Palette.rarityText.legendary;
+                case Rarities.Mythic: return Art.Palette.rarityText.mythic;
                 default: return Art.Palette.rarityText.common;
             }
         }
@@ -25,7 +27,9 @@ namespace Athanor.Game
             {
                 case Rarities.Uncommon: return Art.Palette.rarityTone.uncommon;
                 case Rarities.Rare: return Art.Palette.rarityTone.rare;
+                case Rarities.Epic: return Art.Palette.rarityTone.epic;
                 case Rarities.Legendary: return Art.Palette.rarityTone.legendary;
+                case Rarities.Mythic: return Art.Palette.rarityTone.mythic;
                 default: return Art.Palette.rarityTone.common;
             }
         }
@@ -74,7 +78,7 @@ namespace Athanor.Game
         static string RuleText(AspectInstance a)
         {
             string text = Loc.C("aspect." + a.Data.id + ".text", a.Data.text ?? "");
-            // content.json writes the price after "COST:"; the language writes it after its own marker (vi.json already does)
+            // the content assets writes the price after "COST:"; the language writes it after its own marker (vi.json already does)
             return text.Replace("COST:", Marker);
         }
 

@@ -23,7 +23,7 @@ tags: [moc/content]
 | [[cat.wide_crucible|Wide Crucible]] | `ComboBonus` | - | 1.5 | Uncommon |  | Reactions of three or more materials score half again. |
 | [[cat.quick_hands|Quick Hands]] | `PairBonus` | - | 1.5 | Uncommon |  | Reactions of two materials score half again. |
 | [[cat.grain_of_gold|Grain of Gold]] | `FlatPerReaction` | - | 30 | Uncommon |  | Every reaction gains 30 potency. |
-| [[cat.tier_seeker|Tier Seeker]] | `TierDouble` | - | 3 | Uncommon | 🔒 | Reactions that make a tier 3 or higher result score double. |
+| [[cat.tier_seeker|Tier Seeker]] | `TierDouble` | - | 7 | Uncommon | 🔒 | Reactions that make a tier 7 or higher result score double. |
 | [[cat.hearth_habit|Hearth Habit]] | `StarterDouble` | - | 2 | Uncommon | 🔒 | Reactions using two or more starting materials score double. |
 | [[cat.second_wind|Second Wind]] | `ExtraRedraw` | - | 1 | Uncommon | 🔒 | One more redraw at every depth. |
 | [[cat.warm_bench|Warm Bench]] | `HeatPlus` | - | 1 | Rare | 🔒 | Every material counts one more Reaction Index for the heat round a hub. |
@@ -34,3 +34,11 @@ tags: [moc/content]
 | [[cat.bottomless_satchel|Bottomless Satchel]] | `ExtraHand` | - | 2 | Legendary | 🔒 | Draw two more materials each trial. |
 | [[cat.philosophers_fire|Philosopher's Fire]] | `AllScale` | - | 2 | Legendary | 🔒 | Every reaction scores double. |
 | [[cat.last_breath|Last Breath]] | `SecondChance` | - | 2 | Legendary | 🔒 | Once per run, a lost depth gives two more trials. |
+| [[cat.spark_vial|Spark Vial]] | `AllScale` | - | 3 | Common |  | Every reaction scores triple, for one depth. |
+| [[cat.borrowed_hourglass|Borrowed Hourglass]] | `ExtraTrial` | - | 2 | Uncommon |  | Two more trials, for one depth. |
+| [[cat.spilled_satchel|Spilled Satchel]] | `ExtraHand` | - | 2 | Uncommon |  | Draw two more materials each trial, for two depths. |
+| [[cat.keepers_loan|Keeper's Loan]] | `FlatPerReaction` | - | 150 | Uncommon |  | Every reaction gains 150 potency, for one depth. |
+| [[cat.lens_of_first_light|Lens of First Light]] | `DiscoveryTriple` | - | 5 | Rare |  | New discoveries score five times, for two depths. |
+| [[cat.rolling_ember|Rolling Ember]] | `ChainPlus` | - | 2 | Rare |  | Each reaction counts two chain steps higher, for one depth. |
+| [[cat.crooked_shard|Crooked Shard]] | `Diagonals` | - | 0 | Rare |  | Diagonal neighbours also react, for two depths. |
+| [[cat.bright_coal|Bright Coal]] | `AllScale` | - | 5 | Legendary |  | Every reaction scores five times, for one depth. |

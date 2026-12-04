@@ -105,7 +105,10 @@ try {
   await click(20, 20, 300);
   if (process.env.SWAY_OFF) {                            // 'rest' mode: Settings > Camera sway row (no vibration row in a desktop browser) to Off
     await click(320, 317, 600); await shot('settings-open-' + vp);
-    await click(375, 146, 400); await shot('settings-sway-off-' + vp);
+    // Camera sway is row 4: two wheel steps of 14 px (settings-scroll.md 1.5) scroll 28, which puts it at y 185..211
+    for (let k = 0; k < 2; k++) { const [x, y] = toScreen(320, 170); await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x, y, deltaX: 0, deltaY: 100 }); await pump(150); }
+    await shot('settings-scrolled-' + vp);
+    await click(375, 198, 400); await shot('settings-sway-off-' + vp);
     await click(8, 200, 500);                            // a click outside closes the panel
   }
   await setAuto(true);
@@ -156,7 +159,7 @@ try {
         return bufs;
       };
       // pixels that differ between two PNG captures are counted by the size/bytes of the base64 only as a coarse signal; the
-      // pictures are the evidence (compare them by eye or with tools/web/depthshimmer.py)
+      // pictures are the evidence (compare them by eye)
       if (sc === 'sway') {
         report.sway = { note: 'bursts of 4 pictures 250 ms apart; sway is on by default; the Settings toggle is on the title screen' };
         await burst('on');

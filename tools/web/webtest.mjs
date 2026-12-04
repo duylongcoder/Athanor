@@ -66,6 +66,16 @@ try {
     await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 });
     await pump(wait);
   };
+  // Begin: since B11/B13 it may first ask (a run is waiting / the run of the week; the "[title] ask" hooks, development builds).
+  // Each asks with the same two-button dialog: take the left button, New run, so every Begin here starts a fresh run.
+  const NEW_RUN = [248, 238];
+  const begin = async (wait = 1500) => {
+    const from = logs.length;
+    await click(320, 227, 600);
+    for (let i = 0; i < 4 && !logs.slice(from).some((l) => l.includes('[title] ask')); i++) await pump(250);
+    const ask = logs.slice(from).find((l) => l.includes('[title] ask'));
+    if (ask) { console.log('begin asked:', ask.slice(0, 80), '-> New run'); await click(...NEW_RUN, wait); } else await pump(Math.max(0, wait - 600));
+  };
   const load = async (how) => {
     const t0 = Date.now();
     await (how === 'reload' ? send('Page.reload') : send('Page.navigate', { url }));
@@ -163,15 +173,17 @@ try {
     await step('3_3_ignite', ignite);
     await step('3_3b_step1', read); await step('3_3c_step2', read);
     await step('3_4_chain', read); await step('3_5_parts', read); await step('3_6_without_moondust', read);
-    let offerFrom = 0;                                  // the cards are dealt after 5.2 is read: wait for them to take a click
-    await step('5_1_offer', read); await step('5_2_offer', async () => { offerFrom = logs.length; await read(); });
+    // the cards can open while 5.1 or 5.2 is still up: count "[cards] open" from before 5.1, or an early open is missed
+    let offerFrom = 0;
+    await step('5_1_offer', async () => { offerFrom = logs.length; await read(); }); await step('5_2_offer', read);
     await step('5_3_take_one', async () => { await waitCards(offerFrom, t + '_5_3'); await click(320, 200, 2500); });
     await step('5_4_lay_catalyst_pair', async () => { await lay(169, 4); await lay(207, 5); });
     await step('5_4b_ignite', ignite);
     await step('5_4c_catalyst_parts', read);
     await step('5_5_done', read);
     const all = lines.join('\n');
-    for (const need of t === 'a' ? ['Base 20', 'x2', '40', '240'] : ['40', '240']) if (!all.includes(need)) throw new Error('tutorial popups lack ' + need);
+    // the numbers of Athanor/Assets/Tests/PlayMode/Baselines/tutorial_trace.txt (12-tier scale): Steam Wisp 33 x2 = 66, chain step 2 = 276
+    for (const need of t === 'a' ? ['Base 33', 'x2', '66', '276'] : ['66', '276']) if (!all.includes(need)) throw new Error('tutorial popups lack ' + need);
     console.log(`tutorial ${t}: ${lines.length} steps`);
   };
 
@@ -183,7 +195,7 @@ try {
   await size(1000, 700); console.log('canvas 1000x700:', await canvas());
   await shot('a02_title_1000x700');
   await size(1280, 720);
-  await click(320, 227, 1500);                       // Begin
+  await begin(1500);                                 // Begin
   await shot('a03_intro');
   for (let i = 0; i < 40 && tutLogs().length === 0; i++) await click(60, 180, 450);  // through the intro, up to the first tutorial step
   await playTutorial('a');
@@ -211,7 +223,7 @@ try {
   await shot('b03_goals');
   await click(8, 200, 700);
   await click(320, 317, 800);                        // Settings (260,304 120x26); Reset progress lives inside it
-  await click(320, 213, 700);                        // Reset progress: it asks first
+  await click(320, 223, 700);                        // Reset progress (top 219, settings-scroll.md 1.1): it asks first
   await shot('b04_reset_asks');
   await click(392, 238, 900);                        // Erase
   await shot('b05_after_reset');
@@ -221,13 +233,13 @@ try {
   // ---- D: the Settings panel: language VI and back (desktop: no Vibration row), saved on close ----
   await click(320, 317, 800);                        // Settings
   await shot('d01_settings_en');
-  await click(375, 178, 900);                        // the whole Language cell switches to Vietnamese at once
+  await click(375, 142, 900);                        // the whole Language cell switches to Vietnamese at once
   await shot('d02_settings_vi');
   await size(640, 360);                              // 1x: the panel at its true pixel size, VI then EN
   await shot('d02_settings_vi_1x');
-  await click(375, 178, 900);
+  await click(375, 142, 900);
   await shot('d02_settings_en_1x');
-  await click(375, 178, 900);                        // back to Vietnamese for the rest of D
+  await click(375, 142, 900);                        // back to Vietnamese for the rest of D
   await size(1280, 720);
   await click(320, 244, 900);                        // Back writes the file
   await shot('d03_title_vi');
@@ -237,7 +249,7 @@ try {
   await load('reload');                              // the choice is kept
   await shot('d05_title_vi_after_reload');
   await click(320, 317, 800);
-  await click(375, 178, 900);                        // and back to English
+  await click(375, 142, 900);                        // and back to English
   await shot('d06_settings_en_again');
   await click(8, 20, 700);                           // a click outside closes
   await shot('d07_title_en_again');
@@ -250,8 +262,8 @@ try {
   const langs = () => logs.filter((l) => l.includes('[loc]'));
   const before = langs().length;
   await click(320, 317, 800);                        // Settings
-  await click(375, 178, 900);                        // the language cell
-  if (!langs().slice(before).some((l) => l.includes('[loc] vi'))) await click(375, 178, 900);   // it was Vietnamese: switch back to it
+  await click(375, 142, 900);                        // the language cell
+  if (!langs().slice(before).some((l) => l.includes('[loc] vi'))) await click(375, 142, 900);   // it was Vietnamese: switch back to it
   if (!langs().at(-1).includes('[loc] vi')) throw new Error('language is not Vietnamese: ' + langs().at(-1));
   await click(320, 244, 900);                        // Back
   await click(190, 317, 1500);                       // How to play
@@ -302,7 +314,7 @@ try {
   await shot('c03_goals_after_damage');
   await click(8, 200, 700);
   const c04From = logs.length;
-  await click(320, 227, 1000);                       // Begin: the intro has been seen, so straight to the first depth
+  await begin(1000);                                 // Begin: the intro has been seen, so straight to the first depth
   await startOfDepth('c04', c04From);
   await shot('c05_bench_after_damage');
   console.log('errors after C:', errorsSoFar());
@@ -310,7 +322,7 @@ try {
   // ---- E: the pause menu (5a-13). Button picture (12,152) 28x20, hit box 44x44 at (4,140); desktop menu has no Vibration row ----
   const quits = () => logs.filter((l) => l.includes('[pause] quit')).length;
   const esc = async (wait = 600) => { for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27, nativeVirtualKeyCode: 27 }); await sleep(wait); };
-  const PAUSE = [26, 162], RESUME = [320, 138], QUIT = [320, 210], QUIT_YES = [392, 238], QUIT_NO = [248, 238];
+  const PAUSE = [26, 162], RESUME = [244, 138], QUIT = [244, 210], QUIT_YES = [392, 238], QUIT_NO = [248, 238];
   // Waiting by condition: the Quit hook is the only log line, so a screen is "settled" when two screenshots 700 ms apart are
   // byte-identical (the game's own fades have finished); the pause button is checked by eye in the shots.
   const settled = async (maxMs = 15000) => {
@@ -330,12 +342,12 @@ try {
     await click(...QUIT, 800); await shot(tag + '_confirm');
     await doQuit(tag);
   };
-  const beginRun = async (tag) => { const from = logs.length; await click(320, 227, 1500); await sleep(5000); await startOfDepth(tag, from); await settled(); };   // Begin: intro seen, so the aspect offer
+  const beginRun = async (tag) => { const from = logs.length; await begin(1500); await sleep(5000); await startOfDepth(tag, from); await settled(); };   // Begin: intro seen, so the aspect offer
   // the language survives a damaged save (the choice is its own file): read it from the [loc] hook, else from the first shot
   const setLang = async (want) => {
     for (let k = 0; k < 2; k++) {
       const n = langs().length;
-      await click(320, 317, 800); await click(375, 178, 900);
+      await click(320, 317, 800); await click(375, 142, 900);
       const now = langs().length > n ? langs().at(-1) : '';
       await click(320, 244, 800);
       if (now.includes('[loc] ' + want)) return;

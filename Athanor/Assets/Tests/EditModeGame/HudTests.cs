@@ -1,4 +1,4 @@
-using Athanor.Core;
+using Athanor.Gameplay;
 using Athanor.Game;
 using NUnit.Framework;
 using UnityEngine;
@@ -8,7 +8,16 @@ namespace Athanor.Tests
     /// <summary>The Redraw button is live only while a redraw is left and the bench is in play.</summary>
     public class HudTests
     {
-        static ContentDb Db() => new ContentDb(JsonUtility.FromJson<ContentData>(Resources.Load<TextAsset>("content").text));
+        [Test]
+        public void MaxCatalysts_ShippedRules_HasASocketForEveryCatalystSlot()
+        {
+            // Arrange
+            var rules = new ContentDb(ContentAssets.Data()).Rules;
+            // Act + Assert: hard rule H9 caps the run at catalystSlots, and the HUD must be able to show them all
+            Assert.GreaterOrEqual(HudView.MaxCatalysts, rules.catalystSlots);
+        }
+
+        static ContentDb Db() => new ContentDb(ContentAssets.Data());
 
         [Test]
         public void CanRedraw_WhileRedrawsRemain_IsTrueUntilTheLastRedrawIsUsed()

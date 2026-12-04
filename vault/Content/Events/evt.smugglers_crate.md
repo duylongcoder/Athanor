@@ -4,14 +4,14 @@ type: event
 id: smugglers_crate
 event_type: Gamble
 min_depth: 3
-max_depth: 5
+max_depth: 100
 weight: 2
 aliases: [A Buried Crate]
 tags: [content/event, event/gamble]
 ---
 
 # A Buried Crate
-_Gamble_ · depth 3–5 · weight 2
+_Gamble_ · depth 3–100 · weight 2
 
 A crate, half swallowed by the roots.
 

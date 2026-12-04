@@ -3,18 +3,18 @@ generated: true
 type: test
 file: Athanor/Assets/Tests/EditMode/RulesTests.cs
 tags: [test]
-count: 15
+count: 21
 ---
 
 # RulesTests
-`Athanor/Assets/Tests/EditMode/RulesTests.cs` — 15 tests
+`Athanor/Assets/Tests/EditMode/RulesTests.cs` — 21 tests
 
 ## Covers
 [[AspectEffects]], [[ContentData]], [[ContentDb]], [[Journal]], [[Ops]], [[Profile]], [[ProfileData]], [[RulesData]], [[RunOptions]], [[RunPhase]], [[RunState]], [[Unlocks]]
 
 ## Tests
 - `Rules_ShippedContent_HasTodaysValues`
-- `FinalDepth_ShippedContent_IsTen`
+- `FinalDepth_ShippedContent_IsOneHundred`
 - `Constructor_HeatedAspectWithoutAmount_Throws`
 - `Constructor_SeedAspectWithoutAmount_Throws`
 - `Constructor_HeatTileEffectWithoutAmount_Throws`
@@ -24,6 +24,12 @@ count: 15
 - `Constructor_AspectDepthOutsideTheRun_Throws`
 - `Constructor_HandBaseBelowHandMin_Throws`
 - `Constructor_DepthTargetsNotOneFewerThanDepths_Throws`
+- `RulesData_RunBasedPlay_HasNoCheckpointDepths`
+- `Constructor_NoCatalystSlot_Throws`
+- `Constructor_ShortTargetsWithGrowthOfOneOrLess_Throws`
+- `Constructor_MoreTargetsThanDepthsBeforeTheLast_Throws`
+- `TargetFor_PastTheListedTargets_GrowsByTargetGrowthEachDepth`
+- `TargetFor_GrowthThatWouldOverflow_SaturatesAndNeverFalls`
 - `HandSize_HandBaseSeven_IsSeven`
 - `TrialsLeft_TrialsSix_StartsDepthOneWithSix`
 - `BasePotency_TableDoubled_IsDoubled`

@@ -26,7 +26,6 @@ tags: [content/material, kind/Powder, tier/0]
 - [[mat.ember_coal|Ember Coal]] + [[mat.moondust|Moondust]] + [[mat.bone_ash|Bone Ash]] → [[mat.hearth_glass|Hearth Glass]]
 - [[mat.ember_coal|Ember Coal]] + [[mat.iron_ore|Iron Ore]] + [[mat.bone_ash|Bone Ash]] + [[mat.moondust|Moondust]] → [[mat.forge_slag|Forge Slag]]
 - [[mat.glowmoss|Glowmoss]] + [[mat.sunbloom|Sunbloom]] + [[mat.deep_tear|Deep Tear]] + [[mat.moondust|Moondust]] + [[mat.bone_ash|Bone Ash]] → [[mat.primal_bloom|Primal Bloom]]
-- [[mat.storm_glass|Storm Glass]] + [[mat.humstone|Humstone]] + [[mat.moondust|Moondust]] → [[mat.void_pearl|Void Pearl]] _(heat ≥ 14)_
 - [[mat.lifewater|Lifewater]] + [[mat.nightshade_ink|Nightshade Ink]] + [[mat.glowmoss|Glowmoss]] + [[mat.sunbloom|Sunbloom]] + [[mat.moondust|Moondust]] → [[mat.dream_spore|Dream Spore]] _(heat ≥ 14)_
 - [[mat.lightning_sand|Lightning Sand]] + [[mat.moondust|Moondust]] → [[mat.static_dust|Static Dust]]
 

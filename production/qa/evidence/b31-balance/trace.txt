@@ -1,0 +1,25 @@
+TRACE seed 1: Won at depth 4, catalysts first_spark,wide_crucible,heart_tile
+   bench ember_coal bone_ash deep_tear iron_ore . moondust . . . => 2:sulfur 66, 2:frost_salt 64
+d1 t4 +130 deck 16 hand sulfur,frost_salt,sunbloom,deep_tear,ember_coal,moondust,wyrm_fang
+   bench ember_coal deep_tear sunbloom frost_salt wyrm_fang moondust . . . => 2:steam_wisp 66, 2:storm_glass 396, 2:pixie_wing 138
+d1 t2 +-1 deck 16 hand sulfur,storm_glass,pixie_wing,glowmoss,wyrm_fang,moondust,sunbloom,iron_ore
+   bench glowmoss moondust pixie_wing wyrm_fang iron_ore sunbloom . . . => 2:dragon_scale 96, 2:moonpetal 92, 2:unicorn_horn 594
+d2 t6 +782 deck 16 hand sulfur,storm_glass,unicorn_horn,dragon_scale,wyrm_fang,ember_coal,ember_coal,deep_tear,bone_ash
+   bench unicorn_horn storm_glass . ember_coal . . bone_ash . . => 2:sulfur 99, 2:aurora_dust 576
+d2 t5 +675 deck 16 hand sulfur,dragon_scale,wyrm_fang,ember_coal,deep_tear,aurora_dust,sulfur,bone_ash,glowmoss
+   bench wyrm_fang deep_tear glowmoss . . . . . . => 2:dragon_blood 96
+d2 t3 +-1 deck 16 hand sulfur,dragon_scale,ember_coal,aurora_dust,sulfur,bone_ash,dragon_blood,sunbloom,moondust,deep_tear
+   bench deep_tear moondust . sunbloom bone_ash . . . . => 2:frost_salt 48, 2:mandrake 92
+d3 t7 +140 deck 16 hand sulfur,dragon_scale,ember_coal,aurora_dust,sulfur,dragon_blood,frost_salt,mandrake,iron_ore,iron_ore,wyrm_fang,bone_ash
+   bench ember_coal iron_ore wyrm_fang sulfur dragon_blood iron_ore . . . => 2:sky_iron 138, 2:gold_ingot 192, 2:phoenix_feather 1242, 2:dragon_scale 64
+d3 t6 +1636 deck 16 hand dragon_scale,aurora_dust,sulfur,frost_salt,mandrake,bone_ash,dragon_scale,phoenix_feather,moondust,sunbloom,bone_ash,glowmoss
+   bench glowmoss moondust . sunbloom bone_ash . . . . => 2:moonpetal 69, 2:mandrake 46
+d3 t5 +115 deck 16 hand dragon_scale,aurora_dust,sulfur,frost_salt,mandrake,dragon_scale,phoenix_feather,bone_ash,moonpetal,mandrake,deep_tear,wyrm_fang,ember_coal,moondust
+   bench . bone_ash . frost_salt aurora_dust moonpetal . moondust . => 4:heaven_s_ash 13041
+d3 t3 +-1 deck 16 hand dragon_scale,sulfur,mandrake,dragon_scale,phoenix_feather,mandrake,deep_tear,wyrm_fang,ember_coal,heaven_s_ash,sunbloom,glowmoss
+   bench glowmoss . . deep_tear wyrm_fang . sunbloom . . => 2:dragon_blood 96
+d4 t7 +96 deck 16 hand dragon_scale,sulfur,mandrake,dragon_scale,phoenix_feather,mandrake,ember_coal,heaven_s_ash,dragon_blood,deep_tear,sunbloom,sunbloom,moondust
+   bench ember_coal phoenix_feather sulfur sunbloom dragon_blood sunbloom deep_tear . moondust => 4:everflame 26082, 2:pixie_wing 46, 2:verdant_tonic 198
+d4 t6 +26326 deck 16 hand dragon_scale,mandrake,dragon_scale,mandrake,heaven_s_ash,everflame,verdant_tonic,pixie_wing,bone_ash,deep_tear,iron_ore,bone_ash,ember_coal
+   bench iron_ore heaven_s_ash glowmoss wyrm_fang everflame wyrm_fang . moondust . => 2:worldseed_burning 18000, 2:dragon_scale 32, 2:dusk_cap 96
+d4 t5 +18128 deck 16 hand dragon_scale,mandrake,dragon_scale,mandrake,verdant_tonic,pixie_wing,dragon_scale,worldseed_burning,dusk_cap

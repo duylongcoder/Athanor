@@ -1,0 +1,20 @@
+rule,value
+handMin,3
+handBase,5
+trials,4
+trialsFinalDepth,6
+redraws,2
+starterCopies,2
+offerSize,3
+catalystSlots,6
+rackSize,12
+pouchCards,1
+maxRi,13
+firstReactionMult,2
+aspectDepths,"1, 3, 5"
+eventEvery,5
+potencyByTier,"0, 16, 23, 33, 48, 69, 99, 144, 207, 299, 483, 690, 1500"
+rarityFloor,"{'result': 'Legendary', 'minInput': 'Rare', 'needOne': '', 'noStarter': True, 'minItems': 0}, {'result': 'Mythic', 'minInput': 'Epic', 'needOne': 'Legendary', 'noStarter': False, 'minItems': 0}, {'result': 'WorldSeed', 'minInput': 'Mythic', 'needOne': '', 'noStarter': False, 'minItems': 3}"
+targetGrowth,1.05
+noEventWeight,3
+ultimate,worldseed_flowing

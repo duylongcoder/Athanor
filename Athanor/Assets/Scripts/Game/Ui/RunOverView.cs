@@ -1,7 +1,8 @@
 using System.Collections;
-using Athanor.Core;
-using PrimeTween;
+using Athanor.Gameplay;
+using DG.Tweening;
 using UnityEngine;
+using Hint = UnityEngine.TooltipAttribute;   // not "Tooltip": the game has a Tooltip view of its own
 
 namespace Athanor.Game
 {
@@ -17,21 +18,32 @@ namespace Athanor.Game
         [System.Serializable]
         public struct Timing { public float fadeIn, slide, shadeAlpha, slideFrom; }
         [SerializeField] Timing timing;
+        /// <summary>Letters of goal names that fit on one line before VIEW GOALS.</summary>
+        [SerializeField, Hint("Letters of goal names that fit on one line before VIEW GOALS.")] int goalLineFits;
         [SerializeField] Label heading, sub, goalsLine;
         [SerializeField] Label[] names = new Label[4], values = new Label[4];
         [SerializeField] SpriteRenderer shade;
         [SerializeField] Transform body;
         [SerializeField] Clickable goalsClick;
         [SerializeField] UiButton again, toTitle;
+        [SerializeField, Hint("Where the run's code line sits in the dialog (art px from its centre, y up): inside the frame, between the buttons and the edge; under the frame the candles and the hand show through.")] Vector2 codeAt = new Vector2(0, -93);
+        Label codeLine;          // a copy of the goals line, made in Bind
         bool done, wired;
 
-        /// <summary>Hooks the clicks. GameFlow calls it once at start; a test calls it after instantiating the prefab.</summary>
+        /// <summary>Hooks the clicks. GameManager calls it once at start; a test calls it after instantiating the prefab.</summary>
         public void Bind()
         {
             if (wired) return;
             wired = true;
             goalsClick.onClick = OnGoals;
             again.Bind(); toTitle.Bind();       // the buttons' own Awake runs only when the dialog first opens
+            codeLine = Instantiate(goalsLine, goalsLine.transform.parent);
+            codeLine.name = "Run code";
+            var copied = codeLine.GetComponent<Clickable>();
+            if (copied != null) copied.enabled = false;      // the goals line is a link; its copy is only words
+            codeLine.transform.localPosition = codeAt;
+            codeLine.Color = names[1].Color;                  // plain words, not the link's colour
+            codeLine.gameObject.SetActive(false);
             again.Clicked += PickAgain;
             toTitle.Clicked += PickTitle;
         }
@@ -68,24 +80,36 @@ namespace Athanor.Game
             values[0].Text = won ? "" : Loc.T("ui.common.of", ("a", depth), ("b", finalDepth));
         }
 
+        /// <summary>Shows the run's code (SeedCode) under the dialog, so the run can be shared; null shows none (tutorial, sandbox).</summary>
+        public void ShowCode(string code)
+        {
+            codeLine.gameObject.SetActive(code != null);
+            if (code != null) codeLine.SetKey("ui.run.code", ("code", code));
+        }
+
+        /// <summary>The seed a win made, for the ending and this screen: the one the run recorded (Burning, Keeping, Flowing), else the content's ultimate (a fixture win).</summary>
+        public static string EndingSeed(string madeSeed, ContentDb db) => madeSeed ?? db.Ultimate;
+
+        /// <summary>The "reactions found of total" value, counted like the Journal (no WorldSeed recipes).</summary>
+        public static string ReactionsText(Journal journal, ContentDb db) => Loc.T("ui.common.of", ("a", JournalPages.RecipesFound(db, journal)), ("b", JournalPages.RecipeTotal(db)));
+
         public IEnumerator Show(bool won, RunState run, Journal journal, ContentDb db, System.Collections.Generic.IReadOnlyList<GoalReward> goals)
         {
             heading.Text = Loc.T(won ? "ui.runover.won" : "ui.runover.lost");
             heading.Color = Px.Hex(won ? "#f8d250" : "#ee6a3c");
-            sub.Text = won ? Loc.T("ui.runover.won_sub", ("item", db.Material(db.Ultimate).name)) : Loc.T("ui.runover.lost_sub", ("depth", Loc.DepthName(db, run.Depth)));
+            sub.Text = won ? Loc.T("ui.runover.won_sub", ("item", db.Material(EndingSeed(run.MadeSeed, db)).name)) : Loc.T("ui.runover.lost_sub", ("depth", Loc.DepthName(db, run.Depth)));
             ShowDepth(won, run.Depth, db.FinalDepth);
             values[1].Text = run.DiscoveriesThisRun.ToString();
-            values[2].Text = Loc.T("ui.common.of", ("a", journal.KnownPairs.Count), ("b", db.Recipes.Count));
+            values[2].Text = ReactionsText(journal, db);
             values[3].Text = goals.Count.ToString();
-            // as many of the goals' names as fit on one line with "VIEW GOALS" after them: 25 letters, inside the dialog's rules
-            const int Fits = 25;
+            // as many of the goals' names as fit on one line with "VIEW GOALS" after them: goalLineFits letters, inside the dialog's rules
             string list = "";
             for (int i = 0; i < goals.Count; i++)
             {
                 string next = (list.Length > 0 ? ", " : "") + Loc.Upper(Loc.C("goal." + goals[i].Goal.id + ".text", goals[i].Goal.text));
                 int left = goals.Count - i - 1;
                 string more = left > 0 ? Loc.T("ui.runover.and_more", ("list", ""), ("n", left)) : "";
-                if (list.Length + next.Length + more.Length > Fits)
+                if (list.Length + next.Length + more.Length > goalLineFits)
                 {
                     // the names so far were checked with this ending last time round; with none so far, say how many
                     list = list.Length > 0 ? Loc.T("ui.runover.and_more", ("list", list), ("n", goals.Count - i)) : Loc.P("ui.runover.goal_count", goals.Count);
@@ -96,7 +120,7 @@ namespace Athanor.Game
             goalsLine.Text = goals.Count > 0 ? list + "  -  " + Loc.T("ui.runover.view_goals") : Loc.T("ui.runover.view_goals");
             done = false;
             gameObject.SetActive(true);
-            yield return Sequence.Create()
+            yield return Motion.Seq()
                 .Group(Motion.Fade(shade, 0, timing.shadeAlpha, timing.fadeIn))
                 .Group(Motion.MoveLocal(body, new Vector3(0, timing.slideFrom, 0), Vector3.zero, timing.slide, Ease.OutBack))
                 .ToYieldInstruction();

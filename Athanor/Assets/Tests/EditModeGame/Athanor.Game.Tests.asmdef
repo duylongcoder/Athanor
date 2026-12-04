@@ -2,12 +2,13 @@
     "name": "Athanor.Game.Tests",
     "rootNamespace": "Athanor.Tests",
     "references": [
-        "Athanor.Core",
+        "Athanor.Gameplay",
         "Athanor.Game",
+        "Athanor.Simulation",
+        "Athanor.Gameplay.Tests",
         "Athanor.EditorShared",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
-        "PrimeTween.Runtime",
         "Unity.TextMeshPro",
         "Unity.RenderPipelines.Core.Runtime",
         "Unity.RenderPipelines.Universal.Runtime",
@@ -20,7 +21,8 @@
     "allowUnsafeCode": false,
     "overrideReferences": true,
     "precompiledReferences": [
-        "nunit.framework.dll"
+        "nunit.framework.dll",
+        "DOTween.dll"
     ],
     "autoReferenced": false,
     "defineConstraints": [

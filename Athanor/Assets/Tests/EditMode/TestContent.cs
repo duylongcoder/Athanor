@@ -1,21 +1,11 @@
-using Athanor.Core;
+using Athanor.Gameplay;
 
 namespace Athanor.Tests
 {
-    /// <summary>Loads the real content.json, inside Unity or under plain dotnet.</summary>
+    /// <summary>The real content, from Assets/Content.</summary>
     public static class TestContent
     {
-        public static ContentData Load()
-        {
-#if UNITY_5_3_OR_NEWER
-            var text = UnityEngine.Resources.Load<UnityEngine.TextAsset>("content").text;
-            return UnityEngine.JsonUtility.FromJson<ContentData>(text);
-#else
-            var path = System.IO.Path.Combine(System.AppContext.BaseDirectory, "content.json");
-            var opts = new System.Text.Json.JsonSerializerOptions { IncludeFields = true };
-            return System.Text.Json.JsonSerializer.Deserialize<ContentData>(System.IO.File.ReadAllText(path), opts);
-#endif
-        }
+        public static ContentData Load() => ContentAssets.Data();
 
         /// <summary>a+b=>x (tier 1), x+c=>y (tier 2); a,b Ore; c Potion; d Plant reacts with nothing.</summary>
         public static ContentData Tiny()
@@ -74,9 +64,20 @@ namespace Athanor.Tests
         public static RulesData Rules() => new RulesData
         {
             handMin = 3, handBase = 5, trials = 4, trialsFinalDepth = 6, redraws = 2, starterCopies = 2, offerSize = 3,
-            rackSize = 12, maxRi = 13, pouchCards = 1, firstReactionMult = 2,
+            rackSize = 12, maxRi = 13, pouchCards = 1, firstReactionMult = 2, catalystSlots = 6,
             aspectDepths = new[] { 1, 3, 5 }, potencyByTier = new long[] { 0, 20, 60, 180, 500, 1500 },
         };
+
+        /// <summary>A random player's catalyst move: a card by a roll; with every slot held a roll also picks the one dropped, or a skip.</summary>
+        public static void TakeAny(RunState run, Rng rng)
+        {
+            var offer = run.CatalystOffer;
+            if (offer.Count == 0) { run.ChooseCatalyst(null); return; }
+            string pick = offer[rng.Range(offer.Count)].id;
+            if (!run.CatalystSlotsFull) { run.ChooseCatalyst(pick); return; }
+            int k = rng.Range(run.Catalysts.Count + 1);
+            if (k == run.Catalysts.Count) run.ChooseCatalyst(null); else run.ChooseCatalyst(pick, run.Catalysts[k].id);
+        }
 
         public static MaterialData Mat(string id, string kind, int tier, int reactivity = 5) =>
             new MaterialData { id = id, name = id, kind = kind, tier = tier, glow = "", reactivity = reactivity };

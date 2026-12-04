@@ -1,4 +1,4 @@
-using Athanor.Core;
+using Athanor.Gameplay;
 using NUnit.Framework;
 
 namespace Athanor.Tests
@@ -28,6 +28,46 @@ namespace Athanor.Tests
             var back = Settings.FromJson(new Settings { sway = false }.ToJson());
             Assert.IsFalse(back.sway);
             Assert.IsTrue(Settings.FromJson(new Settings { sway = true }.ToJson()).sway);
+        }
+
+        [Test]
+        public void Effects_OnByDefault_RoundTripsOffAndOldSavesKeepThemOn()
+        {
+            // Arrange
+            var off = new Settings { effects = false };
+            // Act
+            var back = Settings.FromJson(off.ToJson());
+            var old = Settings.FromJson("{\"version\":1,\"music\":5,\"sway\":false}");
+            // Assert
+            Assert.IsTrue(new Settings().effects);
+            Assert.IsFalse(back.effects);
+            Assert.IsTrue(old.effects, "a save from before the switch keeps the effects on");
+            Assert.IsFalse(old.sway);
+        }
+
+        [Test]
+        public void FromJson_EffectsAsNumber_IsUnreadable_GivesDefaults()
+        {
+            // Act
+            var s = Settings.FromJson("{\"effects\":0,\"music\":3}");
+            // Assert
+            Assert.IsTrue(s.effects);
+            Assert.AreEqual(7, s.music);
+        }
+
+        [Test]
+        public void DevMode_IsOffByDefault_AndRoundTrips()
+        {
+            Assert.IsFalse(new Settings().devMode);
+            Assert.IsTrue(Settings.FromJson(new Settings { devMode = true }.ToJson()).devMode);
+            Assert.IsFalse(Settings.FromJson("{\"version\":1,\"music\":5}").devMode);   // old saves
+        }
+
+        [Test]
+        public void FromJson_DevModeAsNumber_IsUnreadable_GivesDefaults()
+        {
+            Assert.IsFalse(Settings.FromJson("{\"devMode\":1,\"music\":3}").devMode);
+            Assert.AreEqual(7, Settings.FromJson("{\"devMode\":1,\"music\":3}").music);
         }
 
         [Test]

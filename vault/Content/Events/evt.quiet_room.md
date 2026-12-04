@@ -4,14 +4,14 @@ type: event
 id: quiet_room
 event_type: Lore
 min_depth: 1
-max_depth: 5
-weight: 3
+max_depth: 100
+weight: 1
 aliases: [A Keeper's Room]
 tags: [content/event, event/lore]
 ---
 
 # A Keeper's Room
-_Lore_ · depth 1–5 · weight 3
+_Lore_ · depth 1–100 · weight 1
 
 A cot, a cup, a name scratched out. Dust turns slowly.
 

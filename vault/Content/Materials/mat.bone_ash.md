@@ -24,8 +24,6 @@ tags: [content/material, kind/Powder, tier/0]
 - [[mat.ember_coal|Ember Coal]] + [[mat.moondust|Moondust]] + [[mat.bone_ash|Bone Ash]] → [[mat.hearth_glass|Hearth Glass]]
 - [[mat.ember_coal|Ember Coal]] + [[mat.iron_ore|Iron Ore]] + [[mat.bone_ash|Bone Ash]] + [[mat.moondust|Moondust]] → [[mat.forge_slag|Forge Slag]]
 - [[mat.glowmoss|Glowmoss]] + [[mat.sunbloom|Sunbloom]] + [[mat.deep_tear|Deep Tear]] + [[mat.moondust|Moondust]] + [[mat.bone_ash|Bone Ash]] → [[mat.primal_bloom|Primal Bloom]]
-- [[mat.red_tincture|Red Tincture]] + [[mat.aurora_dust|Aurora Dust]] + [[mat.bone_ash|Bone Ash]] → [[mat.philosopher_s_salt|Philosopher's Salt]] _(heat ≥ 22)_
-- [[mat.aurora_dust|Aurora Dust]] + [[mat.bone_ash|Bone Ash]] + [[mat.frost_salt|Frost Salt]] + [[mat.moonpetal|Moonpetal]] → [[mat.heaven_s_ash|Heaven's Ash]] _(heat ≥ 22)_
 - [[mat.copper_filings|Copper Filings]] + [[mat.bone_ash|Bone Ash]] → [[mat.verdigris|Verdigris]]
 - [[mat.grave_beetle|Grave Beetle]] + [[mat.bone_ash|Bone Ash]] + [[mat.deep_tear|Deep Tear]] → [[mat.marrow|Marrow]]
 - [[mat.brine|Brine]] + [[mat.bone_ash|Bone Ash]] → [[mat.lye|Lye]] _(heat ≥ 10)_
