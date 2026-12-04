@@ -13,8 +13,9 @@ namespace Athanor.Gameplay
     [Serializable] public class MaterialData { public string id, name, kind, glow; public int tier, reactivity; public string rarity; public bool locked, starter; }
     /// <summary>items: 2 to 5 materials, unordered. The older two-material form (a, b) is still read.</summary>
     [Serializable] public class RecipeData { public string[] items; public int minReactivity; public string result; public string a, b; }
-    /// <summary>rarity: "Common" | "Uncommon" | "Rare" | "Legendary" (missing reads as Common). A locked one must be won from a goal.</summary>
-    [Serializable] public class CatalystData { public string id, name, text, effect, kind; public float amount; public string rarity; public bool locked; }
+    /// <summary>rarity: "Common" | "Uncommon" | "Rare" | "Legendary" (missing reads as Common). A locked one must be won from a goal.
+    /// depths: 0 lasts the whole run; n lasts n depths, the one it is taken in included (owner 2026-12-04).</summary>
+    [Serializable] public class CatalystData { public string id, name, text, effect, kind; public float amount; public string rarity; public bool locked; public int depths; }
 
     /// <summary>A long-term goal: reach target on a stat, win one random locked item of rewardKind ("starter" | "catalyst") and rewardRarity.</summary>
     [Serializable] public class GoalData { public string id, text, stat, rewardKind, rewardRarity; public int target; }
@@ -27,6 +28,13 @@ namespace Athanor.Gameplay
     /// <summary>requires: "" | "Rack" | "Catalyst" | "Trial" | "Redraw". One of outcomes is drawn by weight when the option is taken.</summary>
     [Serializable] public class EventOption { public string label, requires; public EffectData[] cost; public EventOutcome[] outcomes; }
     [Serializable] public class EventData { public string id, name, text, type; public int minDepth, maxDepth, weight; public EventOption[] options; }
+
+    /// <summary>
+    /// One row of the recipe rarity floor (owner 2026-12-04, PLAN-R3 § 7), for recipes whose result has rarity <c>result</c>: every input
+    /// at least <c>minInput</c> (a starter counts below Common), no starter when <c>noStarter</c>, at least one input reaching
+    /// <c>needOne</c>, and at least <c>minItems</c> inputs. "" and 0 set nothing.
+    /// </summary>
+    [Serializable] public class RarityFloorData { public string result, minInput, needOne; public bool noStarter; public int minItems; }
 
     /// <summary>The run's tuning numbers, read from the "rules" block of the content assets. Required: ContentDb throws without it.</summary>
     [Serializable]
@@ -42,7 +50,7 @@ namespace Athanor.Gameplay
         public int starterCopies;
         /// <summary>Catalyst cards offered after a depth.</summary>
         public int offerSize;
-        /// <summary>The most catalysts a run holds (hard rule H9); with all held, a cleared depth offers none and a gift gives none.</summary>
+        /// <summary>The most catalysts a run holds (hard rule H9); with all held, an offer or a gift is a swap (take one, drop one, or skip).</summary>
         public int catalystSlots;
         /// <summary>Bench rack slots.</summary>
         public int rackSize;
@@ -54,10 +62,13 @@ namespace Athanor.Gameplay
         public int firstReactionMult;
         /// <summary>Depths (1-based) at which the run offers an aspect.</summary>
         public int[] aspectDepths;
-        /// <summary>Depths whose start is kept as a checkpoint a later run may begin from (Release 2: 10, 30, 60).</summary>
-        public int[] checkpointDepths = new int[0];
+        /// <summary>Event cadence (owner 2026-12-04): 2 or more, an event comes only at the depths that are a multiple of it, and
+        /// then always one (noEventWeight does not apply there). 0 or 1: every depth draws against noEventWeight, as before.</summary>
+        public int eventEvery;
         /// <summary>Base potency by material tier; index is the tier.</summary>
         public long[] potencyByTier;
+        /// <summary>The recipe rarity floor, one row per result rarity; ContentDb refuses a recipe that breaks it.</summary>
+        public RarityFloorData[] rarityFloor = new RarityFloorData[0];
     }
 
     [Serializable]
@@ -153,11 +164,13 @@ namespace Athanor.Gameplay
     {
         public const string Trials = "Trials", Hand = "Hand", Redraws = "Redraws", RiShift = "RiShift", GiveDiscovery = "GiveDiscovery",
             LoseRack = "LoseRack", LoseCard = "LoseCard", FirstTriple = "FirstTriple", Hint = "Hint", BlockTile = "BlockTile",
-            HeatTile = "HeatTile", CatalystUpgrade = "CatalystUpgrade", CatalystGift = "CatalystGift", Nothing = "Nothing";
+            HeatTile = "HeatTile", CatalystUpgrade = "CatalystUpgrade", CatalystGift = "CatalystGift", Nothing = "Nothing",
+            // 0.7.0: arg = aspect id, amount = depths it lasts, the event's depth included
+            TempAspect = "TempAspect";
         public static readonly string[] All =
         {
             Trials, Hand, Redraws, RiShift, GiveDiscovery, LoseRack, LoseCard, FirstTriple, Hint, BlockTile, HeatTile,
-            CatalystUpgrade, CatalystGift, Nothing,
+            CatalystUpgrade, CatalystGift, Nothing, TempAspect,
         };
         public const string NeedRack = "Rack", NeedCatalyst = "Catalyst", NeedTrial = "Trial", NeedRedraw = "Redraw";
         public static readonly string[] Needs = { NeedRack, NeedCatalyst, NeedTrial, NeedRedraw };

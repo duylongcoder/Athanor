@@ -18,7 +18,7 @@ MonoBehaviour:
   type: 6
   minDepth: 1
   maxDepth: 100
-  weight: 3
+  weight: 1
   options:
   - label: Go on
     requires: 0

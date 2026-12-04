@@ -16,8 +16,8 @@ MonoBehaviour:
   displayName: A Keepers' Altar
   text: A cracked altar to the Keepers asks for an offering.
   type: 0
-  minDepth: 1
-  maxDepth: 4
+  minDepth: 5
+  maxDepth: 100
   weight: 2
   options:
   - label: Offer a discovery

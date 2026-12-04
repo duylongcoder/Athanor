@@ -500,8 +500,9 @@ namespace Athanor.Tests
                     if (run.Phase == RunPhase.DepthCleared)
                     {
                         offers++;
-                        // H9: with every catalyst slot held, clearing a depth offers nothing
-                        Assert.AreEqual(run.Catalysts.Count < db.Rules.catalystSlots ? 3 : 0, run.CatalystOffer.Count, "seed " + seed + " depth " + run.Depth);
+                        // with every slot held the offer is still made (a swap, owner 2026-12-04), from the open catalysts not held
+                        int left = db.Catalysts.Count(c => fresh.IsOpen(c.id) && run.Catalysts.All(h => h.id != c.id));
+                        Assert.AreEqual(Math.Min(db.Rules.offerSize, left), run.CatalystOffer.Count, "seed " + seed + " depth " + run.Depth);
                         foreach (var c in run.CatalystOffer) Assert.IsTrue(fresh.IsOpen(c.id) && !c.locked, c.id + " offered to a fresh profile");
                     }
                     if (bot.Decide(run) == AutoMove.ReadyToIgnite) run.Ignite();
@@ -1263,7 +1264,7 @@ namespace Athanor.Tests
             Assert.AreEqual(1, result.Notes.Count);
         }
 
-        [Test] public void Event_CatalystGift_WithEverySlotHeld_GivesNothing()
+        [Test] public void Event_CatalystGift_WithEverySlotHeld_IsASwapNotASecondCatalyst()
         {
             // Arrange: one slot, a gift at every depth, two catalysts to give
             var d = WithGain(Mini(), Fx(Ops.CatalystGift));
@@ -1272,16 +1273,17 @@ namespace Athanor.Tests
             var r = AtEvent(d);
             r.ChooseEventOption(0);
             r.Cheat(DevCheat.ClearDepth); r.Place(0, 0); r.Place(0, 1); r.Ignite();
-            Assert.AreEqual(0, r.CatalystOffer.Count, "the one slot is held: no offer");
+            Assert.AreEqual(1, r.CatalystOffer.Count, "the one slot is held: the other catalyst is offered as a swap");
             r.ChooseCatalyst(null);
             Assert.AreEqual(RunPhase.EventOffer, r.Phase, "the gift comes again at depth 2");
 
             // Act
             var result = r.ChooseEventOption(0);
 
-            // Assert: hard rule H9
+            // Assert: hard rule H9, nothing received until the swap is settled
+            Assert.AreEqual(RunPhase.GiftOffer, r.Phase);
             Assert.AreEqual(1, r.Catalysts.Count);
-            Assert.AreEqual(0, result.Notes.Count, "nothing received");
+            Assert.AreEqual(0, result.Notes.Count, "nothing received yet");
         }
 
         [Test] public void Event_Upgrade_IsNotOffered_WithNothingToTradeUp()

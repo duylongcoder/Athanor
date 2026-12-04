@@ -99,6 +99,7 @@ namespace Athanor.Gameplay
                 if (Array.IndexOf(Effects.All, c.effect) < 0) throw new ArgumentException("unknown catalyst effect " + c.effect + " on " + c.id);
                 if (Array.IndexOf(Rarities.All, Rarities.Of(c.rarity)) < 0) throw new ArgumentException("unknown rarity on " + c.id);
                 if (c.locked && Rarities.Rank(c.rarity) == 0) throw new ArgumentException("a Common item cannot be locked: " + c.id);
+                if (c.depths < 0) throw new ArgumentException("catalyst depths must be 0 (the whole run) or more: " + c.id);
             }
             ids.Clear();
             var budget = new Dictionary<string, int>();
@@ -142,13 +143,57 @@ namespace Athanor.Gameplay
                     foreach (var fx in (o.cost ?? new EffectData[0]).Concat(o.outcomes.SelectMany(x => x.gain ?? new EffectData[0])))
                         if (Array.IndexOf(Ops.All, fx.op) < 0) throw new ArgumentException("unknown effect " + fx.op + " on " + e.id);
                     foreach (var fx in (o.cost ?? new EffectData[0]).Concat(o.outcomes.SelectMany(x => x.gain ?? new EffectData[0])))
+                    {
                         if (fx.op == Ops.HeatTile && fx.amount <= 0) throw new ArgumentException("HeatTile needs an amount above 0 on " + e.id);
+                        if (fx.op == Ops.TempAspect && (fx.amount < 1 || Aspects.All(a => a.id != fx.arg)))
+                            throw new ArgumentException("TempAspect needs a known aspect id (arg) and depths (amount) of 1 or more on " + e.id);
+                    }
                     if (o.outcomes.Any(x => x.weight < 1)) throw new ArgumentException("outcome weight must be 1 or more on " + e.id);
                     if (string.IsNullOrEmpty(o.requires) && (o.cost == null || o.cost.Length == 0)) free = true;
                 }
                 if (!free) throw new ArgumentException("event cannot be left: no option without a cost on " + e.id);
             }
             ValidateRules(data);
+            ValidateRarityFloor();
+        }
+
+        /// <summary>The recipes that break this floor, one line each (the content's own floor makes the constructor throw).</summary>
+        public List<string> FloorBreaks(IReadOnlyList<RarityFloorData> floor)
+        {
+            var found = new List<string>();
+            if (floor == null) return found;
+            // a starter has no rarity: it counts below Common
+            int Rank(string id) => materials[id].starter ? -1 : Rarities.Rank(Rarities.RarityOf(materials[id].tier));
+            foreach (var r in data.recipes)
+            {
+                string made = Rarities.RarityOf(materials[r.result]);
+                var row = floor.FirstOrDefault(f => f != null && f.result == made);
+                if (row == null) continue;
+                string key = ComboKey(r.items) + " => " + r.result + " (" + made + ")";
+                if (!string.IsNullOrEmpty(row.minInput) && r.items.Any(i => Rank(i) < Rarities.Rank(row.minInput))) found.Add(key + ": an input is below " + row.minInput);
+                else if (row.noStarter && r.items.Any(i => materials[i].starter)) found.Add(key + ": a starter goes in");
+                else if (!string.IsNullOrEmpty(row.needOne) && r.items.All(i => Rank(i) < Rarities.Rank(row.needOne))) found.Add(key + ": no input is " + row.needOne + " or higher");
+                else if (r.items.Length < row.minItems) found.Add(key + ": fewer than " + row.minItems + " inputs");
+            }
+            return found;
+        }
+
+        /// <summary>The rarity floor's rows name real rarities, once each, and every recipe keeps it (owner 2026-12-04).</summary>
+        void ValidateRarityFloor()
+        {
+            var floor = data.rules.rarityFloor;
+            if (floor == null) return;
+            bool Known(string r) => Array.IndexOf(Rarities.All, r) >= 0;
+            foreach (var f in floor)
+            {
+                if (f == null || !Known(f.result)) throw new ArgumentException("rules.rarityFloor: unknown result rarity " + f?.result);
+                if (!string.IsNullOrEmpty(f.minInput) && !Known(f.minInput) || !string.IsNullOrEmpty(f.needOne) && !Known(f.needOne))
+                    throw new ArgumentException("rules.rarityFloor: unknown input rarity on the " + f.result + " row");
+                if (f.minItems < 0 || f.minItems > MaxItems) throw new ArgumentException("rules.rarityFloor: minItems must be 0 to " + MaxItems + " on the " + f.result + " row");
+            }
+            if (floor.Select(f => f.result).Distinct().Count() != floor.Length) throw new ArgumentException("rules.rarityFloor: a result rarity has two rows");
+            var breaks = FloorBreaks(floor);
+            if (breaks.Count > 0) throw new ArgumentException("recipe rarity floor broken (" + breaks.Count + "): " + string.Join("; ", breaks));
         }
 
         /// <summary>The tuning numbers from the content assets.</summary>
@@ -176,10 +221,10 @@ namespace Athanor.Gameplay
             if (r.pouchCards < 0) throw new ArgumentException("rules.pouchCards must be 0 or more");
             if (r.maxRi < 1) throw new ArgumentException("rules.maxRi must be 1 or more");
             if (r.firstReactionMult < 1) throw new ArgumentException("rules.firstReactionMult must be 1 or more");
+            if (r.eventEvery < 0) throw new ArgumentException("rules.eventEvery must be 0 or more");
             if (r.aspectDepths == null) throw new ArgumentException("rules.aspectDepths must be listed");
             var final = data.depthNames.Length;
             if (r.aspectDepths.Any(d => d < 1 || d > final)) throw new ArgumentException("rules.aspectDepths must be 1 to " + final);
-            if (r.checkpointDepths == null || r.checkpointDepths.Any(d => d < 2 || d > final)) throw new ArgumentException("rules.checkpointDepths must be listed, each 2 to " + final);
             var top = data.materials.Length == 0 ? 0 : data.materials.Max(m => m.tier);
             if (r.potencyByTier == null || r.potencyByTier.Length < top + 1)
                 throw new ArgumentException("rules.potencyByTier must have an entry for every tier up to " + top);

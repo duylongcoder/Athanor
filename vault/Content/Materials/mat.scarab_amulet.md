@@ -18,7 +18,7 @@ tags: [content/material, kind/Metal, tier/5]
 - [[mat.carapace|Carapace]] + [[mat.copper_filings|Copper Filings]] → [[mat.scarab_amulet|Scarab Amulet]] _(heat ≥ 10)_
 
 ## Used in
-- [[mat.scarab_amulet|Scarab Amulet]] + [[mat.marrow|Marrow]] + [[mat.hollow_bone|Hollow Bone]] → [[mat.reliquary_bone|Reliquary Bone]] _(heat ≥ 14)_
+- [[mat.scarab_amulet|Scarab Amulet]] + [[mat.ossuary_dust|Ossuary Dust]] + [[mat.lye|Lye]] → [[mat.reliquary_bone|Reliquary Bone]] _(heat ≥ 14)_
 - [[mat.ossuary_dust|Ossuary Dust]] + [[mat.scarab_amulet|Scarab Amulet]] + [[mat.glowmoss|Glowmoss]] → [[mat.grave_lantern|Grave Lantern]] _(heat ≥ 14)_
 
 Back to [[Materials]]

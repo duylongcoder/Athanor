@@ -20,5 +20,6 @@ tags: [content/material, kind/Crystal, tier/4]
 
 ## Used in
 - [[mat.cinnabar|Cinnabar]] + [[mat.lifewater|Lifewater]] → [[mat.red_tincture|Red Tincture]] _(heat ≥ 14)_
+- [[mat.gold_ingot|Gold Ingot]] + [[mat.cinnabar|Cinnabar]] → [[mat.sun_amalgam|Sun Amalgam]] _(heat ≥ 14)_
 
 Back to [[Materials]]

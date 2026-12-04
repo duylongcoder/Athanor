@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Athanor.Gameplay::Athanor.Gameplay.RecipeDefinition
   items:
   - {fileID: 11400000, guid: dc0ad14b2d966445399604e5a1676d20, type: 2}
-  - {fileID: 11400000, guid: 3c1a0976e39534b2fa2a65235ec8d506, type: 2}
-  - {fileID: 11400000, guid: 95ed6273bb69c482f96e43d2392c719f, type: 2}
+  - {fileID: 11400000, guid: 844254a40d0fa46c794adbfed5e72fa0, type: 2}
   minReactivity: 22
   result: {fileID: 11400000, guid: 26ff0ac71c2e641ecb40a764973afd01, type: 2}

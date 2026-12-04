@@ -20,6 +20,6 @@ tags: [content/material, kind/Potion, tier/8]
 ## Used in
 - [[mat.phoenix_feather|Phoenix Feather]] + [[mat.red_tincture|Red Tincture]] → [[mat.everflame|Everflame]] _(heat ≥ 22)_
 - [[mat.star_shard|Star Shard]] + [[mat.red_tincture|Red Tincture]] → [[mat.azoth|Azoth]] _(heat ≥ 22)_
-- [[mat.red_tincture|Red Tincture]] + [[mat.aurora_dust|Aurora Dust]] + [[mat.bone_ash|Bone Ash]] → [[mat.philosopher_s_salt|Philosopher's Salt]] _(heat ≥ 22)_
+- [[mat.red_tincture|Red Tincture]] + [[mat.aurora_dust|Aurora Dust]] + [[mat.salt_of_ages|Salt of Ages]] → [[mat.philosopher_s_salt|Philosopher's Salt]] _(heat ≥ 22)_
 
 Back to [[Materials]]

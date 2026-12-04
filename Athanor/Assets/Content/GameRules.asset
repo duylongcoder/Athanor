@@ -26,9 +26,25 @@ MonoBehaviour:
   firstReactionMult: 2
   potencyByTier: 00000000000000001000000000000000170000000000000021000000000000003000000000000000450000000000000063000000000000009000000000000000cf000000000000002b01000000000000e301000000000000b202000000000000dc05000000000000l
   aspectDepths: 010000000300000005000000i
-  checkpointDepths: 0a0000001e0000003c000000i
-  depthTargets: 2c010000dc0500004c1d00007c920000i
-  targetGrowth: 1.05
+  eventEvery: 5
+  rarityFloor:
+  - result: 5
+    minInput: 3
+    noStarter: 1
+    needOne: 0
+    minItems: 0
+  - result: 6
+    minInput: 4
+    noStarter: 0
+    needOne: 5
+    minItems: 0
+  - result: 7
+    minInput: 6
+    noStarter: 0
+    needOne: 0
+    minItems: 3
+  depthTargets: 2c010000ef0100003003000043050000af080000760d0000de1400005820000022320000b54d0000i
+  targetGrowth: 1.1
   depthNames:
   - The Shallow Cellar
   - The Dripping Stair

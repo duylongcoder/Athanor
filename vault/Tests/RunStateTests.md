@@ -13,7 +13,7 @@ count: 45
 [[AutoMove]], [[AutoPlayer]], [[Bench]], [[ContentData]], [[ContentDb]], [[DevCheat]], [[Effects]], [[IgniteOutcome]], [[Journal]], [[Profile]], [[ProfileData]], [[RunPhase]], [[RunState]], [[RunStats]], [[Sim]]
 
 ## Tests
-- `ChooseCatalyst_AllSlotsHeld_LaterDepthsOfferNoCatalyst`
+- `ChooseCatalyst_AllSlotsHeld_LaterDepthsStillOfferAndSkipKeepsTheSet`
 - `NewRun_Has5Cards_4Trials_2Redraws_Target300`
 - `Cheat_ClearDepth_PutsPotencyAtTarget_AndTheNextIgniteIsTheNormalPath`
 - `Cheat_AddTrialsAndRedraws_AddThree`

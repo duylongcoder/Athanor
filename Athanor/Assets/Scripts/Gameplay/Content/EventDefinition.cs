@@ -9,7 +9,7 @@ namespace Athanor.Gameplay
     public sealed class EventEffectDef
     {
         public EventOp op;
-        [Tooltip("Unused by every effect today; kept for the data shape.")] public string arg = "";
+        [Tooltip("TempAspect: the aspect id. Unused by every other effect.")] public string arg = "";
         public int amount, amount2;
         /// <summary>The plain data the rules read.</summary>
         public EffectData ToData() => new EffectData { op = op.ToString(), arg = arg ?? "", amount = amount, amount2 = amount2 };

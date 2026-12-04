@@ -64,6 +64,22 @@ namespace Athanor.Gameplay
 
         // ---- one decision -------------------------------------------------------------------------
 
+        /// <summary>This player's liking for a catalyst: its place in CatalystOrder (lower is better).</summary>
+        static int Rank(CatalystData c) => System.Array.IndexOf(CatalystOrder, c.effect);
+
+        /// <summary>A timed catalyst is worth this share of a whole-run one per depth it has left, up to the whole (bot heuristic).</summary>
+        const double TimedHorizon = 5;
+
+        /// <summary>
+        /// What a catalyst is worth to this player (higher is better): its place in CatalystOrder, discounted for a timed one by the depths
+        /// it has (left, when held). A whole-run catalyst keeps the order exactly as before.
+        /// </summary>
+        static double Worth(CatalystData c, int depthsLeft)
+        {
+            double w = CatalystOrder.Length - Rank(c);
+            return depthsLeft > 0 ? w * System.Math.Min(1, depthsLeft / TimedHorizon) : w;
+        }
+
         /// <summary>One whole decision, including pressing Ignite.</summary>
         public void Step(RunState run)
         {
@@ -73,10 +89,14 @@ namespace Athanor.Gameplay
         /// <summary>Picks a catalyst, or redraws, or lays the bench out and leaves the Ignite to the caller.</summary>
         public AutoMove Decide(RunState run)
         {
-            if (run.Phase == RunPhase.DepthCleared)
+            if (run.Phase == RunPhase.DepthCleared || run.Phase == RunPhase.GiftOffer)
             {
-                var pick = run.CatalystOffer.OrderBy(c => System.Array.IndexOf(CatalystOrder, c.effect)).FirstOrDefault();
-                run.ChooseCatalyst(pick?.id);
+                var pick = run.CatalystOffer.OrderByDescending(c => Worth(c, c.depths)).FirstOrDefault();
+                if (!run.CatalystSlotsFull) { run.ChooseCatalyst(pick?.id); return AutoMove.ChoseCatalyst; }
+                // every slot held: swap the weakest held one for the best offered when that is better, else skip
+                var worst = run.Catalysts.OrderBy(c => Worth(c, run.CatalystDepthsLeft(c))).First();
+                bool better = pick != null && Worth(pick, pick.depths) > Worth(worst, run.CatalystDepthsLeft(worst));
+                run.ChooseCatalyst(better ? pick.id : null, better ? worst.id : null);
                 return AutoMove.ChoseCatalyst;
             }
             if (run.Phase == RunPhase.AspectOffer)

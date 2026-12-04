@@ -29,7 +29,7 @@ namespace Athanor.Gameplay
     public enum AspectGroup { Cheap, Engine }
 
     /// <summary>Ops.All in order (EffectData.op).</summary>
-    public enum EventOp { Trials, Hand, Redraws, RiShift, GiveDiscovery, LoseRack, LoseCard, FirstTriple, Hint, BlockTile, HeatTile, CatalystUpgrade, CatalystGift, Nothing }
+    public enum EventOp { Trials, Hand, Redraws, RiShift, GiveDiscovery, LoseRack, LoseCard, FirstTriple, Hint, BlockTile, HeatTile, CatalystUpgrade, CatalystGift, Nothing, TempAspect }
 
     /// <summary>Ops.Types in order. Not called EventType: UnityEngine has one.</summary>
     public enum EventKind { Choice, Gamble, Find, Shrine, Hazard, Boon, Lore }

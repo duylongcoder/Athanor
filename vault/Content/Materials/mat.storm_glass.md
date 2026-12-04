@@ -20,6 +20,6 @@ tags: [content/material, kind/Crystal, tier/6]
 
 ## Used in
 - [[mat.unicorn_horn|Unicorn Horn]] + [[mat.storm_glass|Storm Glass]] → [[mat.aurora_dust|Aurora Dust]] _(heat ≥ 14)_
-- [[mat.storm_glass|Storm Glass]] + [[mat.humstone|Humstone]] + [[mat.moondust|Moondust]] → [[mat.void_pearl|Void Pearl]] _(heat ≥ 14)_
+- [[mat.storm_glass|Storm Glass]] + [[mat.humstone|Humstone]] → [[mat.void_pearl|Void Pearl]] _(heat ≥ 14)_
 
 Back to [[Materials]]

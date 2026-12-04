@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace Athanor.Gameplay
 {
-    public enum RunPhase { Playing, DepthCleared, Lost, Won, AspectOffer, EventOffer }
+    public enum RunPhase { Playing, DepthCleared, Lost, Won, AspectOffer, EventOffer, GiftOffer }
 
     /// <summary>What the dev-mode cheat menu can do to a run.</summary>
     public enum DevCheat { ClearDepth, AddTrials, AddRedraws }
@@ -30,6 +30,7 @@ namespace Athanor.Gameplay
         readonly Rng rng;
         readonly List<string> hand = new List<string>();
         readonly List<CatalystData> catalysts = new List<CatalystData>();
+        readonly Dictionary<string, int> catalystUntil = new Dictionary<string, int>();   // a timed catalyst held: the last depth it acts in
         readonly HashSet<string> fired = new HashSet<string>();
         List<CatalystData> offer = new List<CatalystData>();
         bool firstOfferMade;
@@ -66,7 +67,7 @@ namespace Athanor.Gameplay
         /// <summary>From now on discoveries go into this journal (RunSave.Restore hands over the player's own after the replay).</summary>
         public void UseJournal(Journal live) { if (live != null) journal = live; }
 
-        void Record(RunActionKind kind, int a = 0, int b = 0, string id = null) => log.Add(new RunAction { kind = kind, a = a, b = b, id = id });
+        void Record(RunActionKind kind, int a = 0, int b = 0, string id = null, string drop = null) => log.Add(new RunAction { kind = kind, a = a, b = b, id = id, drop = drop });
 
         public int Depth { get; private set; }
         public long Potency { get; private set; }
@@ -81,6 +82,11 @@ namespace Athanor.Gameplay
         public IReadOnlyList<string> Hand => hand;
         public IReadOnlyList<CatalystData> Catalysts => catalysts;
         public IReadOnlyList<CatalystData> CatalystOffer => offer;
+        /// <summary>Every catalyst slot is held (hard rule H9): taking an offered catalyst then needs one held named to drop.</summary>
+        /// <summary>Depths a timed catalyst held still acts in, this one included (for the HUD); 0 for a whole-run one or one not held.</summary>
+        public int CatalystDepthsLeft(CatalystData c) =>
+            c != null && catalystUntil.TryGetValue(c.id, out int last) && catalysts.Any(h => h.id == c.id) ? last - Depth + 1 : 0;
+        public bool CatalystSlotsFull => catalysts.Count >= db.Rules.catalystSlots;
         public int HandSize => Math.Max(db.Rules.handMin, db.Rules.handBase + Sum(Effects.ExtraHand) + (HasAspect(AspectEffects.Greedy) ? 1 : 0) + handDelta);
         public bool Diagonals => Has(Effects.Diagonals);
         public bool CanIgnite => Phase == RunPhase.Playing && IgniteResolver.HasAnyPair(Bench, Rules);
@@ -111,8 +117,28 @@ namespace Athanor.Gameplay
             return (int)sum;
         }
 
+        /// <summary>
+        /// Holds a catalyst from depth <paramref name="from"/> on, in a new slot or (slot) in place of the one there. A timed one
+        /// (depths above 0) acts until from + depths - 1 and is removed at the start of the depth after (Expire).
+        /// </summary>
+        void Hold(CatalystData c, int from, int slot = -1)
+        {
+            if (slot >= 0) { catalystUntil.Remove(catalysts[slot].id); catalysts[slot] = c; }
+            else catalysts.Add(c);
+            if (c.depths > 0) catalystUntil[c.id] = from + c.depths - 1;
+        }
+
+        /// <summary>The start of a depth: timed catalysts and timed aspects past their last depth go, and their slots and tiles free.</summary>
+        void Expire()
+        {
+            catalysts.RemoveAll(c => catalystUntil.TryGetValue(c.id, out int last) && Depth > last);
+            foreach (var id in catalystUntil.Where(kv => Depth > kv.Value).Select(kv => kv.Key).ToList()) catalystUntil.Remove(id);
+            aspects.RemoveAll(a => a.LastDepth > 0 && Depth > a.LastDepth);
+        }
+
         void BeginDepth()
         {
+            Expire();
             Potency = 0;
             handDelta = 0; riShift = 0; tripleFirst = false; freeDiscoveryUsed = false;
             depthBlocked.Clear(); depthHeated.Clear();
@@ -122,7 +148,7 @@ namespace Athanor.Gameplay
             RebuildRules();
             bool quiet = Depth < options.QuietBefore;
             aspectPending = options.Aspects && !quiet && Array.IndexOf(db.Rules.aspectDepths, Depth) >= 0;
-            eventPending = options.Events && !quiet;
+            eventPending = options.Events && !quiet && (options.ForceEvent != null || EventDue(Depth));
             Advance();
         }
 
@@ -312,7 +338,6 @@ namespace Athanor.Gameplay
 
         void BuildOffer()
         {
-            if (catalysts.Count >= db.Rules.catalystSlots) { offer = new List<CatalystData>(); return; }   // hard rule H9: every slot held
             if (options.FirstOffer != null && !firstOfferMade)
             {
                 firstOfferMade = true;
@@ -324,15 +349,38 @@ namespace Athanor.Gameplay
             offer = db.DrawCatalysts(pool, db.Rules.offerSize, rng);
         }
 
-        /// <summary>Takes one of the offered catalysts (or null when none were left to offer) and descends.</summary>
-        public void ChooseCatalyst(string id)
+        /// <summary>
+        /// Takes one of the offered catalysts and descends (DepthCleared), or settles an event's gift and opens the bench (GiftOffer).
+        /// With every slot held (hard rule H9) the one taken needs <paramref name="drop"/>, a held catalyst whose slot it takes, and
+        /// null skips (owner 2026-12-04, the swap). With a slot free, one must be taken (null only when nothing was left to offer)
+        /// and nothing is dropped.
+        /// </summary>
+        public void ChooseCatalyst(string id, string drop = null)
         {
-            if (Phase != RunPhase.DepthCleared) throw new InvalidOperationException("no catalyst choice is open");
+            if (Phase != RunPhase.DepthCleared && Phase != RunPhase.GiftOffer) throw new InvalidOperationException("no catalyst choice is open");
             var pick = offer.FirstOrDefault(c => c.id == id);
-            if (pick == null && offer.Count > 0) throw new ArgumentException("not on offer: " + id);
-            if (pick != null) catalysts.Add(pick);
-            Record(RunActionKind.ChooseCatalyst, id: id);
+            bool full = CatalystSlotsFull;
+            if (id != null && pick == null || pick == null && offer.Count > 0 && !full) throw new ArgumentException("not on offer: " + id);
+            int slot = -1;
+            if (drop != null)
+            {
+                if (pick == null || !full) throw new ArgumentException("a catalyst is dropped only to make room, with every slot held: " + drop);
+                slot = catalysts.FindIndex(c => c.id == drop);
+                if (slot < 0) throw new ArgumentException("not held: " + drop);
+            }
+            else if (pick != null && full) throw new ArgumentException("every slot is held: name the catalyst " + id + " replaces");
+            // taken after a cleared depth it first acts in the next one; an event's gift acts in this one
+            if (pick != null) Hold(pick, Phase == RunPhase.GiftOffer ? Depth : Depth + 1, slot);
+            Record(RunActionKind.ChooseCatalyst, id: id, drop: drop);
             offer = new List<CatalystData>();
+            if (Phase == RunPhase.GiftOffer)
+            {
+                // the event's gift: the same depth goes on
+                TrimHand();
+                RebuildRules();
+                Advance();
+                return;
+            }
             carried = TrialsLeft;
             Depth++;
             BeginDepth();

@@ -15,7 +15,7 @@ tags: [content/material, kind/Crystal, tier/12]
 `worldseed_keeping` · **Crystal** · tier 12 · reaction index 10 · glow `#d4bf80`
 
 ## Made by
-- [[mat.philosopher_s_salt|Philosopher's Salt]] + [[mat.chrysopoeia|Chrysopoeia]] → [[mat.worldseed_keeping|Keeping Worldseed]] _(heat ≥ 30)_
+- [[mat.philosopher_s_salt|Philosopher's Salt]] + [[mat.chrysopoeia|Chrysopoeia]] + [[mat.living_gold|Living Gold]] → [[mat.worldseed_keeping|Keeping Worldseed]] _(heat ≥ 30)_
 
 ## Used in
 - (not used by any recipe)

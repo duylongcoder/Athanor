@@ -49,9 +49,9 @@ namespace Athanor.Tests
             {
                 if (run.Phase == RunPhase.AspectOffer) { run.ChooseAspect(run.AspectOffer[rng.Next(run.AspectOffer.Count)].Data.id); continue; }
                 if (run.Phase == RunPhase.EventOffer) { run.ChooseEventOption(rng.Next(run.EventOptions.Count)); continue; }
-                if (run.Phase == RunPhase.DepthCleared)
+                if (run.Phase == RunPhase.DepthCleared || run.Phase == RunPhase.GiftOffer)
                 {
-                    run.ChooseCatalyst(run.CatalystOffer.Count > 0 ? run.CatalystOffer[rng.Next(run.CatalystOffer.Count)].id : null);
+                    TakeAny(run, rng);
                     continue;
                 }
                 for (int t = 0; t < Bench.TileCount; t++) run.Unplace(t);
@@ -538,6 +538,17 @@ namespace Athanor.Tests
             return run;
         }
 
+        /// <summary>A random catalyst move: a card by a roll; with every slot held, a roll also picks the one dropped or a skip.</summary>
+        static void TakeAny(RunState run, Random rng)
+        {
+            var offer = run.CatalystOffer;
+            if (offer.Count == 0) { run.ChooseCatalyst(null); return; }
+            string pick = offer[rng.Next(offer.Count)].id;
+            if (!run.CatalystSlotsFull) { run.ChooseCatalyst(pick); return; }
+            int k = rng.Next(run.Catalysts.Count + 1);
+            if (k == run.Catalysts.Count) run.ChooseCatalyst(null); else run.ChooseCatalyst(pick, run.Catalysts[k].id);
+        }
+
         /// <summary>A player who knows nothing: lays a random handful of cards on random tiles and takes a random catalyst.</summary>
         public static RunState RandomPlay(ContentDb db, int seed)
         {
@@ -548,7 +559,7 @@ namespace Athanor.Tests
             {
                 if (run.Phase == RunPhase.DepthCleared)
                 {
-                    run.ChooseCatalyst(run.CatalystOffer.Count > 0 ? run.CatalystOffer[rng.Next(run.CatalystOffer.Count)].id : null);
+                    TakeAny(run, rng);
                     continue;
                 }
                 for (int t = 0; t < Bench.TileCount; t++) run.Unplace(t);

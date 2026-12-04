@@ -32,7 +32,7 @@ aliases: []
 [[EventNeed]], [[GoalStat]], [[Kind]], [[KindOrNone]], [[RarityId]], [[RewardKind]], [[StatIds]]
 
 ## Used by
-[[CatalystDefinition]], [[EventOptionDef]], [[GoalDefinition]], [[MaterialDefinition]]
+[[CatalystDefinition]], [[EventOptionDef]], [[GoalDefinition]], [[MaterialDefinition]], [[RarityFloorRow]]
 
 ## Tested by
 [[ContentEnumTests]]

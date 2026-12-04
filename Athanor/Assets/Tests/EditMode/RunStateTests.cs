@@ -33,23 +33,23 @@ namespace Athanor.Tests
         static int Starters(RunState r) => r.Hand.Count(h => h == "a" || h == "b" || h == "c" || h == "d");
         static readonly int[] Far = { 999999, 999999, 999999, 999999, 999999, 999999, 999999, 999999, 999999 };
 
-        [Test] public void ChooseCatalyst_AllSlotsHeld_LaterDepthsOfferNoCatalyst()
+        [Test] public void ChooseCatalyst_AllSlotsHeld_LaterDepthsStillOfferAndSkipKeepsTheSet()
         {
             // Arrange: hard rule H9, a run holds at most catalystSlots catalysts (the HUD has that many sockets)
             var d = Custom(new[] { 1, 1, 1, 1, 1, 1, 1, 1, 1 });
             d.rules.catalystSlots = 2;
             var r = new RunState(new ContentDb(d), new Journal(), 1);
             var offered = new List<int>();
-            // Act: clear four depths, taking the first card each time
+            // Act: clear four depths, taking the first card while a slot is free, then skipping the swap
             for (int k = 0; k < 4; k++)
             {
                 r.Cheat(DevCheat.ClearDepth); r.Place(0, 0); r.Place(0, 1); r.Ignite();
                 Assert.AreEqual(RunPhase.DepthCleared, r.Phase, "clear " + k);
                 offered.Add(r.CatalystOffer.Count);
-                r.ChooseCatalyst(r.CatalystOffer.Count > 0 ? r.CatalystOffer[0].id : null);
+                r.ChooseCatalyst(r.CatalystSlotsFull ? null : r.CatalystOffer[0].id);
             }
-            // Assert
-            CollectionAssert.AreEqual(new[] { 3, 3, 0, 0 }, offered);
+            // Assert: four catalysts, two held, so the swaps offer the other two
+            CollectionAssert.AreEqual(new[] { 3, 3, 2, 2 }, offered);
             Assert.AreEqual(2, r.Catalysts.Count);
             Assert.AreEqual(5, r.Depth);
         }

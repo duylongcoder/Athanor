@@ -12,7 +12,7 @@ aliases: []
 # CatalystDefinition
 
 `public sealed class CatalystDefinition` : `ScriptableObject`
-- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/Content/CatalystDefinition.cs:7-24`
+- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/Content/CatalystDefinition.cs:7-26`
 
 > A catalyst card: a run-long scoring effect chosen after a depth.
 
@@ -23,7 +23,7 @@ aliases: []
 | field | `public CatalystEffect effect` | 12 |  |
 | field | `public float amount` | 14 |  |
 | field | `public RarityId rarity = RarityId.Common` | 15 |  |
-| method | `public CatalystData ToData()` | 19 | The plain data the rules read. |
+| method | `public CatalystData ToData()` | 21 | The plain data the rules read. |
 
 ## Uses
 [[CatalystEffect]], [[ContentNames]], [[Kind]], [[KindOrNone]], [[RarityId]], [[Tooltip]]

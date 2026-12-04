@@ -19,5 +19,6 @@ tags: [content/material, kind/Beast, tier/6]
 
 ## Used in
 - [[mat.unicorn_horn|Unicorn Horn]] + [[mat.storm_glass|Storm Glass]] → [[mat.aurora_dust|Aurora Dust]] _(heat ≥ 14)_
+- [[mat.void_pearl|Void Pearl]] + [[mat.unicorn_horn|Unicorn Horn]] → [[mat.azoth|Azoth]] _(heat ≥ 22)_
 
 Back to [[Materials]]

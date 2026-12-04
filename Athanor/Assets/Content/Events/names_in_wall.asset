@@ -16,8 +16,8 @@ MonoBehaviour:
   displayName: Names in the Wall
   text: Names cut into the wall, one under another.
   type: 6
-  minDepth: 1
-  maxDepth: 2
+  minDepth: 5
+  maxDepth: 5
   weight: 1
   options:
   - label: Go on

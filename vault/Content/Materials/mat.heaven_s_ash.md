@@ -16,9 +16,10 @@ tags: [content/material, kind/Powder, tier/10]
 
 ## Made by
 - [[mat.star_shard|Star Shard]] + [[mat.aurora_dust|Aurora Dust]] → [[mat.heaven_s_ash|Heaven's Ash]] _(heat ≥ 22)_
-- [[mat.aurora_dust|Aurora Dust]] + [[mat.bone_ash|Bone Ash]] + [[mat.frost_salt|Frost Salt]] + [[mat.moonpetal|Moonpetal]] → [[mat.heaven_s_ash|Heaven's Ash]] _(heat ≥ 22)_
+- [[mat.aurora_dust|Aurora Dust]] + [[mat.reliquary_bone|Reliquary Bone]] → [[mat.heaven_s_ash|Heaven's Ash]] _(heat ≥ 22)_
 
 ## Used in
-- [[mat.everflame|Everflame]] + [[mat.heaven_s_ash|Heaven's Ash]] → [[mat.worldseed_burning|Burning Worldseed]] _(heat ≥ 30)_
+- [[mat.azoth|Azoth]] + [[mat.living_gold|Living Gold]] + [[mat.heaven_s_ash|Heaven's Ash]] → [[mat.worldseed_flowing|Flowing Worldseed]] _(heat ≥ 30)_
+- [[mat.everflame|Everflame]] + [[mat.heaven_s_ash|Heaven's Ash]] + [[mat.chrysopoeia|Chrysopoeia]] → [[mat.worldseed_burning|Burning Worldseed]] _(heat ≥ 30)_
 
 Back to [[Materials]]

@@ -30,7 +30,7 @@ namespace Athanor.Tests
             Assert.AreEqual(2, r.firstReactionMult);
             Assert.AreEqual(6, r.catalystSlots);
             CollectionAssert.AreEqual(new[] { 1, 3, 5 }, r.aspectDepths);
-            CollectionAssert.AreEqual(new[] { 10, 30, 60 }, r.checkpointDepths);
+            Assert.AreEqual(5, r.eventEvery);
             CollectionAssert.AreEqual(new long[] { 0, 16, 23, 33, 48, 69, 99, 144, 207, 299, 483, 690, 1500 }, r.potencyByTier);
         }
 
@@ -139,11 +139,13 @@ namespace Athanor.Tests
         }
 
         [Test]
-        public void Constructor_CheckpointAtTheFirstDepth_Throws()
+        public void RulesData_RunBasedPlay_HasNoCheckpointDepths()
         {
-            // Arrange
-            // Act & Assert
-            Throws(d => d.rules.checkpointDepths = new[] { 1 });
+            // Arrange: owner 2026-12-04, every run starts at depth 1 (checkpoints and Continue removed)
+            // Act
+            var field = typeof(RulesData).GetField("checkpointDepths");
+            // Assert
+            Assert.IsNull(field);
         }
 
         [Test]
@@ -178,7 +180,6 @@ namespace Athanor.Tests
             d.depthTargets = new[] { 100, 200 };
             d.targetGrowth = growth;
             d.rules.aspectDepths = new[] { 1 };
-            d.rules.checkpointDepths = new[] { 5 };   // the shipped 10/30/60 do not fit ten depths
             return new ContentDb(d);
         }
 

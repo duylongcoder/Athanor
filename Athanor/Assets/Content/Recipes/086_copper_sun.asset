@@ -15,6 +15,5 @@ MonoBehaviour:
   items:
   - {fileID: 11400000, guid: 025ca711a7b584f958c1e7dc3dbbe8b5, type: 2}
   - {fileID: 11400000, guid: 6226bf8096f7e4cd19b8fb7eb4bfdfeb, type: 2}
-  - {fileID: 11400000, guid: e77197e1823f641f3b8539cc15c0df17, type: 2}
   minReactivity: 22
   result: {fileID: 11400000, guid: 241400d6135c844f7a2259e4800892eb, type: 2}

@@ -20,6 +20,5 @@ tags: [content/material, kind/Crystal, tier/1]
 ## Used in
 - [[mat.frost_salt|Frost Salt]] + [[mat.moonpetal|Moonpetal]] → [[mat.humstone|Humstone]] _(heat ≥ 10)_
 - [[mat.steam_wisp|Steam Wisp]] + [[mat.frost_salt|Frost Salt]] → [[mat.storm_glass|Storm Glass]] _(heat ≥ 10)_
-- [[mat.aurora_dust|Aurora Dust]] + [[mat.bone_ash|Bone Ash]] + [[mat.frost_salt|Frost Salt]] + [[mat.moonpetal|Moonpetal]] → [[mat.heaven_s_ash|Heaven's Ash]] _(heat ≥ 22)_
 
 Back to [[Materials]]

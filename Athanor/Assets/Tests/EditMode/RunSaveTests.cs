@@ -127,7 +127,7 @@ namespace Athanor.Tests
         {
             switch (run.Phase)
             {
-                case RunPhase.DepthCleared: run.ChooseCatalyst(run.CatalystOffer.Count == 0 ? null : run.CatalystOffer[rng.Range(run.CatalystOffer.Count)].id); return;
+                case RunPhase.DepthCleared: case RunPhase.GiftOffer: TestContent.TakeAny(run, rng); return;
                 case RunPhase.AspectOffer: run.ChooseAspect(run.AspectOffer[rng.Range(run.AspectOffer.Count)].Data.id); return;
                 case RunPhase.EventOffer: run.ChooseEventOption(rng.Range(run.EventOptions.Count)); return;
                 case RunPhase.Playing:

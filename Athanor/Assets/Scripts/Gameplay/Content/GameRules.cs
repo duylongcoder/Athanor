@@ -1,7 +1,27 @@
+using System;
+using System.Linq;
 using UnityEngine;
 
 namespace Athanor.Gameplay
 {
+    /// <summary>One row of the recipe rarity floor as the Inspector shows it (RarityFloorData for the rules).</summary>
+    [Serializable]
+    public sealed class RarityFloorRow
+    {
+        [Tooltip("The rarity of the recipes' result this row is for.")] public RarityId result;
+        [Tooltip("Every input at least this rarity (a starter counts below Common). Unset: no floor.")] public RarityId minInput;
+        [Tooltip("No starting material may go in.")] public bool noStarter;
+        [Tooltip("At least one input of this rarity or higher. Unset: none needed.")] public RarityId needOne;
+        [Tooltip("At least this many inputs. 0: any.")] [Min(0)] public int minItems;
+
+        /// <summary>The plain data the rules read.</summary>
+        public RarityFloorData ToData() => new RarityFloorData
+        {
+            result = ContentNames.Rarity(result), minInput = ContentNames.Rarity(minInput), noStarter = noStarter,
+            needOne = ContentNames.Rarity(needOne), minItems = minItems,
+        };
+    }
+
     /// <summary>The run's tuning numbers (was the "rules" block of the content assets) and the depth table.</summary>
     [CreateAssetMenu(menuName = "Athanor/Content/Game Rules", fileName = "GameRules")]
     public sealed class GameRules : ScriptableObject
@@ -23,7 +43,11 @@ namespace Athanor.Gameplay
         [Tooltip("Multiplier on the first reaction of a trial.")] public int firstReactionMult;
         [Tooltip("Base potency by material tier; index is the tier.")] public long[] potencyByTier = new long[0];
         [Tooltip("Depths (1-based) at which the run offers an aspect.")] public int[] aspectDepths = new int[0];
-        [Tooltip("Depths whose start is kept as a checkpoint a later run may begin from.")] public int[] checkpointDepths = new int[0];
+        [Tooltip("2 or more: an event comes only at depths that are a multiple of this, and then always (noEventWeight is not used there). 0 or 1: every depth draws against noEventWeight.")]
+        [Min(0)] public int eventEvery;
+        [Header("Recipes")]
+        [Tooltip("The recipe rarity floor, one row per result rarity (owner 2026-12-04). A row with nothing set allows anything.")]
+        public RarityFloorRow[] rarityFloor = new RarityFloorRow[0];
         [Header("Depths")]
         [Tooltip("Potency to clear the first depths. Past these, each depth asks targetGrowth times the one before; the last depth has none.")] public int[] depthTargets = new int[0];
         [Tooltip("Growth of the target per depth past depthTargets (e.g. 1.2). Needed when depthTargets is shorter than depthNames - 1.")] public float targetGrowth;
@@ -39,7 +63,8 @@ namespace Athanor.Gameplay
         {
             handMin = handMin, handBase = handBase, trials = trials, trialsFinalDepth = trialsFinalDepth, redraws = redraws,
             starterCopies = starterCopies, offerSize = offerSize, catalystSlots = catalystSlots, rackSize = rackSize, pouchCards = pouchCards, maxRi = maxRi,
-            firstReactionMult = firstReactionMult, aspectDepths = (int[])aspectDepths.Clone(), checkpointDepths = (int[])checkpointDepths.Clone(), potencyByTier = (long[])potencyByTier.Clone(),
+            firstReactionMult = firstReactionMult, aspectDepths = (int[])aspectDepths.Clone(), eventEvery = eventEvery, potencyByTier = (long[])potencyByTier.Clone(),
+            rarityFloor = rarityFloor.Select(f => f.ToData()).ToArray(),
         };
     }
 }

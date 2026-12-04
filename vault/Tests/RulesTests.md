@@ -24,7 +24,7 @@ count: 21
 - `Constructor_AspectDepthOutsideTheRun_Throws`
 - `Constructor_HandBaseBelowHandMin_Throws`
 - `Constructor_DepthTargetsNotOneFewerThanDepths_Throws`
-- `Constructor_CheckpointAtTheFirstDepth_Throws`
+- `RulesData_RunBasedPlay_HasNoCheckpointDepths`
 - `Constructor_NoCatalystSlot_Throws`
 - `Constructor_ShortTargetsWithGrowthOfOneOrLess_Throws`
 - `Constructor_MoreTargetsThanDepthsBeforeTheLast_Throws`

@@ -15,7 +15,7 @@ tags: [content/material, kind/Metal, tier/9]
 `titan_alloy` · **Metal** · tier 9 · reaction index 9 · glow `#ffa63a`
 
 ## Made by
-- [[mat.gold_ingot|Gold Ingot]] + [[mat.starmetal_ore|Starmetal Ore]] + [[mat.ember_coal|Ember Coal]] + [[mat.iron_ore|Iron Ore]] → [[mat.titan_alloy|Titan Alloy]] _(heat ≥ 14)_
+- [[mat.gold_ingot|Gold Ingot]] + [[mat.starmetal_ore|Starmetal Ore]] + [[mat.bronze|Bronze]] → [[mat.titan_alloy|Titan Alloy]] _(heat ≥ 14)_
 
 ## Used in
 - [[mat.void_pearl|Void Pearl]] + [[mat.titan_alloy|Titan Alloy]] → [[mat.living_gold|Living Gold]] _(heat ≥ 22)_

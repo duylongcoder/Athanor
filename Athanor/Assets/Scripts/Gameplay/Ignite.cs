@@ -130,7 +130,10 @@ namespace Athanor.Gameplay
             double p = db.BasePotency(baseTier) * (items - 1);
             if (firstThisRun) p *= db.Rules.firstReactionMult;
             int step = chain + (rules.Heavy[hub] ? 1 : 0);
-            p *= Has(catalysts, Effects.ChainPlus) ? step + 1 : step;
+            // ChainPlus counts amount steps higher (0 = 1, Resonant Slab), each such catalyst held
+            int plus = 0;
+            foreach (var c in catalysts) if (c.effect == Effects.ChainPlus) plus += c.amount > 0 ? (int)c.amount : 1;
+            p *= step + plus;
             long bonus = 0;
             foreach (var c in catalysts)
             {
@@ -139,7 +142,7 @@ namespace Athanor.Gameplay
                     case Effects.KindDouble: if (recipe.items.Any(i => db.KindOf(i).ToString() == c.kind)) p *= 2; break;
                     case Effects.CentreTwice: if (System.Array.IndexOf(tiles, Bench.Centre) >= 0) p *= 2; break;
                     case Effects.FirstTriple: if (chain == 1) p *= 3; break;
-                    case Effects.DiscoveryTriple: if (discovery) p *= 3; break;
+                    case Effects.DiscoveryTriple: if (discovery) p *= c.amount > 0 ? c.amount : 3; break;   // 0 = x3 (Eureka Lens)
                     case Effects.EmptyTileBonus: bonus += (long)c.amount * ctx.EmptyTiles; break;
                     case Effects.ComboBonus: if (items >= 3) p *= c.amount; break;
                     case Effects.PairBonus: if (items == 2) p *= c.amount; break;

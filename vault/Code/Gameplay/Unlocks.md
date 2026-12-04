@@ -35,4 +35,4 @@ aliases: []
 [[BalanceReports]], [[GameManager]], [[GoldenShots]], [[ProgressManager]], [[RunManager]], [[RunOptions]], [[RunSave]], [[RunState]], [[SeedCode]], [[Sim]], [[TutorialSequence]], [[WeeklyRun]]
 
 ## Tested by
-[[HudTests]], [[LoreTests]], [[PauseTests]], [[Phase3Tests]], [[PrefabBakeTests]], [[RarityReportTests]], [[RulesTests]], [[RunInvariantsTests]], [[RunSaveStoreTests]], [[RunSaveTests]], [[SeedCodeTests]], [[TierScaleTests]], [[TutorialFlowTests]], [[TutorialTests]], [[WeeklyRunTests]]
+[[EventCadenceTests]], [[HudTests]], [[LoreTests]], [[PauseTests]], [[Phase3Tests]], [[PrefabBakeTests]], [[RarityReportTests]], [[RulesTests]], [[RunInvariantsTests]], [[RunSaveStoreTests]], [[RunSaveTests]], [[SeedCodeTests]], [[TierScaleTests]], [[TutorialFlowTests]], [[TutorialTests]], [[WeeklyRunTests]]

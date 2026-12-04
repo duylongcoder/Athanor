@@ -28,4 +28,4 @@ aliases: []
 [[AspectScope]], [[AutoPlayer]], [[BenchRules]], [[BenchView]], [[Card]], [[CatalystChoiceView]], [[FlowState]], [[GameManager]], [[IgniteResolver]], [[IgniteSequence]], [[Newcomer]], [[PointerInput]], [[RunInvariants]], [[RunState]], [[ScreenFlow]], [[Sim]], [[SimpleCutscene]], [[SoundDirector]], [[SoundPlan]], [[TutorialManager]], [[TutorialSequence]]
 
 ## Tested by
-[[ChainTests]], [[ContentTests]], [[DescentTimelineTests]], [[IgniteTests]], [[LoopPlayerTests]], [[MainDepthTests]], [[Phase3Tests]], [[PrefabBakeTests]], [[RunInvariantsTests]], [[RunSaveTests]], [[RunStateTests]], [[SceneBakeTests]], [[ScreenFlowTests]], [[SeedCodeTests]], [[SoundPlanTests]], [[TutorialFlowTests]], [[TutorialTests]]
+[[ChainTests]], [[ContentTests]], [[DescentTimelineTests]], [[EventCadenceTests]], [[IgniteTests]], [[LoopPlayerTests]], [[MainDepthTests]], [[Phase3Tests]], [[PrefabBakeTests]], [[RunInvariantsTests]], [[RunSaveTests]], [[RunStateTests]], [[SceneBakeTests]], [[ScreenFlowTests]], [[SeedCodeTests]], [[SoundPlanTests]], [[TimedAspectTests]], [[TutorialFlowTests]], [[TutorialTests]]

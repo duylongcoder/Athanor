@@ -7,13 +7,15 @@ namespace Athanor.Gameplay
     /// <summary>The moves a player can make in a run; each one RunState records when it succeeds.</summary>
     public enum RunActionKind { Place, Unplace, Redraw, Deal, Ignite, ChooseCatalyst, ChooseAspect, ChooseEvent, Cheat }
 
-    /// <summary>One recorded move. a and b are its numbers (hand index and tile, option index, cheat), id its content id or the dealt ids.</summary>
+    /// <summary>One recorded move. a and b are its numbers (hand index and tile, option index, cheat), id its content id or the dealt ids,
+    /// drop the held catalyst a swap gave up (null: none).</summary>
     [Serializable]
     public struct RunAction
     {
         public RunActionKind kind;
         public int a, b;
         public string id;
+        public string drop;
     }
 
     /// <summary>
@@ -41,7 +43,7 @@ namespace Athanor.Gameplay
     public static class RunSave
     {
         /// <summary>Shape: bump when RunSaveData or the meaning of a move changes; an older save is then not restored.</summary>
-        public const int Version = 1;
+        public const int Version = 2;   // 2: catalyst swaps (RunAction.drop), event cadence (release 0.7.0)
 
         public static RunSaveData Capture(RunState run) => new RunSaveData
         {
@@ -98,10 +100,11 @@ namespace Athanor.Gameplay
                     run.Ignite();
                     return null;
                 case RunActionKind.ChooseCatalyst:
-                    if (run.Phase != RunPhase.DepthCleared) return "no catalyst choice open";
-                    string id = string.IsNullOrEmpty(x.id) ? null : x.id;
-                    if (id == null ? run.CatalystOffer.Count > 0 : run.CatalystOffer.All(c => c.id != id)) return "not on offer";
-                    run.ChooseCatalyst(id);
+                    if (run.Phase != RunPhase.DepthCleared && run.Phase != RunPhase.GiftOffer) return "no catalyst choice open";
+                    string id = string.IsNullOrEmpty(x.id) ? null : x.id, drop = string.IsNullOrEmpty(x.drop) ? null : x.drop;
+                    if (id == null ? run.CatalystOffer.Count > 0 && !run.CatalystSlotsFull : run.CatalystOffer.All(c => c.id != id)) return "not on offer";
+                    if ((drop != null) != (id != null && run.CatalystSlotsFull) || drop != null && run.Catalysts.All(c => c.id != drop)) return "bad swap";
+                    run.ChooseCatalyst(id, drop);
                     return null;
                 case RunActionKind.ChooseAspect:
                     if (run.Phase != RunPhase.AspectOffer || run.AspectOffer.All(a => a.Data.id != x.id)) return "not on offer";

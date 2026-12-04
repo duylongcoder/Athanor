@@ -15,10 +15,10 @@ aliases: []
 - Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/RunState.cs:7-7`
 
 ## Members
-`Playing`, `DepthCleared`, `Lost`, `Won`, `AspectOffer`, `EventOffer`
+`Playing`, `DepthCleared`, `Lost`, `Won`, `AspectOffer`, `EventOffer`, `GiftOffer`
 
 ## Used by
 [[AutoPlayer]], [[BalanceReports]], [[GameManager]], [[GoldenShots]], [[HudView]], [[IgniteOutcome]], [[Newcomer]], [[Profile]], [[RunInvariants]], [[RunSave]], [[RunState]], [[Sim]], [[TutorialManager]]
 
 ## Tested by
-[[CheckpointTests]], [[HudTests]], [[LoreTests]], [[Phase3Tests]], [[PrefabBakeTests]], [[RarityReportTests]], [[RarityTests]], [[RulesTests]], [[RunInvariantsTests]], [[RunSaveTests]], [[RunStateTests]], [[SeedCodeTests]], [[TutorialFlowTests]], [[TutorialTests]]
+[[CatalystSwapTests]], [[EventCadenceTests]], [[HudTests]], [[LoreTests]], [[Phase3Tests]], [[PrefabBakeTests]], [[RarityReportTests]], [[RarityTests]], [[RulesTests]], [[RunInvariantsTests]], [[RunSaveTests]], [[RunStateTests]], [[SeedCodeTests]], [[TimedAspectTests]], [[TimedCatalystTests]], [[TutorialFlowTests]], [[TutorialTests]]

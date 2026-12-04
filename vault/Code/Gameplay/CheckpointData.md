@@ -12,15 +12,15 @@ aliases: []
 # CheckpointData
 
 `public class CheckpointData`
-- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/Checkpoint.cs:7-11`
+- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/Checkpoint.cs:8-12`
 
 > A kept checkpoint: the depth it starts at and the run as it stood when it came down there (a replayable save).
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public int depth` | 9 |  |
-| field | `public RunSaveData run` | 10 |  |
+| field | `public int depth` | 10 |  |
+| field | `public RunSaveData run` | 11 |  |
 
 ## Uses
 [[RunSaveData]]

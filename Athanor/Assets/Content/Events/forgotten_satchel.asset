@@ -16,8 +16,8 @@ MonoBehaviour:
   displayName: A Forgotten Satchel
   text: A satchel like yours, left on the stair.
   type: 2
-  minDepth: 1
-  maxDepth: 3
+  minDepth: 5
+  maxDepth: 100
   weight: 2
   options:
   - label: Take what is inside

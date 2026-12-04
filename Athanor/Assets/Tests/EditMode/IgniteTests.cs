@@ -168,6 +168,12 @@ namespace Athanor.Tests
         [Test] public void DiscoveryTriple_Triples() =>
             Assert.AreEqual(120, Go(On(0, "a", 1, "b"), TestContent.Cat(Effects.DiscoveryTriple)).Single().Potency);
 
+        [Test] public void DiscoveryTriple_AmountFive_MultipliesByFive() =>     // Lens of First Light (PLAN-R3 § 8); 0 keeps x3
+            Assert.AreEqual(200, Go(On(0, "a", 1, "b"), TestContent.Cat(Effects.DiscoveryTriple, "", 5)).Single().Potency);
+
+        [Test] public void ChainPlus_AmountTwo_CountsTwoStepsHigher() =>       // Rolling Ember (PLAN-R3 § 8); 0 keeps +1
+            Assert.AreEqual(120, Go(On(0, "a", 1, "b"), TestContent.Cat(Effects.ChainPlus, "", 2)).Single().Potency);
+
         [Test] public void Diagonals_WithCornerAndCentre_LetCornersReactWithCentre()
         {
             Assert.AreEqual(0, Go(On(0, "a", 4, "b")).Count);

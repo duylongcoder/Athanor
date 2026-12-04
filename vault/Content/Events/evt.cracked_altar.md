@@ -3,15 +3,15 @@ generated: true
 type: event
 id: cracked_altar
 event_type: Choice
-min_depth: 1
-max_depth: 4
+min_depth: 5
+max_depth: 100
 weight: 2
 aliases: [A Keepers' Altar]
 tags: [content/event, event/choice]
 ---
 
 # A Keepers' Altar
-_Choice_ · depth 1–4 · weight 2
+_Choice_ · depth 5–100 · weight 2
 
 A cracked altar to the Keepers asks for an offering.
 

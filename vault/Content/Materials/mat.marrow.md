@@ -20,6 +20,5 @@ tags: [content/material, kind/Potion, tier/2]
 
 ## Used in
 - [[mat.marrow|Marrow]] + [[mat.bone_ash|Bone Ash]] + [[mat.carapace|Carapace]] → [[mat.ossuary_dust|Ossuary Dust]] _(heat ≥ 10)_
-- [[mat.scarab_amulet|Scarab Amulet]] + [[mat.marrow|Marrow]] + [[mat.hollow_bone|Hollow Bone]] → [[mat.reliquary_bone|Reliquary Bone]] _(heat ≥ 14)_
 
 Back to [[Materials]]

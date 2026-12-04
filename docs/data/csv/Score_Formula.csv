@@ -1,0 +1,13 @@
+part,rule,source
+base,potencyByTier[result tier] x (materials in the reaction - 1),Ignite.cs Score
+attuned aspect,the hub's Attuned aspect adds tiers to the base when a material of its kind is in the reaction,Ignite.cs Score
+first time this run,x rules.firstReactionMult (2),Ignite.cs Score
+chain,"x chain step (1, 2, 3, ...); Heavy aspect on the hub +1; Resonant Slab +1",Ignite.cs Score
+catalysts,"each held catalyst in turn, see the Catalysts tab",Ignite.cs Score
+hub aspect,"x HubMult of the hub tile (Doubled x2, Volatile x3)",Ignite.cs Score
+event,x3 on the first reaction of the depth after A Keeper's Furnace,Ignite.cs Score
+flat bonus,"Grain of Gold, Quiet Bench, Seed aspect: added after the multipliers",Ignite.cs Score
+cap,"never negative, never above MaxReactionPotency (hard rule H1)",Ignite.cs Saturate
+depth target,"depthTargets for the first depths, then x targetGrowth each depth (whole thousandths, floor); last depth 0",ContentDb.Targets
+clearing,potency reaches the target within the depth's trials; then a catalyst offer,RunState
+win,making any WorldSeed wins at once; depth 100 without one loses,RunState

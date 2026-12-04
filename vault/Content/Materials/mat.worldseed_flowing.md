@@ -15,7 +15,7 @@ tags: [content/material, kind/Crystal, tier/12]
 `worldseed_flowing` · **Crystal** · tier 12 · reaction index 10 · glow `#7ddbd4` · **THE ULTIMATE SUBSTANCE**
 
 ## Made by
-- [[mat.living_gold|Living Gold]] + [[mat.azoth|Azoth]] → [[mat.worldseed_flowing|Flowing Worldseed]] _(heat ≥ 30)_
+- [[mat.azoth|Azoth]] + [[mat.living_gold|Living Gold]] + [[mat.heaven_s_ash|Heaven's Ash]] → [[mat.worldseed_flowing|Flowing Worldseed]] _(heat ≥ 30)_
 
 ## Used in
 - (not used by any recipe)

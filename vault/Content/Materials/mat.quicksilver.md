@@ -20,6 +20,5 @@ tags: [content/material, kind/Metal, tier/2]
 ## Used in
 - [[mat.quicksilver|Quicksilver]] + [[mat.sulfur|Sulfur]] → [[mat.cinnabar|Cinnabar]] _(heat ≥ 10)_
 - [[mat.dusk_cap|Dusk Cap]] + [[mat.quicksilver|Quicksilver]] → [[mat.nightshade_ink|Nightshade Ink]] _(heat ≥ 10)_
-- [[mat.gold_ingot|Gold Ingot]] + [[mat.quicksilver|Quicksilver]] → [[mat.sun_amalgam|Sun Amalgam]] _(heat ≥ 14)_
 
 Back to [[Materials]]

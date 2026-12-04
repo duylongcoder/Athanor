@@ -12,15 +12,15 @@ aliases: []
 # EventResult
 
 `public sealed class EventResult`
-- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/RunStart.cs:16-20`
+- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/RunStart.cs:18-22`
 
 > What taking an event option did, for the screen.
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public string Text` | 18 |  |
-| field | `public readonly List<EventNote> Notes = new List<EventNote>()` | 19 |  |
+| field | `public string Text` | 20 |  |
+| field | `public readonly List<EventNote> Notes = new List<EventNote>()` | 21 |  |
 
 ## Uses
 [[EventNote]]

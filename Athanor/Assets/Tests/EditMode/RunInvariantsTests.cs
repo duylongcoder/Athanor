@@ -206,8 +206,8 @@ namespace Athanor.Tests
                 switch (run.Phase)
                 {
                     case RunPhase.DepthCleared:
-                        var offer = run.CatalystOffer;
-                        run.ChooseCatalyst(offer.Count == 0 ? null : offer[rng.Range(offer.Count)].id);
+                    case RunPhase.GiftOffer:
+                        TestContent.TakeAny(run, rng);
                         break;
                     case RunPhase.AspectOffer:
                         run.ChooseAspect(run.AspectOffer[rng.Range(run.AspectOffer.Count)].Data.id);
@@ -248,8 +248,10 @@ namespace Athanor.Tests
                 switch (run.Phase)
                 {
                     case RunPhase.DepthCleared:
+                    case RunPhase.GiftOffer:
                         trace.Append(" offer ").Append(string.Join(",", run.CatalystOffer.Select(c => c.id)));
-                        run.ChooseCatalyst(run.CatalystOffer.Count == 0 ? null : run.CatalystOffer[rng.Range(run.CatalystOffer.Count)].id);
+                        TestContent.TakeAny(run, rng);
+                        trace.Append(" held ").Append(string.Join(",", run.Catalysts.Select(c => c.id)));
                         break;
                     case RunPhase.AspectOffer:
                         trace.Append(" aspects ").Append(string.Join(",", run.AspectOffer.Select(x => x.Data.id)));

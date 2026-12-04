@@ -12,18 +12,19 @@ aliases: []
 # GameRules
 
 `public sealed class GameRules` : `ScriptableObject`
-- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/Content/GameRules.cs:7-44`
+- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/Content/GameRules.cs:27-69`
 
 > The run's tuning numbers (was the "rules" block of the content assets) and the depth table.
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public int[] rarityWeights = new int[0]` | 35 |  |
-| method | `public RulesData ToData()` | 38 | The plain rules block, with its own copies of the arrays. |
+| field | `public RarityFloorRow[] rarityFloor = new RarityFloorRow[0]` | 50 |  |
+| field | `public int[] rarityWeights = new int[0]` | 59 |  |
+| method | `public RulesData ToData()` | 62 | The plain rules block, with its own copies of the arrays. |
 
 ## Uses
-[[MaterialDefinition]], [[RulesData]], [[Tooltip]]
+[[MaterialDefinition]], [[RarityFloorRow]], [[RulesData]], [[Tooltip]]
 
 ## Used by
 [[ContentDatabase]]

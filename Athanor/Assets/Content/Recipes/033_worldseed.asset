@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: 033_worldseed
   m_EditorClassIdentifier: Athanor.Gameplay::Athanor.Gameplay.RecipeDefinition
   items:
-  - {fileID: 11400000, guid: 9a865c438acc944f39429b683fa16da3, type: 2}
   - {fileID: 11400000, guid: 26ff0ac71c2e641ecb40a764973afd01, type: 2}
+  - {fileID: 11400000, guid: 9a865c438acc944f39429b683fa16da3, type: 2}
+  - {fileID: 11400000, guid: 98382abb373d94724bb4b4bb05137003, type: 2}
   minReactivity: 30
   result: {fileID: 11400000, guid: e52dad2a12f204c94829a585d2f82fa6, type: 2}

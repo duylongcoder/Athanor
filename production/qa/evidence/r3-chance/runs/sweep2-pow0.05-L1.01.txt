@@ -1,0 +1,4 @@
+=== L=1.01 chance pow A=0.05 B=1 descentCap=20; targets d20 21975 d50 29619 d99 48230
+  EXPERT fresh reach10 93% 20 0% 30 0% 50 0% 75 0% 100 0% avg depth 11.3 | seed 9%: q25/50/75 9/10/10; by 10 8%, 11-30 2%, 31-60 0%, 61-100 0%
+  EXPERT full  reach10 98% 20 35% 30 29% 50 25% 75 18% 100 7% avg depth 31.7 | seed 18%: q25/50/75 10/12/13; by 10 7%, 11-30 12%, 31-60 0%, 61-100 0%
+  LEARNER first reach 10 q25/50/75 7/11/15, never 0/60; runs 21-30 avg depth 15.1, reach10 54%; seed in 0% of runs; failed seed rolls 308

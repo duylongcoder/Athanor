@@ -10,6 +10,8 @@ namespace Athanor.Gameplay
         public AspectData Data;
         public int[] Tiles = new int[0];   // none for a bench-wide aspect, two for a bridge
         public string Kind;
+        /// <summary>The last depth a timed aspect (event op TempAspect) acts in; 0 for one held the whole run.</summary>
+        public int LastDepth;
     }
 
     /// <summary>What taking an event option did, for the screen.</summary>
@@ -40,7 +42,7 @@ namespace Athanor.Gameplay
         readonly List<int> depthBlocked = new List<int>();
         readonly List<(int tile, int bonus)> depthHeated = new List<(int, int)>();
         int handDelta, riShift, fallowPending;
-        bool tripleFirst, freeDiscoveryUsed, secondChanceUsed, aspectPending, eventPending;
+        bool tripleFirst, freeDiscoveryUsed, secondChanceUsed, aspectPending, eventPending, giftPending;
         List<string> reachable;
         string lastLore;
 
@@ -48,6 +50,8 @@ namespace Athanor.Gameplay
         public string LastLore => lastLore ?? options.LastLore;
 
         public IReadOnlyList<AspectInstance> Aspects => aspects;
+        /// <summary>Depths a timed aspect still acts in, this one included (for the HUD); 0 for one held the whole run.</summary>
+        public int AspectDepthsLeft(AspectInstance a) => a == null || a.LastDepth == 0 ? 0 : a.LastDepth - Depth + 1;
         public IReadOnlyList<AspectInstance> AspectOffer => aspectOffer;
         public EventData CurrentEvent { get; private set; }
         /// <summary>The options of the current event that can be taken now.</summary>
@@ -111,9 +115,11 @@ namespace Athanor.Gameplay
             }
         }
 
-        /// <summary>Finds room for an aspect on the bench, or null. The tile is fixed here so the offer can show it.</summary>
-        AspectInstance PlaceAspect(AspectData data)
+        /// <summary>Finds room for an aspect on the bench, or null. The tile is fixed here so the offer can show it. rng: the dice (an
+        /// event's own for TempAspect, so the aspect offers draw the same); the aspect dice when null.</summary>
+        AspectInstance PlaceAspect(AspectData data, Rng rng = null)
         {
+            var dice = rng ?? aspectRng;
             var inst = new AspectInstance { Data = data };
             if (data.scope == "Bench") return inst;
             var free = Enumerable.Range(0, Bench.TileCount).Where(t => !TileTaken(t)).ToList();
@@ -124,14 +130,14 @@ namespace Athanor.Gameplay
                     foreach (int b in free)
                         if (a < b && !BenchRules.None.Touch(a, b)) pairs.Add((a, b));
                 if (pairs.Count == 0) return null;
-                var (x, y) = pairs[aspectRng.Range(pairs.Count)];
+                var (x, y) = pairs[dice.Range(pairs.Count)];
                 inst.Tiles = new[] { x, y };
                 return inst;
             }
             if (data.effect == AspectEffects.OpenBench) free = free.Where(t => t == 0 || t == 2 || t == 6 || t == 8).ToList();
             if (data.effect == AspectEffects.Cold && CountBlocked() >= MaxBlocked) return null;   // never shut the bench down
             if (free.Count == 0) return null;
-            int at = aspectRng.Range(free.Count);
+            int at = dice.Range(free.Count);
             // hard rule H4: Cold never shuts the centre (the 5-item recipes need it). The roll is the same as before; only a roll that
             // lands on the centre moves to the next free tile, so every other offer is unchanged.
             if (data.effect == AspectEffects.Cold && free[at] == Bench.Centre)
@@ -143,7 +149,7 @@ namespace Athanor.Gameplay
             if (data.effect == AspectEffects.Attuned)
             {
                 var kinds = (Kind[])Enum.GetValues(typeof(Kind));
-                inst.Kind = kinds[aspectRng.Range(kinds.Length)].ToString();
+                inst.Kind = kinds[dice.Range(kinds.Length)].ToString();
             }
             return inst;
         }
@@ -192,6 +198,9 @@ namespace Athanor.Gameplay
             }
         }
 
+        /// <summary>The event cadence (rules.eventEvery): whether this depth draws an event at all.</summary>
+        bool EventDue(int depth) => db.Rules.eventEvery <= 1 || depth % db.Rules.eventEvery == 0;
+
         void DrawEvent()
         {
             CurrentEvent = null; eventOptions = new List<EventOption>();
@@ -210,9 +219,18 @@ namespace Athanor.Gameplay
                 if (CurrentEvent != null) eventOptions = CurrentEvent.options.Where(CanTake).ToList();
                 return;
             }
-            int total = Math.Max(0, db.NoEventWeight) + pool.Sum(e => e.weight);
+            // with a cadence (owner 2026-12-04) a depth that is due always meets an event: no "no event" weight, and the Lore event
+            // seen last is left out of the draw (unless it is all there is)
+            bool cadence = db.Rules.eventEvery > 1;
+            if (cadence)
+            {
+                var fresh = pool.Where(e => !(e.type == "Lore" && e.id == LastLore)).ToList();
+                if (fresh.Count > 0) pool = fresh;
+            }
+            int none = cadence ? 0 : Math.Max(0, db.NoEventWeight);
+            int total = none + pool.Sum(e => e.weight);
             if (total <= 0) return;
-            int roll = eventRng.Range(total) - Math.Max(0, db.NoEventWeight);
+            int roll = eventRng.Range(total) - none;
             if (roll < 0) return;
             foreach (var e in pool)
             {
@@ -254,6 +272,13 @@ namespace Athanor.Gameplay
             CurrentEvent = null; eventOptions = new List<EventOption>();
             TrimHand();
             RebuildRules();
+            if (giftPending)
+            {
+                // a gift with every slot held waits as a swap (ChooseCatalyst); the bench opens after it
+                giftPending = false;
+                Phase = RunPhase.GiftOffer;
+                return result;
+            }
             Advance();
             return result;
         }
@@ -289,8 +314,9 @@ namespace Athanor.Gameplay
             var found = new List<(CatalystData, List<CatalystData>)>();
             foreach (var c in catalysts)
             {
+                if (c.depths > 0) continue;      // a timed catalyst is not upgraded, and nothing is upgraded into one (owner 2026-12-04)
                 int next = Rarities.Rank(c.rarity) + 1;
-                var better = db.Catalysts.Where(x => IsOpen(x.id) && Rarities.Rank(x.rarity) == next && catalysts.All(h => h.id != x.id)).ToList();
+                var better = db.Catalysts.Where(x => IsOpen(x.id) && x.depths == 0 && Rarities.Rank(x.rarity) == next && catalysts.All(h => h.id != x.id)).ToList();
                 if (better.Count > 0) found.Add((c, better));
             }
             return found;
@@ -401,17 +427,33 @@ namespace Athanor.Gameplay
                     if (ups.Count == 0) break;
                     var (held, better) = ups[eventRng.Range(ups.Count)];
                     var got = better[eventRng.Range(better.Count)];
-                    catalysts[catalysts.FindIndex(c => c.id == held.id)] = got;
+                    Hold(got, Depth, catalysts.FindIndex(c => c.id == held.id));
                     result.Notes.Add(new EventNote { key = "note.became", item = held.name, other = got.name });
+                    break;
+                }
+                case Ops.TempAspect:
+                {
+                    // placed like any aspect, with the event's dice; never a copy of one held; nothing when there is no room
+                    var data = db.Aspects.FirstOrDefault(a => a.id == fx.arg);
+                    if (data == null || aspects.Any(a => a.Data.id == data.id)) break;
+                    var inst = PlaceAspect(data, eventRng);
+                    if (inst == null) break;
+                    int depths = Math.Max(1, n);
+                    inst.LastDepth = Depth + depths - 1;       // the event's depth is the first of them
+                    aspects.Add(inst);
+                    if (data.effect == AspectEffects.Cold) TrialsLeft++;             // as ChooseAspect does
+                    if (data.effect == AspectEffects.Greedy) RedrawsLeft = Math.Max(0, RedrawsLeft - 1);
+                    result.Notes.Add(new EventNote { key = "note.temp_aspect", item = data.name, n = depths, plural = true });
                     break;
                 }
                 case Ops.CatalystGift:
                 {
-                    if (catalysts.Count >= db.Rules.catalystSlots) break;      // hard rule H9: every slot held, no gift
                     var pool = db.Catalysts.Where(c => IsOpen(c.id) && catalysts.All(h => h.id != c.id)).ToList();
                     if (pool.Count == 0) break;
                     var got = db.PickCatalyst(pool, eventRng);
-                    catalysts.Add(got);
+                    // hard rule H9: with every slot held the gift is offered as the swap of a cleared depth (take it and drop one, or not)
+                    if (CatalystSlotsFull) { offer = new List<CatalystData> { got }; giftPending = true; break; }
+                    Hold(got, Depth);
                     result.Notes.Add(new EventNote { key = "note.received", item = got.name });
                     break;
                 }

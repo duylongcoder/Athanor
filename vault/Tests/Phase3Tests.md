@@ -106,7 +106,7 @@ count: 99
 - `Event_BlockTile_NeverShutsTheCentre`
 - `Event_BlockTile_FallsOnACornerTwiceAsOftenAsOnAnEdge`
 - `Event_CatalystGift_AndUpgrade`
-- `Event_CatalystGift_WithEverySlotHeld_GivesNothing`
+- `Event_CatalystGift_WithEverySlotHeld_IsASwapNotASecondCatalyst`
 - `Event_Upgrade_IsNotOffered_WithNothingToTradeUp`
 - `RealEvents_RespectTheirDepths_AndNeverOfferWhatCannotBePaid`
 - `AForcedEvent_IsMetAtEveryDepthItMayComeTo_AndAtNoOther`

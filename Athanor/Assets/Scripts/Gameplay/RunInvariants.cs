@@ -17,6 +17,17 @@ namespace Athanor.Gameplay
         {
             if (run.TrialsLeft < 0) return "H4 trials left is negative: " + run.TrialsLeft;
             if (run.Catalysts.Count > db.Rules.catalystSlots) return "H9 the run holds " + run.Catalysts.Count + " catalysts, more than " + db.Rules.catalystSlots;
+            if (run.Catalysts.Select(c => c.id).Distinct().Count() != run.Catalysts.Count) return "H9 a catalyst is held twice";
+            foreach (var c in run.Catalysts)
+            {
+                int left = run.CatalystDepthsLeft(c);
+                if (c.depths > 0 && (left < 1 || left > c.depths)) return "H9 timed catalyst " + c.id + " has " + left + " depths left of " + c.depths;
+            }
+            if (run.Aspects.Select(a => a.Data.id).Distinct().Count() != run.Aspects.Count) return "H4 an aspect is held twice";
+            var held = run.Aspects.SelectMany(a => a.Tiles).ToList();
+            if (held.Distinct().Count() != held.Count) return "H4 two aspects share a tile";
+            foreach (var a in run.Aspects)
+                if (a.LastDepth > 0 && run.AspectDepthsLeft(a) < 1) return "H4 timed aspect " + a.Data.id + " outlived its last depth " + a.LastDepth;
             if (run.RedrawsLeft < 0) return "H4 redraws left is negative: " + run.RedrawsLeft;
             if (run.Potency < 0) return "H1 run potency is negative: " + run.Potency;
             if (run.HandSize < db.Rules.handMin) return "H4 hand size " + run.HandSize + " is under the minimum " + db.Rules.handMin;

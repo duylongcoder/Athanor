@@ -12,7 +12,7 @@ aliases: []
 # Sim
 
 `public static class Sim`
-- Layer: **Editor** · Source: `Athanor/Assets/Editor/Simulation/Sim.cs:9-570`
+- Layer: **Editor** · Source: `Athanor/Assets/Editor/Simulation/Sim.cs:9-581`
 
 > The simulated players behind the balance tests and the Editor balance reports.
 
@@ -27,8 +27,8 @@ aliases: []
 | method | `public static string Pct(double x)` | 449 |  |
 | method | `public static void Describe(string role, List<Career> careers, int runs, Action<string> w, int finalDepth)` | 451 |  |
 | method | `public static RunState Autoplay(ContentDb db, int seed, List<string> log = null, RunStats stats = null)` | 495 |  |
-| method | `public static RunState RandomPlay(ContentDb db, int seed)` | 542 | A player who knows nothing: lays a random handful of cards on random tiles and takes a random catalyst. |
-| method | `public static Journal FullJournal(ContentDb db)` | 564 |  |
+| method | `public static RunState RandomPlay(ContentDb db, int seed)` | 553 | A player who knows nothing: lays a random handful of cards on random tiles and takes a random catalyst. |
+| method | `public static Journal FullJournal(ContentDb db)` | 575 |  |
 
 ## Uses
 [[AutoMove]], [[AutoPlayer]], [[Bench]], [[BenchRules]], [[ChainPlanner]], [[ContentData]], [[ContentDb]], [[IgniteOutcome]], [[IgniteResolver]], [[Journal]], [[Profile]], [[ProfileData]], [[Rarities]], [[RunOptions]], [[RunPhase]], [[RunState]], [[Unlocks]]

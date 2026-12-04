@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 023_phoenix_feather
   m_EditorClassIdentifier: Athanor.Gameplay::Athanor.Gameplay.RecipeDefinition
   items:
-  - {fileID: 11400000, guid: 8b503472d54d44fccbdb9a6aeac760ea, type: 2}
-  - {fileID: 11400000, guid: 669bc97f1b2ae44a8a4b3f20d1217a8f, type: 2}
+  - {fileID: 11400000, guid: 4a0bd08a428c740109d03cadced50116, type: 2}
+  - {fileID: 11400000, guid: 3c1a0976e39534b2fa2a65235ec8d506, type: 2}
   minReactivity: 14
   result: {fileID: 11400000, guid: 63aed1b034121428680757dd99c4c00c, type: 2}

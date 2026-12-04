@@ -18,7 +18,7 @@ aliases: []
 `Unset`, `Common`, `Uncommon`, `Rare`, `Epic`, `Legendary`, `Mythic`, `WorldSeed`
 
 ## Used by
-[[CatalystDefinition]], [[ContentNames]], [[GoalDefinition]], [[MaterialDefinition]], [[MaterialDefinitionEditor]]
+[[CatalystDefinition]], [[ContentNames]], [[GoalDefinition]], [[MaterialDefinition]], [[MaterialDefinitionEditor]], [[RarityFloorRow]]
 
 ## Tested by
 [[ContentEnumTests]]

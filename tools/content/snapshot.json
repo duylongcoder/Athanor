@@ -17,11 +17,7 @@
             3,
             5
         ],
-        "checkpointDepths": [
-            10,
-            30,
-            60
-        ],
+        "eventEvery": 5,
         "potencyByTier": [
             0,
             16,
@@ -36,6 +32,29 @@
             483,
             690,
             1500
+        ],
+        "rarityFloor": [
+            {
+                "result": "Legendary",
+                "minInput": "Rare",
+                "needOne": "",
+                "noStarter": true,
+                "minItems": 0
+            },
+            {
+                "result": "Mythic",
+                "minInput": "Epic",
+                "needOne": "Legendary",
+                "noStarter": false,
+                "minItems": 0
+            },
+            {
+                "result": "WorldSeed",
+                "minInput": "Mythic",
+                "needOne": "",
+                "noStarter": false,
+                "minItems": 3
+            }
         ]
     },
     "materials": [
@@ -1186,8 +1205,8 @@
         },
         {
             "items": [
-                "gold_ingot",
-                "dragon_blood"
+                "quickfire",
+                "lifewater"
             ],
             "minReactivity": 14,
             "result": "phoenix_feather",
@@ -1237,7 +1256,7 @@
         {
             "items": [
                 "gold_ingot",
-                "quicksilver"
+                "cinnabar"
             ],
             "minReactivity": 14,
             "result": "sun_amalgam",
@@ -1286,8 +1305,9 @@
         },
         {
             "items": [
+                "azoth",
                 "living_gold",
-                "azoth"
+                "heaven_s_ash"
             ],
             "minReactivity": 30,
             "result": "worldseed_flowing",
@@ -1297,7 +1317,8 @@
         {
             "items": [
                 "everflame",
-                "heaven_s_ash"
+                "heaven_s_ash",
+                "chrysopoeia"
             ],
             "minReactivity": 30,
             "result": "worldseed_burning",
@@ -1388,8 +1409,7 @@
         {
             "items": [
                 "storm_glass",
-                "humstone",
-                "moondust"
+                "humstone"
             ],
             "minReactivity": 14,
             "result": "void_pearl",
@@ -1400,8 +1420,7 @@
             "items": [
                 "gold_ingot",
                 "starmetal_ore",
-                "ember_coal",
-                "iron_ore"
+                "bronze"
             ],
             "minReactivity": 14,
             "result": "titan_alloy",
@@ -1425,7 +1444,7 @@
             "items": [
                 "red_tincture",
                 "aurora_dust",
-                "bone_ash"
+                "salt_of_ages"
             ],
             "minReactivity": 22,
             "result": "philosopher_s_salt",
@@ -1435,9 +1454,7 @@
         {
             "items": [
                 "sun_amalgam",
-                "phoenix_feather",
-                "ember_coal",
-                "sunbloom"
+                "phoenix_feather"
             ],
             "minReactivity": 22,
             "result": "chrysopoeia",
@@ -1447,8 +1464,7 @@
         {
             "items": [
                 "void_pearl",
-                "lifewater",
-                "deep_tear"
+                "unicorn_horn"
             ],
             "minReactivity": 22,
             "result": "azoth",
@@ -1458,9 +1474,7 @@
         {
             "items": [
                 "phoenix_feather",
-                "ember_coal",
-                "sulfur",
-                "dragon_blood"
+                "ball_lightning"
             ],
             "minReactivity": 22,
             "result": "everflame",
@@ -1470,9 +1484,7 @@
         {
             "items": [
                 "aurora_dust",
-                "bone_ash",
-                "frost_salt",
-                "moonpetal"
+                "reliquary_bone"
             ],
             "minReactivity": 22,
             "result": "heaven_s_ash",
@@ -1522,7 +1534,8 @@
         {
             "items": [
                 "philosopher_s_salt",
-                "chrysopoeia"
+                "chrysopoeia",
+                "living_gold"
             ],
             "minReactivity": 30,
             "result": "worldseed_keeping",
@@ -1765,8 +1778,8 @@
         {
             "items": [
                 "scarab_amulet",
-                "marrow",
-                "hollow_bone"
+                "ossuary_dust",
+                "lye"
             ],
             "minReactivity": 14,
             "result": "reliquary_bone",
@@ -1776,8 +1789,7 @@
         {
             "items": [
                 "lye",
-                "blue_vitriol",
-                "moonpetal"
+                "blue_vitriol"
             ],
             "minReactivity": 14,
             "result": "salt_of_ages",
@@ -1841,8 +1853,7 @@
             "items": [
                 "ball_lightning",
                 "salt_of_ages",
-                "aurora_dust",
-                "lightning_sand"
+                "aurora_dust"
             ],
             "minReactivity": 22,
             "result": "storm_philter",
@@ -1852,8 +1863,7 @@
         {
             "items": [
                 "green_bronze",
-                "sun_amalgam",
-                "copper_filings"
+                "sun_amalgam"
             ],
             "minReactivity": 22,
             "result": "copper_sun",
@@ -1870,7 +1880,8 @@
             "kind": "Ore",
             "amount": 0.0,
             "rarity": "Common",
-            "locked": false
+            "locked": false,
+            "depths": 0
         },
         {
             "id": "bestiary",
@@ -1880,7 +1891,8 @@
             "kind": "Beast",
             "amount": 0.0,
             "rarity": "Common",
-            "locked": false
+            "locked": false,
+            "depths": 0
         },
         {
             "id": "heart_tile",
@@ -1890,7 +1902,8 @@
             "kind": "",
             "amount": 0.0,
             "rarity": "Uncommon",
-            "locked": false
+            "locked": false,
+            "depths": 0
         },
         {
             "id": "first_spark",
@@ -1900,7 +1913,8 @@
             "kind": "",
             "amount": 0.0,
             "rarity": "Uncommon",
-            "locked": false
+            "locked": false,
+            "depths": 0
         },
         {
             "id": "crooked_mirror",
@@ -1910,7 +1924,8 @@
             "kind": "",
             "amount": 0.0,
             "rarity": "Rare",
-            "locked": true
+            "locked": true,
+            "depths": 0
         },
         {
             "id": "hourglass",
@@ -1920,7 +1935,8 @@
             "kind": "",
             "amount": 0.0,
             "rarity": "Legendary",
-            "locked": true
+            "locked": true,
+            "depths": 0
         },
         {
             "id": "deep_satchel",
@@ -1930,7 +1946,8 @@
             "kind": "",
             "amount": 0.0,
             "rarity": "Rare",
-            "locked": true
+            "locked": true,
+            "depths": 0
         },
         {
             "id": "eureka_lens",
@@ -1940,7 +1957,8 @@
             "kind": "",
             "amount": 0.0,
             "rarity": "Uncommon",
-            "locked": true
+            "locked": true,
+            "depths": 0
         },
         {
             "id": "resonant_slab",
@@ -1950,7 +1968,8 @@
             "kind": "",
             "amount": 0.0,
             "rarity": "Rare",
-            "locked": true
+            "locked": true,
+            "depths": 0
         },
         {
             "id": "quiet_bench",
@@ -1960,7 +1979,8 @@
             "kind": "",
             "amount": 20.0,
             "rarity": "Uncommon",
-            "locked": true
+            "locked": true,
+            "depths": 0
         },
         {
             "id": "herbarium",
@@ -1970,7 +1990,8 @@
             "kind": "Plant",
             "amount": 0.0,
             "rarity": "Common",
-            "locked": false
+            "locked": false,
+            "depths": 0
         },
         {
             "id": "alembic",
@@ -1980,7 +2001,8 @@
             "kind": "Potion",
             "amount": 0.0,
             "rarity": "Common",
-            "locked": false
+            "locked": false,
+            "depths": 0
         },
         {
             "id": "wide_crucible",
@@ -1990,7 +2012,8 @@
             "kind": "",
             "amount": 1.5,
             "rarity": "Uncommon",
-            "locked": false
+            "locked": false,
+            "depths": 0
         },
         {
             "id": "quick_hands",
@@ -2000,7 +2023,8 @@
             "kind": "",
             "amount": 1.5,
             "rarity": "Uncommon",
-            "locked": false
+            "locked": false,
+            "depths": 0
         },
         {
             "id": "grain_of_gold",
@@ -2010,7 +2034,8 @@
             "kind": "",
             "amount": 30.0,
             "rarity": "Uncommon",
-            "locked": false
+            "locked": false,
+            "depths": 0
         },
         {
             "id": "tier_seeker",
@@ -2020,7 +2045,8 @@
             "kind": "",
             "amount": 7.0,
             "rarity": "Uncommon",
-            "locked": true
+            "locked": true,
+            "depths": 0
         },
         {
             "id": "hearth_habit",
@@ -2030,7 +2056,8 @@
             "kind": "",
             "amount": 2.0,
             "rarity": "Uncommon",
-            "locked": true
+            "locked": true,
+            "depths": 0
         },
         {
             "id": "second_wind",
@@ -2040,7 +2067,8 @@
             "kind": "",
             "amount": 1.0,
             "rarity": "Uncommon",
-            "locked": true
+            "locked": true,
+            "depths": 0
         },
         {
             "id": "warm_bench",
@@ -2050,7 +2078,8 @@
             "kind": "",
             "amount": 1.0,
             "rarity": "Rare",
-            "locked": true
+            "locked": true,
+            "depths": 0
         },
         {
             "id": "salvage",
@@ -2060,7 +2089,8 @@
             "kind": "",
             "amount": 0.0,
             "rarity": "Rare",
-            "locked": true
+            "locked": true,
+            "depths": 0
         },
         {
             "id": "cascade",
@@ -2070,7 +2100,8 @@
             "kind": "",
             "amount": 3.0,
             "rarity": "Rare",
-            "locked": true
+            "locked": true,
+            "depths": 0
         },
         {
             "id": "descent",
@@ -2080,7 +2111,8 @@
             "kind": "",
             "amount": 0.25,
             "rarity": "Rare",
-            "locked": true
+            "locked": true,
+            "depths": 0
         },
         {
             "id": "tinkers_eye",
@@ -2090,7 +2122,8 @@
             "kind": "",
             "amount": 0.0,
             "rarity": "Rare",
-            "locked": true
+            "locked": true,
+            "depths": 0
         },
         {
             "id": "bottomless_satchel",
@@ -2100,7 +2133,8 @@
             "kind": "",
             "amount": 2.0,
             "rarity": "Legendary",
-            "locked": true
+            "locked": true,
+            "depths": 0
         },
         {
             "id": "philosophers_fire",
@@ -2110,7 +2144,8 @@
             "kind": "",
             "amount": 2.0,
             "rarity": "Legendary",
-            "locked": true
+            "locked": true,
+            "depths": 0
         },
         {
             "id": "last_breath",
@@ -2120,16 +2155,111 @@
             "kind": "",
             "amount": 2.0,
             "rarity": "Legendary",
-            "locked": true
+            "locked": true,
+            "depths": 0
+        },
+        {
+            "id": "spark_vial",
+            "name": "Spark Vial",
+            "text": "Every reaction scores triple, for one depth.",
+            "effect": "AllScale",
+            "kind": "",
+            "amount": 3.0,
+            "rarity": "Common",
+            "locked": false,
+            "depths": 1
+        },
+        {
+            "id": "borrowed_hourglass",
+            "name": "Borrowed Hourglass",
+            "text": "Two more trials, for one depth.",
+            "effect": "ExtraTrial",
+            "kind": "",
+            "amount": 2.0,
+            "rarity": "Uncommon",
+            "locked": false,
+            "depths": 1
+        },
+        {
+            "id": "spilled_satchel",
+            "name": "Spilled Satchel",
+            "text": "Draw two more materials each trial, for two depths.",
+            "effect": "ExtraHand",
+            "kind": "",
+            "amount": 2.0,
+            "rarity": "Uncommon",
+            "locked": false,
+            "depths": 2
+        },
+        {
+            "id": "keepers_loan",
+            "name": "Keeper's Loan",
+            "text": "Every reaction gains 150 potency, for one depth.",
+            "effect": "FlatPerReaction",
+            "kind": "",
+            "amount": 150.0,
+            "rarity": "Uncommon",
+            "locked": false,
+            "depths": 1
+        },
+        {
+            "id": "lens_of_first_light",
+            "name": "Lens of First Light",
+            "text": "New discoveries score five times, for two depths.",
+            "effect": "DiscoveryTriple",
+            "kind": "",
+            "amount": 5.0,
+            "rarity": "Rare",
+            "locked": false,
+            "depths": 2
+        },
+        {
+            "id": "rolling_ember",
+            "name": "Rolling Ember",
+            "text": "Each reaction counts two chain steps higher, for one depth.",
+            "effect": "ChainPlus",
+            "kind": "",
+            "amount": 2.0,
+            "rarity": "Rare",
+            "locked": false,
+            "depths": 1
+        },
+        {
+            "id": "crooked_shard",
+            "name": "Crooked Shard",
+            "text": "Diagonal neighbours also react, for two depths.",
+            "effect": "Diagonals",
+            "kind": "",
+            "amount": 0.0,
+            "rarity": "Rare",
+            "locked": false,
+            "depths": 2
+        },
+        {
+            "id": "bright_coal",
+            "name": "Bright Coal",
+            "text": "Every reaction scores five times, for one depth.",
+            "effect": "AllScale",
+            "kind": "",
+            "amount": 5.0,
+            "rarity": "Legendary",
+            "locked": false,
+            "depths": 1
         }
     ],
     "depthTargets": [
         300,
-        1500,
-        7500,
-        37500
+        495,
+        816,
+        1347,
+        2223,
+        3446,
+        5342,
+        8280,
+        12834,
+        19893
     ],
-    "targetGrowth": 1.0499999523162842,
+    "targetGrowth": 1.100000023841858,
     "depthNames": [
         "The Shallow Cellar",
         "The Dripping Stair",
@@ -2579,8 +2709,8 @@
             "name": "A Keepers' Altar",
             "text": "A cracked altar to the Keepers asks for an offering.",
             "type": "Choice",
-            "minDepth": 1,
-            "maxDepth": 4,
+            "minDepth": 5,
+            "maxDepth": 100,
             "weight": 2,
             "options": [
                 {
@@ -2956,8 +3086,8 @@
             "name": "A Forgotten Satchel",
             "text": "A satchel like yours, left on the stair.",
             "type": "Find",
-            "minDepth": 1,
-            "maxDepth": 3,
+            "minDepth": 5,
+            "maxDepth": 100,
             "weight": 2,
             "options": [
                 {
@@ -3253,7 +3383,7 @@
             "type": "Lore",
             "minDepth": 1,
             "maxDepth": 100,
-            "weight": 3,
+            "weight": 1,
             "options": [
                 {
                     "label": "Go on",
@@ -3281,8 +3411,8 @@
             "name": "Names in the Wall",
             "text": "Names cut into the wall, one under another.",
             "type": "Lore",
-            "minDepth": 1,
-            "maxDepth": 2,
+            "minDepth": 5,
+            "maxDepth": 5,
             "weight": 1,
             "options": [
                 {
@@ -3311,8 +3441,8 @@
             "name": "Warm Roots",
             "text": "Roots push through the ceiling. They are warm, and hum.",
             "type": "Lore",
-            "minDepth": 3,
-            "maxDepth": 4,
+            "minDepth": 10,
+            "maxDepth": 10,
             "weight": 1,
             "options": [
                 {
@@ -3358,6 +3488,327 @@
                                     "op": "Nothing",
                                     "arg": "",
                                     "amount": 0,
+                                    "amount2": 0
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "kindled_brazier",
+            "name": "A Kindled Brazier",
+            "text": "A brazier still burns by the stair, its coals fresh.",
+            "type": "Boon",
+            "minDepth": 5,
+            "maxDepth": 100,
+            "weight": 1,
+            "options": [
+                {
+                    "label": "Lean in",
+                    "requires": "",
+                    "cost": [],
+                    "outcomes": [
+                        {
+                            "weight": 1,
+                            "text": "The heat settles into a tile for two depths.",
+                            "gain": [
+                                {
+                                    "op": "TempAspect",
+                                    "arg": "kiln_tile",
+                                    "amount": 2,
+                                    "amount2": 0
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "echoing_vault",
+            "name": "An Echoing Vault",
+            "text": "Every sound comes back twice under this vault.",
+            "type": "Choice",
+            "minDepth": 5,
+            "maxDepth": 100,
+            "weight": 2,
+            "options": [
+                {
+                    "label": "Sing into it",
+                    "requires": "Redraw",
+                    "cost": [
+                        {
+                            "op": "Redraws",
+                            "arg": "",
+                            "amount": -1,
+                            "amount2": 0
+                        }
+                    ],
+                    "outcomes": [
+                        {
+                            "weight": 1,
+                            "text": "The echo stays in one tile for two depths.",
+                            "gain": [
+                                {
+                                    "op": "TempAspect",
+                                    "arg": "echo_tile",
+                                    "amount": 2,
+                                    "amount2": 0
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "label": "Walk on",
+                    "requires": "",
+                    "cost": [],
+                    "outcomes": [
+                        {
+                            "weight": 1,
+                            "text": "You leave it be.",
+                            "gain": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "mirror_pool",
+            "name": "A Mirror Pool",
+            "text": "A still pool shows the bench, not quite as it is.",
+            "type": "Gamble",
+            "minDepth": 5,
+            "maxDepth": 100,
+            "weight": 2,
+            "options": [
+                {
+                    "label": "Look in",
+                    "requires": "",
+                    "cost": [],
+                    "outcomes": [
+                        {
+                            "weight": 3,
+                            "text": "Your reflection doubles a tile for one depth.",
+                            "gain": [
+                                {
+                                    "op": "TempAspect",
+                                    "arg": "doubled_tile",
+                                    "amount": 1,
+                                    "amount2": 0
+                                }
+                            ]
+                        },
+                        {
+                            "weight": 2,
+                            "text": "The reflection breaks. One tile turns wild.",
+                            "gain": [
+                                {
+                                    "op": "TempAspect",
+                                    "arg": "volatile_tile",
+                                    "amount": 1,
+                                    "amount2": 0
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "label": "Walk on",
+                    "requires": "",
+                    "cost": [],
+                    "outcomes": [
+                        {
+                            "weight": 1,
+                            "text": "You leave it be.",
+                            "gain": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "roots_across_floor",
+            "name": "Roots Across the Floor",
+            "text": "Pale roots cross the floor, joining tile to tile.",
+            "type": "Boon",
+            "minDepth": 5,
+            "maxDepth": 100,
+            "weight": 1,
+            "options": [
+                {
+                    "label": "Go on",
+                    "requires": "",
+                    "cost": [],
+                    "outcomes": [
+                        {
+                            "weight": 1,
+                            "text": "The roots bridge two tiles for two depths.",
+                            "gain": [
+                                {
+                                    "op": "TempAspect",
+                                    "arg": "bridge",
+                                    "amount": 2,
+                                    "amount2": 0
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "cleared_floor",
+            "name": "A Cleared Floor",
+            "text": "Someone swept this floor bare. Room to work, at a price.",
+            "type": "Choice",
+            "minDepth": 5,
+            "maxDepth": 100,
+            "weight": 2,
+            "options": [
+                {
+                    "label": "Clear a space",
+                    "requires": "Rack",
+                    "cost": [
+                        {
+                            "op": "LoseRack",
+                            "arg": "",
+                            "amount": 1,
+                            "amount2": 0
+                        }
+                    ],
+                    "outcomes": [
+                        {
+                            "weight": 1,
+                            "text": "The bench opens up for two depths.",
+                            "gain": [
+                                {
+                                    "op": "TempAspect",
+                                    "arg": "open_bench",
+                                    "amount": 2,
+                                    "amount2": 0
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "label": "Walk on",
+                    "requires": "",
+                    "cost": [],
+                    "outcomes": [
+                        {
+                            "weight": 1,
+                            "text": "You leave it be.",
+                            "gain": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "keepers_mark",
+            "name": "A Keeper's Mark",
+            "text": "A Keeper's sign is cut into the bench, still sharp.",
+            "type": "Choice",
+            "minDepth": 5,
+            "maxDepth": 100,
+            "weight": 2,
+            "options": [
+                {
+                    "label": "Trace it",
+                    "requires": "Trial",
+                    "cost": [
+                        {
+                            "op": "Trials",
+                            "arg": "",
+                            "amount": -1,
+                            "amount2": 0
+                        }
+                    ],
+                    "outcomes": [
+                        {
+                            "weight": 1,
+                            "text": "One tile tunes itself for two depths.",
+                            "gain": [
+                                {
+                                    "op": "TempAspect",
+                                    "arg": "attuned_tile",
+                                    "amount": 2,
+                                    "amount2": 0
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "label": "Walk on",
+                    "requires": "",
+                    "cost": [],
+                    "outcomes": [
+                        {
+                            "weight": 1,
+                            "text": "You leave it be.",
+                            "gain": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "cold_snap",
+            "name": "Cold Snap",
+            "text": "The air turns sharp and the bench frosts over.",
+            "type": "Hazard",
+            "minDepth": 5,
+            "maxDepth": 100,
+            "weight": 1,
+            "options": [
+                {
+                    "label": "Go on",
+                    "requires": "",
+                    "cost": [],
+                    "outcomes": [
+                        {
+                            "weight": 1,
+                            "text": "A tile goes cold for this depth.",
+                            "gain": [
+                                {
+                                    "op": "TempAspect",
+                                    "arg": "cold_tile",
+                                    "amount": 1,
+                                    "amount2": 0
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "heavy_air",
+            "name": "Heavy Air",
+            "text": "The air is thick here; every move takes effort.",
+            "type": "Hazard",
+            "minDepth": 5,
+            "maxDepth": 100,
+            "weight": 1,
+            "options": [
+                {
+                    "label": "Go on",
+                    "requires": "",
+                    "cost": [],
+                    "outcomes": [
+                        {
+                            "weight": 1,
+                            "text": "A tile grows heavy for this depth.",
+                            "gain": [
+                                {
+                                    "op": "TempAspect",
+                                    "arg": "heavy_tile",
+                                    "amount": 1,
                                     "amount2": 0
                                 }
                             ]

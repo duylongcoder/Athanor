@@ -68,6 +68,17 @@ namespace Athanor.Tests
             aspectDepths = new[] { 1, 3, 5 }, potencyByTier = new long[] { 0, 20, 60, 180, 500, 1500 },
         };
 
+        /// <summary>A random player's catalyst move: a card by a roll; with every slot held a roll also picks the one dropped, or a skip.</summary>
+        public static void TakeAny(RunState run, Rng rng)
+        {
+            var offer = run.CatalystOffer;
+            if (offer.Count == 0) { run.ChooseCatalyst(null); return; }
+            string pick = offer[rng.Range(offer.Count)].id;
+            if (!run.CatalystSlotsFull) { run.ChooseCatalyst(pick); return; }
+            int k = rng.Range(run.Catalysts.Count + 1);
+            if (k == run.Catalysts.Count) run.ChooseCatalyst(null); else run.ChooseCatalyst(pick, run.Catalysts[k].id);
+        }
+
         public static MaterialData Mat(string id, string kind, int tier, int reactivity = 5) =>
             new MaterialData { id = id, name = id, kind = kind, tier = tier, glow = "", reactivity = reactivity };
         public static RecipeData Rec(string a, string b, string r) => new RecipeData { a = a, b = b, result = r };

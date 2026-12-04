@@ -18,9 +18,8 @@ tags: [content/material, kind/Metal, tier/4]
 - [[mat.sky_iron|Sky Iron]] + [[mat.sulfur|Sulfur]] → [[mat.gold_ingot|Gold Ingot]] _(heat ≥ 10)_
 
 ## Used in
-- [[mat.gold_ingot|Gold Ingot]] + [[mat.dragon_blood|Dragon Blood]] → [[mat.phoenix_feather|Phoenix Feather]] _(heat ≥ 14)_
-- [[mat.gold_ingot|Gold Ingot]] + [[mat.quicksilver|Quicksilver]] → [[mat.sun_amalgam|Sun Amalgam]] _(heat ≥ 14)_
-- [[mat.gold_ingot|Gold Ingot]] + [[mat.starmetal_ore|Starmetal Ore]] + [[mat.ember_coal|Ember Coal]] + [[mat.iron_ore|Iron Ore]] → [[mat.titan_alloy|Titan Alloy]] _(heat ≥ 14)_
+- [[mat.gold_ingot|Gold Ingot]] + [[mat.cinnabar|Cinnabar]] → [[mat.sun_amalgam|Sun Amalgam]] _(heat ≥ 14)_
+- [[mat.gold_ingot|Gold Ingot]] + [[mat.starmetal_ore|Starmetal Ore]] + [[mat.bronze|Bronze]] → [[mat.titan_alloy|Titan Alloy]] _(heat ≥ 14)_
 - [[mat.chimera_hide|Chimera Hide]] + [[mat.gold_ingot|Gold Ingot]] → [[mat.phoenix_feather|Phoenix Feather]] _(heat ≥ 14)_
 
 Back to [[Materials]]

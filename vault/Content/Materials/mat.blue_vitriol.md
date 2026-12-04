@@ -19,6 +19,6 @@ tags: [content/material, kind/Crystal, tier/4]
 - [[mat.salt_crystal|Salt Crystal]] + [[mat.verdigris|Verdigris]] → [[mat.blue_vitriol|Blue Vitriol]] _(heat ≥ 10)_
 
 ## Used in
-- [[mat.lye|Lye]] + [[mat.blue_vitriol|Blue Vitriol]] + [[mat.moonpetal|Moonpetal]] → [[mat.salt_of_ages|Salt of Ages]] _(heat ≥ 14)_
+- [[mat.lye|Lye]] + [[mat.blue_vitriol|Blue Vitriol]] → [[mat.salt_of_ages|Salt of Ages]] _(heat ≥ 14)_
 
 Back to [[Materials]]

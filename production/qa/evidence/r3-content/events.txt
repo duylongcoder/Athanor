@@ -1,0 +1,30 @@
+EVENT no event           wins 1/200
+EVENT cracked_altar      Choice  at every depth 5 to 100: 2/200 (200%)
+EVENT tilted_workbench   Choice  at every depth 1 to 100: 0/200 (0%)
+EVENT old_ledger         Choice  at every depth 2 to 100: 1/200 (100%)
+EVENT hungry_furnace     Choice  at every depth 2 to 100: 3/200 (300%)
+EVENT dripping_well      Gamble  at every depth 1 to 100: 4/200 (400%); once, at d1 0/200 (0%), d2 0/200 (0%), d3 1/200 (100%), d4 0/200 (0%), d5 1/200 (100%), d6 1/200 (100%), d7 1/200 (100%), d8-100 no run reaches them
+EVENT shifting_bench     Gamble  at every depth 2 to 100: 1/200 (100%); once, at d2 1/200 (100%), d3 1/200 (100%), d4 1/200 (100%), d5 1/200 (100%), d6 1/200 (100%), d7 1/200 (100%), d8-100 no run reaches them
+EVENT smugglers_crate    Gamble  at every depth 3 to 100: 0/200 (0%); once, at d3 1/200 (100%), d4 1/200 (100%), d5 1/200 (100%), d6 1/200 (100%), d7 1/200 (100%), d8-100 no run reaches them
+EVENT forgotten_satchel  Find    at every depth 5 to 100: 2/200 (200%)
+EVENT glinting_seam      Find    at every depth 3 to 100: 3/200 (300%)
+EVENT sealed_shrine      Shrine  at every depth 2 to 100: 1/200 (100%)
+EVENT quiet_shrine       Shrine  at every depth 3 to 100: 1/200 (100%)
+EVENT damp_air           Hazard  at every depth 2 to 100: 0/200 (0%); once, at d2 1/200 (100%), d3 0/200 (0%), d4 0/200 (0%), d5 1/200 (100%), d6 1/200 (100%), d7 1/200 (100%), d8-100 no run reaches them
+EVENT falling_grit       Hazard  at every depth 2 to 100: 0/200 (0%); once, at d2 1/200 (100%), d3 0/200 (0%), d4 0/200 (0%), d5 2/200 (200%), d6 1/200 (100%), d7 1/200 (100%), d8-100 no run reaches them
+EVENT cold_draft         Hazard  at every depth 3 to 100: 0/200 (0%); once, at d3 0/200 (0%), d4 0/200 (0%), d5 2/200 (200%), d6 0/200 (0%), d7 1/200 (100%), d8-100 no run reaches them
+EVENT warm_stone         Boon    at every depth 1 to 100: 0/200 (0%)
+EVENT quiet_room         Lore    at every depth 1 to 100: 1/200 (100%)
+EVENT names_in_wall      Lore    at every depth 5 to 5: 1/200 (100%)
+EVENT warm_roots         Lore    at every depth 10 to 10: 1/200 (100%)
+EVENT pinned_note        Lore    at every depth 5 to 5: 1/200 (100%)
+EVENT kindled_brazier    Boon    at every depth 5 to 100: 2/200 (200%)
+EVENT echoing_vault      Choice  at every depth 5 to 100: 1/200 (100%)
+EVENT mirror_pool        Gamble  at every depth 5 to 100: 1/200 (100%); once, at d5 1/200 (100%), d6 1/200 (100%), d7 1/200 (100%), d8-100 no run reaches them
+EVENT roots_across_floor Boon    at every depth 5 to 100: 1/200 (100%)
+EVENT cleared_floor      Choice  at every depth 5 to 100: 1/200 (100%)
+EVENT keepers_mark       Choice  at every depth 5 to 100: 1/200 (100%)
+EVENT cold_snap          Hazard  at every depth 5 to 100: 1/200 (100%); once, at d5 1/200 (100%), d6 1/200 (100%), d7 1/200 (100%), d8-100 no run reaches them
+EVENT heavy_air          Hazard  at every depth 5 to 100: 1/200 (100%); once, at d5 1/200 (100%), d6 1/200 (100%), d7 1/200 (100%), d8-100 no run reaches them
+RANDOM fresh  wins 0/200, ended at depth 1..3: 182 17 1
+RANDOM full   wins 0/200, ended at depth 1..3: 176 23 1

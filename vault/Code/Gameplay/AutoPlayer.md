@@ -12,7 +12,7 @@ aliases: []
 # AutoPlayer
 
 `public sealed class AutoPlayer`
-- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/AutoPlayer.cs:13-435`
+- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/AutoPlayer.cs:13-455`
 
 ## Members
 | Kind | Signature | Line | Note |
@@ -26,9 +26,9 @@ aliases: []
 | property | `public bool KnowsTheWay` | 40 |  |
 | method | `public int Demand(string id)` | 42 | How many of a material the last plan wanted in all, as an end or as an ingredient. |
 | ctor | `public AutoPlayer(ContentDb db)` | 51 |  |
-| method | `public void Step(RunState run)` | 68 | One whole decision, including pressing Ignite. |
-| method | `public AutoMove Decide(RunState run)` | 74 | Picks a catalyst, or redraws, or lays the bench out and leaves the Ignite to the caller. |
-| property | `struct Move` | 225 |  |
+| method | `public void Step(RunState run)` | 84 | One whole decision, including pressing Ignite. |
+| method | `public AutoMove Decide(RunState run)` | 90 | Picks a catalyst, or redraws, or lays the bench out and leaves the Ignite to the caller. |
+| property | `struct Move` | 245 |  |
 
 ## Uses
 [[AspectEffects]], [[AutoMove]], [[Bench]], [[BenchRules]], [[ChainPlanner]], [[ContentDb]], [[Effects]], [[IgniteResolver]], [[Ops]], [[RunPhase]], [[RunState]], [[ScoreContext]]
@@ -37,4 +37,4 @@ aliases: []
 [[GameManager]], [[Newcomer]], [[RunManager]], [[Sim]]
 
 ## Tested by
-[[LoreTests]], [[Phase3Tests]], [[RarityReportTests]], [[RunInvariantsTests]], [[RunSaveStoreTests]], [[RunSaveTests]], [[RunStateTests]], [[TutorialFlowTests]]
+[[LoreTests]], [[Phase3Tests]], [[RarityReportTests]], [[RunInvariantsTests]], [[RunSaveStoreTests]], [[RunSaveTests]], [[RunStateTests]], [[TimedCatalystTests]], [[TutorialFlowTests]]

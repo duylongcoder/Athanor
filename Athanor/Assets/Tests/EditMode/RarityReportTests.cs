@@ -22,7 +22,7 @@ namespace Athanor.Tests
             var bot = new AutoPlayer(db);
             for (int guard = 0; guard < 600 && run.Phase != RunPhase.Won && run.Phase != RunPhase.Lost; guard++)
             {
-                if (run.Phase == RunPhase.DepthCleared)
+                if (run.Phase == RunPhase.DepthCleared && !run.CatalystSlotsFull)
                 {
                     foreach (var c in run.CatalystOffer) offered[Rarities.Rank(c.rarity)]++;
                     if (policy == "bot") { bot.Decide(run); continue; }
