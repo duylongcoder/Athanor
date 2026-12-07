@@ -176,3 +176,6 @@ __pycache__/
 /tools/sim/bin/
 /tools/sim/obj/
 /tools/sim/out/
+
+# graphify rebuilds this on every run; it filled the diffs (cleanup 2026-12-07)
+/graphify-out/cache/
