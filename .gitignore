@@ -170,3 +170,9 @@ tools/sound/out/
 /results/
 __pycache__/
 *.pyc
+
+# Balance simulator (tools/sim): its project file is source, its output is not
+!/tools/sim/sim.csproj
+/tools/sim/bin/
+/tools/sim/obj/
+/tools/sim/out/
