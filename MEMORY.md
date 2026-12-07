@@ -24,8 +24,8 @@ To add an entry (after every task group):
   `eventEvery: 5`, `targetGrowth: 1.1`). The 5x5 bench (B22) is cancelled (owner, 2026-12-04).
 - Blocked on the owner: the human-only checks H01-H06 in `docs/handover/BACKLOG.md` (H05 push/PR/CI; H06 rerun mainhd2d shake and
   autoplay on an idle machine).
-- Open, owner's call: `Athanor/Execution_Plan.md` still exists (the template-refactor plan says ask before deleting); commit
-  `87512c7f` has a non-conventional title (UL300).
+- `Athanor/Execution_Plan.md` and the two tutorial-steps plan/spec files were deleted 2026-12-07 (owner yes; history in git).
+  Commit `87512c7f` has a non-conventional title (UL300); it is on the remote, so it stays.
 - Graphify map `graphify-out/GRAPH_REPORT.md` 2026-12-05: 3782 nodes, 14372 edges, 130 communities.
 
 ## Change log
