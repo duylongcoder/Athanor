@@ -47,21 +47,31 @@ namespace Athanor.Tests
             var rng = new Random(seed * 7919 + 13);
             for (int guard = 0; guard < 500 && run.Phase != RunPhase.Won && run.Phase != RunPhase.Lost; guard++)
             {
-                if (run.Phase == RunPhase.AspectOffer) { run.ChooseAspect(run.AspectOffer[rng.Next(run.AspectOffer.Count)].Data.id); continue; }
-                if (run.Phase == RunPhase.EventOffer) { run.ChooseEventOption(rng.Next(run.EventOptions.Count)); continue; }
-                if (run.Phase == RunPhase.DepthCleared || run.Phase == RunPhase.GiftOffer)
-                {
-                    TakeAny(run, rng);
-                    continue;
-                }
-                for (int t = 0; t < Bench.TileCount; t++) run.Unplace(t);
-                int want = 2 + rng.Next(Math.Min(6, Math.Max(1, run.Hand.Count - 1)));
-                for (int tries = 0; tries < 60 && (run.Bench.Count < want || !run.CanIgnite) && run.Hand.Count > 0; tries++)
-                    run.Place(rng.Next(run.Hand.Count), rng.Next(Bench.TileCount));
-                if (run.CanIgnite) run.Ignite();
+                if (RandomChoice(run, rng)) continue;
+                if (RandomLay(run, rng)) run.Ignite();
                 else if (!run.Redraw()) break;
             }
             return run;
+        }
+
+        /// <summary>The random player at an offer or an event: takes any of it. False when the bench is open.</summary>
+        static bool RandomChoice(RunState run, Random rng)
+        {
+            if (run.Phase == RunPhase.AspectOffer) run.ChooseAspect(run.AspectOffer[rng.Next(run.AspectOffer.Count)].Data.id);
+            else if (run.Phase == RunPhase.EventOffer) run.ChooseEventOption(rng.Next(run.EventOptions.Count));
+            else if (run.Phase == RunPhase.DepthCleared || run.Phase == RunPhase.GiftOffer) TakeAny(run, rng);
+            else return false;
+            return true;
+        }
+
+        /// <summary>The random player at the bench: a random handful of cards on random tiles. True when it can be ignited.</summary>
+        static bool RandomLay(RunState run, Random rng)
+        {
+            for (int t = 0; t < Bench.TileCount; t++) run.Unplace(t);
+            int want = 2 + rng.Next(Math.Min(6, Math.Max(1, run.Hand.Count - 1)));
+            for (int tries = 0; tries < 60 && (run.Bench.Count < want || !run.CanIgnite) && run.Hand.Count > 0; tries++)
+                run.Place(rng.Next(run.Hand.Count), rng.Next(Bench.TileCount));
+            return run.CanIgnite;
         }
 
 
@@ -75,7 +85,8 @@ namespace Athanor.Tests
             readonly Dictionary<string, int> cold = new Dictionary<string, int>();    // pairs that did nothing while the journal says one wants more heat
             ContentDb belief; AutoPlayer bot; int known = -1;
 
-            public Newcomer(ContentDb truth, Journal journal) { this.truth = truth; this.journal = journal; }
+            readonly bool casual;
+            public Newcomer(ContentDb truth, Journal journal, bool casual = false) { this.truth = truth; this.journal = journal; this.casual = casual; }
 
             /// <summary>The content as this player believes it to be: every material, only the recipes in the journal.</summary>
             void Refresh()
@@ -93,7 +104,8 @@ namespace Athanor.Tests
                     depthNames = Enumerable.Range(1, truth.FinalDepth).Select(i => i.ToString()).ToArray(),
                     ultimate = truth.Ultimate,
                 });
-                bot = new AutoPlayer(belief) { HintValue = 1, RedrawWhenIdle = false, SeekFrontier = true };
+                bot = casual ? new AutoPlayer(belief) { RedrawWhenIdle = false }
+                    : new AutoPlayer(belief) { HintValue = 1, RedrawWhenIdle = false, SeekFrontier = true };
             }
 
             const int ColdTries = 8;
@@ -197,6 +209,29 @@ namespace Athanor.Tests
                 RetryHot(run);
                 Explore(run);
                 Warm(run);
+                return run.CanIgnite;
+            }
+
+            /// <summary>
+            /// The casual player: lays a recipe it already knows when it sees one, then drops cards on free tiles at random,
+            /// never at that recipe's cost. No experiments, no hints followed; offers and events are taken at random.
+            /// </summary>
+            public bool DecideCasual(RunState run, Random rng)
+            {
+                Refresh();
+                if (RandomChoice(run, rng)) return false;
+                var move = bot.Decide(run);
+                if (move == AutoMove.Redrew || run.Phase != RunPhase.Playing) return false;
+                int want = 3 + rng.Next(5);
+                for (int tries = 0; tries < 40 && run.Bench.Count < want && run.Hand.Count > 0; tries++)
+                {
+                    int tile = rng.Next(Bench.TileCount);
+                    if (run.Bench.Tiles[tile] != null) continue;
+                    long before = Believed(run);
+                    run.Place(rng.Next(run.Hand.Count), tile);
+                    if (Believed(run) < before) run.Unplace(tile);
+                }
+                if (!run.CanIgnite) run.Redraw();
                 return run.CanIgnite;
             }
 
@@ -392,25 +427,34 @@ namespace Athanor.Tests
             public string Knows = "";
         }
 
-        public static Career Play(ContentDb db, bool admin, int player, int runs, bool aspects = true, bool events = true, List<string> log = null, int logFrom = 0, int taughtTier = 0)
+        public static Career Play(ContentDb db, bool admin, int player, int runs, bool aspects = true, bool events = true, List<string> log = null, int logFrom = 0, int taughtTier = 0,
+            bool random = false, bool casual = false, Journal start = null, Profile who = null, Action<RunState, IgniteOutcome> ignited = null, Action<RunState> ended = null)
         {
             var career = new Career();
-            var journal = new Journal();
+            var journal = start ?? new Journal();
             // taughtTier: a player who has been told every recipe up to that tier of result (0: told nothing)
             foreach (var r in db.Recipes) if (db.Material(r.result).tier <= taughtTier) journal.Learn(r.items);
-            var profile = new Profile(player * 977 + 13);
+            var profile = who ?? new Profile(player * 977 + 13);
+            var rng = new Random(player * 7919 + 13);   // only the random and casual players roll it
             var adminBot = new AutoPlayer(db);
-            var newcomer = new Newcomer(db, journal);
+            var newcomer = new Newcomer(db, journal, casual);
             for (int k = 1; k <= runs; k++)
             {
                 profile.RunStarted();
                 var run = new RunState(db, journal, player * 100003 + k * 7919, 1,
                     new RunOptions { Unlocks = Unlocks.For(db, profile), Aspects = aspects, Events = events });
                 int depth = 0, idle = 0;
-                for (int guard = 0; guard < 600 && run.Phase != RunPhase.Won && run.Phase != RunPhase.Lost; guard++)
+                for (int guard = 0; guard < 120 * db.FinalDepth && run.Phase != RunPhase.Won && run.Phase != RunPhase.Lost; guard++)
                 {
                     if (run.Depth != depth) { depth = run.Depth; profile.DepthBegan(depth); profile.Evaluate(db, journal); }
-                    bool ready = admin ? adminBot.Decide(run) == AutoMove.ReadyToIgnite : newcomer.Decide(run);
+                    bool ready;
+                    if (random)
+                    {
+                        ready = !RandomChoice(run, rng);
+                        if (ready && !(ready = RandomLay(run, rng))) run.Redraw();
+                    }
+                    else if (casual) ready = newcomer.DecideCasual(run, rng);
+                    else ready = admin ? adminBot.Decide(run) == AutoMove.ReadyToIgnite : newcomer.Decide(run);
                     if (!ready)
                     {
                         if (run.Phase == RunPhase.Playing && ++idle > 6) { career.Stuck++; break; }   // cannot lay anything that ignites
@@ -425,8 +469,9 @@ namespace Athanor.Tests
                         log.Add("run " + k + " d" + run.Depth + " targets [" + string.Join("; ", newcomer.targets.Select(t => t.a + "+" + t.b)) + "] bench " + laid + " | hand " + handNow
                             + " => " + string.Join(", ", outcome.Events.Select(e => e.Result != null ? (e.Discovery ? "NEW " : "") + e.Result + " " + e.Potency : e.Sputter ? "sputter" : "fizz " + string.Join("+", e.Items) + (e.Hint != null ? " hint(" + e.Hint.material + (e.Hint.heat > 0 ? " heat " + e.Hint.heat : " " + e.Hint.partnerKind) + ")" : "")))
                             + " pot " + run.Potency + "/" + run.Target + " tried " + newcomer.TriedCount + " cold " + newcomer.ColdCount);
+                    ignited?.Invoke(run, outcome);
                     profile.IgniteResolved(outcome);
-                    if (!admin) newcomer.Learn(outcome, rulesNow);
+                    if (!admin && !random && !casual) newcomer.Learn(outcome, rulesNow);
                     profile.Evaluate(db, journal);
                 }
                 profile.RunEnded(run);
@@ -435,6 +480,7 @@ namespace Athanor.Tests
                 if (won && career.FirstWin < 0) career.FirstWin = k;
                 career.Won.Add(won); career.Depth.Add(run.Depth); career.Journal.Add(journal.KnownPairs.Count);
                 career.Goals.Add(profile.Completed.Count); career.Unlocked.Add(profile.UnlockedStarters.Count + profile.UnlockedCatalysts.Count);
+                ended?.Invoke(run);
             }
             if (log != null)
                 foreach (var r in db.Recipes.Where(r => !journal.IsKnown(r.items) && db.Material(r.result).tier >= 4 && db.Material(r.result).tier <= 9))   // old tiers 2-3 = new tiers 4-9 (Rare to Legendary)
@@ -475,7 +521,7 @@ namespace Athanor.Tests
                 + ", losses by depth 1.." + Math.Max(1, Array.FindLastIndex(lostAt, n => n > 0)) + ": " + string.Join(" ", lostAt.Skip(1).Take(Math.Max(1, Array.FindLastIndex(lostAt, n => n > 0))).Select(n => Pct(n / (double)Math.Max(1, lost))))
                 + ", stuck runs " + careers.Sum(c => c.Stuck));
             int[] marks = { 5, 10, 20, 40, 80, 120, 160, 200, 300, 400, 500, 600, 800, 1000 };
-            w(role + ": journal entries (of 87) after N runs: " + string.Join(", ", marks.Where(m => m <= runs).Select(m => m + ": " + careers.Average(c => c.Journal[m - 1]).ToString("0"))));
+            w(role + ": journal entries after N runs: " + string.Join(", ", marks.Where(m => m <= runs).Select(m => m + ": " + careers.Average(c => c.Journal[m - 1]).ToString("0"))));
             w(role + ": recipes known by result rarity band (known/total), first three players: " + string.Join(" || ", careers.Take(3).Select(c => c.Knows)));
             w(role + ": goals done (of 22) after N runs: " + string.Join(", ", marks.Where(m => m <= runs).Select(m => m + ": " + careers.Average(c => c.Goals[m - 1]).ToString("0.0"))));
         }

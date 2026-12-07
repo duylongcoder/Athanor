@@ -23,7 +23,7 @@ namespace Athanor.Tests
             var db = new ContentDb(ContentAssets.Data());
             var book = new Journal();
             foreach (var r in db.Recipes) book.Learn(r.items);                       // everything known, seed recipes included
-            Assert.AreEqual(Loc.T("ui.common.of", ("a", 84), ("b", 84)), RunOverView.ReactionsText(book, db));
+            Assert.AreEqual(Loc.T("ui.common.of", ("a", 85), ("b", 85)), RunOverView.ReactionsText(book, db));
         }
 
         [SetUp] public void Build()

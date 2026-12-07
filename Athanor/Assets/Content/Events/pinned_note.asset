@@ -16,8 +16,8 @@ MonoBehaviour:
   displayName: A Pinned Note
   text: 'A note pinned to a bench: ''Plant it. Do not climb back.'''
   type: 6
-  minDepth: 5
-  maxDepth: 5
+  minDepth: 15
+  maxDepth: 15
   weight: 1
   options:
   - label: Go on

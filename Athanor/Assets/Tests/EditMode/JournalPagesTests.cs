@@ -28,11 +28,11 @@ namespace Athanor.Tests
             Assert.AreEqual(p.Pages.Sum(x => x.Cells.Length), p.Count);
         }
 
-        [Test] public void RecipeTotal_IsEightyFour_AndKnownSeedRecipesAreNotFound()
+        [Test] public void RecipeTotal_IsEightyFive_AndKnownSeedRecipesAreNotFound()
         {
             var db = Real();
-            Assert.AreEqual(87, db.Recipes.Count);
-            Assert.AreEqual(84, JournalPages.RecipeTotal(db));
+            Assert.AreEqual(88, db.Recipes.Count);
+            Assert.AreEqual(85, JournalPages.RecipeTotal(db));
             var seeds = JournalPages.SeedIds(db);
             var book = new Journal();
             var normal = db.Recipes.First(r => !seeds.Contains(r.result));
@@ -40,10 +40,10 @@ namespace Athanor.Tests
             Assert.AreEqual(1, JournalPages.RecipesFound(db, book));
             foreach (var r in db.Recipes.Where(r => seeds.Contains(r.result))) book.Learn(r.items);
             Assert.AreEqual(1, JournalPages.RecipesFound(db, book), "three known seed recipes add nothing");
-            Assert.AreEqual(84, JournalPages.RecipeTotal(db));
+            Assert.AreEqual(85, JournalPages.RecipeTotal(db));
         }
 
-        [Test] public void GoalStats_CountLikeTheJournal_SeedRecipesAddNothingAndEightyFourComplete()
+        [Test] public void GoalStats_CountLikeTheJournal_SeedRecipesAddNothingAndEightyFiveComplete()
         {
             var db = Real();
             var seeds = JournalPages.SeedIds(db);
@@ -52,13 +52,13 @@ namespace Athanor.Tests
             foreach (var r in db.Recipes.Where(r => seeds.Contains(r.result))) book.Learn(r.items);
             Assert.AreEqual(0, profile.Stat(StatIds.JournalEntries, db, book), "a known seed recipe adds nothing");
             foreach (var r in db.Recipes.Where(r => !seeds.Contains(r.result)).Skip(1)) book.Learn(r.items);
-            Assert.AreEqual(83, profile.Stat(StatIds.JournalEntries, db, book));
+            Assert.AreEqual(84, profile.Stat(StatIds.JournalEntries, db, book));
             Assert.AreEqual(JournalPages.RecipesFound(db, book), profile.Stat(StatIds.JournalEntries, db, book));
             Assert.AreEqual(0, profile.Stat(StatIds.JournalComplete, db, book), "one non-seed recipe short");
             var all = new Journal();
             foreach (var r in db.Recipes.Where(r => !seeds.Contains(r.result))) all.Learn(r.items);
             Assert.AreEqual(JournalPages.RecipeTotal(db), profile.Stat(StatIds.JournalEntries, db, all));
-            Assert.AreEqual(1, profile.Stat(StatIds.JournalComplete, db, all), "84 of 84 completes the journal without a seed");
+            Assert.AreEqual(1, profile.Stat(StatIds.JournalComplete, db, all), "85 of 85 completes the journal without a seed");
             var done = profile.Evaluate(db, all).Select(g => g.Goal.id).ToList();
             CollectionAssert.IsSubsetOf(new[] { "g_journal10", "g_journal20", "g_journal30", "g_journalfull" }, done);
         }

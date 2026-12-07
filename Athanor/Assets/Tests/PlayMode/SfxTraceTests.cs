@@ -84,7 +84,7 @@ namespace Athanor.Tests
         public IEnumerator RunEnd_OnLoss_PlaysLoseOnce()
         {
             var r = new Result();
-            yield return Play(6, r);      // seed 6: the autoplayer loses
+            yield return Play(24, r);     // seed 24: the autoplayer loses
             Assert.IsTrue(r.Ended);
             Assert.AreEqual(1, Count(r, Cue.RunLose));
             Assert.AreEqual(0, Count(r, Cue.RunWin));

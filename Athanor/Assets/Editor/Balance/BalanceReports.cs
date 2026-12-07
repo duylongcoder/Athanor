@@ -252,7 +252,7 @@ public static class BalanceReports
                 combos[c.Key] = (combos.TryGetValue(c.Key, out int n) ? n : 0) + c.Value;
                 comboRuns[c.Key] = (comboRuns.TryGetValue(c.Key, out int m) ? m : 0) + 1;
             }
-            foreach (var c in st.ClearedIn) { int d = c[0] - '0'; cleared[d]++; clearedTrials[d] += int.Parse(c.Substring(2)); }
+            foreach (var c in st.ClearedIn) { var p = c.Split(':'); int d = int.Parse(p[0]); cleared[d]++; clearedTrials[d] += int.Parse(p[1]); }
             firstTrial += st.FirstTrialClears; ignites += st.Ignites; sputters += st.Sputters; chains.Add(st.LongestChain);
         }
         int randomWins = 0; var randomDepth = new int[db.FinalDepth + 1];

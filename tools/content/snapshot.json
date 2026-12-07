@@ -1869,6 +1869,16 @@
             "result": "copper_sun",
             "a": "",
             "b": ""
+        },
+        {
+            "items": [
+                "lightning_sand",
+                "hearth_glass"
+            ],
+            "minReactivity": 10,
+            "result": "storm_glass",
+            "a": "",
+            "b": ""
         }
     ],
     "catalysts": [
@@ -3471,8 +3481,8 @@
             "name": "A Pinned Note",
             "text": "A note pinned to a bench: 'Plant it. Do not climb back.'",
             "type": "Lore",
-            "minDepth": 5,
-            "maxDepth": 5,
+            "minDepth": 15,
+            "maxDepth": 15,
             "weight": 1,
             "options": [
                 {

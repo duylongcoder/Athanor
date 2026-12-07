@@ -52,11 +52,16 @@ namespace Athanor.Gameplay
         {
             this.db = db;
             foreach (var m in db.Materials) { tier[m.id] = m.tier; cost[m.id] = 0; }
+            // a starter won from a goal may not be open: a road that needs none is taken over a shorter one that does
+            var needsWon = new HashSet<string>(db.Starters.Where(m => m.locked).Select(m => m.id));
             foreach (var m in db.Materials.OrderBy(m => m.tier))
                 foreach (var r in db.Recipes.Where(r => r.result == m.id))
                 {
                     int c = 1 + r.items.Sum(i => cost[i]);
-                    if (!route.ContainsKey(m.id) || c < cost[m.id]) { route[m.id] = r; cost[m.id] = c; }
+                    bool won = r.items.Any(needsWon.Contains), had = route.ContainsKey(m.id);
+                    if (had && (won == needsWon.Contains(m.id) ? c >= cost[m.id] : won)) continue;
+                    route[m.id] = r; cost[m.id] = c;
+                    if (won) needsWon.Add(m.id); else needsWon.Remove(m.id);
                 }
             goal = route.Keys.Where(db.IsUltimate).OrderBy(id => cost[id]).FirstOrDefault();
             byTierDown = db.Materials.OrderByDescending(m => m.tier).Select(m => m.id).ToList();

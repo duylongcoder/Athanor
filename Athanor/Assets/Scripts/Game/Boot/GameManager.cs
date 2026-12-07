@@ -198,6 +198,8 @@ namespace Athanor.Game
             Art.Palette = palette;
             RenderSettings.skybox = null;                  // a 2D game: no skybox material to keep in the build
             gameObject.AddComponent<AudioMuteHook>();
+            // Main.unity has no AudioListener: without one Unity plays no sound at all (Editor log: "There are no audio listeners")
+            if (mainCamera != null && FindFirstObjectByType<AudioListener>() == null) mainCamera.gameObject.AddComponent<AudioListener>();
             Sfx.Volume = Settings.sfx;
             var sound = GetComponent<SoundDirector>();
             if (sound != null) sound.SetVolumes(() => Settings.music, () => Settings.sfx);       // the bed follows the SFX setting (decision D6)
@@ -487,10 +489,12 @@ namespace Athanor.Game
         IEnumerator StartOfDepth()
         {
             Bench.InputEnabled = false;
-            while (Run.Phase == RunPhase.AspectOffer || Run.Phase == RunPhase.EventOffer)
+            while (Run.Phase == RunPhase.AspectOffer || Run.Phase == RunPhase.EventOffer || Run.Phase == RunPhase.GiftOffer)
             {
                 if (Auto) { Runs.AutoPlayer.Decide(Run); Bench.Refresh(); continue; }       // the scripted player needs no screen
-                if (Run.Phase == RunPhase.AspectOffer)
+                // shortcut: an event's catalyst gift with every slot held is passed (as in 0.6.0), until the swap screen is built
+                if (Run.Phase == RunPhase.GiftOffer) Run.ChooseCatalyst(null);
+                else if (Run.Phase == RunPhase.AspectOffer)
                 {
                     flow.Enter(FlowState.AspectChoice);
                     string picked = null;
@@ -656,15 +660,20 @@ namespace Athanor.Game
             flow.InCutscene = false;
             flow.Enter(FlowState.CatalystChoice);
             Dev.Hook("[choice] " + Run.Depth);      // development builds only: tools/web evidence scripts wait for it
-            string picked = null;
-            if (tut != null) yield return tut.OnOffer();
-            var offer = (IReadOnlyList<CatalystData>)Run.CatalystOffer;
-            bool autoPick = Auto || (tut != null && tut.AutoDrive);
-            yield return choice.Choose(offer, id => picked = id, autoPick ? runTiming.autoChoiceWait : -1);
-            string pickedName = offer.First(c => c.id == picked).name;
-            Run.ChooseCatalyst(picked);
+            // shortcut: with every slot held the offer is passed unseen (as in 0.6.0), until the swap screen (ATHANOR.md § 4, 2026-12-04) is built
+            if (Run.CatalystSlotsFull) Run.ChooseCatalyst(null);
+            else
+            {
+                string picked = null;
+                if (tut != null) yield return tut.OnOffer();
+                var offer = (IReadOnlyList<CatalystData>)Run.CatalystOffer;
+                bool autoPick = Auto || (tut != null && tut.AutoDrive);
+                yield return choice.Choose(offer, id => picked = id, autoPick ? runTiming.autoChoiceWait : -1);
+                string pickedName = offer.First(c => c.id == picked).name;
+                Run.ChooseCatalyst(picked);
+                if (tut != null) { tut.OfferTaken(); tut.AfterChoose(picked, pickedName); }
+            }
             descentTo = 0;
-            if (tut != null) { tut.OfferTaken(); tut.AfterChoose(picked, pickedName); }
             Profile.DepthBegan(Run.Depth);
             CheckGoals();
             Bench.gameObject.SetActive(true);

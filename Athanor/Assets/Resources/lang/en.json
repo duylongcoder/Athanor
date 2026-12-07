@@ -219,6 +219,8 @@
     {"key": "effect.nothing", "text": "nothing"},
     {"key": "effect.cost_gain", "text": "{cost}: {gain}"},
     {"key": "effect.chance", "text": "{pct}% {gain}"},
+    {"key": "note.temp_aspect.one", "text": "{item} for {n} depth"},
+    {"key": "note.temp_aspect.other", "text": "{item} for {n} depths"},
     {"key": "note.trials.one", "text": "{n:+} trial"},
     {"key": "note.trials.other", "text": "{n:+} trials"},
     {"key": "note.hand.one", "text": "{n:+} card in hand this depth"},

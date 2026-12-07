@@ -26,7 +26,7 @@ CATALYST_EFFECTS = {
     "KindDouble": ("multiply", "x2 when a {kind} is in the reaction"),
     "CentreTwice": ("multiply", "x2 when the reaction touches the centre tile"),
     "FirstTriple": ("multiply", "x3 on the first reaction of each trial"),
-    "DiscoveryTriple": ("multiply", "x3 on a new discovery"),
+    "DiscoveryTriple": ("multiply", "x{three} on a new discovery"),
     "ComboBonus": ("multiply", "x{amount} for 3 or more materials"),
     "PairBonus": ("multiply", "x{amount} for 2 materials"),
     "TierDouble": ("multiply", "x2 when the result is tier {amount} or higher"),
@@ -34,16 +34,16 @@ CATALYST_EFFECTS = {
     "ChainFrom": ("multiply", "x2 from chain step {amount} on"),
     "DepthScale": ("multiply", "x(1 + {amount} x (depth - 1))"),
     "AllScale": ("multiply", "x{amount} on every reaction"),
-    "ChainPlus": ("chain", "chain step counts one higher"),
+    "ChainPlus": ("chain", "chain step counts {n} higher"),
     "FlatPerReaction": ("add", "+{amount} per reaction"),
     "EmptyTileBonus": ("add", "+{amount} per empty tile"),
     "Diagonals": ("bench", "diagonal neighbours react"),
     "HeatPlus": ("bench", "+{amount} Reaction Index for heat round a hub"),
     "Salvage": ("bench", "discoveries left on the bench go back to the rack"),
     "FreeDiscovery": ("resource", "first new discovery of each depth costs no trial"),
-    "ExtraTrial": ("resource", "+1 trial each depth"),
-    "ExtraHand": ("resource", "+{amount} card(s) each trial (0 = 1)"),
-    "ExtraRedraw": ("resource", "+{amount} redraw each depth"),
+    "ExtraTrial": ("resource", "+{n} trial(s) each depth"),
+    "ExtraHand": ("resource", "+{n} card(s) each trial"),
+    "ExtraRedraw": ("resource", "+{n} redraw(s) each depth"),
     "SecondChance": ("resource", "once a run, a lost depth gets {amount} more trials"),
 }
 FORMULA = [
@@ -82,6 +82,22 @@ def ops(items):
     return "; ".join(
         " ".join(str(v) for v in (g["op"], g["arg"], g["amount"] or "", g["amount2"] or "") if v != "") for g in items
     )
+
+
+def event_chance(rules, depth, weight, none):
+    """As RunStart.DrawEvent: with a cadence an event comes only at its multiples, and then always; else against noEventWeight."""
+    if not weight:
+        return 0
+    every = rules.get("eventEvery", 0)
+    if every > 1:
+        return 1 if depth % every == 0 else 0
+    return round(weight / (weight + none), 2)
+
+
+def floor_text(row):
+    parts = [f"inputs >= {row['minInput']}" if row["minInput"] else "", "no starter" if row["noStarter"] else "",
+             f"one input >= {row['needOne']}" if row["needOne"] else "", f"{row['minItems']}+ inputs" if row["minItems"] else ""]
+    return f"{row['result']}: " + ", ".join(p for p in parts if p)
 
 
 def tables(data, vi):
@@ -161,11 +177,13 @@ def tables(data, vi):
                       round(t[d] / t[d - 1], 3) if d > 1 and t[d] else "",
                       rules["trialsFinalDepth"] if d == final else rules["trials"],
                       d in rules["aspectDepths"], d in rules.get("checkpointDepths", []), len(pool),
-                      round(sum(w[e] for e in pool) / (sum(w[e] for e in pool) + data["noEventWeight"]), 2) if pool else 0,
+                      event_chance(rules, d, sum(w[e] for e in pool), data["noEventWeight"]),
                       " ".join(pool)])
 
     rule_rows = [["rule", "value"]]
     for k, v in rules.items():
+        if k == "rarityFloor":
+            v = "; ".join(map(floor_text, v))
         rule_rows.append([k, ", ".join(map(str, v)) if isinstance(v, list) else v])
     for k in ("targetGrowth", "noEventWeight", "ultimate"):
         rule_rows.append([k, round(data[k], 4) if k == "targetGrowth" else data[k]])
@@ -177,7 +195,8 @@ def tables(data, vi):
         unlock = "open from the start" if not c["locked"] else "random reward of: " + " ".join(goals_for)
         group, how = CATALYST_EFFECTS.get(c["effect"], ("", ""))
         catalysts.append([c["id"], c["name"], c["rarity"], c["locked"], group, c["effect"], c["kind"], c["amount"],
-                          how.format(kind=c["kind"], amount=c["amount"]), "whole run",
+                          how.format(kind=c["kind"], amount=f"{c['amount']:g}", n=f"{c['amount'] or 1:g}", three=f"{c['amount'] or 3:g}"),
+                          f"{c['depths']} depth(s)" if c.get("depths") else "whole run",
                           c["text"], vi.get(f"catalyst.{c['id']}.text", ""), unlock])
 
     aspects = [["id", "name", "group", "scope", "effect", "amount", "trade_off", "offered_at_depths", "duration",

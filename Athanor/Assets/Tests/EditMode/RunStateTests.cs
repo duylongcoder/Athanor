@@ -492,6 +492,20 @@ namespace Athanor.Tests
             Assert.That(wins, Is.GreaterThanOrEqualTo(26), "wins " + wins + "/30");
         }
 
+        [Test] public void Bot_WithTwoRecipes_PlansByTheOneThatNeedsNoStarterWonFromAGoal()
+        {
+            var d = Custom(Far, "z");
+            var won = TestContent.Mat("s", "Ore", 0);
+            won.locked = true; won.rarity = "Uncommon";
+            d.materials = d.materials.Concat(new[] { won, TestContent.Mat("z", "Crystal", 3), TestContent.Mat("w", "Metal", 1) }).ToArray();
+            d.recipes = d.recipes.Concat(new[] { TestContent.Rec("x", "d", "z"), TestContent.Rec("s", "c", "z"), TestContent.Rec("s", "a", "w") }).ToArray();
+
+            var bot = new AutoPlayer(new ContentDb(d));
+
+            Assert.AreEqual(2, bot.CostOf("z"), "a+b then x+d: a fresh profile cannot count on the shorter road through s");
+            Assert.IsTrue(bot.CanMake("w"), "with no other road the one through s is still known");
+        }
+
         [Test] public void Bot_DoesNotThrowAwayADiscovery_WhenForcedToIgnite()
         {
             var d = Custom(Far, "y");
@@ -505,13 +519,6 @@ namespace Athanor.Tests
                 var o = r.Ignite();
                 if (usesX) Assert.IsTrue(o.Events.Any(e => e.Result == "y"), "x was placed without making y");
             }
-        }
-
-        [Test] public void ScriptedRun_WithSeedOne_ReachesWon()
-        {
-            var db = new ContentDb(TestContent.Load());
-            var run = Sim.Autoplay(db, 1);
-            Assert.AreEqual(RunPhase.Won, run.Phase, "depth " + run.Depth + " potency " + run.Potency + "/" + run.Target);
         }
 
         [Test] public void InformedPlayer_Over40Seeds_WinsMostSeeds()

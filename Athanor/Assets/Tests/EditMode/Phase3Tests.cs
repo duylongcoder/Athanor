@@ -122,7 +122,9 @@ namespace Athanor.Tests
 
         // ---- content ----------------------------------------------------------------------------------
 
-        static readonly string[] Phase2Recipes =
+        /// <summary>The recipes a fresh profile can reach, re-pinned for the 0.7.0 rarity floor: six recipes changed their
+        /// materials and eight are out of reach until something is unlocked, Keeping's WorldSeed among them.</summary>
+        static readonly string[] FreshRecipes =
         {
             "deep_tear+ember_coal|0|steam_wisp", "ember_coal+iron_ore|0|sky_iron", "bone_ash+ember_coal|0|sulfur", "deep_tear+moondust|0|frost_salt",
             "deep_tear+glowmoss|0|verdant_tonic", "deep_tear+sunbloom|0|verdant_tonic", "glowmoss+moondust|0|moonpetal",
@@ -130,46 +132,43 @@ namespace Athanor.Tests
             "deep_tear+wyrm_fang|0|dragon_blood", "iron_ore+moondust|0|quicksilver", "bone_ash+sunbloom|0|mandrake", "sky_iron+sulfur|10|gold_ingot",
             "quicksilver+sulfur|10|cinnabar", "frost_salt+moonpetal|10|humstone", "frost_salt+steam_wisp|10|storm_glass",
             "dragon_blood+dragon_scale|10|basilisk_eye", "moonpetal+pixie_wing|10|unicorn_horn", "mandrake+verdant_tonic|10|lifewater",
-            "dusk_cap+quicksilver|10|nightshade_ink", "moondust+sky_iron|10|starmetal_ore", "dragon_blood+gold_ingot|14|phoenix_feather",
-            "humstone+starmetal_ore|14|star_shard", "cinnabar+lifewater|14|red_tincture", "storm_glass+unicorn_horn|14|aurora_dust",
-            "basilisk_eye+nightshade_ink|14|seer_s_orb", "gold_ingot+quicksilver|14|sun_amalgam", "phoenix_feather+red_tincture|22|everflame",
-            "aurora_dust+star_shard|22|heaven_s_ash", "seer_s_orb+sun_amalgam|22|living_gold", "red_tincture+star_shard|22|azoth",
-            "azoth+living_gold|30|worldseed_flowing", "everflame+heaven_s_ash|30|worldseed_burning", "bone_ash+ember_coal+moondust|0|hearth_glass",
-            "deep_tear+sunbloom+wyrm_fang|0|wyrm_ichor", "bone_ash+ember_coal+iron_ore+moondust|0|forge_slag",
-            "bone_ash+deep_tear+glowmoss+moondust+sunbloom|0|primal_bloom", "ember_coal+sky_iron+steam_wisp|10|thunder_ingot",
-            "deep_tear+dusk_cap+glowmoss+mandrake|10|witch_salve", "dragon_scale+pixie_wing+wyrm_fang|10|chimera_hide",
-            "humstone+moondust+storm_glass|14|void_pearl", "ember_coal+gold_ingot+iron_ore+starmetal_ore|14|titan_alloy",
-            "glowmoss+lifewater+moondust+nightshade_ink+sunbloom|14|dream_spore", "aurora_dust+bone_ash+red_tincture|22|philosopher_s_salt",
-            "ember_coal+phoenix_feather+sun_amalgam+sunbloom|22|chrysopoeia", "deep_tear+lifewater+void_pearl|22|azoth",
-            "dragon_blood+ember_coal+phoenix_feather+sulfur|22|everflame", "aurora_dust+bone_ash+frost_salt+moonpetal|22|heaven_s_ash",
+            "dusk_cap+quicksilver|10|nightshade_ink", "moondust+sky_iron|10|starmetal_ore", "humstone+starmetal_ore|14|star_shard",
+            "cinnabar+lifewater|14|red_tincture", "storm_glass+unicorn_horn|14|aurora_dust", "basilisk_eye+nightshade_ink|14|seer_s_orb",
+            "phoenix_feather+red_tincture|22|everflame", "aurora_dust+star_shard|22|heaven_s_ash", "seer_s_orb+sun_amalgam|22|living_gold",
+            "red_tincture+star_shard|22|azoth", "bone_ash+ember_coal+moondust|0|hearth_glass", "deep_tear+sunbloom+wyrm_fang|0|wyrm_ichor",
+            "bone_ash+ember_coal+iron_ore+moondust|0|forge_slag", "bone_ash+deep_tear+glowmoss+moondust+sunbloom|0|primal_bloom",
+            "ember_coal+sky_iron+steam_wisp|10|thunder_ingot", "deep_tear+dusk_cap+glowmoss+mandrake|10|witch_salve",
+            "dragon_scale+pixie_wing+wyrm_fang|10|chimera_hide", "glowmoss+lifewater+moondust+nightshade_ink+sunbloom|14|dream_spore",
             "hearth_glass+steam_wisp|10|storm_glass", "humstone+thunder_ingot|14|star_shard", "chimera_hide+gold_ingot|14|phoenix_feather",
-            "titan_alloy+void_pearl|22|living_gold", "chrysopoeia+philosopher_s_salt|30|worldseed_keeping", "forge_slag+wyrm_ichor|10|cinnabar",
-            "primal_bloom+verdant_tonic|10|lifewater", "basilisk_eye+witch_salve|14|seer_s_orb", "dream_spore+titan_alloy|22|chrysopoeia",
+            "forge_slag+wyrm_ichor|10|cinnabar", "primal_bloom+verdant_tonic|10|lifewater", "basilisk_eye+witch_salve|14|seer_s_orb",
+            "cinnabar+gold_ingot|14|sun_amalgam", "azoth+heaven_s_ash+living_gold|30|worldseed_flowing",
+            "chrysopoeia+everflame+heaven_s_ash|30|worldseed_burning", "humstone+storm_glass|14|void_pearl",
+            "phoenix_feather+sun_amalgam|22|chrysopoeia", "unicorn_horn+void_pearl|22|azoth",
         };
 
         static string Pin(ContentDb db, RecipeData r) => db.KeyOf(r) + "|" + r.minReactivity + "|" + r.result;
 
-        [Test] public void Phase2Recipes_AreAllStillThere_Unchanged()
+        [Test] public void FreshRecipes_AreAllStillThere_Unchanged()
         {
             var db = new ContentDb(TestContent.Load());
             var now = new HashSet<string>(db.Recipes.Select(r => Pin(db, r)));
-            Assert.AreEqual(59, Phase2Recipes.Length);
-            foreach (var p in Phase2Recipes) Assert.IsTrue(now.Contains(p), "changed or missing: " + p);
+            Assert.AreEqual(51, FreshRecipes.Length);
+            foreach (var p in FreshRecipes) Assert.IsTrue(now.Contains(p), "changed or missing: " + p);
         }
 
-        [Test] public void Phase3_Adds28Recipes_EachWithANewMaterial()
+        [Test] public void TheOtherRecipes_Number37_EachWithAMaterialBeyondTheFreshOnes()
         {
             var data = TestContent.Load(); var db = new ContentDb(data);
-            var old = new HashSet<string>(Phase2Recipes);
-            var oldMaterials = new HashSet<string>(Phase2Recipes.SelectMany(p => p.Split('|')[0].Split('+').Concat(new[] { p.Split('|')[2] })));
+            var old = new HashSet<string>(FreshRecipes);
+            var oldMaterials = new HashSet<string>(FreshRecipes.SelectMany(p => p.Split('|')[0].Split('+').Concat(new[] { p.Split('|')[2] })));
             foreach (var m in db.Starters.Where(m => !m.locked)) oldMaterials.Add(m.id);
             var added = db.Recipes.Where(r => !old.Contains(Pin(db, r))).ToList();
-            Assert.AreEqual(28, added.Count);
+            Assert.AreEqual(37, added.Count);
             foreach (var r in added) Assert.IsTrue(r.items.Any(i => !oldMaterials.Contains(i)), "no new material in " + db.KeyOf(r));
         }
 
-        /// <summary>Invariant 1: with nothing unlocked, the recipes within reach are exactly those of Phase 2.</summary>
-        [Test] public void FreshProfile_WithNothingUnlocked_ReachesOnlyThePhase2Recipes()
+        /// <summary>Invariant 1: with nothing unlocked, the recipes within reach are exactly the pinned ones.</summary>
+        [Test] public void FreshProfile_WithNothingUnlocked_ReachesOnlyThePinnedRecipes()
         {
             var db = new ContentDb(TestContent.Load());
             var have = new HashSet<string>(db.Starters.Where(m => !m.locked).Select(m => m.id));
@@ -179,7 +178,7 @@ namespace Athanor.Tests
                 foreach (var r in db.Recipes) if (r.items.All(have.Contains) && have.Add(r.result)) grew = true;
             }
             var within = db.Recipes.Where(r => r.items.All(have.Contains)).Select(r => Pin(db, r)).OrderBy(x => x).ToList();
-            CollectionAssert.AreEqual(Phase2Recipes.OrderBy(x => x).ToList(), within);
+            CollectionAssert.AreEqual(FreshRecipes.OrderBy(x => x).ToList(), within);
         }
 
         [Test] public void Phase2Content_WithNoPhase3Fields_LoadsWithEmptyGoalsAspectsAndEvents()
@@ -189,21 +188,21 @@ namespace Athanor.Tests
             Assert.AreEqual(4, db.Starters.Count(m => Unlocks.Fresh(db).IsOpen(m.id)));
         }
 
-        [Test] public void Content_Has22Goals_16Aspects_16Events()
+        [Test] public void Content_Has22Goals_16Aspects_27Events()
         {
             var db = new ContentDb(TestContent.Load());
-            Assert.AreEqual(22, db.Goals.Count); Assert.AreEqual(16, db.Aspects.Count); Assert.AreEqual(19, db.Events.Count);
+            Assert.AreEqual(22, db.Goals.Count); Assert.AreEqual(16, db.Aspects.Count); Assert.AreEqual(27, db.Events.Count);
             Assert.AreEqual(3, db.Aspects.Count(a => a.tradeOff));
             Assert.AreEqual(5, db.Aspects.Count(a => a.group == "Engine"));
             Assert.AreEqual(3, db.NoEventWeight);
         }
 
-        [Test] public void Catalysts_ByRarity_4_10_8_0_4()
+        [Test] public void Catalysts_ByRarity_5_13_11_0_5()
         {
             var db = new ContentDb(TestContent.Load());
             // Current content has 7 rarity tiers: Common, Uncommon, Rare, Epic, Legendary, Mythic, WorldSeed
-            // Actual distribution: Common=4, Uncommon=10, Rare=8, Epic=0, Legendary=4, Mythic=0, WorldSeed=0
-            int[] want = { 4, 10, 8, 0, 4, 0, 0 };
+            // Actual distribution: Common=5, Uncommon=13, Rare=11, Epic=0, Legendary=5, Mythic=0, WorldSeed=0
+            int[] want = { 5, 13, 11, 0, 5, 0, 0 };
             for (int k = 0; k < Rarities.All.Length; k++) Assert.AreEqual(want[k], db.Catalysts.Count(c => Rarities.Of(c.rarity) == Rarities.All[k]), Rarities.All[k]);
             Assert.AreEqual(17, db.Catalysts.Count(c => c.locked));
         }
@@ -477,12 +476,12 @@ namespace Athanor.Tests
 
         // ---- unlocks ----------------------------------------------------------------------------------
 
-        [Test] public void Unlocks_Fresh_Has9CatalystsAnd8Starters_AllHasEverything()
+        [Test] public void Unlocks_Fresh_Has17CatalystsAnd8Starters_AllHasEverything()
         {
             var db = new ContentDb(TestContent.Load());
             var fresh = Unlocks.Fresh(db); var all = Unlocks.All(db);
-            Assert.AreEqual(9, db.Catalysts.Count(c => fresh.IsOpen(c.id))); Assert.AreEqual(8, db.Starters.Count(m => fresh.IsOpen(m.id)));
-            Assert.AreEqual(26, db.Catalysts.Count(c => all.IsOpen(c.id))); Assert.AreEqual(13, db.Starters.Count(m => all.IsOpen(m.id)));
+            Assert.AreEqual(17, db.Catalysts.Count(c => fresh.IsOpen(c.id))); Assert.AreEqual(8, db.Starters.Count(m => fresh.IsOpen(m.id)));
+            Assert.AreEqual(34, db.Catalysts.Count(c => all.IsOpen(c.id))); Assert.AreEqual(13, db.Starters.Count(m => all.IsOpen(m.id)));
             var half = Unlocks.Half(db, 3);
             Assert.That(half.Count, Is.GreaterThan(fresh.Count).And.LessThan(all.Count));
         }
@@ -863,7 +862,7 @@ namespace Athanor.Tests
                     Assert.That(r.Hand.Count(h => h == "a" || h == "b"), Is.GreaterThanOrEqualTo(TestContent.Today.handMin), "the hand was not dealt");
                     if (depth < TestContent.FinalDepth) Descend(r);
                 }
-                Assert.AreEqual(3, r.Aspects.Count);
+                Assert.AreEqual(3, r.Aspects.Count(a => a.LastDepth == 0), "one at each aspect depth; an event may add a timed one");
             }
             Assert.That(events, Is.GreaterThan(100)); Assert.That(quiet, Is.GreaterThan(20), "nothing happens sometimes");
         }
@@ -1194,6 +1193,19 @@ namespace Athanor.Tests
             Assert.That(hints, Is.EqualTo(0));
         }
 
+        [Test] public void Event_ThatLeavesTheHandSizeAlone_KeepsTheCardsCarriedOverIt()
+        {
+            var tiny = TestContent.Tiny(); tiny.ultimate = ""; tiny.depthTargets = new[] { 1, 999999, 999999, 999999 };
+            var r = AtEvent(WithEvent(tiny, 1, 5, Option("more", null, null, Fx(Ops.Hand, 3)), WalkOn));
+            r.ChooseEventOption(0);   // a hand of eight at depth 1
+            Descend(r);
+            Assert.AreEqual(RunPhase.EventOffer, r.Phase);
+            int held = r.Hand.Count;
+            Assert.Greater(held, r.HandSize, "the test needs a hand carried over its size");
+            r.ChooseEventOption(r.EventOptions.Count - 1);   // walk on
+            Assert.AreEqual(held, r.Hand.Count, "walking on takes no card");
+        }
+
         [Test] public void Event_Hint_WritesOneInTheJournal()
         {
             var db = new ContentDb(WithGain(Mini(), Fx(Ops.Hint)));
@@ -1365,17 +1377,15 @@ namespace Athanor.Tests
                 }
         }
 
-        [Test] public void InformedPlayer_FreshProfile_WithAspectsAndEvents_WinsSixInTen()
+        // The 60 to 70% target for a fresh profile gave way to the two player tiers (owner 2026-12-04): see RoleSimTests.
+        [Test] public void InformedPlayer_FreshProfile_WithAspectsAndEvents_EndsEveryRun()
         {
             var db = new ContentDb(TestContent.Load());
-            int wins = 0;
             for (int seed = 1; seed <= 60; seed++)
             {
                 var run = AutoplayFull(db, seed, Unlocks.Fresh(db));
                 Assert.That(run.Phase, Is.EqualTo(RunPhase.Won).Or.EqualTo(RunPhase.Lost), "seed " + seed + " did not end");
-                if (run.Phase == RunPhase.Won) wins++;
             }
-            Assert.That(wins, Is.InRange(33, 48), "wins " + wins + "/60: the owner's target for a fresh profile is 60 to 70%");
         }
 
         [Test] public void InformedPlayer_FullProfile_WithAspectsAndEvents_WinsEightInTen()

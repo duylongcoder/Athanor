@@ -35,7 +35,7 @@ namespace Athanor.Tests
         [Test] public void ComboRecipes_ByItemCount_FallInTheExpectedRanges()
         {
             Assert.That(db.Recipes.Count(r => r.items.Length == 3), Is.InRange(15, 19), "three-item");
-            Assert.That(db.Recipes.Count(r => r.items.Length == 4), Is.InRange(5, 8), "four-item");
+            Assert.That(db.Recipes.Count(r => r.items.Length == 4), Is.InRange(2, 4), "four-item");   // the rarity floor shortened most of them
             Assert.That(db.Recipes.Count(r => r.items.Length == 5), Is.InRange(2, 4), "five-item");
         }
 
@@ -66,19 +66,19 @@ namespace Athanor.Tests
             foreach (var id in deadEnds) Assert.IsTrue(data.recipes.Any(r => r.result == id), id + " is made by no recipe");
         }
 
-        [Test] public void Catalysts_InTheLoadedContent_Number26With9OfThemOpen()
+        [Test] public void Catalysts_InTheLoadedContent_Number34With17OfThemOpen()
         {
-            Assert.AreEqual(26, db.Catalysts.Count);
-            Assert.AreEqual(9, db.Catalysts.Count(c => !c.locked));
+            Assert.AreEqual(34, db.Catalysts.Count);
+            Assert.AreEqual(17, db.Catalysts.Count(c => !c.locked));
         }
 
-        [Test] public void DepthTargets_InTheLoadedContent_Are300To37500ThenGrowByFivePercentToTheLastDepth()
+        [Test] public void DepthTargets_InTheLoadedContent_Are300To19893ThenGrowByTenPercentToTheLastDepth()
         {
             Assert.AreEqual(100, db.FinalDepth);
-            Assert.AreEqual(300, db.TargetFor(1)); Assert.AreEqual(1500, db.TargetFor(2));
-            Assert.AreEqual(7500, db.TargetFor(3)); Assert.AreEqual(37500, db.TargetFor(4));
-            Assert.AreEqual(39375, db.TargetFor(5), "x1.05 a depth from depth 5 (D18)");
-            for (int d = 5; d < db.FinalDepth; d++) Assert.Greater(db.TargetFor(d), db.TargetFor(d - 1), "depth " + d);
+            var first = new long[] { 300, 495, 816, 1347, 2223, 3446, 5342, 8280, 12834, 19893 };
+            for (int d = 1; d <= first.Length; d++) Assert.AreEqual(first[d - 1], db.TargetFor(d), "depth " + d);
+            Assert.AreEqual(21882, db.TargetFor(11), "x1.10 a depth from depth 11 (owner 2026-12-04)");
+            for (int d = 2; d < db.FinalDepth; d++) Assert.Greater(db.TargetFor(d), db.TargetFor(d - 1), "depth " + d);
             Assert.Less(db.TargetFor(db.FinalDepth - 1), long.MaxValue, "the curve stays inside a long");
             Assert.AreEqual(0, db.TargetFor(db.FinalDepth));
         }

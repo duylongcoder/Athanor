@@ -258,6 +258,7 @@ namespace Athanor.Gameplay
             if (index < 0 || index >= eventOptions.Count) throw new ArgumentException("no such option: " + index);
             var option = eventOptions[index];
             Record(RunActionKind.ChooseEvent, index);
+            int handWas = HandSize;
             var result = new EventResult();
             foreach (var c in option.cost ?? new EffectData[0]) Apply(c, result);
             int roll = eventRng.Range(option.outcomes.Sum(x => x.weight));
@@ -270,7 +271,7 @@ namespace Athanor.Gameplay
             result.Text = outcome.text;
             foreach (var g in outcome.gain ?? new EffectData[0]) Apply(g, result);
             CurrentEvent = null; eventOptions = new List<EventOption>();
-            TrimHand();
+            TrimHand(handWas);
             RebuildRules();
             if (giftPending)
             {
@@ -283,10 +284,11 @@ namespace Athanor.Gameplay
             return result;
         }
 
-        /// <summary>The hand was dealt before the event: when the event made it smaller, the last cards drawn go back.</summary>
-        void TrimHand()
+        /// <summary>The hand was dealt before the event: when the event made it smaller (from <paramref name="sizeWas"/>), the last
+        /// cards drawn go back. Cards already carried over the size stay.</summary>
+        void TrimHand(int sizeWas)
         {
-            for (int extra = hand.Count(IsMain) - HandSize; extra > 0; extra--)
+            for (int extra = Math.Min(hand.Count(IsMain), sizeWas) - HandSize; extra > 0; extra--)
             {
                 int i = hand.FindLastIndex(IsMain);
                 satchel.Discard(new[] { hand[i] });

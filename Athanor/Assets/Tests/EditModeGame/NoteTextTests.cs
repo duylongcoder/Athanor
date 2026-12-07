@@ -101,5 +101,35 @@ namespace Athanor.Tests
         [TestCase("vi", "Một ô bị chặn ở tầng này")]
         public void NoteText_BlockTile_MatchesTheOldWording(string lang, string expected) =>
             Assert.AreEqual(expected, Text(lang, new EventNote { key = "note.block_tile" }));
+
+        [TestCase("en", 1, "Iron Ore for 1 depth")]
+        [TestCase("en", 2, "Iron Ore for 2 depths")]
+        [TestCase("vi", 2, "Iron Ore trong 2 tầng")]
+        public void NoteText_TempAspect_NamesTheAspectAndHowLong(string lang, int n, string expected) =>
+            Assert.AreEqual(expected, Text(lang, new EventNote { key = "note.temp_aspect", item = Item, n = n, plural = true }));
+
+        [Test]
+        public void OptionSummary_TimedAspect_NamesTheAspectAndHowLong()
+        {
+            // Arrange
+            EditorGlobals.Inject();
+            Loc.Set(Loc.English);
+            var db = new ContentDb(ContentAssets.Data());
+            var option = System.Array.Find(ContentAssets.Data().events, e => e.id == "kindled_brazier").options[0];
+            // Act and assert
+            Assert.AreEqual("Kiln Tile for 2 depths", Wording.OptionSummary(option, db));
+        }
+
+        [Test]
+        public void OptionSummary_GambleOfTimedAspects_NamesThemOnly_SoTheLineFits()
+        {
+            // Arrange
+            EditorGlobals.Inject();
+            Loc.Set(Loc.English);
+            var db = new ContentDb(ContentAssets.Data());
+            var option = System.Array.Find(ContentAssets.Data().events, e => e.id == "mirror_pool").options[0];
+            // Act and assert
+            Assert.AreEqual("60% Doubled Tile / 40% Volatile Tile", Wording.OptionSummary(option, db));
+        }
     }
 }

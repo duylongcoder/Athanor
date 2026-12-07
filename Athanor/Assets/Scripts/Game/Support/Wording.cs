@@ -91,7 +91,7 @@ namespace Athanor.Game
         }
 
         /// <summary>A few words for one event effect, as it is shown under an option before it is taken.</summary>
-        public static string Effect(EffectData fx)
+        public static string Effect(EffectData fx, ContentDb db, bool brief = false)
         {
             int n = fx.amount;
             switch (fx.op)
@@ -109,28 +109,31 @@ namespace Athanor.Game
                 case Ops.HeatTile: return Loc.T("effect.heat_tile");
                 case Ops.CatalystUpgrade: return Loc.T("effect.catalyst_upgrade");
                 case Ops.CatalystGift: return Loc.T("effect.catalyst_gift");
+                case Ops.TempAspect:
+                    string aspect = System.Linq.Enumerable.First(db.Aspects, a => a.id == fx.arg).name;
+                    return brief ? aspect : Loc.P("note.temp_aspect", System.Math.Max(1, n), ("item", aspect));
                 default: return null;
             }
         }
 
-        static string Join(EffectData[] list)
+        static string Join(EffectData[] list, ContentDb db, bool brief = false)
         {
             var parts = new List<string>();
-            foreach (var fx in list ?? new EffectData[0]) { var w = Effect(fx); if (w != null) parts.Add(w); }
+            foreach (var fx in list ?? new EffectData[0]) { var w = Effect(fx, db, brief); if (w != null) parts.Add(w); }
             return string.Join(", ", parts);
         }
 
         /// <summary>What an option costs and what it may give: "give up a discovery: +1 trial", "50% +1 trial / 50% lose a card".</summary>
-        public static string OptionSummary(EventOption o)
+        public static string OptionSummary(EventOption o, ContentDb db)
         {
-            string cost = Join(o.cost);
+            string cost = Join(o.cost, db);
             int total = 0;
             foreach (var x in o.outcomes) total += x.weight;
             string nothing = Loc.T("effect.nothing");
             var gains = new List<string>();
             foreach (var x in o.outcomes)
             {
-                string g = Join(x.gain);
+                string g = Join(x.gain, db, o.outcomes.Length > 1);     // a gamble's line holds two gains: names only
                 if (g.Length == 0) g = nothing;
                 gains.Add(o.outcomes.Length > 1 ? Loc.T("effect.chance", ("pct", Mathf.RoundToInt(100f * x.weight / total)), ("gain", g)) : g);
             }
@@ -157,7 +160,7 @@ namespace Athanor.Game
         /// <summary>An event note (a key and its arguments from the core) in this language.</summary>
         public static string NoteText(EventNote note) =>
             note.plural
-                ? Loc.P(note.key, note.n)
+                ? Loc.P(note.key, note.n, ("item", note.item))
                 : Loc.T(note.key, ("n", note.n), ("item", note.item), ("a", note.item), ("b", note.other),
                     ("kind", Loc.Vi ? Loc.Indef(note.kind) : note.kind));
 

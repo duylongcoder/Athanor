@@ -91,7 +91,7 @@ namespace Athanor.Game
                 if (i >= count) continue;
                 rows[i].over = rows[i].down = false; rows[i].look = -1;
                 rows[i].label.Text = Wording.OptionLabel(e, run.EventOptions[i]);
-                rows[i].summary.Text = Loc.Upper(Wording.OptionSummary(run.EventOptions[i]));
+                rows[i].summary.Text = Loc.Upper(Wording.OptionSummary(run.EventOptions[i], run.Db));
             }
             outcome.Text = ""; foreach (var n in notes) n.Text = "";
             proceed.gameObject.SetActive(false);

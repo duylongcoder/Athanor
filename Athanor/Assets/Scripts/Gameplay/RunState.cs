@@ -23,6 +23,8 @@ namespace Athanor.Gameplay
     public sealed partial class RunState
     {
         readonly ContentDb db;
+        /// <summary>The content this run plays on.</summary>
+        public ContentDb Db => db;
         readonly Unlocks unlocks;
         Journal journal;
         readonly List<RunAction> log = new List<RunAction>();
@@ -370,13 +372,14 @@ namespace Athanor.Gameplay
             }
             else if (pick != null && full) throw new ArgumentException("every slot is held: name the catalyst " + id + " replaces");
             // taken after a cleared depth it first acts in the next one; an event's gift acts in this one
+            int handWas = HandSize;
             if (pick != null) Hold(pick, Phase == RunPhase.GiftOffer ? Depth : Depth + 1, slot);
             Record(RunActionKind.ChooseCatalyst, id: id, drop: drop);
             offer = new List<CatalystData>();
             if (Phase == RunPhase.GiftOffer)
             {
                 // the event's gift: the same depth goes on
-                TrimHand();
+                TrimHand(handWas);
                 RebuildRules();
                 Advance();
                 return;

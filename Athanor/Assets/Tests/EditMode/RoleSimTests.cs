@@ -26,6 +26,31 @@ namespace Athanor.Tests
             Assert.That(career.Depth.Max(), Is.GreaterThanOrEqualTo(3), "deepest " + career.Depth.Max());
         }
 
+        // The two player tiers the owner set on 2026-12-04 (docs/handover/PLAN-R3.md § 10): the bands the depth targets were picked by.
+
+        // 100 seeds and 20 players: the whole runs of the plan (200, 60 x 30) take more than ten minutes on Mono.
+
+        [TestCase(false), TestCase(true), Timeout(600000)]
+        public void Expert_Over100Seeds_ReachesDepthTenInTheOwnersBand(bool fullProfile)
+        {
+            var db = new ContentDb(TestContent.Load());
+            var runs = Enumerable.Range(1, 100).Select(seed => Sim.Autoplay(db, seed, RunOptions.Full(fullProfile ? Unlocks.All(db) : Unlocks.Fresh(db)))).ToList();
+            int reached = runs.Count(r => r.Depth >= 10);   // a run won by a seed before depth 10 does not count
+            Assert.That(reached, Is.InRange(65, 85), "depth 10 in " + reached + "/100: the target is 65 to 85%");
+        }
+
+        [Test, Timeout(600000)] public void Learner_TwentyPlayersOverThirtyRuns_FirstReachesDepthTenWhenTheOwnerAsks()
+        {
+            var db = new ContentDb(TestContent.Load());
+            var careers = Enumerable.Range(1, 20).Select(player => Sim.Play(db, false, player, 30)).ToList();
+            var first = careers.Select(c => c.Depth.FindIndex(d => d >= 10) + 1).ToList();   // 0: never
+            Assert.AreEqual(0, first.Count(run => run == 0), "players who never reached depth 10 in 30 runs");
+            first.Sort();
+            Assert.That(first[first.Count / 2], Is.InRange(8, 20), "median run of the first depth 10");
+            double early = careers.SelectMany(c => c.Depth.Take(3)).Average();
+            Assert.Less(early, 5.0, "average depth of the first three runs");
+        }
+
         [Test] public void Admin_WithinADozenRuns_WinsFromAFreshProfile()
         {
             var db = new ContentDb(TestContent.Load());
