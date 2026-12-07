@@ -179,3 +179,10 @@ __pycache__/
 
 # graphify rebuilds this on every run; it filled the diffs (cleanup 2026-12-07)
 /graphify-out/cache/
+
+# local run output (cleanup 2026-12-07)
+/editmode-results.xml
+/playmode-results.xml
+/sound-tests.xml
+/Athanor/web-dev-p4/
+/tools/sim/report.html
