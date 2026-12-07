@@ -15,8 +15,8 @@ count: 9
 ## Tests
 - `Build_RealContent_OneEnglishPagePerBandButNoWorldSeed`
 - `Build_WorldSeeds_AreNotListed`
-- `RecipeTotal_IsEightyFour_AndKnownSeedRecipesAreNotFound`
-- `GoalStats_CountLikeTheJournal_SeedRecipesAddNothingAndEightyFourComplete`
+- `RecipeTotal_IsEightyFive_AndKnownSeedRecipesAreNotFound`
+- `GoalStats_CountLikeTheJournal_SeedRecipesAddNothingAndEightyFiveComplete`
 - `Build_CommonBand_ListsStartersFirstThenTierOneAndNoStarterHasARarity`
 - `Build_AllPages_OrderIsRarityThenTierThenOrdinalId`
 - `PageOf_RealMaterials_AndIndexInPageFindThem`

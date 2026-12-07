@@ -5,7 +5,7 @@ tags: [moc/content]
 ---
 
 # Materials
-83 materials, 87 recipes. Ultimate: [[mat.worldseed_flowing|Flowing Worldseed]].
+83 materials, 88 recipes. Ultimate: [[mat.worldseed_flowing|Flowing Worldseed]].
 
 | Tier | Materials |
 |---|---|

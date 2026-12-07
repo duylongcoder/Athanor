@@ -27,7 +27,7 @@ tags: [moc/content]
 | [[evt.quiet_room|A Keeper's Room]] | Lore | 1–100 | 1 | 1 |
 | [[evt.names_in_wall|Names in the Wall]] | Lore | 5–5 | 1 | 1 |
 | [[evt.warm_roots|Warm Roots]] | Lore | 10–10 | 1 | 1 |
-| [[evt.pinned_note|A Pinned Note]] | Lore | 5–5 | 1 | 1 |
+| [[evt.pinned_note|A Pinned Note]] | Lore | 15–15 | 1 | 1 |
 | [[evt.kindled_brazier|A Kindled Brazier]] | Boon | 5–100 | 1 | 1 |
 | [[evt.echoing_vault|An Echoing Vault]] | Choice | 5–100 | 2 | 2 |
 | [[evt.mirror_pool|A Mirror Pool]] | Gamble | 5–100 | 2 | 2 |

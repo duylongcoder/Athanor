@@ -19,5 +19,6 @@ tags: [content/material, kind/Crystal, tier/1]
 
 ## Used in
 - [[mat.hearth_glass|Hearth Glass]] + [[mat.steam_wisp|Steam Wisp]] → [[mat.storm_glass|Storm Glass]] _(heat ≥ 10)_
+- [[mat.lightning_sand|Lightning Sand]] + [[mat.hearth_glass|Hearth Glass]] → [[mat.storm_glass|Storm Glass]] _(heat ≥ 10)_
 
 Back to [[Materials]]

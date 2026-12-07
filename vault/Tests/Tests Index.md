@@ -5,7 +5,7 @@ tags: [moc/tests]
 ---
 
 # Tests
-873 test methods in 97 files. Run: `unity test Athanor --mode EditMode`.
+878 test methods in 98 files. Run: `unity test Athanor --mode EditMode`.
 
 - [[CatalystSwapTests]] — 11 tests · covers [[ContentData]], [[ContentDb]], [[Effects]], [[Journal]], [[Ops]], [[RunInvariants]], [[RunOptions]], [[RunPhase]]
 - [[ChainTests]] — 26 tests · covers [[Bench]], [[ChainPlan]], [[ChainPlanner]], [[ContentDb]]
@@ -20,11 +20,11 @@ tags: [moc/tests]
 - [[JournalPagesTests]] — 9 tests · covers [[ContentData]], [[ContentDb]], [[Journal]], [[JournalPages]], [[Profile]], [[Rarities]], [[StatIds]]
 - [[LangTests]] — 21 tests · covers [[Lang]]
 - [[LoreTests]] — 9 tests · covers [[AutoMove]], [[AutoPlayer]], [[ContentData]], [[ContentDb]], [[Journal]], [[Ops]], [[Profile]], [[ProfileData]]
-- [[Phase3Tests]] — 99 tests · covers [[AspectEffects]], [[AutoMove]], [[AutoPlayer]], [[Bench]], [[BenchRules]], [[ChainPlanner]], [[ContentData]], [[ContentDb]]
+- [[Phase3Tests]] — 100 tests · covers [[AspectEffects]], [[AutoMove]], [[AutoPlayer]], [[Bench]], [[BenchRules]], [[ChainPlanner]], [[ContentData]], [[ContentDb]]
 - [[RarityFloorTests]] — 9 tests · covers [[ContentData]], [[ContentDb]], [[Rarities]]
 - [[RarityReportTests]] — 1 tests · covers [[AutoMove]], [[AutoPlayer]], [[ContentDb]], [[Journal]], [[Rarities]], [[RunOptions]], [[RunPhase]], [[RunState]]
 - [[RarityTests]] — 20 tests · covers [[ContentData]], [[ContentDb]], [[Effects]], [[Journal]], [[Ops]], [[Rarities]], [[RunOptions]], [[RunPhase]]
-- [[RoleSimTests]] — 2 tests · covers [[ContentDb]], [[Journal]], [[Sim]]
+- [[RoleSimTests]] — 3 tests · covers [[ContentDb]], [[Journal]], [[RunOptions]], [[Sim]], [[Unlocks]]
 - [[RulesTests]] — 21 tests · covers [[AspectEffects]], [[ContentData]], [[ContentDb]], [[Journal]], [[Ops]], [[Profile]], [[ProfileData]], [[RulesData]]
 - [[RunInvariantsTests]] — 8 tests · covers [[AutoMove]], [[AutoPlayer]], [[Bench]], [[BenchRules]], [[ContentDb]], [[DevCheat]], [[IgniteOutcome]], [[IgniteResolver]]
 - [[RunSaveTests]] — 6 tests · covers [[AutoPlayer]], [[Bench]], [[ContentDb]], [[DevCheat]], [[Journal]], [[Rng]], [[RunAction]], [[RunActionKind]]
@@ -62,7 +62,7 @@ tags: [moc/tests]
 - [[MainDepthTests]] — 7 tests · covers [[Bench]], [[BenchView]], [[CameraSway]], [[DepthLayer]], [[DepthMath]], [[DepthMood]], [[DepthRig]], [[GameManager]]
 - [[MainDevHookTests]] — 4 tests · covers [[BenchView]], [[DepthMath]], [[GameManager]]
 - [[MotionTests]] — 3 tests · covers [[Fade]], [[Motion]]
-- [[NoteTextTests]] — 13 tests · covers [[EditorGlobals]], [[EventNote]], [[Kind]], [[Loc]], [[Wording]]
+- [[NoteTextTests]] — 16 tests · covers [[ContentAssets]], [[ContentDb]], [[EditorGlobals]], [[EventNote]], [[Kind]], [[Loc]], [[Wording]]
 - [[PauseTests]] — 12 tests · covers [[Clickable]], [[ContentAssets]], [[ContentDb]], [[Cue]], [[Haptics]], [[Journal]], [[PauseMenu]], [[Profile]]
 - [[PrefabBakeTests]] — 40 tests · covers [[Bench]], [[BenchView]], [[CardView]], [[CatalystChoiceView]], [[ChoiceCard]], [[Clickable]], [[ContentAssets]], [[ContentDb]]
 - [[RarityStarsTests]] — 5 tests · covers [[CardView]], [[ContentAssets]], [[ContentDb]], [[Rarities]], [[RarityStars]], [[Wording]]

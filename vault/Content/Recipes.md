@@ -5,7 +5,7 @@ tags: [moc/content]
 ---
 
 # Recipes
-87 recipes. Result tier is the tier of the product.
+88 recipes. Result tier is the tier of the product.
 
 | # | Recipe | Result tier |
 |---|---|---|
@@ -96,3 +96,4 @@ tags: [moc/content]
 | 84 | [[mat.reliquary_bone|Reliquary Bone]] + [[mat.grave_lantern|Grave Lantern]] + [[mat.void_pearl|Void Pearl]] → [[mat.ossuary_crown|Ossuary Crown]] _(heat ≥ 22)_ | 11 |
 | 85 | [[mat.ball_lightning|Ball Lightning]] + [[mat.salt_of_ages|Salt of Ages]] + [[mat.aurora_dust|Aurora Dust]] → [[mat.storm_philter|Storm Philter]] _(heat ≥ 22)_ | 11 |
 | 86 | [[mat.green_bronze|Green Bronze]] + [[mat.sun_amalgam|Sun Amalgam]] → [[mat.copper_sun|Copper Sun]] _(heat ≥ 22)_ | 10 |
+| 87 | [[mat.lightning_sand|Lightning Sand]] + [[mat.hearth_glass|Hearth Glass]] → [[mat.storm_glass|Storm Glass]] _(heat ≥ 10)_ | 6 |

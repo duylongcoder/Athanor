@@ -17,6 +17,7 @@ tags: [content/material, kind/Crystal, tier/6]
 ## Made by
 - [[mat.steam_wisp|Steam Wisp]] + [[mat.frost_salt|Frost Salt]] → [[mat.storm_glass|Storm Glass]] _(heat ≥ 10)_
 - [[mat.hearth_glass|Hearth Glass]] + [[mat.steam_wisp|Steam Wisp]] → [[mat.storm_glass|Storm Glass]] _(heat ≥ 10)_
+- [[mat.lightning_sand|Lightning Sand]] + [[mat.hearth_glass|Hearth Glass]] → [[mat.storm_glass|Storm Glass]] _(heat ≥ 10)_
 
 ## Used in
 - [[mat.unicorn_horn|Unicorn Horn]] + [[mat.storm_glass|Storm Glass]] → [[mat.aurora_dust|Aurora Dust]] _(heat ≥ 14)_

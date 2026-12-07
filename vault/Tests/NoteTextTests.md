@@ -3,14 +3,14 @@ generated: true
 type: test
 file: Athanor/Assets/Tests/EditModeGame/NoteTextTests.cs
 tags: [test]
-count: 13
+count: 16
 ---
 
 # NoteTextTests
-`Athanor/Assets/Tests/EditModeGame/NoteTextTests.cs` — 13 tests
+`Athanor/Assets/Tests/EditModeGame/NoteTextTests.cs` — 16 tests
 
 ## Covers
-[[EditorGlobals]], [[EventNote]], [[Kind]], [[Loc]], [[Wording]]
+[[ContentAssets]], [[ContentDb]], [[EditorGlobals]], [[EventNote]], [[Kind]], [[Loc]], [[Wording]]
 
 ## Tests
 - `NoteText_Trials_MatchesTheOldWording`
@@ -26,3 +26,6 @@ count: 13
 - `NoteText_Became_MatchesTheOldWording`
 - `NoteText_FirstTriple_MatchesTheOldWording`
 - `NoteText_BlockTile_MatchesTheOldWording`
+- `NoteText_TempAspect_NamesTheAspectAndHowLong`
+- `OptionSummary_TimedAspect_NamesTheAspectAndHowLong`
+- `OptionSummary_GambleOfTimedAspects_NamesThemOnly_SoTheLineFits`

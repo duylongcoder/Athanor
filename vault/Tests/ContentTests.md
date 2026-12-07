@@ -20,8 +20,8 @@ count: 43
 - `ComboRecipes_ByItemCount_FallInTheExpectedRanges`
 - `Ultimate_TracedBackThroughRecipes_IsReachableViaAtLeastOneCombo`
 - `EveryDiscovery_ExceptKnownDeadEnds_IsUsedOrIsAWorldSeed`
-- `Catalysts_InTheLoadedContent_Number26With9OfThemOpen`
-- `DepthTargets_InTheLoadedContent_Are300To37500ThenGrowByFivePercentToTheLastDepth`
+- `Catalysts_InTheLoadedContent_Number34With17OfThemOpen`
+- `DepthTargets_InTheLoadedContent_Are300To19893ThenGrowByTenPercentToTheLastDepth`
 - `Events_EveryDepthOfTheRun_HasAnEventWithAnEffectThatCanCome`
 - `DepthNames_InTheLoadedContent_AreOnePerDepthAndAllDifferent`
 - `EveryRecipe_InTheLoadedContent_UsesItemsForm`

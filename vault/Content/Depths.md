@@ -9,15 +9,15 @@ tags: [moc/content]
 | Depth | Name | Potency target |
 |---|---|---|
 | 1 | The Shallow Cellar | 300 |
-| 2 | The Dripping Stair | 1500 |
-| 3 | The Humming Dark | 7500 |
-| 4 | The Root of Stone | 37500 |
-| 5 | The Quiet Below | ultimate |
-| 6 | The Low Gallery | ultimate |
-| 7 | The Moss Steps | ultimate |
-| 8 | The Salt Seam | ultimate |
-| 9 | The Cold Hearth | ultimate |
-| 10 | The First Landing | ultimate |
+| 2 | The Dripping Stair | 495 |
+| 3 | The Humming Dark | 816 |
+| 4 | The Root of Stone | 1347 |
+| 5 | The Quiet Below | 2223 |
+| 6 | The Low Gallery | 3446 |
+| 7 | The Moss Steps | 5342 |
+| 8 | The Salt Seam | 8280 |
+| 9 | The Cold Hearth | 12834 |
+| 10 | The First Landing | 19893 |
 | 11 | The Wide Bench | ultimate |
 | 12 | The Ash Door | ultimate |
 | 13 | The Lantern Well | ultimate |

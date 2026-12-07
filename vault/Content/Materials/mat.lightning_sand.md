@@ -20,5 +20,6 @@ tags: [content/material, kind/Powder, tier/0]
 ## Used in
 - [[mat.lightning_sand|Lightning Sand]] + [[mat.moondust|Moondust]] → [[mat.static_dust|Static Dust]]
 - [[mat.lightning_sand|Lightning Sand]] + [[mat.salt_crystal|Salt Crystal]] → [[mat.spark_quartz|Spark Quartz]]
+- [[mat.lightning_sand|Lightning Sand]] + [[mat.hearth_glass|Hearth Glass]] → [[mat.storm_glass|Storm Glass]] _(heat ≥ 10)_
 
 Back to [[Materials]]

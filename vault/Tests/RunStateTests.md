@@ -54,7 +54,7 @@ count: 45
 - `Bot_PlacesFiveItemCombo_WithTheLiveliestOnTheCentre`
 - `Bot_WithARecipeAskingForCompany_GivesItTheCompanyItNeeds`
 - `Bot_WithAMadeDiscoveryAskingForCompany_GivesItTheCompanyItNeeds`
+- `Bot_WithTwoRecipes_PlansByTheOneThatNeedsNoStarterWonFromAGoal`
 - `Bot_DoesNotThrowAwayADiscovery_WhenForcedToIgnite`
-- `ScriptedRun_WithSeedOne_ReachesWon`
 - `InformedPlayer_Over40Seeds_WinsMostSeeds`
 - `InformedPlayer_Over40Seeds_RarelyFiresAFiveItemCombo`
