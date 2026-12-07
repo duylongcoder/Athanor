@@ -63,10 +63,10 @@ asking for more potency, end in one substance the game never names in advance (t
 by n), then catalysts, then the hub tile's aspect multiplier, plus flat bonuses. A pair is x1, a 5-item combo x4. The first-ever
 discovery also plays the full reaction cutscene; known reactions play a short one.
 
-**Content kinds** (counts from the content assets, as in `tools/content/snapshot.json`, 2026-11-19): 83 materials (13 starters at tier 0, 8 / 7 / 7 / 7 / 7 / 6 / 5 / 5 / 5 / 5 / 5 at tiers 1 to 11,
-the three WorldSeeds at tier 12; 5 locked until won), 7 kinds (Potion, Crystal, Metal, Beast, Powder, Plant, Ore), 87 recipes
-(62 pairs, 16 three-item, 7 four-item, 2 five-item), 26 catalysts (4 Common, 10 Uncommon, 8 Rare, 4 Legendary; 17 locked, 9 open on a
-fresh profile), 16 aspects, 19 events, 22 goals.
+**Content kinds** (counts from the content assets, as in `tools/content/snapshot.json`, 2026-12-05): 83 materials (13 starters at tier 0, 8 / 7 / 7 / 7 / 7 / 6 / 5 / 5 / 5 / 5 / 5 at tiers 1 to 11,
+the three WorldSeeds at tier 12; 5 locked until won), 7 kinds (Potion, Crystal, Metal, Beast, Powder, Plant, Ore), 88 recipes
+(67 pairs, 17 three-item, 2 four-item, 2 five-item), 34 catalysts (5 Common, 13 Uncommon, 11 Rare, 5 Legendary; 17 locked, 17 open on a
+fresh profile), 16 aspects, 27 events, 22 goals.
 
 **Aspects** (run-long bench modifiers, `scope` Tile / Link / Bench, `group` Cheap or Engine). Offer: 3 distinct candidates drawn
 with the run's aspect RNG (`seed ^ 0x2545F491`); a tile-bound aspect shows its tile on the offer card and keeps it. The 16:
@@ -292,6 +292,9 @@ Rules, Catalysts, Aspects, Events, Event_Options, Goals, Recipe_Rarity_Gaps, Sco
 owner until shared): [Athanor - Data tables](https://docs.google.com/spreadsheets/d/1IUxSKlFAAS9r9iEIeCChNclE6p3CFYbZr_qV3YTwvBA/edit).
 The sheets are a generated view: edit the content assets, never the sheet; the Google copy does not update itself.
 
+**Balance simulator** (2026-12-05). `tools/sim` runs the game's own rules and bots outside Unity (.NET 10) and writes
+`tools/sim/out/report.html`; `-- serve` lets the numbers be changed in the browser. Usage: `tools/sim/README.md`.
+
 **`lang/*.json`**: every `en` key exists in `vi`; `{x}` placeholders match (CI check LANG). Player-visible strings are `Lang` keys.
 Content texts are localized per the settings rule above.
 
@@ -433,6 +436,23 @@ One line each. A decision is written here before it is relied on. Superseded and
 - 2026-11-28 (owner): **rarity stars**: Epic 4 stars (purple), Legendary 5 stars (gold-orange), Mythic 6 stars (red); the lower rarities keep what they show today; starters and WorldSeed show none.
 - 2026-11-28 (owner): the **newcomer difficulty** after the re-tier (depth-4 losses 16% to 30%, average depth 2.99 to 3.23, `newcomer` report) is kept as it is for now. The owner will consult others and adjust later (section 7, item 13).
 - 2026-11-28 (owner, Release 1 tier thresholds): the **`attuned_tile` aspect** ("one tier higher") now adds **three tiers** (one old tier on the 12-tier scale), followed by a balance run; the bot heuristic `score += 2 * tier` in `Sim.cs` stays as it is; the **`tier_seeker` card text** reads "tier 7 or higher" (en and vi) to match the rule; report totals that still read "of 87" / "of 22" are computed from the content in a later pass; `story.ending.1` kept "hạt mầm" until the endings were reworked (now "hạt giống", handover D11).
+- 2026-12-05 (owner, chosen from recommendations): fixes to the 0.7.0 content. Lightning Sand gets a third partner through a new
+  recipe, Lightning Sand + Hearth Glass -> Storm Glass (Reaction Index 10), 88 recipes in all. `pinned_note` comes at depth 15
+  (supersedes its 2026-12-04 default of 5), so the lore keeps its order. The content test for four-item recipes follows the
+  rarity-floor content (2 to 4, was 5 to 8). The scripted players' bot takes, of two recipes for a material, the one that needs no
+  starter won from a goal (without this the new recipe led a fresh profile's bot down a road it could not walk). The two player
+  tiers are now tests (`RoleSimTests`, 100 seeds and 20 learners to fit CI); the informed bot's 60 to 70% WorldSeed test of a fresh
+  profile and the seed-one win are gone with them (decision of 2026-12-04). Walking on at an event no longer takes back cards
+  carried over the hand size. The PlayMode autoplay baselines (seeds 11, 22, 33) are recorded again: they still held the runs from
+  before the 0.7.0 targets and cards. The loss-sound test plays seed 24, which the bot loses (seed 6 wins since 0.7.0).
+  An event that lays a timed aspect names it and its depths, under the option and after it (`note.temp_aspect`); a gamble's
+  option line names the two aspects only, to fit the panel. Aspect names stay English, as on the aspect cards.
+- 2026-12-05 (owner approved in chat): **balance simulator** `tools/sim`. Player types: `random` (random cards and choices, the floor),
+  `free` (plays a recipe it already knows when it sees one, drops the rest at random, no experiments), `hardcore` (the learning bot
+  `Newcomer`). A profile at X% has done X% of the goals in content order (rewards drawn) and knows X% of the recipes, lowest tier
+  first; 100% has every locked item open. Each player plays 200 runs in a row, 30 players a case. The WorldSeed chance and the Descent
+  cap of PLAN-R3 § 12 exist only in the tool (off by default); the game's rules are unchanged. The data sheets of this content are
+  labelled 0.7.0; the game's version number is not changed.
 - 2026-12-04 (owner, **to be implemented**): **run-based play only.** Checkpoints at 10/30/60 and saving/continuing a run are both removed; every run starts at depth 1 and quitting drops it. Supersedes handover B11, B21 and D18 point 5.
 - 2026-12-04 (owner, **to be implemented**): with all catalyst slots held, a **swap screen** offers the 3 new catalysts beside the held ones (take one and drop one, or skip), fitting 640x360 with no scroll and nothing cut. Supersedes D18 point 2 for the offer after a depth.
 - 2026-12-04 (owner, **to be implemented**): an **event comes once every 5 depths**; the event list is reviewed first (data sheets).
@@ -680,7 +700,7 @@ way down. So do you." · 3 "Something below keeps a slow, warm note." · 4 "The 
 like a breath); 4 pale root tips pressing on the glass (roots creep a pixel at a time, then hold); 5 near black with one faint point
 of light low in the glass (still; the point flickers once in a long while). Palette stays inside the game palette.
 
-**Lore events** (`quiet_room`, `names_in_wall` depths 1 to 2, `warm_roots` depths 3 to 4, `pinned_note` depth 5) say the story in
+**Lore events** (`quiet_room`, `names_in_wall` depth 5, `warm_roots` depth 10, `pinned_note` depth 15) say the story in
 order: the Keepers before you, the cellar is alive, what to do at the bottom (the pinned note reads "Plant it. Do not climb back.").
 They have one "Go on" option and no effect.
 
