@@ -1,0 +1,34 @@
+informed, one catalyst removed: wins of 200: bellows 139, bestiary 137, heart_tile 128, first_spark 124, crooked_mirror 147, hourglass 147, deep_satchel 147, eureka_lens 147, resonant_slab 147, quiet_bench 147, herbarium 124, alembic 129, wide_crucible 141, quick_hands 129, grain_of_gold 136, tier_seeker 147, hearth_habit 147, second_wind 147, warm_bench 147, salvage 147, cascade 147, descent 147, tinkers_eye 147, bottomless_satchel 147, philosophers_fire 147, last_breath 147, spark_vial 131, borrowed_hourglass 126, spilled_satchel 116, keepers_loan 126, lens_of_first_light 126, rolling_ember 127, crooked_shard 127, bright_coal 124
+informed: wins 147/200, trials to spare 6, won through a combo-made ingredient 0
+informed: lost at depth 1..12: 2 0 0 0 0 0 0 3 6 28 9 5; depth 1 cleared on the first trial 18/200
+informed: reactions per run by size 2/3/4/5: 65.63 / 3.53 / 0.75 / 0.13; runs with a 5-item combo 23/200; ignites per run 35.4; longest chain avg 4.3 max 6; sputters per run 2.44
+informed: trials used to clear depth 1..4 (avg): 2.5 2.2 2.7 2.9
+informed: combos, fired total (runs): 3 chimera_hide 67 (60); 3 hearth_glass 137 (119); 3 thunder_ingot 41 (38); 3 worldseed_flowing 147 (147); 3 wyrm_ichor 313 (151); 4 forge_slag 79 (74); 4 witch_salve 71 (61); 5 dream_spore 7 (7); 5 primal_bloom 18 (17)
+informed, no catalysts: wins 56/200, lost at depth 1..8: 2 0 1 2 3 29 58 49
+uninformed: wins 0/200, ended at depth 1..3: 186 12 2
+lost at 10:13215 9:10786 10:18726 8:3642 12:16992 10:14325 10:5103 9:3290 9:7473 10:18710 10:15252 10:19206 10:4817 10:2760 10:17895 10:10452 10:9339 10:12453 11:21019 11:3942 10:17259 11:6329 10:15171 10:19629 11:5587 10:11382 11:6362 1:210 8:6339 10:13812 12:9093 11:4545 12:5553 10:12215 11:11484 10:11748 9:6714 12:7912 10:15107 8:7344 10:3094 12:5241 1:274 10:15084 10:16662 10:15474 11:16659 10:8118 11:6854 10:19184 10:8391 9:7356 9:9321
+TRACE no catalysts, seed 24: Lost at depth 3
+   bench ember_coal bone_ash sunbloom . . . . . . => 2:sulfur 66
+d1 t4 +66 deck 16 hand wyrm_fang,wyrm_fang,sulfur,glowmoss,moondust,deep_tear
+   bench glowmoss moondust wyrm_fang . wyrm_fang deep_tear . . . => 2:dragon_blood 32, 2:moonpetal 92
+d1 t3 +124 deck 16 hand sulfur,moonpetal,dragon_blood,sunbloom,moondust,iron_ore,ember_coal,iron_ore
+   bench ember_coal iron_ore sunbloom moondust . iron_ore . . . => 2:sky_iron 46, 2:starmetal_ore 276
+d1 t1 +-1 deck 16 hand sulfur,moonpetal,dragon_blood,starmetal_ore,bone_ash,deep_tear,glowmoss,moondust,ember_coal
+   bench ember_coal deep_tear glowmoss moondust . bone_ash . . . => 2:steam_wisp 66, 2:dusk_cap 64
+d2 t5 +130 deck 16 hand sulfur,moonpetal,dragon_blood,starmetal_ore,steam_wisp,dusk_cap,wyrm_fang,sunbloom,iron_ore,iron_ore,ember_coal
+   bench ember_coal iron_ore wyrm_fang sulfur sunbloom iron_ore . . . => 2:sky_iron 23, 2:gold_ingot 192, 2:dragon_scale 96
+d2 t4 +311 deck 16 hand moonpetal,dragon_blood,starmetal_ore,steam_wisp,dusk_cap,dragon_scale,gold_ingot,sunbloom,glowmoss,deep_tear,wyrm_fang,bone_ash
+   bench dragon_blood dragon_scale glowmoss wyrm_fang deep_tear bone_ash sunbloom . . => 2:basilisk_eye 96, 3:wyrm_ichor 264, 2:dusk_cap 48
+d2 t2 +-1 deck 16 hand moonpetal,starmetal_ore,steam_wisp,dusk_cap,gold_ingot,basilisk_eye,wyrm_ichor,dusk_cap,moondust,ember_coal,moondust,deep_tear,wyrm_fang
+   bench ember_coal deep_tear wyrm_fang . . . . . . => 2:steam_wisp 33
+d3 t6 +33 deck 16 hand moonpetal,starmetal_ore,steam_wisp,dusk_cap,gold_ingot,basilisk_eye,wyrm_ichor,dusk_cap,moondust,moondust,steam_wisp,glowmoss,glowmoss,wyrm_fang
+   bench glowmoss moondust glowmoss . wyrm_fang moondust . . . => 2:moonpetal 23, 2:moonpetal 46
+d3 t5 +69 deck 16 hand moonpetal,starmetal_ore,steam_wisp,dusk_cap,gold_ingot,basilisk_eye,wyrm_ichor,dusk_cap,steam_wisp,moonpetal,moonpetal,iron_ore,sunbloom,iron_ore,deep_tear,ember_coal
+   bench sunbloom moondust moonpetal iron_ore . . . . . => 2:pixie_wing 46, 2:unicorn_horn 396
+d3 t4 +442 deck 16 hand starmetal_ore,steam_wisp,dusk_cap,gold_ingot,basilisk_eye,wyrm_ichor,dusk_cap,steam_wisp,moonpetal,moonpetal,bone_ash,bone_ash,unicorn_horn,wyrm_fang,sunbloom,ember_coal
+   bench ember_coal bone_ash bone_ash wyrm_fang sunbloom . . . . => 2:sulfur 33
+d3 t3 +33 deck 16 hand starmetal_ore,steam_wisp,dusk_cap,gold_ingot,basilisk_eye,wyrm_ichor,dusk_cap,steam_wisp,moonpetal,moonpetal,unicorn_horn,sulfur,deep_tear,wyrm_fang,moondust,glowmoss,ember_coal
+   bench glowmoss moondust dusk_cap deep_tear . wyrm_fang . ember_coal . => 2:moonpetal 23
+d3 t2 +23 deck 16 hand starmetal_ore,steam_wisp,gold_ingot,basilisk_eye,wyrm_ichor,dusk_cap,steam_wisp,moonpetal,moonpetal,unicorn_horn,sulfur,moonpetal,iron_ore,glowmoss,deep_tear,ember_coal,wyrm_fang
+   bench sunbloom bone_ash wyrm_ichor glowmoss . wyrm_fang ember_coal . . => 2:mandrake 46
+d3 t1 +46 deck 16 hand starmetal_ore,steam_wisp,gold_ingot,basilisk_eye,dusk_cap,steam_wisp,moonpetal,moonpetal,unicorn_horn,sulfur,moonpetal,mandrake
