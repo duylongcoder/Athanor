@@ -470,6 +470,7 @@ One line each. A decision is written here before it is relied on. Superseded and
 - 2026-12-04 (rules wave 1, details of the owner's decisions above): with every slot held, an event's catalyst gift is a swap too (`RunPhase.GiftOffer`); skipping an offer is allowed only when every slot is held; a timed catalyst that ends at the coming depth still fills its slot at the offer; the bot values a timed catalyst at its rank x min(1, depths left / 5). `RunSave` stays in Gameplay as the replay harness of hard rule H7 only; the game no longer stores runs. Events come only at depths that are a multiple of `rules.eventEvery` (5), always one there.
 - 2026-11-26: **the project uses DOTween** for tweens and sequences (owner instruction); migrated 2026-11-27. Every tween goes through `Motion` (`Move`, `MoveLocal`, `Arc`, `Scale`, `Fade`, `Custom`, `Delay`, `Seq`, `Group`, `Wait`, `StopOn`), and each helper sets its own ease and guards a destroyed target. `GameManager` calls `DOTween.Init(false, true, LogBehaviour.ErrorsOnly)` and `SetTweensCapacity(200, 50)`; `Motion.ResetStatics` clears DOTween at `SubsystemRegistration` (domain reload is off). Only the core API is used. Installed: `DOTween.dll` (a plain precompiled reference; the test asmdef lists it in `precompiledReferences`), its XML docs, the readme and `Modules/DOTweenModuleUtils.cs` (DOTween looks it up at `Init` and logs an error without it). Not installed: the Editor panel and the other Modules. `Assets/csc.rsp` defines `DOTWEEN_NOPHYSICS` and `DOTWEEN_NOPHYSICS2D`, so the Utils module compiles no `Rigidbody` code and a 2D game keeps the physics modules out of the WebGL build (size not measured yet). Constraints that carry over: no real-time waits in tests (UL104), WebGL single thread, cutscene look unchanged (golden shots 0 %, traces identical).
 - 2026-11-29 (owner): a **tutorial step lights named regions**, not kinds. `TutorialAreaDef` is a region (`TutorialRegion`: `Slot0`-`Slot8` = bench tile 0-8, `FullBench`, `Hand`, `Catalyst`, `IgniteRow` = `Bench/Rack`, `IgniteButton`, plus `Offer`, `JournalButton`, `Redraw`, `Journal*`, `EventHub`), `clicksPass` and a margin. Each region has one `TutorialHole` object under `Tutorial/Holes`; fixed regions keep their rect on that hole (edited in the Scene view). The scripted trials (Reaction, Miss, Chain, Catalyst) are script state only, no longer part of an area. `DepthPotency` is not built (no step lights it).
+- 2026-11-26 (`58c5eb4b`, moved from `MEMORY.md` on 2026-12-07): **a dark tutorial step always blocks clicks**: `TutorialManager.Blocks(step)` = `dark || lockPad`, so the dim never lets a click through outside the `TutorialHole` windows; `TutorialFlowTests` pin it.
 
 ---
 
@@ -601,8 +602,8 @@ Profiler's GC Alloc column reads); `Continuous_DustSparksAndFlame_...` does the 
 PointerInput, GameManager, TitleView, DepthRig and the cutscene views were read, not measured (no input device or run in a batch test).
 Owner to confirm in the Editor Profiler (Play, reach the bench, idle 10 s: script updates 0 B GC Alloc).
 
-**Release steps.** Version is `project.yaml` `project.version` and the player's `bundleVersion` in ProjectSettings, kept equal (0.5.0 since
-2026-12-03, handover D14). Player-facing notes go in `CHANGELOG.md` (entry 0.5.0, which folds in Phase 5a). Tag, then `release-gate`
+**Release steps.** Version is `project.yaml` `project.version` and the player's `bundleVersion` in ProjectSettings, kept equal (0.6.0 since
+Release 2, 2026-12-04, handover D14; 0.5.0 was the first numbered release). Player-facing notes go in `CHANGELOG.md` (entry 0.6.0; entry 0.5.0 folds in Phase 5a). Tag, then `release-gate`
 builds, measures and web-tests.
 
 ---
@@ -618,7 +619,7 @@ Undecided or not done. None is decided by being listed.
 3. **G3 carry-overs** (closed 2026-12-03, handover D09 and D11: the intro art is in, the Vietnamese pass is done, the Effects switch is built; `LineBox` stays on the Descent name only until there is a mock for another banner): the 7-scene intro storyboard assets (6 new, 30 frames; shares `cellar_stair` with the Descent), wider `LineBox`
    use, a Vietnamese text pass, the reduced-effects switch (not built). The owner's laptop frame-time figures were never given to the
    record; the only numbers are the Intel UHD 630 ones (Main 16.7 ms at 2x, 20.5 ms at 3x).
-4. ~~**Version string and release notes**~~ closed 2026-12-03 (handover D14): 0.5.0 in `project.yaml` and `bundleVersion`, `CHANGELOG.md` entry 0.5.0. No tag yet (tagging and pushing are the owner's).
+4. ~~**Version string and release notes**~~ closed 2026-12-03 (handover D14): 0.5.0 was the first numbered release; since Release 2 (2026-12-04, D14 update) the version is **0.6.0** in `project.yaml` and `bundleVersion`, `CHANGELOG.md` entry 0.6.0. No tag yet (tagging and pushing are the owner's).
 5. **Remote branch** `origin/feature/2.5D_test-phase-4` is merged and can go; only on the owner's command.
 6. **Accepted test gaps:** shake click 25/45 in the harness (latency, not a bug); 1x HUD garble seen only in software rendering
    (SwiftShader) and not on release with a GPU; depth 5 descent frames not photographed; Vietnamese half-leading offsets of 2 to 7 px
