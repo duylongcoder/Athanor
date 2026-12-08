@@ -33,6 +33,7 @@ namespace Athanor.Game
         readonly float[] gain = new float[2];
         readonly float[] trackVolume = new float[2];
         readonly string[] id = new string[2];
+        readonly bool[] playing = new bool[2];   // started by us and not stopped by us (a one-shot that ended on its own stays true)
         int active;
         float level, fade;
         bool unlocked;
@@ -64,7 +65,7 @@ namespace Athanor.Game
                 if (k < 0) return;
                 Build();
                 int next = 1 - active;
-                gain[next] = 0f; src[next].Stop();      // a still-fading third track is cut: two sources only
+                gain[next] = 0f; src[next].Stop(); playing[next] = false;      // a still-fading third track is cut: two sources only
                 src[next].clip = tracks[k].clip; src[next].loop = tracks[k].loop;
                 trackVolume[next] = tracks[k].volume; id[next] = cue.Track;
                 active = next;
@@ -82,7 +83,8 @@ namespace Athanor.Game
             {
                 float target = i == active && Track != null ? level * master * trackVolume[i] : 0f;
                 gain[i] = Fade.Step(gain[i], target, fade, dt);
-                if (gain[i] <= 0f && target <= 0f && src[i].isPlaying) src[i].Stop();
+                if (gain[i] <= 0f && target <= 0f && playing[i]) { src[i].Stop(); playing[i] = false; }
+                else if (target > 0f && unlocked && !playing[i] && src[i].loop) Begin(i);   // the volume came back up after a stop at 0
                 src[i].volume = gain[i];
             }
         }
@@ -97,7 +99,7 @@ namespace Athanor.Game
 
         void Update() => Tick(Time.unscaledDeltaTime);
 
-        void Begin(int i) { src[i].volume = gain[i]; src[i].Play(); Plays++; }
+        void Begin(int i) { src[i].volume = gain[i]; src[i].Play(); playing[i] = true; Plays++; }
 
         void Build()
         {

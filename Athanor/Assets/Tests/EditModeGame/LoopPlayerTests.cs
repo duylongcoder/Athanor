@@ -62,6 +62,20 @@ namespace Athanor.Tests
             Assert.AreEqual(0f, player.Output);
         }
 
+        [Test] public void Volume_RaisedAfterZero_StartsTheSourceAgain()
+        {
+            int volume = 10;
+            player.Volume = () => volume;
+            player.Resume();
+            player.Apply(new LoopCue("a", 1f, 1f)); player.Tick(2f);
+            Assert.AreEqual(1, player.Plays);
+            volume = 0; player.Tick(2f);
+            volume = 5; player.Tick(2f);
+            Assert.AreEqual(2, player.Plays, "the source was stopped at 0 and must play again");
+            player.Tick(2f);
+            Assert.AreEqual(2, player.Plays, "and only once");
+        }
+
         [Test] public void Resume_CalledTwice_IsIdempotent()
         {
             player.Apply(new LoopCue("a", 1f, 1f));
