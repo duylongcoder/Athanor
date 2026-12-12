@@ -58,7 +58,7 @@ FORMULA = [
     ("cap", "never negative, never above MaxReactionPotency (hard rule H1)", "Ignite.cs Saturate"),
     ("depth target", "depthTargets for the first depths, then x targetGrowth each depth (whole thousandths, floor); last depth 0", "ContentDb.Targets"),
     ("clearing", "potency reaches the target within the depth's trials; then a catalyst offer", "RunState"),
-    ("win", "making any WorldSeed wins at once; depth 100 without one loses", "RunState"),
+    ("win", "making any WorldSeed wins at once; depth 50 without one loses", "RunState"),
 ]
 
 

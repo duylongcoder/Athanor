@@ -75,7 +75,7 @@ public static class BalanceReports
     static ContentData Content() => ContentAssets.Data();
 
     /// <summary>
-    /// Release 2 (handover D18): how deep the informed player gets on the 100-depth curve. The recipes that make a WorldSeed are taken
+    /// Release 2 (handover D18): how deep the informed player gets on the target curve. The recipes that make a WorldSeed are taken
     /// out, so no run ends early by winning and the depth measures the build against the targets. One line per targetGrowth tried
     /// (ATHANOR_GROWTH="1.15,1.2", default the shipped value), for a fresh profile and a full one, aspects and events on.
     /// </summary>
@@ -118,7 +118,7 @@ public static class BalanceReports
         }
     }
 
-    /// <summary>"1..n: a b c", a count per depth (index 0 unused) up to the deepest one that is not 0: a run has 100 depths.</summary>
+    /// <summary>"1..n: a b c", a count per depth (index 0 unused) up to the deepest one that is not 0.</summary>
     static string ByDepth(int[] perDepth)
     {
         int last = Math.Max(1, Array.FindLastIndex(perDepth, k => k > 0));

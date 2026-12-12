@@ -17,7 +17,7 @@ MonoBehaviour:
   text: Someone swept this floor bare. Room to work, at a price.
   type: 0
   minDepth: 5
-  maxDepth: 100
+  maxDepth: 50
   weight: 2
   options:
   - label: Clear a space

@@ -17,7 +17,7 @@ MonoBehaviour:
   text: A brazier still burns by the stair, its coals fresh.
   type: 5
   minDepth: 5
-  maxDepth: 100
+  maxDepth: 50
   weight: 1
   options:
   - label: Lean in

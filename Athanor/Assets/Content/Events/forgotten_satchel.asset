@@ -17,7 +17,7 @@ MonoBehaviour:
   text: A satchel like yours, left on the stair.
   type: 2
   minDepth: 5
-  maxDepth: 100
+  maxDepth: 50
   weight: 2
   options:
   - label: Take what is inside

@@ -17,7 +17,7 @@ MonoBehaviour:
   text: Every sound comes back twice under this vault.
   type: 0
   minDepth: 5
-  maxDepth: 100
+  maxDepth: 50
   weight: 2
   options:
   - label: Sing into it

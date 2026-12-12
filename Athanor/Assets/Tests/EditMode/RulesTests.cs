@@ -35,7 +35,7 @@ namespace Athanor.Tests
         }
 
         [Test]
-        public void FinalDepth_ShippedContent_IsOneHundred()
+        public void FinalDepth_ShippedContent_IsFifty()
         {
             // Arrange
             var data = TestContent.Load();
@@ -44,7 +44,7 @@ namespace Athanor.Tests
             var finalDepth = new ContentDb(data).FinalDepth;
 
             // Assert
-            Assert.AreEqual(100, finalDepth);
+            Assert.AreEqual(50, finalDepth);
         }
 
         static void Throws(Action<ContentData> change)

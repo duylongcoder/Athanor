@@ -2320,56 +2320,6 @@
         "The Winding Cellar",
         "The Hall of Scales",
         "The Folded Stair",
-        "The Middle Deep",
-        "The Lichen Arch",
-        "The Tin Lake",
-        "The Echo Rooms",
-        "The Charred Roots",
-        "The Still Wheel",
-        "The Spring Below",
-        "The Crystal Throat",
-        "The Seventh Kiln",
-        "The Black Orchard",
-        "The Third Landing",
-        "The Silent Mill",
-        "The Sunless Field",
-        "The Shell Hall",
-        "The Hanging Roots",
-        "The Salt Nave",
-        "The Leaning Shelves",
-        "The Mirror Pool",
-        "The Slag Steps",
-        "The Warm Hollow",
-        "The Ninth Door",
-        "The Grey Garden",
-        "The Deep Kitchen",
-        "The Spiral Well",
-        "The Pewter Hall",
-        "The Root Crown",
-        "The Stone Lungs",
-        "The Weeping Arch",
-        "The Ember Vault",
-        "The Lost Workshop",
-        "The Old Light",
-        "The Ink Cistern",
-        "The Sleeping Roots",
-        "The Hall of Lids",
-        "The Bitter Spring",
-        "The Hollow Bell",
-        "The Ash Garden",
-        "The Last Lantern",
-        "The Cold Choir",
-        "The Deep Orchard",
-        "The Iron Hush",
-        "The First Root",
-        "The Folded Dark",
-        "The Seed Hall",
-        "The Long Quiet",
-        "The Old Stair",
-        "The Warm Stone",
-        "The Low Heart",
-        "The Oldest Room",
-        "The Threshold",
         "The Planting Floor"
     ],
     "ultimate": "worldseed_flowing",
@@ -2720,7 +2670,7 @@
             "text": "A cracked altar to the Keepers asks for an offering.",
             "type": "Choice",
             "minDepth": 5,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 2,
             "options": [
                 {
@@ -2769,7 +2719,7 @@
             "text": "Another Keeper's bench. Tilted, but roomy.",
             "type": "Choice",
             "minDepth": 1,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 2,
             "options": [
                 {
@@ -2837,7 +2787,7 @@
             "text": "A damp ledger lists what another Keeper tried.",
             "type": "Choice",
             "minDepth": 2,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 2,
             "options": [
                 {
@@ -2886,7 +2836,7 @@
             "text": "An old furnace gapes, still warm after all this time.",
             "type": "Choice",
             "minDepth": 2,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 2,
             "options": [
                 {
@@ -2935,7 +2885,7 @@
             "text": "Something glints at the bottom of a dripping well.",
             "type": "Gamble",
             "minDepth": 1,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 2,
             "options": [
                 {
@@ -2989,7 +2939,7 @@
             "text": "Roots shift under the floor. The bench grinds.",
             "type": "Gamble",
             "minDepth": 2,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 2,
             "options": [
                 {
@@ -3043,7 +2993,7 @@
             "text": "A crate, half swallowed by the roots.",
             "type": "Gamble",
             "minDepth": 3,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 2,
             "options": [
                 {
@@ -3097,7 +3047,7 @@
             "text": "A satchel like yours, left on the stair.",
             "type": "Find",
             "minDepth": 5,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 2,
             "options": [
                 {
@@ -3139,7 +3089,7 @@
             "text": "An old brew has set into the wall like ore.",
             "type": "Find",
             "minDepth": 3,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 2,
             "options": [
                 {
@@ -3181,7 +3131,7 @@
             "text": "A shrine to the first Keeper hums at your catalysts.",
             "type": "Shrine",
             "minDepth": 2,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 1,
             "options": [
                 {
@@ -3223,7 +3173,7 @@
             "text": "A quiet shrine. It has all the time you can give it.",
             "type": "Shrine",
             "minDepth": 3,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 1,
             "options": [
                 {
@@ -3272,7 +3222,7 @@
             "text": "Water seeps down from the stair. Everything cools.",
             "type": "Hazard",
             "minDepth": 2,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 1,
             "options": [
                 {
@@ -3302,7 +3252,7 @@
             "text": "Grit falls from the roots onto the bench.",
             "type": "Hazard",
             "minDepth": 2,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 1,
             "options": [
                 {
@@ -3332,7 +3282,7 @@
             "text": "A cold draft comes up the stair, through your pockets.",
             "type": "Hazard",
             "minDepth": 3,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 1,
             "options": [
                 {
@@ -3362,7 +3312,7 @@
             "text": "A stone in the wall is warm. Something grows behind it.",
             "type": "Boon",
             "minDepth": 1,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 1,
             "options": [
                 {
@@ -3392,7 +3342,7 @@
             "text": "A cot, a cup, a name scratched out. Dust turns slowly.",
             "type": "Lore",
             "minDepth": 1,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 1,
             "options": [
                 {
@@ -3512,7 +3462,7 @@
             "text": "A brazier still burns by the stair, its coals fresh.",
             "type": "Boon",
             "minDepth": 5,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 1,
             "options": [
                 {
@@ -3542,7 +3492,7 @@
             "text": "Every sound comes back twice under this vault.",
             "type": "Choice",
             "minDepth": 5,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 2,
             "options": [
                 {
@@ -3591,7 +3541,7 @@
             "text": "A still pool shows the bench, not quite as it is.",
             "type": "Gamble",
             "minDepth": 5,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 2,
             "options": [
                 {
@@ -3645,7 +3595,7 @@
             "text": "Pale roots cross the floor, joining tile to tile.",
             "type": "Boon",
             "minDepth": 5,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 1,
             "options": [
                 {
@@ -3675,7 +3625,7 @@
             "text": "Someone swept this floor bare. Room to work, at a price.",
             "type": "Choice",
             "minDepth": 5,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 2,
             "options": [
                 {
@@ -3724,7 +3674,7 @@
             "text": "A Keeper's sign is cut into the bench, still sharp.",
             "type": "Choice",
             "minDepth": 5,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 2,
             "options": [
                 {
@@ -3773,7 +3723,7 @@
             "text": "The air turns sharp and the bench frosts over.",
             "type": "Hazard",
             "minDepth": 5,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 1,
             "options": [
                 {
@@ -3803,7 +3753,7 @@
             "text": "The air is thick here; every move takes effort.",
             "type": "Hazard",
             "minDepth": 5,
-            "maxDepth": 100,
+            "maxDepth": 50,
             "weight": 1,
             "options": [
                 {

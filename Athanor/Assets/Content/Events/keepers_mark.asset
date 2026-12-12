@@ -17,7 +17,7 @@ MonoBehaviour:
   text: A Keeper's sign is cut into the bench, still sharp.
   type: 0
   minDepth: 5
-  maxDepth: 100
+  maxDepth: 50
   weight: 2
   options:
   - label: Trace it

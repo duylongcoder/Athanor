@@ -17,7 +17,7 @@ MonoBehaviour:
   text: Pale roots cross the floor, joining tile to tile.
   type: 5
   minDepth: 5
-  maxDepth: 100
+  maxDepth: 50
   weight: 1
   options:
   - label: Go on

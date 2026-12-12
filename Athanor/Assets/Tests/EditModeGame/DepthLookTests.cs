@@ -18,7 +18,7 @@ namespace Athanor.Game.Tests
         [TestCase(1, 1)] [TestCase(2, 2)] [TestCase(3, 3)] [TestCase(4, 4)] [TestCase(5, 5)]
         public void View_EachDepthHasItsOwn(int depth, int view) => Assert.AreEqual(view, DepthLook.View(depth));
 
-        [TestCase(6)] [TestCase(9)] [TestCase(100)]
+        [TestCase(6)] [TestCase(9)] [TestCase(50)]
         public void View_DeeperThanFive_KeepsTheLast(int depth)
         {
             Assert.AreEqual(5, DepthLook.View(depth));

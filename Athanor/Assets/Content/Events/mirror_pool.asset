@@ -17,7 +17,7 @@ MonoBehaviour:
   text: A still pool shows the bench, not quite as it is.
   type: 1
   minDepth: 5
-  maxDepth: 100
+  maxDepth: 50
   weight: 2
   options:
   - label: Look in

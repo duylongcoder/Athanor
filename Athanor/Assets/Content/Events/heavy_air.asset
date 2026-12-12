@@ -17,7 +17,7 @@ MonoBehaviour:
   text: The air is thick here; every move takes effort.
   type: 4
   minDepth: 5
-  maxDepth: 100
+  maxDepth: 50
   weight: 1
   options:
   - label: Go on

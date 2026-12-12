@@ -74,18 +74,19 @@ namespace Athanor.Tests
 
         [Test] public void DepthTargets_InTheLoadedContent_Are300To19893ThenGrowByTenPercentToTheLastDepth()
         {
-            Assert.AreEqual(100, db.FinalDepth);
+            Assert.AreEqual(50, db.FinalDepth);
             var first = new long[] { 300, 495, 816, 1347, 2223, 3446, 5342, 8280, 12834, 19893 };
             for (int d = 1; d <= first.Length; d++) Assert.AreEqual(first[d - 1], db.TargetFor(d), "depth " + d);
             Assert.AreEqual(21882, db.TargetFor(11), "x1.10 a depth from depth 11 (owner 2026-12-04)");
             for (int d = 2; d < db.FinalDepth; d++) Assert.Greater(db.TargetFor(d), db.TargetFor(d - 1), "depth " + d);
             Assert.Less(db.TargetFor(db.FinalDepth - 1), long.MaxValue, "the curve stays inside a long");
-            Assert.AreEqual(0, db.TargetFor(db.FinalDepth));
+            Assert.AreEqual(818328, db.TargetFor(49));
+            Assert.AreEqual(0, db.TargetFor(50));
         }
 
         [Test] public void Events_EveryDepthOfTheRun_HasAnEventWithAnEffectThatCanCome()
         {
-            // Release 2 (B23): the events spread over all 100 depths; a Lore event alone would leave a depth with nothing to do
+            // the events spread over every depth of the run; a Lore event alone would leave a depth with nothing to do
             for (int d = 1; d <= db.FinalDepth; d++)
                 Assert.That(db.Events.Any(e => e.type != "Lore" && e.minDepth <= d && d <= e.maxDepth), "depth " + d + " has no event");
             foreach (var e in db.Events) Assert.LessOrEqual(e.maxDepth, db.FinalDepth, e.id);
@@ -94,9 +95,17 @@ namespace Athanor.Tests
         [Test] public void DepthNames_InTheLoadedContent_AreOnePerDepthAndAllDifferent()
         {
             var names = TestContent.Load().depthNames;
-            Assert.AreEqual(100, names.Length);
+            Assert.AreEqual(50, names.Length);
+            Assert.AreEqual("The Planting Floor", names[49]);
             Assert.AreEqual(names.Length, names.Distinct().Count());
             foreach (var n in names) Assert.That(!string.IsNullOrWhiteSpace(n) && n.Length <= 20, "\"" + n + "\" is empty or over 20 characters");
+        }
+
+        [Test] public void Profile_FromTheHundredDepthGame_KeepsItsDeepestDepth()
+        {
+            var p = new Profile(9) { DepthReached = 73 };
+            var back = Profile.FromData(p.ToData(), db);
+            Assert.AreEqual(73, back.DepthReached);
         }
 
         [Test] public void EveryRecipe_InTheLoadedContent_UsesItemsForm()
