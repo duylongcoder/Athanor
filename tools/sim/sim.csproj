@@ -9,8 +9,7 @@
     <TieredPGO>true</TieredPGO>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Program.cs;Simulation.cs" />
-    <Compile Include="../../Athanor/Assets/Editor/Simulation/Sim.cs" Link="Sim.cs" />
+    <Compile Include="Program.cs;Simulation.cs;Risk.cs;Chapters.cs" />
   </ItemGroup>
   <!-- the rules are the game's own files, copied and patched with the what-if knobs (patch.py) -->
   <Target Name="PatchRules" BeforeTargets="CoreCompile">

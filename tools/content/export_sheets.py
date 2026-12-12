@@ -168,7 +168,7 @@ def tables(data, vi):
 
     w = {e["id"]: e["weight"] for e in data["events"]}
     depth = [["depth", "name_en", "name_vi", "target_potency", "growth_from_previous", "trials", "aspect_offer",
-              "checkpoint", "events_eligible", "chance_of_an_event", "event_ids"]]
+              "events_eligible", "chance_of_an_event", "event_ids"]]
     t = targets(data)
     final = len(data["depthNames"])
     for d in range(1, final + 1):
@@ -176,7 +176,7 @@ def tables(data, vi):
         depth.append([d, data["depthNames"][d - 1], vi.get(f"depth.{d}.name", ""), t[d],
                       round(t[d] / t[d - 1], 3) if d > 1 and t[d] else "",
                       rules["trialsFinalDepth"] if d == final else rules["trials"],
-                      d in rules["aspectDepths"], d in rules.get("checkpointDepths", []), len(pool),
+                      d in rules["aspectDepths"], len(pool),
                       event_chance(rules, d, sum(w[e] for e in pool), data["noEventWeight"]),
                       " ".join(pool)])
 

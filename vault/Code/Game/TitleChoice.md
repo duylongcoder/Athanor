@@ -15,7 +15,4 @@ aliases: []
 - Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Boot/GameManager.cs:161-161` · Nested in [[GameManager]]
 
 ## Members
-`Begin`, `HowToPlay`, `Intro`, `Continue`, `Weekly`, `Checkpoint`
-
-## Uses
-[[Checkpoint]]
+`Begin`, `HowToPlay`, `Intro`, `Weekly`

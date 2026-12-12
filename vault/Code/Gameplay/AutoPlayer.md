@@ -37,4 +37,4 @@ aliases: []
 [[GameManager]], [[Newcomer]], [[RunManager]], [[Sim]]
 
 ## Tested by
-[[LoreTests]], [[Phase3Tests]], [[RarityReportTests]], [[RunInvariantsTests]], [[RunSaveStoreTests]], [[RunSaveTests]], [[RunStateTests]], [[TimedCatalystTests]], [[TutorialFlowTests]]
+[[LoreTests]], [[Phase3Tests]], [[RarityReportTests]], [[RunInvariantsTests]], [[RunSaveTests]], [[RunStateTests]], [[TimedCatalystTests]], [[TutorialFlowTests]]

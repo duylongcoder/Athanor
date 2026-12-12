@@ -36,4 +36,4 @@ aliases: []
 [[GameManager]], [[GoldenShots]], [[LocalizationManager]], [[PauseMenu]], [[Save]], [[SaveManager]], [[SettingsScrollTool]], [[TitleView]]
 
 ## Tested by
-[[ManagerBootTests]], [[PauseTests]], [[PrefabBakeTests]], [[RunSaveStoreTests]], [[SettingsHapticsTests]], [[SettingsScrollViewTests]], [[SettingsSoundTests]], [[SettingsTests]], [[TitleWeeklyTests]]
+[[ManagerBootTests]], [[PauseTests]], [[PrefabBakeTests]], [[SettingsHapticsTests]], [[SettingsScrollViewTests]], [[SettingsSoundTests]], [[SettingsTests]], [[TitleWeeklyTests]]

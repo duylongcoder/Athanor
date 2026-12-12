@@ -8,8 +8,7 @@ namespace Athanor.Game
     public static class Save
     {
         public const string Key = "athanor.journal.v1", IntroKey = "athanor.intro.v1", ProfileKey = "athanor.profile.v1",
-            TutorialKey = "athanor.tutorial.v1", SettingsKey = "athanor.settings.v1", RunKey = "athanor.run.v1",
-            WeekKey = "athanor.week.v1", CheckpointKey = "athanor.checkpoint.v1";     // a PlayerPrefs name, not a secret (gitleaks generic-api-key false positive) gitleaks:allow
+            TutorialKey = "athanor.tutorial.v1", SettingsKey = "athanor.settings.v1", WeekKey = "athanor.week.v1";     // a PlayerPrefs name, not a secret (gitleaks generic-api-key false positive) gitleaks:allow
 
         /// <summary>The saved journal; an empty one when nothing is saved or what is saved cannot be read.</summary>
         public static Journal LoadJournal()
@@ -49,11 +48,10 @@ namespace Athanor.Game
             PlayerPrefs.Save();
         }
 
-        /// <summary>Forgets goals, unlocks and stats, and the checkpoint (it holds the unlocks of its time). The journal is kept.</summary>
+        /// <summary>Forgets goals, unlocks and stats. The journal is kept.</summary>
         public static void ResetProfile()
         {
             PlayerPrefs.DeleteKey(ProfileKey);
-            PlayerPrefs.DeleteKey(CheckpointKey);
             PlayerPrefs.Save();
         }
 
@@ -73,53 +71,6 @@ namespace Athanor.Game
         {
             int seed = Environment.TickCount ^ (int)(DateTime.UtcNow.Ticks & 0x7fffffff);
             return seed == 0 ? 1 : seed;
-        }
-
-        /// <summary>A run was put down and can be picked up (Continue on the title).</summary>
-        public static bool HasRun => PlayerPrefs.HasKey(RunKey);
-
-        /// <summary>The run put down last; null when there is none or what is saved cannot be read (it is then forgotten).</summary>
-        public static RunSaveData LoadRun()
-        {
-            var text = PlayerPrefs.GetString(RunKey, "");
-            if (string.IsNullOrEmpty(text)) return null;
-            try { return JsonUtility.FromJson<RunSaveData>(text); }
-            catch (Exception e) { Debug.LogWarning("[save] run unreadable, forgetting it: " + e.Message); ClearRun(); return null; }
-        }
-
-        /// <summary>Puts the run down (after every move, so closing the page loses nothing).</summary>
-        public static void StoreRun(RunSaveData run)
-        {
-            PlayerPrefs.SetString(RunKey, JsonUtility.ToJson(run));
-            PlayerPrefs.Save();
-        }
-
-        /// <summary>Forgets the put-down run (it ended, or a new run was started over it).</summary>
-        public static void ClearRun()
-        {
-            PlayerPrefs.DeleteKey(RunKey);
-            PlayerPrefs.Save();
-        }
-
-        /// <summary>The kept checkpoint (Release 2); null when there is none or it cannot be read (it is then forgotten).</summary>
-        public static CheckpointData LoadCheckpoint()
-        {
-            var text = PlayerPrefs.GetString(CheckpointKey, "");
-            if (string.IsNullOrEmpty(text)) return null;
-            try { return JsonUtility.FromJson<CheckpointData>(text); }
-            catch (Exception e) { Debug.LogWarning("[save] checkpoint unreadable, forgetting it: " + e.Message); ClearCheckpoint(); return null; }
-        }
-
-        public static void StoreCheckpoint(CheckpointData checkpoint)
-        {
-            PlayerPrefs.SetString(CheckpointKey, JsonUtility.ToJson(checkpoint));
-            PlayerPrefs.Save();
-        }
-
-        public static void ClearCheckpoint()
-        {
-            PlayerPrefs.DeleteKey(CheckpointKey);
-            PlayerPrefs.Save();
         }
 
         /// <summary>The week (WeeklyRun.WeekOf) the run of the week was last offered; int.MinValue when never.</summary>

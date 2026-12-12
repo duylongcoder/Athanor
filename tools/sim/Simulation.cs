@@ -35,6 +35,8 @@ public sealed class Params
     public double chanceB { get; set; } = 3;
     /// <summary>Descent counts at most this many depths below the first; 0: no cap (the game today).</summary>
     public int descentCap { get; set; }
+    /// <summary>The risk rules (Risk.cs); null: off, the game as it is today.</summary>
+    public RiskParams risk { get; set; }
 }
 
 public static class Simulation
@@ -75,12 +77,23 @@ public static class Simulation
         Range("handBase", p.handBase.Value, r.handMin, 12); Range("catalystSlots", p.catalystSlots.Value, 1, 12); Range("offerSize", p.offerSize.Value, 1, 6);
         Range("eventEvery", p.eventEvery.Value, 0, 100); Range("firstReactionMult", p.firstReactionMult.Value, 1, 10);
         Range("chanceA", p.chanceA, 0, 1); Range("chanceB", p.chanceB, 0.1, 20); Range("descentCap", p.descentCap, 0, 100);
+        if (p.risk is RiskParams k)
+        {
+            Range("heatFloor", k.heatFloor, 0, 100); Range("heatOver", k.heatOver, 0, 100); Range("bangMult", k.bangMult, 1, 20);
+            Range("bangPer", k.bangPer, 0, 1); Range("bangCap", k.bangCap, 0, 1); Range("boomPer", k.boomPer, 0, 1); Range("boomCap", k.boomCap, 0, 1); Range("boomLimit", k.boomLimit, 0, 1);
+            Range("crackEvery", k.crackEvery, 1, 100); Range("carryMult", k.carryMult, 0, 10);
+            Range("crackA", k.crackA, 0, 1); Range("crackB", k.crackB, 0, 1); Range("crackCap", k.crackCap, 0, 1);
+            Range("skillCut", k.skillCut, 0, 1); Range("skillMax", k.skillMax, 0, 1); Range("plantAt", k.plantAt, 0, 1);
+            Range("ash", k.ash, 0, 1); Range("legendPer", k.legendPer, 0, 1); Range("legendCap", k.legendCap, 0, 1); Range("legendFrom", k.legendFrom, 0, 100); Range("chapterEvery", k.chapterEvery, 1, 100); Range("chapterMax", k.chapterMax, 1, 8);
+        }
 
         d.depthTargets = p.targets; d.targetGrowth = (float)p.targetGrowth.Value; r.potencyByTier = p.potencyByTier;
         r.trials = p.trials.Value; r.trialsFinalDepth = p.trialsFinalDepth.Value; r.redraws = p.redraws.Value; r.handBase = p.handBase.Value;
         r.catalystSlots = p.catalystSlots.Value; r.offerSize = p.offerSize.Value; r.eventEvery = p.eventEvery.Value; r.firstReactionMult = p.firstReactionMult.Value;
         return new ContentDb(d);
     }
+
+    public static ContentDb Content() => Build(new Params());
 
     /// <summary>The content's own values, to fill the form with.</summary>
     public static Params Defaults() { var p = new Params(); Build(p); return p; }
@@ -127,7 +140,10 @@ public static class Simulation
 
     sealed class Run
     {
-        public int Depth, Journal, Goals; public bool Seed; public string[] Catalysts;
+        public int Depth, Journal, Goals, Ignites; public bool Seed; public string[] Catalysts;
+        public int SeedDepth, SeedIgnites, Plant, CrackRolls; public bool Cracked;
+        public int SealedOffered, SealedTaken, SealedAsh, SealedFull, SealedTakenFull, SealedSwapped, LostToAsh;
+        public int Hot, Bangs, Booms, KeptAfterBoom, StartersLost;
         public readonly Dictionary<int, long> Potency = new Dictionary<int, long>();   // depth -> potency when the run left it
     }
 
@@ -141,6 +157,37 @@ public static class Simulation
         var all = careers.SelectMany(c => c).ToList();
         var firsts = careers.Select(c => Array.FindIndex(c, x => got(x)) + 1).Where(k => k > 0).ToList();
         return new { runs = Pct(all.Count(got), all.Count), players = Pct(firsts.Count, careers.Length), firstRun = Median(firsts) };
+    }
+
+    /// <summary>What became of the seeds made: shares of every run, but crackOfSeeds of the runs that made one.</summary>
+    static object Carried(List<Run> all, int final)
+    {
+        var seeds = all.Where(x => x.Seed).ToList();
+        var plants = seeds.Where(x => x.Plant > 0).Select(x => (long)x.Plant).OrderBy(d => d).ToList();
+        long? Q(double q) => plants.Count == 0 ? null : At(plants, q);
+        int cracked = seeds.Count(x => x.Cracked);
+        return new
+        {
+            made = Pct(seeds.Count, all.Count), planted = Pct(plants.Count, all.Count), cracked = Pct(cracked, all.Count),
+            starved = Pct(seeds.Count - plants.Count - cracked, all.Count), crackOfSeeds = Pct(cracked, seeds.Count),
+            madeRuns = seeds.Count, plantedRuns = plants.Count, crackedRuns = cracked, starvedRuns = seeds.Count - plants.Count - cracked,
+            plantDepth = Enumerable.Range(1, final).Select(d => plants.Count(x => x == d)).ToArray(),
+            plantP10 = Q(.1), plantP50 = Q(.5), plantP90 = Q(.9), held = Median(seeds.Select(x => x.Depth - x.SeedDepth)),
+            // the n-th roll: how many runs took it, and how many it ended
+            rolled = Enumerable.Range(1, 20).Select(n => seeds.Count(x => x.CrackRolls >= n)).ToArray(),
+            crackedAt = Enumerable.Range(1, 20).Select(n => seeds.Count(x => x.Cracked && x.CrackRolls == n)).ToArray(),
+            starvedHeld = Median(seeds.Where(x => x.Plant == 0 && !x.Cracked).Select(x => x.Depth - x.SeedDepth)),
+        };
+    }
+
+    /// <summary>Won runs to collect every ending chapter, planting where these runs planted; null when none did.</summary>
+    static object ChapterRuns(List<Run> all, int final, RiskParams k)
+    {
+        var depths = Enumerable.Range(1, final).Select(d => all.Count(x => x.Seed && x.Plant == d)).ToArray();
+        if (depths.Sum() == 0) return null;
+        const int cap = 1000;
+        var wins = Chapters.WinsToAll(depths, k.legendFrom, cap: cap, every: k.chapterEvery, max: k.chapterMax).Select(n => (long)n).OrderBy(n => n).ToList();
+        return new { p25 = At(wins, .25), p50 = At(wins, .5), p75 = At(wins, .75), never = Pct(wins.Count(n => n >= cap), wins.Count) };
     }
 
     static object Config(ContentDb db, Params p, string type, int pct, ref long totalIgnites)
@@ -162,10 +209,19 @@ public static class Simulation
                 };
             var list = new List<Run>(); var current = new Run();
             var career = Sim.Play(db, false, player, p.runs, random: type == "random", casual: type == "free", start: journal, who: profile,
-                ignited: (run, o) => { current.Potency[run.Depth] = run.Potency; Interlocked.Increment(ref ignites); },
+                ignited: (run, o) => { current.Potency[run.Depth] = run.Potency; current.Ignites++; if (run.MadeSeed != null && current.SeedIgnites == 0) current.SeedIgnites = current.Ignites;
+                    Interlocked.Increment(ref ignites);
+                    if (o.Overheated > 0) current.Hot++;
+                    current.Bangs += o.Events.Count(e => e.Bang);
+                    if (o.Exploded) { current.Booms++; current.StartersLost += o.StartersLost; if (o.Gained != 0 || o.RackGained != 0) current.KeptAfterBoom++; }
+                },
                 ended: run =>
                 {
                     current.Depth = run.Depth; current.Seed = run.MadeSeed != null;
+                    current.SeedDepth = run.SeedHeld != null ? run.SeedDepth : run.Depth;   // carried: where it was made, not where the run ended
+                    current.Plant = run.PlantDepth; current.Cracked = run.Cracked; current.CrackRolls = run.CrackRolls;
+                    current.SealedOffered = run.SealedOffered; current.SealedTaken = run.SealedTaken; current.SealedAsh = run.SealedAsh; current.SealedFull = run.SealedFull;
+                    current.SealedTakenFull = run.SealedTakenFull; current.SealedSwapped = run.SealedSwapped; current.LostToAsh = run.LostToAsh;
                     current.Journal = journal.KnownPairs.Count; current.Goals = profile.Completed.Count;
                     current.Catalysts = run.Catalysts.Select(c => c.id).ToArray();
                     list.Add(current); current = new Run();
@@ -205,15 +261,42 @@ public static class Simulation
             deep = Pct(deep.Count(x => x.Catalysts.Contains(c.id)), deep.Count),
         }).Where(c => c.all > 0).OrderByDescending(c => c.deep).ThenByDescending(c => c.all).Take(12).ToList();
 
-        var seeds = all.Where(x => x.Seed).Select(x => x.Depth).ToList();
+        var seeds = all.Where(x => x.Seed).Select(x => x.SeedDepth).ToList();
         return new
         {
             type, pct, start = starts[0], runs = all.Count, seconds = Math.Round(seconds, 2), runsPerSecond = Math.Round(all.Count / seconds, 1),
             ignites, stuck, avgDepth = Math.Round(all.Average(x => x.Depth), 2), maxDepth = deepest,
             reach = Marks.ToDictionary(m => m.ToString(), m => Reach(careers, x => x.Depth >= m)),
             seed = Reach(careers, x => x.Seed), seedDepth = Median(seeds),
+            // per player: how often, and how long until the first WorldSeed (ignites counted over every run up to it)
+            seedAt = Enumerable.Range(1, db.FinalDepth).Select(d => all.Count(x => x.Seed && x.SeedDepth == d)).ToArray(),
+            seedPlayers = careers.Select(c =>
+            {
+                int first = Array.FindIndex(c, x => x.Seed);
+                return new
+                {
+                    rate = Pct(c.Count(x => x.Seed), c.Length), firstRun = first + 1,
+                    firstDepth = first >= 0 ? c[first].SeedDepth : 0,
+                    ignitesToFirst = first >= 0 ? c.Take(first).Sum(x => x.Ignites) + c[first].SeedIgnites : 0,
+                };
+            }).ToArray(),
             endDepth = Enumerable.Range(1, db.FinalDepth).Select(d => all.Count(x => x.Depth == d)).ToArray(),
             score, progress, catalysts,
+            carry = p.risk == null || !p.risk.carry ? null : Carried(all, db.FinalDepth),
+            chapters = p.risk == null || !p.risk.carry ? null : ChapterRuns(all, db.FinalDepth, p.risk),
+            sealedCard = p.risk == null || !p.risk.sealedCard ? null : new
+            {
+                offered = all.Sum(x => x.SealedOffered), taken = all.Sum(x => x.SealedTaken), ashes = all.Sum(x => x.SealedAsh), offeredFull = all.Sum(x => x.SealedFull),
+                takenRate = Pct(all.Sum(x => x.SealedTaken), all.Sum(x => x.SealedOffered)), ashRate = Pct(all.Sum(x => x.SealedAsh), all.Sum(x => x.SealedTaken)),
+                takenFullRate = Pct(all.Sum(x => x.SealedTakenFull), all.Sum(x => x.SealedFull)), swapRate = Pct(all.Sum(x => x.SealedSwapped), all.Sum(x => x.SealedTakenFull)),
+                lostToAsh = all.Sum(x => x.LostToAsh),
+            },
+            overheat = p.risk == null ? null : new
+            {
+                ignitesHot = Pct(all.Sum(x => x.Hot), (int)ignites), bangs = all.Sum(x => x.Bangs), booms = all.Sum(x => x.Booms),
+                boomRate = Pct(all.Sum(x => x.Booms), (int)ignites), firstRunMet = Pct(careers.Count(c => c[0].Hot > 0), careers.Length),
+                keptAfterBoom = all.Sum(x => x.KeptAfterBoom), startersLost = all.Sum(x => x.StartersLost),
+            },
         };
     }
 
@@ -226,6 +309,7 @@ public static class Simulation
         {
             var db = Build(p);
             WhatIf.Chance = p.chance; WhatIf.A = p.chanceA; WhatIf.B = p.chanceB;
+            Risk.P = p.risk;
             WhatIf.DescentSteps = p.descentCap > 0 ? p.descentCap : int.MaxValue;
             var clock = Stopwatch.StartNew();
             var configs = new List<object>(); long ignites = 0; int runs = 0;

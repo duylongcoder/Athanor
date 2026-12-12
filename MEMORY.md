@@ -12,7 +12,7 @@ To add an entry (after every task group):
 ## Current state (as of 2026-12-07)
 
 - Branch `chore/cleanup-2026-12` (not pushed), cut from `feature/handover-completion` at `73238d0f`; working through the cleanup
-  plan `~/Projects/athanor/design/cleanup-plan-2026-12-06.md`. The handover backlog `docs/handover/BACKLOG.md` (decisions D01-D20 in
+  plan `/Users/bunker/Documents/SecondBrain/03-Projects/Athanor/Plans/cleanup-plan-2026-12-06.md`. The handover backlog `docs/handover/BACKLOG.md` (decisions D01-D20 in
   `docs/handover/DECISIONS.md`) has every row DONE, BLOCKED or cancelled.
 - Version 0.6.0 (`project.yaml`, `bundleVersion`, `CHANGELOG.md`). The data sheets label the content 0.7.0; the version number is
   not changed (`docs/ATHANOR.md` § 4, 2026-12-05).

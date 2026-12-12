@@ -27,7 +27,7 @@ aliases: []
 [[ContentDb]], [[DevCheat]], [[Journal]], [[RunAction]], [[RunActionKind]], [[RunOptions]], [[RunPhase]], [[RunSaveData]], [[RunState]], [[Unlocks]]
 
 ## Used by
-[[Checkpoint]], [[GameManager]], [[RunManager]], [[RunSaveData]]
+[[RunSaveData]]
 
 ## Tested by
-[[CatalystSwapTests]], [[RunSaveStoreTests]], [[RunSaveTests]], [[TimedAspectTests]], [[TimedCatalystTests]]
+[[CatalystSwapTests]], [[RunSaveTests]], [[TimedAspectTests]], [[TimedCatalystTests]]

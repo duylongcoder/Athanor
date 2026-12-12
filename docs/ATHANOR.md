@@ -26,8 +26,8 @@ asking for more potency, end in one substance the game never names in advance (t
   `long`: `ContentDb.TargetFor`; hard rule H10). Release 2, handover D18 and D20.
 - A run holds **6 catalysts at most** (`catalystSlots`, hard rule H9): with all held, a cleared depth offers none and an event gift
   brings nothing.
-- **Landings** (`checkpointDepths` 10, 30, 60; `Checkpoint`, `Save.CheckpointKey`): coming down to one keeps the run; the deepest
-  kept is offered by Begin on the title ("From the top" / "From depth n") and replays to the same place.
+- **Run-based play only** (owner 2026-12-04, done 2026-12-08): every run starts at depth 1. There are no checkpoints and no saved or
+  continued run; quitting from the pause drops the run (the journal and profile are kept).
 - A trial: the hand is **5 materials** from the satchel (`BaseHand`), the player places any number on empty tiles, presses **Ignite**,
   the bench resolves, and what is spent is gone. **2 redraws** per depth swap the hand (`BaseRedraws`).
 - Clearing a depth: descent cutscene, then pick 1 of 3 catalysts (permanent for the run), then the next depth.
@@ -280,7 +280,7 @@ Full field tables, validation and the "where does a change go" table: `vault/Dat
 | `aspects[]` | `{id, name, text, effect, scope, group, amount, tradeOff}` |
 | `events[]` | `{id, name, text, type, minDepth, maxDepth, weight, options[{label, requires, cost[], outcomes[{weight, text, gain[]}]}]}` |
 | `goals[]` | `{id, text, stat, target, rewardKind, rewardRarity}` |
-| `rules` | flat object (`RulesData`): `handMin, handBase, trials, trialsFinalDepth, redraws, starterCopies, offerSize, catalystSlots, rackSize, pouchCards, firstReactionMult, maxRi, aspectDepths[], checkpointDepths[], potencyByTier[]`; required (`ContentDb` throws without it and validates ranges and array lengths; no hidden defaults in code); read as `db.Rules` by Gameplay, the Game views, the tests and `BalanceReports`; held by `GameRules.asset`; table in `vault/Data/Data Design.md`. `amount` must be above 0 on the Heated and Seed aspects and on a HeatTile event effect (no code fallback). The pouch mode is `RunOptions.PouchMode` (default 2, `ATHANOR_POUCH` in the reports) |
+| `rules` | flat object (`RulesData`): `handMin, handBase, trials, trialsFinalDepth, redraws, starterCopies, offerSize, catalystSlots, rackSize, pouchCards, firstReactionMult, maxRi, aspectDepths[], potencyByTier[]`; required (`ContentDb` throws without it and validates ranges and array lengths; no hidden defaults in code); read as `db.Rules` by Gameplay, the Game views, the tests and `BalanceReports`; held by `GameRules.asset`; table in `vault/Data/Data Design.md`. `amount` must be above 0 on the Heated and Seed aspects and on a HeatTile event effect (no code fallback). The pouch mode is `RunOptions.PouchMode` (default 2, `ATHANOR_POUCH` in the reports) |
 | `depthTargets[]`, `targetGrowth`, `depthNames[]`, `ultimate`, `noEventWeight` | 100 names; up to `depthNames.Length - 1` targets listed, the rest grow by `targetGrowth` (above 1 when the list is short); `ultimate` = `worldseed` |
 
 Text limits for events: name 22 characters, text 56, outcome 52. Item names (materials, catalysts, aspects) stay English in Vietnamese;
@@ -453,7 +453,7 @@ One line each. A decision is written here before it is relied on. Superseded and
   first; 100% has every locked item open. Each player plays 200 runs in a row, 30 players a case. The WorldSeed chance and the Descent
   cap of PLAN-R3 § 12 exist only in the tool (off by default); the game's rules are unchanged. The data sheets of this content are
   labelled 0.7.0; the game's version number is not changed.
-- 2026-12-04 (owner, **to be implemented**): **run-based play only.** Checkpoints at 10/30/60 and saving/continuing a run are both removed; every run starts at depth 1 and quitting drops it. Supersedes handover B11, B21 and D18 point 5.
+- 2026-12-04 (owner, implemented 2026-12-08): **run-based play only.** Checkpoints at 10/30/60 and saving/continuing a run are both removed; every run starts at depth 1 and quitting drops it. Supersedes handover B11, B21 and D18 point 5. Gone: `Checkpoint`, `Save.*Run/*Checkpoint`, `GameManager` resume and landing, `TitleView.AskResume/AskCheckpoint`, `Runs.Resume`, and their lang keys. `RunSave` (Gameplay) stays only as the replay check of the rules tests; the game no longer stores it.
 - 2026-12-04 (owner, **to be implemented**): with all catalyst slots held, a **swap screen** offers the 3 new catalysts beside the held ones (take one and drop one, or skip), fitting 640x360 with no scroll and nothing cut. Supersedes D18 point 2 for the offer after a depth.
 - 2026-12-04 (owner, **to be implemented**): an **event comes once every 5 depths**; the event list is reviewed first (data sheets).
 - 2026-12-04 (owner, target, curve **not chosen yet**): two kinds of player. A free player (little planning, few new materials in the first 3 depths) usually does not get far past depth 5. A planning player (uses recipes and the mechanics) reaches depth 10 about 70-80%, for the first time after about 10 runs at the fastest and 20-30 at the slowest. Past 10, depth depends on content unlocked by goals and recipes collected. Whether WorldSeed recipes open only from depth 10 waits on the simulation.

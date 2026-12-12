@@ -4,7 +4,12 @@ Athanor is a run-based alchemy puzzle for the browser. This repo runs on the
 [Claude Code Game Studios](https://github.com/donchitos/claude-code-game-studios) framework (v1.3.0, MIT; licence in
 `.claude/LICENSE-CCGS`), adapted to a Unity project that already exists. Read `README.md` for the game and how to build it.
 
-**Read `RULES.md` first**: it lists the rules in force, each with its date and source (and how `MEMORY.md` is kept true). Update it with date + source on every change.
+**Plan and design live in SecondBrain** (owner, 2026-12-11): `/Users/bunker/Documents/SecondBrain/03-Projects/Athanor/`
+(`Plans/`, `01-Design/`, `Decisions/`, `Rules.md`). Plans and design are discussed and locked there first; work in this Unity
+project starts only after the owner locks the plan. Files left in this repo under `docs/handover/`, `docs/superpowers/plans/`,
+`design/` and `RULES.md` are pointer stubs: never edit them.
+
+**Read `Rules.md` in SecondBrain first** (`/Users/bunker/Documents/SecondBrain/03-Projects/Athanor/Rules.md`): it lists the rules in force, each with its date and source (and how `MEMORY.md` is kept true). Update it with date + source on every change.
 
 ## Technology Stack
 
@@ -83,7 +88,7 @@ See `docs/COLLABORATIVE-DESIGN-PRINCIPLE.md`.
 - Content changes require `unity test` plus the balance reports (`BalanceReports.RunBatch`) and a fresh `tools/content/snapshot.json` (`Athanor > Content > Write Snapshot`); quote the numbers.
 - `obj` and `Athanor/Build` are build output: never hand-edit or stage by accident.
 - **CI is the merge gate.** `ci-gate` red means no merge, for everyone. Run `tools/ci/run.sh all` and `tools/ci/run.sh unity` before pushing. Never weaken a check to get green. Rules and the case-to-check map: `docs/ATHANOR.md` § CI and rules.
-- A decision is written in *Decisions in force* of `docs/ATHANOR.md` before it is relied on.
+- A decision is made and locked in SecondBrain (`03-Projects/Athanor/Decisions.md`) first, then written in *Decisions in force* of `docs/ATHANOR.md` when it goes into the code, before code relies on it.
 
 ## Coordination, standards, context
 

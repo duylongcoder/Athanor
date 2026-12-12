@@ -12,7 +12,7 @@ aliases: []
 # GameManager
 
 `public sealed class GameManager` : `Singleton<GameManager>`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Boot/GameManager.cs:13-763`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Boot/GameManager.cs:13-685`
 
 > Owns the run and moves the game between its screens.
 
@@ -43,13 +43,13 @@ aliases: []
 | method | `public static string MoodLine(int mood)` | 69 |  |
 | method | `public static string EffectsLine(bool on)` | 70 |  |
 | property | `public JournalView JournalView` | 150 | The journal screen, for the tutorial to point at parts of a page. |
-| method | `protected override void OnAwake()` | 178 |  |
-| method | `public void RequestJournal()` | 273 | Opens the Journal as the bench's Journal button would (the tutorial's auto-drive). |
-| method | `protected override void OnDestroy()` | 275 |  |
-| method | `public void Ignite()` | 606 | Spends a trial and plays out what happened. Ignored unless the bench is waiting for the player. |
+| method | `protected override void OnAwake()` | 176 |  |
+| method | `public void RequestJournal()` | 271 | Opens the Journal as the bench's Journal button would (the tutorial's auto-drive). |
+| method | `protected override void OnDestroy()` | 273 |  |
+| method | `public void Ignite()` | 547 | Spends a trial and plays out what happened. Ignored unless the bench is waiting for the player. |
 
 ## Uses
-[[Anim]], [[Art]], [[ArtLibrary]], [[AudioMuteHook]], [[AutoMove]], [[AutoPlayer]], [[Bench]], [[BenchView]], [[CatalystChoiceView]], [[Checkpoint]], [[ContentDb]], [[ContentManager]], [[Cue]], [[DepthLook]], [[DepthMath]], [[DepthStage]], [[Dev]], [[DevCheat]], [[DevPanel]], [[EventView]], [[FlowState]], [[FxRefs]], [[GameClock]], [[GoalReward]], [[GoalToast]], [[GoalsView]], [[Haptics]], [[IgniteSequence]], [[Journal]], [[JournalPages]], [[JournalView]], [[Loc]], [[Motion]], [[Palette]], [[PauseMenu]], [[PointerInput]], [[Profile]], [[ProgressManager]], [[Px]], [[ReactionCutscene]], [[RunActionKind]], [[RunManager]], [[RunOptions]], [[RunOverView]], [[RunPhase]], [[RunSave]], [[RunState]], [[Save]], [[SaveManager]], [[ScreenFlow]], [[ScreenFx]], [[SeedCode]], [[Settings]], [[Sfx]], [[SimpleCutscene]], [[Singleton]], [[SoundDirector]], [[Sparks]], [[TitleView]], [[TutorialGate]], [[TutorialManager]], [[TutorialPlan]], [[TutorialRules]], [[Unlocks]], [[WeeklyRun]], [[WindowView]]
+[[Anim]], [[Art]], [[ArtLibrary]], [[AudioMuteHook]], [[AutoMove]], [[AutoPlayer]], [[Bench]], [[BenchView]], [[CatalystChoiceView]], [[ContentDb]], [[ContentManager]], [[Cue]], [[DepthLook]], [[DepthMath]], [[DepthStage]], [[Dev]], [[DevCheat]], [[DevPanel]], [[EventView]], [[FlowState]], [[FxRefs]], [[GameClock]], [[GoalReward]], [[GoalToast]], [[GoalsView]], [[Haptics]], [[IgniteSequence]], [[Journal]], [[JournalPages]], [[JournalView]], [[Loc]], [[Motion]], [[Palette]], [[PauseMenu]], [[PointerInput]], [[Profile]], [[ProgressManager]], [[Px]], [[ReactionCutscene]], [[RunActionKind]], [[RunManager]], [[RunOptions]], [[RunOverView]], [[RunPhase]], [[RunState]], [[Save]], [[SaveManager]], [[ScreenFlow]], [[ScreenFx]], [[SeedCode]], [[Settings]], [[Sfx]], [[SimpleCutscene]], [[Singleton]], [[SoundDirector]], [[Sparks]], [[TitleView]], [[TutorialGate]], [[TutorialManager]], [[TutorialPlan]], [[TutorialRules]], [[Unlocks]], [[WeeklyRun]], [[WindowView]]
 
 ## Used by
 [[SfxLibraryBuilder]], [[SoundDirector]], [[TutorialManager]]

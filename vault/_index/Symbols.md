@@ -29,8 +29,6 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | ChainStep | ChainStep | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Chain.cs | 11 | One thing the bench does during an Ignite. A reaction: the hub and the neighbours it consumed (Tiles[0] is the hub, the rest ascending). A sputter: a combo of three or more whose layout was standing r |
 | ChainPlan | ChainPlan | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Chain.cs | 20 |  |
 | ChainPlanner | ChainPlanner | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Chain.cs | 32 | Works out what a bench does, with no side effects. Each round the liveliest tile (highest Reaction Index, earlier tile on a tie) that has a recipe around it becomes the hub; the largest recipe it can  |
-| CheckpointData | CheckpointData | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Checkpoint.cs | 8 | A kept checkpoint: the depth it starts at and the run as it stood when it came down there (a replayable save). |
-| Checkpoint | Checkpoint | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Checkpoint.cs | 19 | Release 2 checkpoints (handover D18): a run that comes down to one of rules.checkpointDepths is kept as a save of where that depth begins, and a later run may start there with the same catalysts, aspe |
 | AspectDefinition | AspectDefinition | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Content/AspectDefinition.cs | 7 | A run-long bench modifier offered at GameRules.aspectDepths. |
 | CatalystDefinition | CatalystDefinition | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Content/CatalystDefinition.cs | 7 | A catalyst card: a run-long scoring effect chosen after a depth. |
 | ContentDatabase | ContentDatabase | Gameplay | class | Athanor/Assets/Scripts/Gameplay/Content/ContentDatabase.cs | 12 | The game's content: every definition asset in the order the rules see it (the order matters: offers, draws and "the order of the file" tie-breaks follow it). ToContentData builds the plain data Conten |
@@ -361,7 +359,6 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | PrefabFixture | PrefabFixture | Tests | class | Athanor/Assets/Tests/EditModeGame/PrefabFixture.cs | 10 | A copy of a prefab for one test. Dispose calls Destroy automatically. |
 | RarityStarsTests | RarityStarsTests | Tests | class | Athanor/Assets/Tests/EditModeGame/RarityStarsTests.cs | 11 | Release 1 (owner 2026-11-28): Common 1, Uncommon 2, Rare 3, Epic 4, Legendary 5, Mythic 6 stars; none for a starter or the WorldSeed. |
 | RunOverDepthTests | RunOverDepthTests | Tests | class | Athanor/Assets/Tests/EditModeGame/RunOverDepthTests.cs | 16 | The run-over depth row (owner, phase-5-prep 2026-11-16): a won run says "Planted at depth n" on one line with no value; a lost run says "Depth reached" with "n of 5". The view is reused, so each path  |
-| RunSaveStoreTests | RunSaveStoreTests | Tests | class | Athanor/Assets/Tests/EditModeGame/RunSaveStoreTests.cs | 10 | A put-down run survives PlayerPrefs, a damaged one is dropped, and the title asks Continue or New run with the skip dialog. |
 | SaveTests | SaveTests | Tests | class | Athanor/Assets/Tests/EditModeGame/SaveTests.cs | 12 | The journal and the profile survive a round trip through PlayerPrefs, and a damaged save never stops the game. |
 | SceneBakeTests | SceneBakeTests | Tests | class | Athanor/Assets/Tests/EditModeGame/SceneBakeTests.cs | 12 | The scene objects of Main.unity that are not prefabs (Task 15): their serialized parts are all there, and Bind finishes them. |
 | ScrollRowsTests | ScrollRowsTests | Tests | class | Athanor/Assets/Tests/EditModeGame/ScrollRowsTests.cs | 7 | The Settings scroll list's maths (design/ux/settings-scroll.md section 1): range, wheel, drag, bar and clipping. |
@@ -383,7 +380,6 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | TutorialStepsBakeTests | TutorialStepsBakeTests | Tests | class | Athanor/Assets/Tests/EditModeGame/TutorialStepsBakeTests.cs | 17 | The tutorial steps are scene objects of Main.unity. The baseline (tutorial_lit_baseline.json) is what each step lit when the rects were numbers in TutorialTargets and lists in Drive (art pixels, befor |
 | TutorialTests | TutorialTests | Tests | class | Athanor/Assets/Tests/EditModeGame/TutorialTests.cs | 10 | Phase 4: the hooks the tutorial needs, and the tutorial script replayed with every number it shows. |
 | AutoplayTraceTests | AutoplayTraceTests | Tests | class | Athanor/Assets/Tests/PlayMode/AutoplayTraceTests.cs | 11 | Main.unity played by the scripted player (F9) on a fixed seed: the gameplay hooks equal the recorded run. |
-| CheckpointFlowTests | CheckpointFlowTests | Tests | class | Athanor/Assets/Tests/PlayMode/CheckpointFlowTests.cs | 12 | Release 2 (handover D18): a kept checkpoint is offered on Begin, and "From depth n" starts the run there. |
 | DescentTests | DescentTests | Tests | class | Athanor/Assets/Tests/PlayMode/DescentTests.cs | 19 | One real descent of Main.unity (the scripted player clears depth 1): the window goes to night before the new picture, the run reaches the catalyst choice (no soft-lock) and every moved object is back  |
 | RenderSampler | RenderSampler | Tests | class | Athanor/Assets/Tests/PlayMode/DescentTests.cs | 54 | What the UI camera and the world picture quad were at when the camera RENDERED (beginCameraRendering runs after LateUpdate, so ScreenFx has had its say), the cutscene root too. The batch runner has no |
 | FullSlotsTests | FullSlotsTests | Tests | class | Athanor/Assets/Tests/PlayMode/FullSlotsTests.cs | 18 | Every catalyst slot held (hard rule H9): the offer after a cleared depth and an event's catalyst gift must not stop the run. Main.unity plays a seed whose run meets the case. The seed is found by play |
@@ -394,7 +390,6 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | PrefsSnapshot | PrefsSnapshot | Tests | class | Athanor/Assets/Tests/PlayMode/PlayModeKit.cs | 37 | Takes the game's PlayerPrefs keys aside and gives the test a known start; Dispose puts the player's keys back. |
 | TraceRecorder | TraceRecorder | Tests | class | Athanor/Assets/Tests/PlayMode/PlayModeKit.cs | 72 | The gameplay lines of the dev hooks (Dev.Hook logs them), in order. |
 | Baseline | Baseline | Tests | class | Athanor/Assets/Tests/PlayMode/PlayModeKit.cs | 96 | Text baselines under Tests/PlayMode/Baselines. ATHANOR_RECORD=1 writes them instead of comparing. |
-| ResumeRunTests | ResumeRunTests | Tests | class | Athanor/Assets/Tests/PlayMode/ResumeRunTests.cs | 15 | Pause at any moment and lose nothing: a run played a little, the page closed (the scene unloaded), the game started again, Begin answered Continue: the same run is on the bench, laid tiles and all. No |
 | SfxTraceTests | SfxTraceTests | Tests | class | Athanor/Assets/Tests/PlayMode/SfxTraceTests.cs | 13 | Main.unity played by the scripted player on a fixed seed: which cues the call sites request, and in what order. |
 | SingletonTests | SingletonTests | Tests | class | Athanor/Assets/Tests/PlayMode/SingletonTests.cs | 9 |  |
 | TutorialTraceTests | TutorialTraceTests | Tests | class | Athanor/Assets/Tests/PlayMode/TutorialTraceTests.cs | 13 | The first-run tutorial auto-driven from Begin to line 5.5: its lines and popup scores equal the recorded run. |
@@ -463,11 +458,6 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | ChainPlanner | method | ShortAt | 64 | public static RecipeData ShortAt(string[] tiles, int hub, ContentDb db, BenchRules rules) |
 | ChainPlanner | method | Plan | 109 | public static ChainPlan Plan(string[] tiles, ContentDb db, bool diagonals, bool sputters = true) |
 | ChainPlanner | method | Plan | 112 | public static ChainPlan Plan(string[] tiles, ContentDb db, BenchRules rules, bool sputters = true) |
-| CheckpointData | field | depth | 10 | public int depth |
-| CheckpointData | field | run | 11 | public RunSaveData run |
-| Checkpoint | method | JustReached | 22 | public static bool JustReached(RunState run, ContentDb db) |
-| Checkpoint | method | Replaces | 25 | public static bool Replaces(int depth, int keptDepth) |
-| Checkpoint | method | Capture | 28 | public static CheckpointData Capture(RunState run) |
 | AspectDefinition | field | displayName | 10 | public string displayName = |
 | AspectDefinition | field | effect | 12 | public AspectEffect effect |
 | AspectDefinition | field | scope | 13 | public AspectScope scope |
@@ -1236,10 +1226,10 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | GameManager | method | MoodLine | 69 | public static string MoodLine(int mood) |
 | GameManager | method | EffectsLine | 70 | public static string EffectsLine(bool on) |
 | GameManager | property | JournalView | 150 | public JournalView JournalView |
-| GameManager | method | OnAwake | 178 | protected override void OnAwake() |
-| GameManager | method | RequestJournal | 273 | public void RequestJournal() |
-| GameManager | method | OnDestroy | 275 | protected override void OnDestroy() |
-| GameManager | method | Ignite | 606 | public void Ignite() |
+| GameManager | method | OnAwake | 176 | protected override void OnAwake() |
+| GameManager | method | RequestJournal | 271 | public void RequestJournal() |
+| GameManager | method | OnDestroy | 273 | protected override void OnDestroy() |
+| GameManager | method | Ignite | 547 | public void Ignite() |
 | RunTiming | field | endingWait | 111 | public float descendWait, endingWait |
 | RunTiming | field | lossWait | 113 | public float lossShake, lossShakeSeconds, lossWait |
 | RunTiming | field | runFadeOut | 115 | public float titleFadeIn, titleFadeOut, runFadeIn, runFadeOut |
@@ -1247,9 +1237,7 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | TitleChoice | value | Begin | 161 | Begin |
 | TitleChoice | value | HowToPlay | 161 | HowToPlay |
 | TitleChoice | value | Intro | 161 | Intro |
-| TitleChoice | value | Continue | 161 | Continue |
 | TitleChoice | value | Weekly | 161 | Weekly |
-| TitleChoice | value | Checkpoint | 161 | Checkpoint |
 | IgniteSequence | method | IsBig | 93 | public static bool IsBig(int size, int chain, int bigSize, int bigChain) |
 | IgniteSequence | method | CrossedTarget | 96 | public static bool CrossedTarget(long before, long after, long target, bool finalDepth) |
 | IgniteSequence | property | Hurry | 110 | public bool Hurry |
@@ -1289,26 +1277,19 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | IgniteSequence.Look | field | targetBurst | 87 | public BurstSpec bigBurst, targetBurst |
 | IgniteSequence.Look | field | bigChain | 88 | public int bigSize, bigChain |
 | IgniteSequence.Look | field | targetFlash | 89 | public float targetFlash |
-| Save | field | Key | 10 | public const string Key = "athanor.journal.v1", IntroKey = "athanor.intro.v1", ProfileKey = "athanor.profile.v1", TutorialKey = "athanor.tutorial.v1", SettingsKey = "athanor.settings.v1", RunKey = "at |
-| Save | method | LoadJournal | 15 | public static Journal LoadJournal() |
-| Save | method | StoreJournal | 25 | public static void StoreJournal(Journal journal) |
-| Save | method | LoadProfile | 35 | public static Profile LoadProfile(ContentDb db) |
-| Save | method | StoreProfile | 46 | public static void StoreProfile(Profile profile) |
-| Save | method | ResetProfile | 53 | public static void ResetProfile() |
-| Save | method | LoadSettings | 61 | public static Settings LoadSettings() |
-| Save | method | StoreSettings | 66 | public static void StoreSettings(Settings settings) |
-| Save | property | HasRun | 79 | public static bool HasRun |
-| Save | method | LoadRun | 82 | public static RunSaveData LoadRun() |
-| Save | method | StoreRun | 91 | public static void StoreRun(RunSaveData run) |
-| Save | method | ClearRun | 98 | public static void ClearRun() |
-| Save | method | LoadCheckpoint | 105 | public static CheckpointData LoadCheckpoint() |
-| Save | method | StoreCheckpoint | 113 | public static void StoreCheckpoint(CheckpointData checkpoint) |
-| Save | method | ClearCheckpoint | 119 | public static void ClearCheckpoint() |
-| Save | property | WeekAsked | 126 | public static int WeekAsked |
-| Save | property | IntroSeen | 132 | public static bool IntroSeen |
-| Save | method | SetIntroSeen | 133 | public static void SetIntroSeen(bool v) |
-| Save | property | TutorialDone | 136 | public static bool TutorialDone |
-| Save | method | SetTutorialDone | 137 | public static void SetTutorialDone(bool v) |
+| Save | field | Key | 10 | public const string Key = "athanor.journal.v1", IntroKey = "athanor.intro.v1", ProfileKey = "athanor.profile.v1", TutorialKey = "athanor.tutorial.v1", SettingsKey = "athanor.settings.v1", WeekKey = |
+| Save | method | LoadJournal | 14 | public static Journal LoadJournal() |
+| Save | method | StoreJournal | 24 | public static void StoreJournal(Journal journal) |
+| Save | method | LoadProfile | 34 | public static Profile LoadProfile(ContentDb db) |
+| Save | method | StoreProfile | 45 | public static void StoreProfile(Profile profile) |
+| Save | method | ResetProfile | 52 | public static void ResetProfile() |
+| Save | method | LoadSettings | 59 | public static Settings LoadSettings() |
+| Save | method | StoreSettings | 64 | public static void StoreSettings(Settings settings) |
+| Save | property | WeekAsked | 77 | public static int WeekAsked |
+| Save | property | IntroSeen | 83 | public static bool IntroSeen |
+| Save | method | SetIntroSeen | 84 | public static void SetIntroSeen(bool v) |
+| Save | property | TutorialDone | 87 | public static bool TutorialDone |
+| Save | method | SetTutorialDone | 88 | public static void SetTutorialDone(bool v) |
 | Cutscene | property | Skipped | 9 | protected bool Skipped |
 | Cutscene | property | Playing | 10 | protected bool Playing |
 | Cutscene | method | Play | 12 | public abstract IEnumerator Play() |
@@ -1636,9 +1617,8 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | RunManager | method | NextSeed | 24 | public int NextSeed() |
 | RunManager | method | TakePageCode | 36 | public bool TakePageCode(out int seed, out Unlocks unlocks) |
 | RunManager | method | Begin | 49 | public RunState Begin(RunOptions options, int seed) |
-| RunManager | method | Resume | 56 | public RunState Resume(RunSaveData save, out string why) |
-| RunManager | method | Settle | 65 | public IgniteOutcome Settle() |
-| RunManager | method | SettleIgnite | 68 | public static IgniteOutcome SettleIgnite(RunState run, Journal journal, bool sandbox) |
+| RunManager | method | Settle | 56 | public IgniteOutcome Settle() |
+| RunManager | method | SettleIgnite | 59 | public static IgniteOutcome SettleIgnite(RunState run, Journal journal, bool sandbox) |
 | SaveManager | property | Settings | 10 | public Settings Settings |
 | SaveManager | method | OnAwake | 12 | protected override void OnAwake() |
 | SaveManager | method | StoreSettings | 18 | public void StoreSettings() |
@@ -1749,15 +1729,15 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | LoopTrack | field | volume | 15 | public float volume |
 | LoopTrack | field | loop | 17 | public bool loop |
 | LoopPlayer | field | Volume | 30 | public Func<int> Volume |
-| LoopPlayer | property | Track | 41 | public string Track |
-| LoopPlayer | property | Output | 43 | public float Output |
-| LoopPlayer | property | Plays | 45 | public int Plays |
-| LoopPlayer | property | Applied | 47 | public int Applied |
-| LoopPlayer | method | SetTracks | 50 | public void SetTracks(LoopTrack[] table) |
-| LoopPlayer | method | GainOf | 53 | public float GainOf(string trackId) |
-| LoopPlayer | method | Apply | 56 | public void Apply(LoopCue cue) |
-| LoopPlayer | method | Tick | 77 | public void Tick(float dt) |
-| LoopPlayer | method | Resume | 91 | public void Resume() |
+| LoopPlayer | property | Track | 42 | public string Track |
+| LoopPlayer | property | Output | 44 | public float Output |
+| LoopPlayer | property | Plays | 46 | public int Plays |
+| LoopPlayer | property | Applied | 48 | public int Applied |
+| LoopPlayer | method | SetTracks | 51 | public void SetTracks(LoopTrack[] table) |
+| LoopPlayer | method | GainOf | 54 | public float GainOf(string trackId) |
+| LoopPlayer | method | Apply | 57 | public void Apply(LoopCue cue) |
+| LoopPlayer | method | Tick | 78 | public void Tick(float dt) |
+| LoopPlayer | method | Resume | 93 | public void Resume() |
 | Motion | method | Move | 24 | public static Tween Move(Transform t, Vector3 from, Vector3 to, float seconds, Ease ease = Ease.Linear) |
 | Motion | method | MoveLocal | 28 | public static Tween MoveLocal(Transform t, Vector3 from, Vector3 to, float seconds, Ease ease = Ease.Linear) |
 | Motion | method | Arc | 35 | public static Tween Arc(Transform t, Vector3 from, Vector3 to, float height, float seconds, Ease ease = Ease.Linear) |
@@ -2126,16 +2106,14 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | TitleView | method | Bind | 99 | public void Bind(Settings playerSettings, FxRefs effects) |
 | TitleView | method | AskSkip | 187 | public void AskSkip(Action<bool> answer) |
 | TitleView | method | AskWeekly | 195 | public void AskWeekly(string code, Action<bool> answer) |
-| TitleView | method | AskResume | 203 | public void AskResume(int depth, Action<bool> answer) |
-| TitleView | method | AskCheckpoint | 211 | public void AskCheckpoint(int depth, Action<bool> answer) |
-| TitleView | property | PanelBox | 237 | public struct PanelBox |
-| TitleView | method | StepSfx | 398 | public void StepSfx() |
-| TitleView | method | StepMusic | 407 | public void StepMusic() |
-| TitleView | property | Scroll | 419 | public int Scroll |
-| TitleView | method | ScrollTo | 422 | public void ScrollTo(int offset) |
-| TitleView | method | Open | 458 | public void Open(int known, int total, int goalsDone, int goals, int level = 1) |
-| TitleView | method | Progress | 469 | public void Progress(int known, int total, int goalsDone, int goals, int level = 1) |
-| TitleView | method | Close | 476 | public void Close() |
+| TitleView | property | PanelBox | 221 | public struct PanelBox |
+| TitleView | method | StepSfx | 382 | public void StepSfx() |
+| TitleView | method | StepMusic | 391 | public void StepMusic() |
+| TitleView | property | Scroll | 403 | public int Scroll |
+| TitleView | method | ScrollTo | 406 | public void ScrollTo(int offset) |
+| TitleView | method | Open | 442 | public void Open(int known, int total, int goalsDone, int goals, int level = 1) |
+| TitleView | method | Progress | 453 | public void Progress(int known, int total, int goalsDone, int goals, int level = 1) |
+| TitleView | method | Close | 460 | public void Close() |
 | TitleView.Layout | field | outlineSpread | 67 | public float centerX, logoY, logoRise, outlineSpread |
 | TitleView.Layout | field | creditYVi | 69 | public float progressY, progressYVi, creditY, creditYVi |
 | TitleView.Layout | field | cellOver | 71 | public Color resetRest, resetOver, cellRest, cellOver |
@@ -2707,13 +2685,6 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | RunOverDepthTests | method | Lost_ShowsDepthReached_AndNOfFive | 78 | public void Lost_ShowsDepthReached_AndNOfFive() |
 | RunOverDepthTests | method | WonThenLost_OnTheSameView_RestoresTheLostRow | 86 | public void WonThenLost_OnTheSameView_RestoresTheLostRow() |
 | RunOverDepthTests | method | Relabel_AfterLanguageChange_KeepsEachPathsText | 98 | public void Relabel_AfterLanguageChange_KeepsEachPathsText() |
-| RunSaveStoreTests | method | Restore | 17 | public void Restore() |
-| RunSaveStoreTests | method | StoreRun_ThenLoadRun_GivesTheSameMoves | 32 | public void StoreRun_ThenLoadRun_GivesTheSameMoves() |
-| RunSaveStoreTests | method | LoadRun_NothingSaved_IsNull | 47 | public void LoadRun_NothingSaved_IsNull() |
-| RunSaveStoreTests | method | LoadRun_Garbage_IsNullAndForgotten | 55 | public void LoadRun_Garbage_IsNullAndForgotten() |
-| RunSaveStoreTests | method | ClearRun_AfterStore_LeavesNoRun | 68 | public void ClearRun_AfterStore_LeavesNoRun() |
-| RunSaveStoreTests | method | AskResume_TitlePrefab_ContinueAnswersTrueAndShowsTheDepth | 81 | public void AskResume_TitlePrefab_ContinueAnswersTrueAndShowsTheDepth() |
-| RunSaveStoreTests | method | AskSkip_AfterAskResume_ShowsTheSkipWordsAgain | 106 | public void AskSkip_AfterAskResume_ShowsTheSkipWordsAgain() |
 | SaveTests | method | Restore | 23 | public void Restore() |
 | SaveTests | method | LoadProfile_WithNothingSaved_IsFresh_WithASeedOfItsOwn | 32 | public void LoadProfile_WithNothingSaved_IsFresh_WithASeedOfItsOwn() |
 | SaveTests | method | LoadProfile_WithGarbage_IsFresh | 41 | public void LoadProfile_WithGarbage_IsFresh() |
@@ -2807,8 +2778,7 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | TierScaleTests | method | GiveDiscovery_EveryOptionAtEveryDepth_HasSomethingInItsTierRangeForANewPlayer | 43 | public void GiveDiscovery_EveryOptionAtEveryDepth_HasSomethingInItsTierRangeForANewPlayer() |
 | TitleWeeklyTests | method | AskWeekly_TitlePrefab_ShowsTheCodeAndPlayItAnswersTrue | 15 | public void AskWeekly_TitlePrefab_ShowsTheCodeAndPlayItAnswersTrue() |
 | TitleWeeklyTests | method | AskWeekly_NewRun_AnswersFalse | 40 | public void AskWeekly_NewRun_AnswersFalse() |
-| TitleWeeklyTests | method | AskCheckpoint_TitlePrefab_NamesTheDepthAndFromDepthAnswersTrue | 60 | public void AskCheckpoint_TitlePrefab_NamesTheDepthAndFromDepthAnswersTrue() |
-| TitleWeeklyTests | method | Open_SomeGoalsDone_TheProgressLineNamesTheLevel | 86 | public void Open_SomeGoalsDone_TheProgressLineNamesTheLevel() |
+| TitleWeeklyTests | method | Open_SomeGoalsDone_TheProgressLineNamesTheLevel | 60 | public void Open_SomeGoalsDone_TheProgressLineNamesTheLevel() |
 | TutorialAreaTests | method | Grow_EachMarginSide_AddsSeparately | 10 | public void Grow_EachMarginSide_AddsSeparately() |
 | TutorialAreaTests | method | ArtRect_OfWorldCentre_IsTheCentredArtRect | 17 | public void ArtRect_OfWorldCentre_IsTheCentredArtRect() |
 | TutorialFlowTests | method | Union_WithNoHoles_IsTheWholeCanvas_SoATextOnlyStepDimsEverythingAndDrawsNoRim | 34 | public void Union_WithNoHoles_IsTheWholeCanvas_SoATextOnlyStepDimsEverythingAndDrawsNoRim() |
@@ -2855,7 +2825,6 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | AutoplayTraceTests | method | Autoplay_Seed11_MatchesBaseline | 43 | public IEnumerator Autoplay_Seed11_MatchesBaseline() |
 | AutoplayTraceTests | method | Autoplay_Seed22_MatchesBaseline | 55 | public IEnumerator Autoplay_Seed22_MatchesBaseline() |
 | AutoplayTraceTests | method | Autoplay_Seed33_MatchesBaseline | 67 | public IEnumerator Autoplay_Seed33_MatchesBaseline() |
-| CheckpointFlowTests | method | Begin_ACheckpointKept_OffersItAndFromDepthStartsThere | 47 | public IEnumerator Begin_ACheckpointKept_OffersItAndFromDepthStartsThere() |
 | DescentTests | method | UnloadMain | 24 | public IEnumerator UnloadMain() |
 | DescentTests | method | Descent_NightBeforeNewPicture_AndEverythingBackAtRest | 72 | public IEnumerator Descent_NightBeforeNewPicture_AndEverythingBackAtRest() |
 | RenderSampler | field | Samples | 56 | public readonly List<Vector3[]> Samples = new List<Vector3[]>() |
@@ -2888,7 +2857,6 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | TraceRecorder | method | UpTo | 86 | public List<string> UpTo(string prefix) |
 | TraceRecorder | method | Dispose | 92 | public void Dispose() |
 | Baseline | method | Check | 100 | public static void Check(string file, IReadOnlyList<string> lines) |
-| ResumeRunTests | method | CloseThePage_ThenContinue_TheSameRunIsOnTheBench | 30 | public IEnumerator CloseThePage_ThenContinue_TheSameRunIsOnTheBench() |
 | SfxTraceTests | property | Result | 17 | sealed class Result |
 | SfxTraceTests | method | Chain_OfReactions_EscalatesPitch | 61 | public IEnumerator Chain_OfReactions_EscalatesPitch() |
 | SfxTraceTests | method | Fizzle_PlaysFizzle_AndItsHintAfterIt | 73 | public IEnumerator Fizzle_PlaysFizzle_AndItsHintAfterIt() |

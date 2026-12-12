@@ -158,10 +158,8 @@ namespace Athanor.Game
         TutorialManager tut;
         /// <summary>A replay of the tutorial: a throwaway journal and profile, nothing written to storage.</summary>
         bool sandbox => flow.Sandbox;
-        enum TitleChoice { Begin, HowToPlay, Intro, Continue, Weekly, Checkpoint }
+        enum TitleChoice { Begin, HowToPlay, Intro, Weekly }
         int weeklyWeek;          // the week whose run the title offered and the player took
-        /// <summary>How many moves of the current run are saved (-1: none yet). The run is put down after every move (Save.StoreRun).</summary>
-        int savedMoves = -1;
         TitleChoice titleChoice;
         readonly List<GoalReward> heldGoals = new List<GoalReward>();
 
@@ -310,9 +308,9 @@ namespace Athanor.Game
                     SaveManager.Instance.SetIntroSeen(true);
                 }
                 // the first run is the tutorial when the save has never finished it and the journal is empty
-                bool resume = titleChoice == TitleChoice.Continue, weekly = titleChoice == TitleChoice.Weekly, landing = titleChoice == TitleChoice.Checkpoint;
-                bool first = !resume && !landing && !Auto && TutorialGate.Plan(SaveManager.Instance.TutorialDone, Journal.KnownPairs.Count) == TutorialPlan.Run;
-                do { yield return PlayRun(first, resume, weekly, landing); first = false; resume = false; weekly = false; landing = false; } while (!abandoned && RunOver.Again);
+                bool weekly = titleChoice == TitleChoice.Weekly;
+                bool first = !Auto && TutorialGate.Plan(SaveManager.Instance.TutorialDone, Journal.KnownPairs.Count) == TutorialPlan.Run;
+                do { yield return PlayRun(first, weekly); first = false; weekly = false; } while (!abandoned && RunOver.Again);
             }
         }
 
@@ -344,22 +342,6 @@ namespace Athanor.Game
                 if (State == FlowState.Title && title.HowToPressed) { titleChoice = TitleChoice.HowToPlay; break; }
                 if (State == FlowState.Title && title.BeginPressed)
                 {
-                    // a run put down earlier: continue it, or put it away and begin a new one
-                    if (!Auto && Save.HasRun)
-                    {
-                        var probe = RunSave.Restore(Db, Save.LoadRun(), new Journal(), out var why);
-                        if (probe == null) { Debug.LogWarning("[save] the saved run cannot be continued, forgetting it: " + why); Save.ClearRun(); }
-                        else
-                        {
-                            Dev.Hook("[title] ask resume d" + probe.Depth);
-                            int answer = 0; title.AskResume(probe.Depth, go => answer = go ? 1 : 2);
-                            while (answer == 0) yield return null;
-                            title.ClearBegin();
-                            if (answer == 1) { titleChoice = TitleChoice.Continue; break; }
-                            Save.ClearRun();
-                            break;
-                        }
-                    }
                     // a journal with entries and a tutorial never finished: ask once
                     if (!Auto && TutorialGate.Plan(SaveManager.Instance.TutorialDone, Journal.KnownPairs.Count) == TutorialPlan.AskSkip)
                     {
@@ -381,21 +363,6 @@ namespace Athanor.Game
                         title.ClearBegin();
                         if (answer == 1) { titleChoice = TitleChoice.Weekly; weeklyWeek = week; break; }
                     }
-                    // a checkpoint kept from an earlier run (Release 2): start there, or from the top
-                    var landing = !Auto && TutorialGate.Plan(SaveManager.Instance.TutorialDone, Journal.KnownPairs.Count) == TutorialPlan.None ? Save.LoadCheckpoint() : null;
-                    if (landing != null)
-                    {
-                        var probe = RunSave.Restore(Db, landing.run, new Journal(), out var why);
-                        if (probe == null) { Debug.LogWarning("[save] the checkpoint cannot be replayed, forgetting it: " + why); Save.ClearCheckpoint(); }
-                        else
-                        {
-                            Dev.Hook("[title] ask checkpoint d" + probe.Depth);
-                            int answer = 0; title.AskCheckpoint(probe.Depth, go => answer = go ? 1 : 2);
-                            while (answer == 0) yield return null;
-                            title.ClearBegin();
-                            if (answer == 1) titleChoice = TitleChoice.Checkpoint;
-                        }
-                    }
                     break;
                 }
                 yield return null;
@@ -405,45 +372,21 @@ namespace Athanor.Game
             fx.Sparks.Clear();
         }
 
-        /// <summary>One run from the first trial to its summary, or (resume) the put-down run from where it was left, or (weekly) the run of the week. Starts and ends on a black screen.</summary>
-        IEnumerator PlayRun(bool tutorialRun = false, bool resume = false, bool weekly = false, bool landing = false)
+        /// <summary>One run from the first trial to its summary, or (weekly) the run of the week. Starts and ends on a black screen.</summary>
+        IEnumerator PlayRun(bool tutorialRun = false, bool weekly = false)
         {
-            savedMoves = -1;
             descentTo = 0;
-            if (resume && Runs.Resume(Save.LoadRun(), out var why) == null)
-            {
-                Debug.LogWarning("[save] the saved run cannot be continued, starting a new one: " + why);
-                Save.ClearRun();
-                resume = false;
-            }
-            if (landing && Runs.Resume(Save.LoadCheckpoint()?.run, out var whyNot) == null)
-            {
-                Debug.LogWarning("[save] the checkpoint cannot be replayed, starting a new run: " + whyNot);
-                Save.ClearCheckpoint();
-                landing = false;
-            }
-            if (resume || landing)
-            {
-                Progress.RefreshUnlocks();
-                tut = null;
-                Dev.Hook((landing ? "[checkpoint] start d" : "[resume] d") + Run.Depth + " moves " + Run.Log.Count);
-                savedMoves = Run.Log.Count;
-                if (landing) Profile.RunStarted();      // a new attempt from the landing; the put-down run it replaces was already asked about
-            }
-            else
-            {
-                // what the profile has unlocked is fixed when the run starts: an item won during it joins the next one
-                var unlocks = Progress.RefreshUnlocks();
-                int seed = tutorialRun ? tutorial.Sequence.seed : Runs.NextSeed();
-                // a "?seed=" code in the address: the run it names, with the unlocks it carries (the same run for every player)
-                if (weekly) { seed = WeeklyRun.SeedOf(weeklyWeek); unlocks = WeeklyRun.UnlocksOf(Db); Dev.Hook("[seed] week " + weeklyWeek); }
-                else if (!tutorialRun && Runs.TakePageCode(out int codeSeed, out var codeUnlocks)) { seed = codeSeed; unlocks = codeUnlocks; Dev.Hook("[seed] page code " + seed); }
-                var options = tutorialRun ? tutorial.Sequence.Options(unlocks) : RunOptions.Full(unlocks);
-                options.LastLore = Profile.LastLore;
-                Runs.Begin(options, seed);
-                if (tutorialRun) { Run.Deal(tutorial.Sequence.Trial(0).Hand); tut = tutorial; } else tut = null;
-                Profile.RunStarted();
-            }
+            // what the profile has unlocked is fixed when the run starts: an item won during it joins the next one
+            var unlocks = Progress.RefreshUnlocks();
+            int seed = tutorialRun ? tutorial.Sequence.seed : Runs.NextSeed();
+            // a "?seed=" code in the address: the run it names, with the unlocks it carries (the same run for every player)
+            if (weekly) { seed = WeeklyRun.SeedOf(weeklyWeek); unlocks = WeeklyRun.UnlocksOf(Db); Dev.Hook("[seed] week " + weeklyWeek); }
+            else if (!tutorialRun && Runs.TakePageCode(out int codeSeed, out var codeUnlocks)) { seed = codeSeed; unlocks = codeUnlocks; Dev.Hook("[seed] page code " + seed); }
+            var options = tutorialRun ? tutorial.Sequence.Options(unlocks) : RunOptions.Full(unlocks);
+            options.LastLore = Profile.LastLore;
+            Runs.Begin(options, seed);
+            if (tutorialRun) { Run.Deal(tutorial.Sequence.Trial(0).Hand); tut = tutorial; } else tut = null;
+            Profile.RunStarted();
             runEnded = false; abandoned = false;
             goalsThisRun.Clear();
             Profile.DepthBegan(Run.Depth);
@@ -455,14 +398,12 @@ namespace Athanor.Game
             Bench.InputEnabled = false;
             flow.Enter(FlowState.Descent);
             yield return fx.Screen.FadeIn(runTiming.runFadeIn);
-            if (!resume && DepthLook.ShowsRunIntro(Run.Depth, tut != null, sandbox))
+            if (DepthLook.ShowsRunIntro(Run.Depth, tut != null, sandbox))
             {
                 Dev.Hook("[intro] " + Run.Depth);
                 flow.InCutscene = true; yield return story.DepthIntro(DepthLook.IntroKey(Run.Depth)); flow.InCutscene = false;
             }
-            // a run put down between a cleared depth and its catalyst choice picks up at the descent
-            if (Run.Phase == RunPhase.DepthCleared) yield return Descend();
-            else yield return StartOfDepth();
+            yield return StartOfDepth();
             if (tut != null) tutRoutine = StartCoroutine(RunTutorial());
             while (!runEnded) yield return null;
             yield return fx.Screen.FadeOut(runTiming.runFadeOut);
@@ -570,7 +511,7 @@ namespace Athanor.Game
         bool CanPause() => flow.CanPause(Bench != null && Bench.InputEnabled, Run != null && Run.Phase == RunPhase.Playing)
             && Time.frameCount != escGuardFrame;
 
-        /// <summary>Leave to title, confirmed: the run stays put down (it is saved after every move; Continue on the title picks it up) and Main goes back to the title.</summary>
+        /// <summary>Leave to title, confirmed: the run is dropped and Main goes back to the title.</summary>
         void AbandonRun()
         {
             if (!flow.CanAbandon(runEnded)) return;
@@ -710,27 +651,8 @@ namespace Athanor.Game
 
         // ---- debug autoplay ------------------------------------------------------------------------
 
-        /// <summary>
-        /// Puts the run down when a move was made since the last time: after every move, so a closed page or a pause of any length
-        /// loses nothing. An ended run is forgotten. The sandbox and the scripted tutorial lessons are never saved.
-        /// </summary>
-        void KeepRunSaved()
-        {
-            if (Run == null || sandbox || tut != null || Run.Log.Count == savedMoves) return;
-            savedMoves = Run.Log.Count;
-            if (Run.Phase == RunPhase.Won || Run.Phase == RunPhase.Lost) { Save.ClearRun(); return; }
-            Save.StoreRun(RunSave.Capture(Run));
-            // Release 2: the start of a checkpoint depth is kept (the deepest one reached) for a later run to begin from
-            if (Checkpoint.JustReached(Run, Db))
-            {
-                var kept = Save.LoadCheckpoint();
-                if (kept == null || Checkpoint.Replaces(Run.Depth, kept.depth)) { Save.StoreCheckpoint(Checkpoint.Capture(Run)); Dev.Hook("[checkpoint] kept d" + Run.Depth); }
-            }
-        }
-
         void Update()
         {
-            KeepRunSaved();
             Sfx.Volume = Settings.sfx;       // the next cue uses the setting as it is now (also while Time.timeScale is 0)
             if (depthStage != null)
             {
