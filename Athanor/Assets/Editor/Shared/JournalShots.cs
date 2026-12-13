@@ -1,159 +1,167 @@
+using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using Athanor.Game;
 using Athanor.Gameplay;
 using DG.Tweening;
 using UnityEditor;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 /// <summary>
-/// Draws the Journal's pages to production/qa/evidence/release1-journal/ for the owner to look at (not the golden files).
-/// Batch: -executeMethod JournalShots.Run
+/// Draws the Journal, the Goals page and the goal toast in English and Vietnamese to results/shots for a look by eye (not golden files), and
+/// logs every text that leaves its place. Batch: -executeMethod JournalShots.Run
 /// </summary>
 public static class JournalShots
 {
-    static string Dir => Path.Combine(Directory.GetParent(Directory.GetParent(Application.dataPath).FullName).FullName, "production", "qa", "evidence", "release1-journal");
+    static string Dir => Path.Combine(Directory.GetParent(Directory.GetParent(Application.dataPath).FullName).FullName, "results", "shots");
+    static ContentDb db;
 
-    [MenuItem("Athanor/Journal/Write Evidence Shots")]
+    [MenuItem("Athanor/Journal/Write Shots")]
     public static void Run()
     {
         EditorGlobals.Inject();
-        var db = new ContentDb(ContentAssets.Data());
-        var book = new Journal();
-        for (int i = 0; i < 12; i++) book.Learn(db.Recipes[i].items);
-        Loc.Set(Loc.English);
-        Shot("page1-common", db, book, 0);
-        Shot("page2-uncommon-middle", db, book, 1);
-        Shot("page3-rare", db, book, 2);
-        Shot("page6-mythic-last", db, book, 5);
-        Shot("page1-common.vi", db, book, 0, Loc.Vietnamese);
-        Shot("page6-mythic-last.vi", db, book, 5, Loc.Vietnamese);
-        Loc.Set(Loc.English);
-    }
-
-    static void Shot(string name, ContentDb db, Journal book, int page, string lang = null)
-    {
-        if (lang != null) Loc.Set(lang);
-        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Views/Journal.prefab");
-        var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+        db = new ContentDb(ContentAssets.Data());
+        var half = Book(0.5f); var full = Book(1);
+        string[] seeds = JournalPages.SeedIds(db);
+        string busiest = JournalPages.Materials(db).OrderByDescending(id => JournalPages.ReactionsOf(db, id).Length).First();
+        string widest = db.Recipes.First(r => r.items.Length == 5).result;
+        var some = Player(0.4f, (seeds[1], 31, new[] { 1, 3, 5 }), (seeds[0], 14, new[] { 2 }));
+        var all = Player(1, seeds.Select((s, i) => (s, 50 - i, Enumerable.Range(1, 8).ToArray())).ToArray());
         try
         {
-            var view = go.GetComponent<JournalView>();
-            view.Bind(db);
-            view.Open(book);
-            for (int p = 0; p < page; p++) view.NextClick.onClick();
-            DOTween.CompleteAll();
-            var tex = ViewCapture.RenderAsShown(go);
-            ViewCapture.Save(tex, Path.Combine(Dir, name + ".png"));
-            // the header strip over the grid (art x 40-330, y 36-76) at 4x, nearest, to check the row element by element
-            const int cx = 40, cy = 36, cw = 290, ch = 40, k = 4;
-            var zoom = new Texture2D(cw * k, ch * k, TextureFormat.RGBA32, false);
-            for (int y = 0; y < ch * k; y++) for (int x = 0; x < cw * k; x++) zoom.SetPixel(x, ch * k - 1 - y, tex.GetPixel(cx + x / k, Px.H - 1 - (cy + y / k)));
-            zoom.Apply();
-            ViewCapture.Save(zoom, Path.Combine(Dir, name + ".header4x.png"));
-            if (name == "page1-common") Debug.Log("parchment " + (Color32)tex.GetPixel(60, Px.H - 1 - 230));
-        }
-        finally { Object.DestroyImmediate(go); if (lang != null) Loc.Set(Loc.English); }
-    }
-
-    /// <summary>The recipe lines with their icons (Task 4c): two lines, a wrapped line, and Vietnamese; into the same evidence folder.</summary>
-    [MenuItem("Athanor/Journal/Write Recipe Icon Shots")]
-    public static void Recipes()
-    {
-        EditorGlobals.Inject();
-        var db = new ContentDb(ContentAssets.Data());
-        var seeds = JournalPages.SeedIds(db);
-        var starters = db.Recipes.Where(r => !seeds.Contains(r.result) && r.items.All(i => db.Material(i).tier == 0)).ToList();
-        var two = starters.GroupBy(r => r.items[0]).First(g => g.Count() >= 2);
-        var longest = starters.OrderByDescending(r => r.items.Concat(new[] { r.result }).Sum(i => db.Material(i).name.Length)).First();
-        var a = new Journal(); foreach (var r in two.Take(2)) a.Learn(r.items);
-        var b = new Journal(); b.Learn(longest.items); foreach (var r in starters.Where(r => r.items[0] == longest.items[0] && r != longest).Take(1)) b.Learn(r.items);
-        Loc.Set(Loc.English);
-        RecipeShot("recipes-2lines", db, a, two.Key);
-        RecipeShot("recipes-wrapped", db, b, longest.items[0]);
-        RecipeShot("recipes.vi", db, b, longest.items[0], Loc.Vietnamese);
-        Loc.Set(Loc.English);
-    }
-
-    static void RecipeShot(string name, ContentDb db, Journal book, string hub, string lang = null)
-    {
-        if (lang != null) Loc.Set(lang);
-        var go = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Views/Journal.prefab"));
-        try
-        {
-            var view = go.GetComponent<JournalView>();
-            view.Bind(db);
-            view.Open(book);
-            view.ShowMaterial(hub);
-            DOTween.CompleteAll();
-            var lines = new SerializedObject(view).FindProperty("lines");
-            var sb = new System.Text.StringBuilder(name + " hub " + hub + "\n");
-            for (int k = 0; k < 15; k++)
+            foreach (var lang in new[] { Loc.English, Loc.Vietnamese })
             {
-                var l = (Label)lines.GetArrayElementAtIndex(k).objectReferenceValue;
-                if (l.Text != "") sb.AppendLine("  line " + k + " y=" + l.transform.position.y + " [" + l.Text + "]");
+                Loc.Set(lang);
+                Journal("empty", new Journal(), null, v => { });
+                Journal("locked", new Journal(), null, v => v.ShowMaterial(db.Materials.First(m => m.tier == 0 && m.locked).id), id => !db.Material(id).locked);
+                Journal("unknown", new Journal(), null, v => v.ShowMaterial(JournalPages.Materials(db).Last()));
+                Journal("half", half, some, v => v.ShowMaterial(db.Starters[0].id));
+                Journal("full", full, all, v => v.ShowMaterial("philosopher_s_salt"));
+                Journal("many", full, all, v => v.ShowMaterial(busiest));
+                Journal("many-2", full, all, v => { v.ShowMaterial(busiest); v.Pager.GetComponent<Clickable>().onClick(); });
+                Journal("wide-recipe", full, all, v => v.ShowMaterial(widest));
+                Journal("seeds-empty", new Journal(), null, v => Press(v.SeedsTab));
+                Journal("seeds-partial", half, some, v => { Press(v.SeedsTab); v.Seeds[1].click.onClick(); });
+                Journal("seeds-full", full, all, v => Press(v.SeedsTab));
+                Journal("chapter", full, all, v => { Press(v.SeedsTab); v.Seeds[1].click.onClick(); v.ChapterRows[4].click.onClick(); });
+                Goals("fresh", new Profile(), new Journal());
+                Goals("half", some, half);
+                Goals("full", all, full);
+                Toast();
+                CheckFit(full, all);
             }
-            foreach (var r in view.GetComponentsInChildren<SpriteRenderer>().Where(x => x.name == "recipeIcon"))
-                sb.AppendLine("  icon " + r.sprite.name + " at " + r.transform.position + " scale " + r.transform.localScale.x);
-            Debug.Log(sb.ToString());
-            var tex = ViewCapture.RenderAsShown(go);
-            ViewCapture.Save(tex, Path.Combine(Dir, name + ".png"));
-            // the right-hand page's recipe area (art x 350-600, y 130-260) at 4x, nearest
-            const int cx = 350, cy = 130, cw = 250, ch = 130, k4 = 4;
-            var zoom = new Texture2D(cw * k4, ch * k4, TextureFormat.RGBA32, false);
-            for (int y = 0; y < ch * k4; y++) for (int x = 0; x < cw * k4; x++) zoom.SetPixel(x, ch * k4 - 1 - y, tex.GetPixel(cx + x / k4, Px.H - 1 - (cy + y / k4)));
-            zoom.Apply();
-            ViewCapture.Save(zoom, Path.Combine(Dir, name + ".recipes4x.png"));
         }
-        finally { Object.DestroyImmediate(go); if (lang != null) Loc.Set(Loc.English); }
+        finally { Loc.Set(Loc.English); }
+        Debug.Log("JournalShots: wrote " + Dir);
     }
 
-    /// <summary>The seed page (Task 5b): locked (no button), the main page with the button, one seed, three seeds, Vietnamese; same evidence folder.</summary>
-    [MenuItem("Athanor/Journal/Write Seed Page Shots")]
-    public static void Seeds()
+    /// <summary>A journal that knows the first part of the recipes; until it knows them all it also holds hints of both sorts.</summary>
+    static Journal Book(float part)
     {
-        EditorGlobals.Inject();
-        var db = new ContentDb(ContentAssets.Data());
         var book = new Journal();
-        for (int i = 0; i < 12; i++) book.Learn(db.Recipes[i].items);
-        string[] s = { "worldseed_burning", "worldseed_keeping", "worldseed_flowing" };
-        Loc.Set(Loc.English);
-        SeedShot("seed-locked", db, book, new string[0], false);
-        SeedShot("seed-tab-main", db, book, s.Take(1).ToArray(), false);
-        SeedShot("seed-page-1", db, book, s.Take(1).ToArray(), true);
-        SeedShot("seed-page-3", db, book, s, true);
-        SeedShot("seed-page.vi", db, book, s, true, Loc.Vietnamese);
-        Loc.Set(Loc.English);
+        foreach (var r in db.Recipes.Take(Mathf.RoundToInt(db.Recipes.Count * part))) book.Learn(r.items);
+        if (part >= 1) return book;
+        book.AddHint(db.Starters[0].id, Kind.Beast); book.AddHeatHint(db.Starters[0].id, 22); book.AddHint(db.Starters[1].id, Kind.Crystal);
+        return book;
     }
 
-    static void SeedShot(string name, ContentDb db, Journal book, string[] planted, bool page, string lang = null)
+    /// <summary>A profile with the first part of the goals done, each with its longest possible reward, and these seeds planted.</summary>
+    static Profile Player(float part, params (string seed, int depth, int[] chapters)[] planted)
     {
-        if (lang != null) Loc.Set(lang);
-        var go = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Views/Journal.prefab"));
+        var done = db.Goals.Where((g, i) => i < db.Goals.Count * part).ToArray();
+        return Profile.FromData(new ProfileData
+        {
+            rewardSeed = 1, runsStarted = 7, depthReached = 3, ignites = 88, chainLongest = 3, comboLargest = 3, bestIgnite = 132,
+            completed = done.Select(g => g.id).ToArray(),
+            rewards = done.Select(g => new RewardLogData { goal = g.id, item = Longest(g) }).ToArray(),
+            planted = planted.Select(p => p.seed).ToArray(),
+            seeds = planted.Select(p => new SeedLogData { seed = p.seed, bestDepth = p.depth, chapters = p.chapters }).ToArray(),
+        }, db);
+    }
+
+    static string Longest(GoalData g) => g.rewardKind == RewardKinds.Starter
+        ? db.Materials.Where(m => m.tier == 0 && m.locked).OrderByDescending(m => m.name.Length).First().id
+        : db.Catalysts.Where(c => c.rarity == g.rewardRarity).OrderByDescending(c => c.name.Length).First().id;
+
+    static void Press(KitTouch part) => part.GetComponent<Clickable>().onClick();
+
+    static T Make<T>(string prefab) where T : Component =>
+        ((GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Views/" + prefab + ".prefab"))).GetComponent<T>();
+
+    static void Journal(string name, Journal book, Profile profile, Action<JournalView> act, Func<string, bool> open = null)
+    {
+        var view = Make<JournalView>("Journal");
+        view.Bind(db); view.Open(book, open, profile);
+        act(view);
+        Shoot(view.gameObject, "journal-" + name);
+    }
+
+    static void Goals(string name, Profile profile, Journal book)
+    {
+        var view = Make<GoalsView>("Goals");
+        view.Bind(db); view.Open(profile, book);
+        Shoot(view.gameObject, "goals-" + name);
+    }
+
+    static void Toast()
+    {
+        var toast = Make<GoalToast>("GoalToast");
+        var goal = db.Goals.OrderByDescending(g => Wording.GoalText(g).Length).First();
+        toast.Add(new[] { new GoalReward { Goal = goal, Item = Longest(goal) } }, db);
+        var update = typeof(GoalToast).GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic);
+        update.Invoke(toast, null);                                                                       // takes the goal off the queue
+        typeof(GoalToast).GetField("age", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(toast, 1f);
+        update.Invoke(toast, null);                                                                       // fully down
+        Shoot(toast.gameObject, "goal-toast");
+    }
+
+    static void Shoot(GameObject go, string name)
+    {
         try
         {
-            var view = go.GetComponent<JournalView>();
-            view.Bind(db);
-            view.Open(book, null, planted);
-            if (page) view.SeedsClick.onClick();
+            foreach (var l in go.GetComponentsInChildren<Label>()) if (!string.IsNullOrEmpty(l.Key)) l.SetKey(l.Key);       // OnEnable's work: edit mode has none
+            foreach (var p in go.GetComponentsInChildren<KitPart>()) p.Layout();
+            foreach (var f in go.GetComponentsInChildren<KitFit>()) f.Fit();       // LateUpdate's work
             DOTween.CompleteAll();
-            var tex = ViewCapture.RenderAsShown(go);
-            ViewCapture.Save(tex, Path.Combine(Dir, name + ".png"));
-            // the top bar and the right page's list at 4x, nearest
-            foreach (var (tag, cx, cy, cw, ch) in new[] { ("bar4x", 380, 10, 240, 40), ("list4x", 350, 36, 250, 150) })
-            {
-                const int k = 4;
-                var zoom = new Texture2D(cw * k, ch * k, TextureFormat.RGBA32, false);
-                for (int y = 0; y < ch * k; y++) for (int x = 0; x < cw * k; x++) zoom.SetPixel(x, ch * k - 1 - y, tex.GetPixel(cx + x / k, Px.H - 1 - (cy + y / k)));
-                zoom.Apply();
-                ViewCapture.Save(zoom, Path.Combine(Dir, name + "." + tag + ".png"));
-            }
-            var sb = new System.Text.StringBuilder(name + "\n");
-            for (int k = 0; k < 15; k++) if (view.LineText(k) != "") sb.AppendLine("  line " + k + " [" + view.LineText(k) + "]");
-            foreach (var (l, id) in view.LineIcons) sb.AppendLine("  icon line " + l + " " + id);
-            sb.AppendLine("  seeds drawn: " + string.Join(",", view.SeedIconsDrawn) + " tab " + view.SeedsTabShown);
-            Debug.Log(sb.ToString());
+            ViewCapture.Save(ViewCapture.RenderAsShown(go), Path.Combine(Dir, name + "." + Loc.Code + ".png"));
         }
-        finally { Object.DestroyImmediate(go); if (lang != null) Loc.Set(Loc.English); }
+        finally { Object.DestroyImmediate(go); }
+    }
+
+    /// <summary>Every chapter in its list and open, every material's page and every goal with each reward it can give: logs what runs out of its place.</summary>
+    static void CheckFit(Journal book, Profile profile)
+    {
+        var view = Make<JournalView>("Journal");
+        view.Bind(db); view.Open(book, null, profile);
+        int right = 594;
+        void Check(Label l, int limit, string what)
+        {
+            if (l.Text == "" || !l.gameObject.activeInHierarchy) return;
+            float end = l.transform.position.x + Px.W / 2f + l.Width;
+            if (end > limit) Debug.LogWarning("JournalShots [" + Loc.Code + "] too long by " + (end - limit) + ": " + what + " '" + l.Text + "'");
+        }
+        foreach (var id in JournalPages.Materials(db))
+        {
+            view.ShowMaterial(id);
+            Check(view.Title, right, id);
+            foreach (var row in view.Rows.Where(r => r.gameObject.activeSelf)) { Check(row.result, right, id); Check(row.heat, right, id); if (row.result.Text == "" && row.hint.Text == "") Debug.Log("JournalShots: no room for the name, page " + id + ", " + string.Join("+", row.cells.Where(c => c.gameObject.activeSelf).Select(c => c.icon.name))); }
+        }
+        Object.DestroyImmediate(view.gameObject);
+
+        var goals = Make<GoalsView>("Goals");
+        goals.Bind(db);
+        foreach (bool done in new[] { false, true })
+        {
+            goals.Open(done ? profile : new Profile(), book);
+            foreach (var row in goals.GetComponentsInChildren<GoalRow>())
+            {
+                float end = row.text.transform.position.x + row.text.Width;
+                float next = done ? row.reward.transform.position.x - row.reward.Width : row.GetComponentInChildren<KitChip>().transform.position.x;
+                if (end + 2 > next) Debug.LogWarning("JournalShots [" + Loc.Code + "] goal line overlaps by " + (end + 2 - next) + ": " + row.text.Text + " | " + row.reward.Text);
+            }
+        }
+        Object.DestroyImmediate(goals.gameObject);
     }
 }

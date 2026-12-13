@@ -1,120 +1,118 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using Athanor.Gameplay;
 using UnityEngine;
 
 namespace Athanor.Game
 {
     /// <summary>
-    /// The journal: every material as an icon (a silhouette until it has been made), and for the selected one
-    /// the reactions found so far, how many are still unknown, and any hints collected.
+    /// The journal. Materials page: every material in one grid (a silhouette until it has been made), and for the selected one its reactions
+    /// found so far as pictures, how many are still to be found, and its hints. Seeds page: the three WorldSeeds with their ending chapters.
     /// </summary>
     public sealed class JournalView : MonoBehaviour
     {
-        const int Cols = 10, LineCount = 15, HintCount = 5, PipCount = ContentDb.MaxReactivity;
+        const int Cols = 10, PipCount = ContentDb.MaxReactivity;
 
-        /// <summary>The book's grid and its right-hand page (art px, y down), stored in Journal.prefab; the numbers match JOURNAL in tools/art/ui.mjs.</summary>
-        [Serializable]
-        public struct Grid { public int x, y, cell, well, gridX, gridY, pageX, pageY, pageW, wrapAt; }
-        [SerializeField] Grid grid;
-        /// <summary>A well with its 1 px rim.</summary>
-        int WellOut => grid.well + 2;
-        /// <summary>The page's centre line.</summary>
-        int PageMid => grid.pageX + grid.pageW / 2;
-
-        /// <summary>The numbers of the book that are not its grid (art px, y down), stored in Journal.prefab.</summary>
+        /// <summary>The numbers of the page that code needs (art px, y down), stored in Journal.prefab by JournalPrefabTool.</summary>
         [Serializable]
         public struct Layout
         {
-            /// <summary>What the tutorial lights: the page's reactivity line and pips, its recipe lines, the hints under the grid.</summary>
+            /// <summary>The first cell of the grid, the step from cell to cell and a cell's side.</summary>
+            public int gridX, gridY, pitch, cell;
+            /// <summary>Recipe lines: the first picture's centre, the step between pictures, the gap from the result to its name, where the page ends;
+            /// and from a line's centre to the baseline of one text, or of the name over the heat and of the heat.</summary>
+            public int rowX, rowStep, nameGap, pageRight, oneLine, upperLine, lowerLine;
+            /// <summary>What the tutorial lights: the reactivity line, the recipe lines, the latest hints.</summary>
             public Rect indexRect, recipesRect, hintsRect;
-            /// <summary>The title's top on the page for a short and a long name, the length that counts as long, and its two sizes.</summary>
-            public float titleTop, titleTopLong; public int titleLongChars, titleSize, titleSizeLong;
-            /// <summary>Hint ink, and the tint of a silhouette (a material not found yet).</summary>
-            public Color hint, unknown;
-            /// <summary>The Prev/Next buttons as the game's red button is drawn (tools/art/ui.mjs): four tones from the lip up to the highlight, enabled and disabled, and the text colour of each.</summary>
-            public int bandSize, bandSizeVi;
-            /// <summary>Side in px of the material icon drawn before each name in a recipe line (even, so it sits on whole pixels; the art is 24 px).</summary>
-            public int iconSize;
-            public Color[] btnOn, btnOff; public Color btnText, btnTextOff;
         }
         [SerializeField] Layout layout;
+
+        /// <summary>The colours only this screen uses.</summary>
+        [Serializable]
+        public struct Colors
+        {
+            /// <summary>The tint of a material not found yet in the grid and in a dark well; that well's colour then, and normally.</summary>
+            public Color silhouette, wellSilhouette, wellUnknown, well;
+            public Color chipText, kindChip, result, pipOn, pipHot, seedRest, seedOpen;
+            /// <summary>Chip text by <see cref="Kind"/>.</summary>
+            public Color[] kinds;
+            /// <summary>Pips from this one on are hot.</summary>
+            public int hotFrom;
+        }
+        [SerializeField] Colors colors;
 
         public event Action Closed;
         public bool IsOpen => gameObject.activeSelf;
 
-        /// <summary>Materials on one page of the grid: the page model's number (6 rows of Cols).</summary>
-        public const int PerPage = JournalPages.PerPage;
+        [Header("Frame and header")]
+        [SerializeField] Clickable outside;
+        [SerializeField] KitTab materialsTab, seedsTab;
+        [SerializeField] Label found;
+        [SerializeField] KitLink close;
+        [SerializeField] GameObject materialsPage, seedsPage;
 
-        ContentDb db; Journal journal;
-        Func<string, bool> isOpen;      // which starting materials this profile may use (the rest are still to be won)
+        [Header("Materials: the grid and the latest hints")]
         [SerializeField] JournalCell cellPrefab;
-        [SerializeField] Label pageLabel, found, materialsCount, title, sub, pageTier, bandTitle, groupLabel, prev, next, seeds;
-        [SerializeField] Label[] lines = new Label[LineCount], hints = new Label[HintCount];
-        [SerializeField] SpriteRenderer pick, bigIcon;
-        [SerializeField] RarityStars pageStars;
-        [SerializeField] SpriteRenderer[] pips = new SpriteRenderer[PipCount];
-        [SerializeField] Clickable outside, closeClick, prevClick, nextClick, seedsClick;
-        int page;
-        // the seed page: a second page of the book, there only once a WorldSeed has been made (the Seeds button does not exist before that)
-        SpriteRenderer[] seedsFace;
-        readonly List<JournalCell> seedCells = new List<JournalCell>();   // made when a seed is first listed: an unplanted seed has no object at all
-        readonly List<string> plantedNow = new List<string>();            // the seeds planted so far, in planting order (what the page lists)
-        bool seedPage;
-        SpriteRenderer[] prevFace, nextFace;     // edge, rim, body, highlight, lip of each button; made in Bind, like the cells
-        JournalPages pages;
-        int Pages => pages.Pages.Count;
+        [SerializeField] Transform cellGroup;
+        [SerializeField] SpriteRenderer pick;
+        [SerializeField] Label hovered, noHints;
+        [SerializeField] JournalCell[] hintCells;
+        [SerializeField] Label[] hintTexts;
+
+        [Header("Materials: the selected one")]
+        [SerializeField] SpriteRenderer bigWell;
+        [SerializeField] SpriteRenderer bigGlow, bigIcon;
+        [SerializeField] Label title, note, index;
+        [SerializeField] KitChip kindChip, rarityChip;
+        [SerializeField] SpriteRenderer[] pips;
+        [SerializeField] GameObject knownGroup, reactionsGroup, unknownGroup;
+        [SerializeField] KitPart reactionsHeader;
+        [SerializeField] KitLink pager;
+        [SerializeField] JournalRow[] rows;
+        [SerializeField] GameObject[] unknownCells;
+        [SerializeField] Label unknownText;
+
+        [Header("Seeds")]
+        [SerializeField] JournalSeed[] seeds;
+        [SerializeField] Label seedTitle, seedCount;
+        [SerializeField] Label[] openingLines;
+        [SerializeField] GameObject chapterList, openChapter;
+        [SerializeField] JournalChapter[] chapterRows;
+        [SerializeField] JournalRow seedRecipe;
+        [SerializeField] Label chapterTitle, chapterText;
+        [SerializeField] KitChip chapterChip;
+        [SerializeField] KitLink chapterBack;
+
+        ContentDb db; Journal journal; Profile profile;
+        string[] ids, seedIds;                                      // the grid's materials in order; the WorldSeeds
         readonly List<JournalCell> cells = new List<JournalCell>();
-        readonly List<string> ids = new List<string>();                 // the material of cell k, in page order
-        readonly List<int> cellPage = new List<int>(), cellSlot = new List<int>();   // its page and its place in that page's grid
-        readonly Dictionary<string, int> indexOf = new Dictionary<string, int>();
         readonly HashSet<string> discovered = new HashSet<string>();
-        int selected;
+        int selected, page, seedAt;
         bool wired;
-        readonly List<SpriteRenderer> iconPool = new List<SpriteRenderer>();     // the icons before the names in recipe lines; all off, then reused, on every Select
-        readonly List<(int line, string id)> placed = new List<(int line, string id)>();
 
-        /// <summary>One line of the right-hand page: its text, its ink, and the icons in it (the char index where an icon's slot starts, and the material).</summary>
-        readonly struct Row
-        {
-            public readonly string text; public readonly Color color; public readonly List<(int at, string id)> icons;
-            public Row(string text, Color color, List<(int at, string id)> icons = null) { this.text = text; this.color = color; this.icons = icons; }
-        }
+        RiskData Risk => db.Rules.risk ?? new RiskData();
+        static KitColors Kit => Art.Palette.kit;
 
-        static Color Ink => Art.Palette.ink;
-        static Color Faded => Art.Palette.faded;
-        static Color Teal => Art.Palette.teal;
-
-        /// <summary>The selected material's name on the right-hand page.</summary>
+        /// <summary>The selected material's name.</summary>
         public Label Title => title;
-        /// <summary>The "Close" click at the top right of the book.</summary>
-        public Clickable CloseClick => closeClick;
-        /// <summary>The "previous page" and "next page" clicks beside the page label; each is off (not clickable) at its end.</summary>
-        public Clickable PrevClick => prevClick;
-        public Clickable NextClick => nextClick;
-        /// <summary>The page number now showing (0 based) and the number of pages.</summary>
-        public int Page => page;
-        public int PageCount => Pages;
-        /// <summary>The rarity band's title, the group header, the right-hand page's rarity word and the page label.</summary>
-        public Label BandTitle => bandTitle;
-        /// <summary>The small header over the grid's first row: "MATERIALS", or "STARTERS" on a page that opens with starters.</summary>
-        public Label GroupLabel => groupLabel;
-        public Label PageTier => pageTier;
-        public Label PageLabel => pageLabel;
-        /// <summary>The text of line k of the right-hand page, and the icons now drawn in the recipe lines (line, material id), in reading order.</summary>
-        public string LineText(int k) => lines[k].Text;
-        /// <summary>The "n / total" under the grid.</summary>
-        public string MaterialsCountText => materialsCount.Text;
-        public IReadOnlyList<(int line, string id)> LineIcons => placed;
-        /// <summary>The Seeds / Back button of the top bar. Its object is off (nothing drawn, nothing to click) until a seed is planted.</summary>
-        public Clickable SeedsClick => seedsClick;
-        public bool SeedsTabShown => seedsClick.gameObject.activeSelf;
-        /// <summary>True while the seed page shows; the seeds it lists (planting order); the seed icons drawn in its grid.</summary>
-        public bool SeedPage => seedPage;
-        public IReadOnlyList<string> SeedsListed => plantedNow;
-        public IEnumerable<string> SeedIconsDrawn => seedCells.Where(c => c.icon.gameObject.activeSelf).Select(c => c.icon.name);
+        /// <summary>The "Close" link at the top right of the book.</summary>
+        public Clickable CloseClick => close.GetComponent<Clickable>();
+        /// <summary>The "1/2 >" link over the recipe lines; off while they fit on one page.</summary>
+        public KitLink Pager => pager;
+        public KitTab MaterialsTab => materialsTab;
+        public KitTab SeedsTab => seedsTab;
+        /// <summary>The recipe and hint lines of the selected material's page, the seeds' cards and the lines of the open seed's chapter list.</summary>
+        public IReadOnlyList<JournalRow> Rows => rows;
+        public IReadOnlyList<JournalSeed> Seeds => seeds;
+        public IReadOnlyList<JournalChapter> ChapterRows => chapterRows;
+        /// <summary>The text of the open chapter; null while the list shows.</summary>
+        public string OpenChapterText => openChapter.activeSelf ? chapterText.Text : null;
+        /// <summary>How many "?" cells the selected material's page shows, and the words beside them.</summary>
+        public int UnknownCells => unknownGroup.activeSelf ? unknownCells.Count(c => c.activeSelf) : 0;
+        public string UnknownText => unknownGroup.activeSelf ? unknownText.Text : "";
+        /// <summary>"Found n/total reactions".</summary>
+        public string FoundText => found.Text;
 
         /// <summary>
         /// Takes the content and makes one cell per material from the JournalCell part (cells are not baked: a new material needs its cell).
@@ -126,175 +124,88 @@ namespace Athanor.Game
             if (wired) return;
             wired = true;
             outside.onClick = Close;                          // a click outside the book closes it
-            closeClick.onClick = Close;
-            prevFace = MakeFace(prevClick, prev); nextFace = MakeFace(nextClick, next);
-            seedsFace = MakeFace(seedsClick, seeds);
-            seedsClick.onClick = () => { Sfx.Play(Cue.UiClick); if (seedPage) LeaveSeeds(); else ShowSeeds(); };
-            prevClick.onClick = () => { Sfx.Play(Cue.UiClick); ShowPage(page - 1); };
-            nextClick.onClick = () => { Sfx.Play(Cue.UiClick); ShowPage(page + 1); };
-            pages = JournalPages.Build(db, PerPage);
-            for (int p = 0; p < pages.Pages.Count; p++)
+            foreach (var part in GetComponentsInChildren<KitTouch>(true)) part.Bind();
+            close.Clicked += Close; close.ClickCue = null;    // Close plays its own
+            materialsTab.Clicked += () => ShowPage(false);
+            seedsTab.Clicked += () => ShowPage(true);
+            pager.Clicked += () => { page++; ShowReactions(); };
+            chapterBack.Clicked += ShowSeed;
+
+            ids = JournalPages.Materials(db); seedIds = JournalPages.SeedIds(db);
+            if (ids.Length > JournalPages.Capacity) Debug.LogError("JournalView: " + ids.Length + " materials, the grid holds " + JournalPages.Capacity);
+            for (int i = 0; i < ids.Length; i++)
             {
-                var pg = pages.Pages[p];
-                for (int k = 0; k < pg.Cells.Length; k++)
-                {
-                    int flat = cells.Count;
-                    ids.Add(pg.Cells[k]); indexOf[pg.Cells[k]] = flat; cellPage.Add(p); cellSlot.Add(Slot(pg, k));
-                    var cell = Instantiate(cellPrefab, transform);
-                    SetUpCell(cell, flat);
-                    cells.Add(cell);
-                }
+                var cell = Instantiate(cellPrefab, cellGroup);
+                cell.name = "Cell " + i;
+                cell.transform.position = Px.At(layout.gridX + i % Cols * layout.pitch, layout.gridY + i / Cols * layout.pitch);
+                Hook(cell);
+                cells.Add(cell);
+            }
+            foreach (var row in rows.Append(seedRecipe)) foreach (var cell in row.cells) Hook(cell);
+            foreach (var cell in hintCells) Hook(cell);
+            for (int s = 0; s < seeds.Length; s++)
+            {
+                int at = s;
+                seeds[s].click.onClick = () => { Sfx.Play(Cue.UiClick); seedAt = at; ShowSeed(); };
+                Hook(seeds[s].chapters, n => { seedAt = at; ShowSeed(); OpenChapter(n); });
+            }
+            Hook(chapterRows, OpenChapter);
+        }
+
+        /// <summary>A picture opens its material's page and says its name under the grid while it is pointed at.</summary>
+        void Hook(JournalCell cell)
+        {
+            cell.click.onClick = () => { Sfx.Play(Cue.UiClick); ShowMaterial(cell.icon.name); };
+            cell.click.onEnter = () => { cell.Point(true); Name(cell.icon.name); };
+            cell.click.onExit = () => { cell.Point(false); Name(null); };
+        }
+
+        static void Hook(JournalChapter[] chapters, Action<int> open)
+        {
+            for (int i = 0; i < chapters.Length; i++)
+            {
+                var c = chapters[i]; int n = i + 1;
+                c.click.onClick = () => { Sfx.Play(Cue.UiClick); open(n); };
+                c.click.onEnter = () => c.Point(true);
+                c.click.onExit = () => c.Point(false);
             }
         }
 
-        /// <summary>The five rectangles of a button over its clickable's area, under its label: a dark edge, a rim, the body with a highlight along the top and a lip along the bottom.</summary>
-        SpriteRenderer[] MakeFace(Clickable c, Label l)
-        {
-            const int lip = 2;
-            var mid = (Vector2)c.transform.position + c.offset;                          // world, y up
-            float w = c.size.x, h = c.size.y, x = mid.x - w / 2 + Px.W / 2f, y = Px.H / 2f - mid.y - h / 2;
-            int o = l.main.sortingOrder;                 // the face is drawn at the label's order and above (the parchment is under it), the text above the face
-            l.main.sortingOrder = o + 5;
-            var edge = Spawn.Rect(c.transform, x, y, w, h, Color.black, o);
-            var rim = Spawn.Rect(c.transform, x + 1, y + 1, w - 2, h - 2, Color.black, o + 1);
-            var body = Spawn.Rect(c.transform, x + 2, y + 2, w - 4, h - 4 - lip, Color.black, o + 2);
-            var lit = Spawn.Rect(c.transform, x + 2, y + 2, w - 4, 1, Color.black, o + 3);
-            var low = Spawn.Rect(c.transform, x + 2, y + h - 2 - lip, w - 4, lip, Color.black, o + 3);
-            return new[] { edge, rim, body, lit, low };
-        }
+        /// <summary>The name of the material pointed at, or how many of them are found.</summary>
+        void Name(string id) => hovered.Text = id == null ? Loc.T("ui.common.of", ("a", ids.Count(discovered.Contains)), ("b", ids.Length)) : NameOf(id);
 
-        /// <summary>Paints a button enabled or off: its four tones (lip, rim, body, highlight), its text, and whether it takes clicks.</summary>
-        void SetButton(Clickable c, Label l, SpriteRenderer[] face, bool on)
-        {
-            var k = on ? layout.btnOn : layout.btnOff;
-            face[0].color = Color.black; face[1].color = k[1]; face[2].color = k[2]; face[3].color = k[3]; face[4].color = k[0];
-            l.Color = on ? layout.btnText : layout.btnTextOff;
-            c.enabled = on;
-        }
+        string NameOf(string id) => discovered.Contains(id) ? db.Material(id).name : Loc.T(db.Material(id).tier == 0 ? "ui.journal.locked" : "ui.journal.unknown");
 
-        /// <summary>
-        /// A cell's place in its page's grid: the starters fill whole rows, and the rest of the band starts on the next row.
-        /// shortcut: a band that spills past the grid (60) is never padded into it today; the model splits at 60 cells, the padding adds under one row.
-        /// </summary>
-        static int Slot(JournalPage pg, int k) => pg.StarterCount == 0 || k < pg.StarterCount ? k : (pg.StarterCount + Cols - 1) / Cols * Cols + k - pg.StarterCount;
-
-        /// <summary>Gives the cell its material's icon, its place in the grid and its click. A starter has no rarity, so no cell carries a star.</summary>
-        void SetUpCell(JournalCell cell, int i)
-        {
-            var m = db.Material(ids[i]);
-            cell.name = "Cell " + i;
-            cell.icon.name = m.id;
-            cell.icon.sprite = Art.Lib.Sprite(m.id);
-            cell.icon.transform.position = CellCentre(i);
-            cell.click.onClick = () => { Sfx.Play(Cue.UiClick); Select(i); };
-        }
-
-        Vector3 CellCentre(int i) => SlotCentre(cellSlot[i]);
-        Vector3 SlotCentre(int slot) => Px.Mid(grid.x + grid.gridX + (slot % Cols) * grid.cell, grid.y + grid.gridY + (slot / Cols) * grid.cell, grid.well, grid.well);
-
-        /// <summary>Shows one page of the grid: its title band, its cells and the two page buttons; the selection moves to that page's first material if it was on another.</summary>
-        void ShowPage(int p)
-        {
-            page = Mathf.Clamp(p, 0, Pages - 1);
-            prevClick.gameObject.SetActive(true); nextClick.gameObject.SetActive(true);
-            var pg = pages.Pages[page];
-            for (int i = 0; i < cells.Count; i++) cells[i].icon.gameObject.SetActive(cellPage[i] == page);
-            bandTitle.SetSize(Loc.Vi ? layout.bandSizeVi : layout.bandSize); bandTitle.Text = Loc.T(pg.TitleKey); bandTitle.Color = Wording.RarityTone(pg.Rarity);   // the dark tone: the book is parchment
-            groupLabel.SetKey(pg.StarterKey ?? "ui.journal.materials"); groupLabel.Text = Loc.Upper(Loc.T(pg.StarterKey ?? "ui.journal.materials"));
-            pageLabel.Text = Pages > 1 ? Loc.T("ui.journal.page", ("n", page + 1), ("pages", Pages)) : "";
-            prev.Text = Loc.T("ui.journal.prev"); next.Text = Loc.T("ui.journal.next");
-            SetButton(prevClick, prev, prevFace, page > 0);
-            SetButton(nextClick, next, nextFace, page < Pages - 1);
-            if (cellPage[selected] != page) Select(FirstCellOf(page));
-            else pick.enabled = true;
-        }
-
-        int FirstCellOf(int p) { for (int i = 0; i < cellPage.Count; i++) if (cellPage[i] == p) return i; return 0; }
-
-        /// <summary>openStarters: which starting materials the player may use; null means all of them.</summary>
-        public void Open(Journal book, Func<string, bool> openStarters = null, IReadOnlyList<string> planted = null)
+        /// <summary>openStarters: which starting materials the player may use (null: all of them); seedLog: whose planted seeds and chapters to show (null: none).</summary>
+        public void Open(Journal book, Func<string, bool> openStarters = null, Profile seedLog = null)
         {
             Sfx.Play(Cue.UiOpen);
-            journal = book; isOpen = openStarters;
-            seedPage = false;
-            plantedNow.Clear();
-            var seedIds = JournalPages.SeedIds(db);
-            if (planted != null) foreach (var id in planted) if (seedIds.Contains(id) && !plantedNow.Contains(id)) plantedNow.Add(id);     // only WorldSeeds the content has
-            foreach (var c in seedCells) c.icon.gameObject.SetActive(false);
-            seedsClick.gameObject.SetActive(plantedNow.Count > 0);                 // locked: no button, no hint of one
-            if (plantedNow.Count > 0) { seeds.Text = Loc.T("ui.journal.seeds"); SetButton(seedsClick, seeds, seedsFace, true); }
+            journal = book; profile = seedLog ?? new Profile();
             discovered.Clear();
-            foreach (var m in db.Starters) if (isOpen == null || isOpen(m.id)) discovered.Add(m.id);
+            foreach (var m in db.Starters) if (openStarters == null || openStarters(m.id)) discovered.Add(m.id);
             foreach (var r in db.Recipes) if (journal.IsKnown(r.items)) discovered.Add(r.result);
             for (int i = 0; i < cells.Count; i++)
-                cells[i].icon.color = discovered.Contains(ids[i]) ? Color.white : layout.unknown;
-            // the seed recipes are not in the main journal (ATHANOR 8): neither their total nor the ones already found count here
-            found.Text = Loc.T("ui.journal.found", ("known", JournalPages.RecipesFound(db, journal)), ("total", JournalPages.RecipeTotal(db)));
-            ShowMaterialsCount();
-            var open = new List<HintData>();
-            for (int h = journal.Hints.Count - 1; h >= 0 && open.Count < HintCount; h--)
-                if (db.Has(journal.Hints[h].material) && !journal.IsComplete(journal.Hints[h].material, db)) open.Add(journal.Hints[h]);
-            for (int i = 0; i < HintCount; i++)
             {
-                hints[i].Text = i < open.Count ? HudView.HintLine(open[i], db) : i == 0 ? Loc.T("ui.journal.hint_empty") : "";
-                hints[i].Color = i < open.Count ? layout.hint : Faded;
+                bool known = discovered.Contains(ids[i]);
+                cells[i].Show(ids[i], known, colors.silhouette, known ? Kit.Rarity(Rarities.RarityOf(db.Material(ids[i]))) : Kit.paperLine);
             }
+            found.Text = Loc.T("ui.journal.found", ("known", JournalPages.RecipesFound(db, journal)), ("total", JournalPages.RecipeTotal(db)));
+            Name(null);
+
+            var open = journal.Hints.Reverse().Where(h => db.Has(h.material) && !journal.IsComplete(h.material, db)).Take(hintCells.Length).ToList();
+            for (int i = 0; i < hintCells.Length; i++)
+            {
+                hintCells[i].gameObject.SetActive(i < open.Count);
+                hintTexts[i].Text = i < open.Count ? HudView.HintLine(open[i], db) : "";
+                if (i < open.Count) hintCells[i].Show(open[i].material, discovered.Contains(open[i].material), colors.silhouette, Color.clear);
+            }
+            noHints.gameObject.SetActive(open.Count == 0);
+
             gameObject.SetActive(true);
-            selected = Mathf.Clamp(selected, 0, cells.Count - 1);
-            ShowPage(cellPage[selected]);
+            seedAt = Mathf.Max(0, Array.FindIndex(seedIds, Planted));
+            ShowPage(false);
             Select(selected);
         }
-
-        /// <summary>" (heat 22)" after a recipe that needs lively company beside its hub; nothing after one that does not.</summary>
-        string Heat(RecipeData r) => db.Company(r) > 0 ? " " + Loc.T("ui.journal.heat", ("n", r.minReactivity)).Replace(' ', '\u00a0') : "";
-
-        /// <summary>Spaces that keep room for an icon before a name: the icon and 1 px, in the current font's space width.</summary>
-        int SlotSpaces()
-        {
-            var m = lines[0].main;
-            float space = (m.GetPreferredValues("a a").x - m.GetPreferredValues("aa").x) * m.transform.lossyScale.x;
-            return Mathf.Max(1, Mathf.CeilToInt((layout.iconSize + 1) / Mathf.Max(space, 1f)));
-        }
-
-        /// <summary>
-        /// A recipe line as words ("+", "=", the heat, each word of a name), broken between words so it stays on the page; later lines are
-        /// indented. A found material's name starts with a slot (spaces) and its first word carries the icon, so a wrapped name keeps its icon.
-        /// ids: the materials before "="; result: the one after it (null: none); plus: a "+" in front.
-        /// </summary>
-        IEnumerable<Row> Wrap(Color color, bool plus, IEnumerable<string> ids, string result, string heat)
-        {
-            var words = new List<(string word, string icon)>();
-            string slot = new string(' ', SlotSpaces());
-            void Name(string id)
-            {
-                var parts = db.Material(id).name.Split(' ');
-                bool icon = seedPage || discovered.Contains(id);
-                for (int i = 0; i < parts.Length; i++) words.Add((i == 0 && icon ? slot + parts[i] : parts[i], i == 0 && icon ? id : null));
-            }
-            if (plus) words.Add(("+", null));
-            bool first = true;
-            foreach (var id in ids) { if (!first) words.Add(("+", null)); first = false; Name(id); }
-            if (result != null) { words.Add(("=", null)); Name(result); }
-            if (heat != "") words.Add((heat.Trim(), null));
-
-            var line = new StringBuilder("  "); int indent = 2;
-            var icons = new List<(int at, string id)>();
-            foreach (var (word, icon) in words)
-            {
-                if (line.Length > indent && line.Length + 1 + word.Length > grid.wrapAt)
-                {
-                    yield return new Row(Plain(line.ToString()), color, icons);
-                    line = new StringBuilder("     "); indent = 5; icons = new List<(int at, string id)>();
-                }
-                if (line.Length > indent) line.Append(' ');
-                if (icon != null) icons.Add((line.Length, icon));
-                line.Append(word);
-            }
-            yield return new Row(Plain(line.ToString()), color, icons);
-        }
-
-        /// <summary>A no-break space keeps "(heat 22)" on one line while wrapping; the fonts only have the plain one.</summary>
-        static string Plain(string line) => line.Replace('\u00a0', ' ');
 
         public void Close()
         {
@@ -304,166 +215,175 @@ namespace Athanor.Game
             Closed?.Invoke();
         }
 
-        // ---- the tutorial points at parts of a page (art space, top left origin) ----
-        /// <summary>The cell number of a material (an unknown id, or a WorldSeed, falls back to the first).</summary>
-        int IndexOf(string id) => id != null && indexOf.TryGetValue(id, out int i) ? i : 0;
+        void ShowPage(bool seedsOpen)
+        {
+            materialsTab.Open = !seedsOpen; seedsTab.Open = seedsOpen;
+            materialsPage.SetActive(!seedsOpen); seedsPage.SetActive(seedsOpen);
+            if (seedsOpen) ShowSeed();
+        }
 
-        /// <summary>Opens the page of a material (its cell picked) and returns the rectangle of its cell in the grid.</summary>
+        // ---- the tutorial points at parts of a page (art space, top left origin) ----
+
+        /// <summary>The cell number of a material (an unknown id, or a WorldSeed, falls back to the first).</summary>
+        int IndexOf(string id) => Mathf.Max(0, Array.IndexOf(ids, id));
+
+        /// <summary>Opens the page of a material and returns the rectangle of its cell in the grid. A WorldSeed opens its card on the seeds page.</summary>
         public Rect ShowMaterial(string id)
         {
-            int i = IndexOf(id);
-            ShowPage(cellPage[i]); Select(i);
-            return CellRect(i);
+            int seed = Array.IndexOf(seedIds, id);
+            if (seed >= 0) { seedAt = seed; ShowPage(true); return default; }
+            ShowPage(false);
+            Select(IndexOf(id));
+            return CellRect(id);
         }
-        /// <summary>The cell of cell number i in the grid of its page (art space).</summary>
-        public Rect CellRect(int i) => new Rect(grid.x + grid.gridX + (cellSlot[i] % Cols) * grid.cell - 1, grid.y + grid.gridY + (cellSlot[i] / Cols) * grid.cell - 1, WellOut, WellOut);
-        /// <summary>The cell of a material by id, without opening its page.</summary>
-        public Rect CellRect(string id) => CellRect(IndexOf(id));
-        /// <summary>The page's line "heat/ reactivity" and its pips.</summary>
+        /// <summary>The cell of a material, without opening its page.</summary>
+        public Rect CellRect(string id)
+        {
+            int i = IndexOf(id);
+            return new Rect(layout.gridX + i % Cols * layout.pitch - 1, layout.gridY + i / Cols * layout.pitch - 1, layout.cell + 2, layout.cell + 2);
+        }
+        /// <summary>The page's reactivity line and its pips.</summary>
         public Rect IndexRect => layout.indexRect;
         /// <summary>The recipe lines of the page.</summary>
         public Rect RecipesRect => layout.recipesRect;
         /// <summary>The latest hints under the grid.</summary>
         public Rect HintsRect => layout.hintsRect;
 
+        // ---- a material's page ----
+
         void Select(int i)
         {
-            selected = i;
-            pick.transform.position = CellCentre(i);
+            selected = i; page = 0;
+            pick.transform.position = cells[i].transform.position + new Vector3(layout.cell / 2f, -layout.cell / 2f, 0);
             var m = db.Material(ids[i]);
             bool known = discovered.Contains(m.id);
+            string rarity = Rarities.RarityOf(m);
             bigIcon.sprite = Art.Lib.Sprite(m.id);
-            bigIcon.color = known ? Color.white : layout.unknown;
-            bool locked = m.tier == 0 && !known;
-            title.Text = known ? m.name : locked ? Loc.T("ui.journal.locked") : Loc.T("ui.journal.unknown");
-            title.SetSize(title.Text.Length > layout.titleLongChars ? layout.titleSizeLong : layout.titleSize);
-            title.transform.position = Px.At(grid.x + PageMid, grid.y + grid.pageY + (title.Text.Length > layout.titleLongChars ? layout.titleTopLong : layout.titleTop));
-            sub.Text = known ? (m.tier == 0 ? Loc.T("ui.journal.sub_starter", ("kind", Loc.Upper(Loc.Kind(m.kind))), ("r", m.reactivity)) : Loc.T("ui.journal.sub_tier", ("kind", Loc.Upper(Loc.Kind(m.kind))), ("tier", m.tier), ("r", m.reactivity))) : "";
-            // a starter has no rarity (nothing here); a made material shows the rarity of its tier; one not found yet shows none
-            string rarity = known ? Rarities.RarityOf(m) : "";
-            pageStars.Show(rarity == "" ? 0 : RarityStars.Count(rarity), Wording.RarityColor(rarity));
-            pageTier.Text = rarity == "" ? "" : Wording.RarityWord(rarity);
-            pageTier.Color = Wording.RarityTone(rarity);
-            for (int pip = 0; pip < PipCount; pip++)
-                pips[pip].color = !known ? Color.clear : pip < m.reactivity ? Art.Palette.pipOn : Art.Palette.pipOff.Alpha(0.5f);
+            bigIcon.color = known ? Color.white : colors.wellSilhouette;
+            bigWell.color = known ? colors.well : colors.wellUnknown;
+            bigGlow.enabled = known; bigGlow.color = Kit.Rarity(rarity).Alpha(bigGlow.color.a);
+            title.Text = NameOf(m.id);
+            knownGroup.SetActive(known); reactionsGroup.SetActive(known); note.gameObject.SetActive(!known);
+            if (!known) { note.Text = Loc.T(m.tier == 0 ? "ui.journal.locked_text" : "ui.journal.empty"); return; }
 
-            var text = new List<Row>();
-            if (locked) { text.Add(new Row(Loc.T("ui.journal.locked_text"), Faded)); text.Add(new Row(Loc.T("ui.journal.locked_how"), Faded)); }
-            else if (!known) text.Add(new Row(Loc.T("ui.journal.empty"), Faded));
-            else
-            {
-                if (m.tier > 0)
-                {
-                    text.Add(new Row(Loc.T("ui.journal.made_from"), Faded));
-                    foreach (var r in db.Recipes)
-                        if (r.result == m.id && journal.IsKnown(r.items)) text.AddRange(Wrap(Ink, false, r.items, null, Heat(r)));
-                }
-                int total = 0, got = 0;
-                var reactions = new List<Row>();
-                foreach (var r in db.RecipesContaining(m.id))
-                {
-                    if (!indexOf.ContainsKey(r.result)) continue;     // a WorldSeed is never named or shown in the journal (ATHANOR 8): not listed, not counted
-                    total++;
-                    if (!journal.IsKnown(r.items)) continue;
-                    got++;
-                    var others = new List<string>(r.items);
-                    others.Remove(m.id);
-                    reactions.AddRange(Wrap(Teal, true, others, r.result, Heat(r)));
-                }
-                text.Add(new Row(total == 0 ? Loc.T("ui.journal.no_more") : Loc.T("ui.journal.reactions_found", ("got", got), ("total", total)), Faded));
-                text.AddRange(reactions);
-                // hints stay on the material's page until everything it does has been found
-                foreach (var h in journal.OpenHints(m.id, db)) text.Add(new Row(HudView.HintLine(h, db, false), layout.hint));
-            }
-            ShowLines(text);
+            kindChip.Show(Loc.Upper(Loc.Kind(m.kind)), colors.kindChip, colors.kinds[(int)Enum.Parse(typeof(Kind), m.kind)]);
+            rarityChip.Show(rarity == "" ? Loc.T("ui.journal.starter") : Wording.RarityWord(rarity), Kit.Rarity(rarity), colors.chipText);
+            rarityChip.transform.position = kindChip.transform.position + new Vector3(kindChip.Size.x + 4, 0, 0);
+            index.Text = Loc.T("ui.journal.index", ("n", m.reactivity));
+            for (int pip = 0; pip < PipCount; pip++) pips[pip].color = pip >= m.reactivity ? Kit.paperCell : pip >= colors.hotFrom ? colors.pipHot : colors.pipOn;
+            ShowReactions();
         }
 
-        /// <summary>Writes the rows into the right-hand page's lines (the last line says how many more there are), with the icons of the recipe lines.</summary>
-        void ShowLines(List<Row> text)
+        /// <summary>One page of the selected material's lines: its known recipes, then its open hints. The "?" cells say how many reactions are left, never which.</summary>
+        void ShowReactions()
         {
-            foreach (var icon in iconPool) icon.gameObject.SetActive(false);
-            placed.Clear();
-            for (int k = 0; k < LineCount; k++)
+            string id = ids[selected];
+            var all = JournalPages.ReactionsOf(db, id);
+            var known = all.Where(r => journal.IsKnown(r.items)).ToList();
+            var hints = journal.OpenHints(id, db).ToList();
+            int pages = Mathf.Max(1, (known.Count + hints.Count + rows.Length - 1) / rows.Length);
+            page %= pages;
+            reactionsHeader.Text.Text = Loc.T("ui.journal.reactions_found", ("got", known.Count), ("total", all.Length));
+            pager.gameObject.SetActive(pages > 1);
+            pager.Text.Text = page + 1 + "/" + pages + " >";
+            for (int k = 0; k < rows.Length; k++)
             {
-                bool cut = k == LineCount - 1 && text.Count > LineCount;
-                lines[k].Text = cut ? Loc.T("ui.journal.more", ("n", text.Count - LineCount + 1)) : k < text.Count ? text[k].text : "";
-                lines[k].Color = cut ? Faded : k < text.Count ? text[k].color : Ink;
-                if (!cut && k < text.Count && text[k].icons != null && text[k].icons.Count > 0) PlaceIcons(k, text[k].icons);
+                int at = page * rows.Length + k;
+                rows[k].gameObject.SetActive(at < known.Count + hints.Count);
+                if (at < known.Count) ShowRecipe(rows[k], known[at], id);
+                else if (at < known.Count + hints.Count) ShowRecipe(rows[k], null, null, HudView.HintLine(hints[at - known.Count], db, false));
             }
+            int left = all.Length - known.Count;
+            unknownGroup.SetActive(left > 0);
+            for (int k = 0; k < unknownCells.Length; k++) unknownCells[k].SetActive(k < left);
+            unknownText.Text = Loc.T("ui.journal.left", ("n", left));
         }
 
         /// <summary>
-        /// The seed page: left, the planted seeds' icons in the grid; right, each seed's name and the recipe that made it, with the same icons as the
-        /// main journal's recipe lines. An unplanted seed is not drawn or named. The Seeds button reads Back and returns to the main pages.
+        /// Fills a line: the items, "=", the result with its name, and under that the heat a recipe needs beside its hub.
+        /// A name that would leave the page is left out (the picture says it when pointed at). own: the page's material, named in a quieter ink. No recipe: the hint.
         /// </summary>
-        void ShowSeeds()
+        void ShowRecipe(JournalRow row, RecipeData recipe, string own, string hint = "")
         {
-            seedPage = true;
-            foreach (var c in cells) c.icon.gameObject.SetActive(false);
-            foreach (var c in seedCells) c.icon.gameObject.SetActive(false);
-            for (int at = 0; at < plantedNow.Count; at++)
+            int n = recipe == null ? 0 : recipe.items.Length;
+            for (int k = 0; k < row.cells.Length; k++)
             {
-                var id = plantedNow[at];
-                var cell = seedCells.Find(c => c.icon.name == id);
-                if (cell == null)
-                {
-                    cell = Instantiate(cellPrefab, transform);
-                    cell.name = "Seed " + id; cell.icon.name = id; cell.icon.sprite = Art.Lib.Sprite(id); cell.click.enabled = false;
-                    seedCells.Add(cell);
-                }
-                cell.icon.gameObject.SetActive(true); cell.icon.transform.position = SlotCentre(at);
+                row.cells[k].gameObject.SetActive(recipe != null && k <= n);
+                if (recipe == null || k > n) continue;
+                string id = k < n ? recipe.items[k] : recipe.result;
+                row.cells[k].Show(id, discovered.Contains(id), colors.silhouette, Color.clear);
             }
-            pick.enabled = false;
-            bandTitle.SetSize(Loc.Vi ? layout.bandSizeVi : layout.bandSize); bandTitle.Text = Loc.T("ui.journal.seeds_title"); bandTitle.Color = Ink;
-            groupLabel.SetKey("ui.journal.seeds"); groupLabel.Text = Loc.Upper(Loc.T("ui.journal.seeds"));
-            pageLabel.Text = ""; materialsCount.Text = "";
-            prevClick.gameObject.SetActive(false); nextClick.gameObject.SetActive(false);
-            seeds.Text = Loc.T("ui.journal.seeds_back");
-            bigIcon.sprite = null; title.Text = ""; sub.Text = ""; pageTier.Text = ""; pageStars.Show(0, Color.white);
-            foreach (var pip in pips) pip.color = Color.clear;
-            var text = new List<Row>();
-            foreach (var id in plantedNow)
-            {
-                if (text.Count > 0) text.Add(new Row("", Ink));
-                text.AddRange(Wrap(Ink, false, new[] { id }, null, ""));
-                var r = db.Recipes.FirstOrDefault(x => x.result == id);
-                if (r != null) text.AddRange(Wrap(Teal, false, r.items, null, Heat(r)));
-            }
-            ShowLines(text);
+            for (int k = 0; k < row.signs.Length; k++) row.signs[k].Text = k >= n ? "" : k < n - 1 ? "+" : "=";
+            row.hint.Text = hint;
+            row.result.Text = row.heat.Text = "";
+            if (recipe == null) return;
+            int y = Mathf.RoundToInt(Px.H / 2f - row.transform.position.y), x = layout.rowX + n * layout.rowStep + layout.nameGap;
+            row.result.Text = NameOf(recipe.result);
+            row.result.Color = recipe.result == own ? Kit.paperCaption : colors.result;
+            if (row.result.Width > layout.pageRight - x) row.result.Text = "";
+            if (db.Company(recipe) > 0) row.heat.Text = Loc.T("ui.journal.heat", ("n", recipe.minReactivity));
+            bool both = row.result.Text != "" && row.heat.Text != "";
+            Stand(row.result, x, y + (both ? layout.upperLine : layout.oneLine));
+            Stand(row.heat, x, y + (both ? layout.lowerLine : layout.oneLine));
         }
 
-        void ShowMaterialsCount() => materialsCount.Text = discovered.Count(indexOf.ContainsKey) + " / " + pages.Count;
+        static void Stand(Label label, int x, int baseline) => label.transform.position = Px.At(x, baseline - KitPart.Ascent(label));
 
-        void LeaveSeeds()
+        // ---- the seeds page ----
+
+        bool Planted(string seed) => profile.Planted.Contains(seed);
+
+        Color ChapterColor(int n, bool got) => got ? Kit.Rarity(RiskRules.ChapterRarity(Risk, n)) : Kit.paperCell;
+
+        /// <summary>The three cards, and the open seed's chapters on the right. A seed that was never planted is a silhouette without a name.</summary>
+        void ShowSeed()
         {
-            seedPage = false;
-            ShowMaterialsCount();     // ShowSeeds blanked it
-            foreach (var c in seedCells) c.icon.gameObject.SetActive(false);
-            seeds.Text = Loc.T("ui.journal.seeds");
-            ShowPage(page); Select(selected);
+            for (int s = 0; s < seeds.Length; s++)
+            {
+                var card = seeds[s]; string id = seedIds[s];
+                bool planted = Planted(id); int depth = profile.BestPlantDepth(id);
+                card.face.color = s == seedAt ? colors.seedOpen : colors.seedRest;
+                card.well.color = planted ? colors.well : colors.wellUnknown;
+                card.glow.enabled = planted;
+                card.icon.sprite = Art.Lib.Sprite(id); card.icon.color = planted ? Color.white : colors.wellSilhouette;
+                card.title.Text = SeedName(id);
+                card.depth.Text = depth > 0 ? Loc.T("ui.runover.deepest_planting", ("n", depth)) : "";
+                ShowChapters(card.chapters, id);
+            }
+            string open = seedIds[seedAt];
+            bool known = Planted(open);
+            seedTitle.Text = SeedName(open);
+            seedCount.Text = Loc.T("ui.journal.chapters", ("n", profile.ChaptersOf(open).Count), ("all", chapterRows.Length));
+            openingLines[0].Text = known ? Loc.T("story.ending.1") : "";
+            openingLines[1].Text = known ? Loc.T("story.ending.2." + open) : "";
+            ShowChapters(chapterRows, open);
+            seedRecipe.gameObject.SetActive(known);
+            if (known) ShowRecipe(seedRecipe, db.Recipes.First(r => r.result == open), open);
+            chapterList.SetActive(true); openChapter.SetActive(false);
         }
 
-        /// <summary>Draws each icon of a line in its slot: its left edge where the slot's first space starts, centred on the height of the name's first letter, on whole pixels.</summary>
-        void PlaceIcons(int k, List<(int at, string id)> icons)
+        string SeedName(string id) => Planted(id) ? db.Material(id).name : Loc.T("ui.journal.seed_unplanted");
+
+        void ShowChapters(JournalChapter[] boxes, string seed)
         {
-            var tmp = lines[k].main;
-            tmp.ForceMeshUpdate();
-            var info = tmp.textInfo;
-            int slot = SlotSpaces();
-            foreach (var (at, id) in icons)
+            var got = profile.ChaptersOf(seed);
+            for (int i = 0; i < boxes.Length; i++)
             {
-                if (at + slot >= info.characterCount) continue;
-                var letter = info.characterInfo[at + slot];
-                var w = tmp.transform.TransformPoint(info.characterInfo[at].origin, (letter.topLeft.y + letter.bottomLeft.y) / 2, 0);
-                while (iconPool.Count <= placed.Count) { var n = Spawn.Sprite(transform, "dot", Vector3.zero, 0); n.name = "recipeIcon"; iconPool.Add(n); }
-                var r = iconPool[placed.Count];
-                r.sprite = Art.Lib.Sprite(id);
-                r.sortingOrder = tmp.sortingOrder + 1;
-                r.transform.localScale = Vector3.one * layout.iconSize / r.sprite.rect.width;
-                r.transform.position = new Vector3(Mathf.Round(w.x) + layout.iconSize / 2f, Mathf.Round(w.y), 0);
-                r.gameObject.SetActive(true);
-                placed.Add((k, id));
+                bool has = got.Contains(i + 1);
+                boxes[i].Show(i + 1, has, ChapterColor(i + 1, has), has ? ChapterText(seed, i + 1).Split('\n')[0] : "…");
             }
+        }
+
+        static string ChapterText(string seed, int n) => Loc.T("story.chapter." + n + "." + seed);
+
+        /// <summary>Puts the whole text of a chapter in the list's place; Back returns to the list.</summary>
+        void OpenChapter(int n)
+        {
+            chapterList.SetActive(false); openChapter.SetActive(true);
+            chapterTitle.Text = Loc.T("ui.journal.chapter", ("n", n));
+            string rarity = RiskRules.ChapterRarity(Risk, n);
+            chapterChip.Show(Wording.RarityWord(rarity), Kit.Rarity(rarity), colors.chipText);
+            chapterText.Text = ChapterText(seedIds[seedAt], n);
         }
 
         void Update()

@@ -477,7 +477,7 @@ namespace Athanor.Game
             if (!flow.OpenJournal(title.Asking)) return;
             if (flow.JournalFrom == FlowState.Bench) Bench.InputEnabled = false;
             // on the title what counts is what the profile has now; in a run, what the run was started with
-            journalView.Open(Journal, flow.JournalFrom == FlowState.Title ? Unlocks.For(Db, Profile).IsOpen : (System.Func<string, bool>)Progress.RunUnlocks.IsOpen, Profile.Planted);
+            journalView.Open(Journal, flow.JournalFrom == FlowState.Title ? Unlocks.For(Db, Profile).IsOpen : (System.Func<string, bool>)Progress.RunUnlocks.IsOpen, Profile);
         }
 
         void OpenGoals()

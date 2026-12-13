@@ -7,25 +7,17 @@ namespace Athanor.Tests
     public class JournalPagesTests
     {
         static ContentDb Real() => new ContentDb(TestContent.Load());
-        static JournalPages Pages() => JournalPages.Build(Real());
 
-        [Test] public void Build_RealContent_OneEnglishPagePerBandButNoWorldSeed()
-        {
-            var p = Pages();
-            CollectionAssert.AreEqual(new[] { "Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic" }, p.Pages.Select(x => x.Rarity).ToArray());
-            CollectionAssert.AreEqual(Enumerable.Repeat(0, 6).ToArray(), p.Pages.Select(x => x.Part).ToArray());
-            Assert.AreEqual("ui.journal.band.mythic", p.Pages[5].TitleKey);
-        }
-
-        [Test] public void Build_WorldSeeds_AreNotListed()
+        [Test] public void Materials_RealContent_FitTheGridAndLeaveOutTheWorldSeeds()
         {
             var db = Real();
-            var p = JournalPages.Build(db);
+            var ids = JournalPages.Materials(db);
             var seeds = JournalPages.SeedIds(db);
             Assert.IsNotEmpty(seeds);
-            foreach (var s in seeds) { Assert.AreEqual(-1, p.PageOf(s), s); Assert.AreEqual(-1, p.IndexInPage(s), s); }
-            Assert.AreEqual(db.Materials.Count - seeds.Length, p.Pages.Sum(x => x.Cells.Length));
-            Assert.AreEqual(p.Pages.Sum(x => x.Cells.Length), p.Count);
+            CollectionAssert.IsNotSubsetOf(seeds, ids);
+            Assert.AreEqual(db.Materials.Count - seeds.Length, ids.Length);
+            CollectionAssert.AllItemsAreUnique(ids);
+            Assert.That(ids.Length, Is.LessThanOrEqualTo(JournalPages.Capacity));
         }
 
         [Test] public void RecipeTotal_IsEightyFive_AndKnownSeedRecipesAreNotFound()
@@ -63,22 +55,12 @@ namespace Athanor.Tests
             CollectionAssert.IsSubsetOf(new[] { "g_journal10", "g_journal20", "g_journal30", "g_journalfull" }, done);
         }
 
-        [Test] public void Build_CommonBand_ListsStartersFirstThenTierOneAndNoStarterHasARarity()
+        [Test] public void Materials_StartersFirst_ThenRarityThenTierThenOrdinalId()
         {
             var db = Real();
-            var common = Pages().Pages[0];
-            var starters = db.Materials.Where(m => m.starter).Select(m => m.id).OrderBy(i => i, System.StringComparer.Ordinal).ToArray();
-            Assert.AreEqual(starters.Length, common.StarterCount);
-            CollectionAssert.AreEqual(starters, common.Cells.Take(common.StarterCount).ToArray());
-            Assert.AreEqual("ui.journal.band.starter", common.StarterKey);
-            Assert.IsTrue(common.Cells.Skip(common.StarterCount).All(id => db.Material(id).tier == 1));
-            Assert.IsTrue(Pages().Pages.Skip(1).All(x => x.StarterCount == 0 && x.StarterKey == null));
-        }
-
-        [Test] public void Build_AllPages_OrderIsRarityThenTierThenOrdinalId()
-        {
-            var db = Real();
-            var flat = Pages().Pages.SelectMany(x => x.Cells).Select(db.Material).ToArray();
+            var flat = JournalPages.Materials(db).Select(db.Material).ToArray();
+            int starters = db.Materials.Count(m => m.starter);
+            Assert.IsTrue(flat.Take(starters).All(m => m.starter) && flat.Skip(starters).All(m => !m.starter));
             for (int i = 1; i < flat.Length; i++)
             {
                 var a = flat[i - 1]; var b = flat[i];
@@ -88,36 +70,17 @@ namespace Athanor.Tests
             }
         }
 
-        [Test] public void PageOf_RealMaterials_AndIndexInPageFindThem()
+        [Test] public void ReactionsOf_CountsWhatAMaterialMakesAndWhatMakesIt_ButNoSeedRecipe()
         {
-            var db = Real(); var p = JournalPages.Build(db);
-            var top = db.Materials.Where(m => m.tier == 10).OrderBy(m => m.id, System.StringComparer.Ordinal).First();
-            Assert.AreEqual(5, p.PageOf(top.id)); Assert.AreEqual(0, p.IndexInPage(top.id));
-            var t1 = db.Materials.Where(m => m.tier == 1).OrderBy(m => m.id, System.StringComparer.Ordinal).First();
-            Assert.AreEqual(0, p.PageOf(t1.id)); Assert.AreEqual(p.Pages[0].StarterCount, p.IndexInPage(t1.id));
-            Assert.AreEqual(-1, p.PageOf("nope")); Assert.AreEqual(-1, p.PageOf(null));
-            foreach (var m in db.Materials.Where(m => m.tier < 12))
-                Assert.AreEqual(m.id, p.Pages[p.PageOf(m.id)].Cells[p.IndexInPage(m.id)]);
-        }
-
-        [Test] public void Build_BandOverCapacity_SplitsIntoContinuationPagesWithTheSameTitle()
-        {
-            var mats = Enumerable.Range(0, 5).Select(i => TestContent.Mat("s" + i, "Ore", 0))
-                .Concat(Enumerable.Range(0, 70).Select(i => TestContent.Mat("c" + i.ToString("D2"), "Ore", 1))).ToArray();
-            var db = new ContentDb(new ContentData { materials = mats, recipes = new RecipeData[0], catalysts = new CatalystData[0], rules = TestContent.Today, depthTargets = new[] { 1, 2, 3, 4 }, depthNames = new[] { "1", "2", "3", "4", "5" }, ultimate = "c00" });
-            var p = JournalPages.Build(db);
-            CollectionAssert.AreEqual(new[] { 60, 15 }, p.Pages.Select(x => x.Cells.Length).ToArray());
-            CollectionAssert.AreEqual(new[] { 0, 1 }, p.Pages.Select(x => x.Part).ToArray());
-            Assert.AreEqual(p.Pages[0].TitleKey, p.Pages[1].TitleKey);
-            Assert.AreEqual(5, p.Pages[0].StarterCount); Assert.AreEqual(0, p.Pages[1].StarterCount);
-            Assert.AreEqual(0, p.PageOf("c54")); Assert.AreEqual(59, p.IndexInPage("c54"));   // s0-s4 and c00-c54 fill page 0
-            Assert.AreEqual(1, p.PageOf("c55")); Assert.AreEqual(0, p.IndexInPage("c55"));
-        }
-
-        [Test] public void Build_TwiceOnTheSameContent_GivesSamePages()
-        {
-            string Dump(JournalPages p) => string.Join("|", p.Pages.Select(x => x.TitleKey + x.Part + ":" + string.Join(",", x.Cells)));
-            Assert.AreEqual(Dump(Pages()), Dump(Pages()));
+            var db = Real();
+            foreach (var id in JournalPages.Materials(db))
+            {
+                var found = JournalPages.ReactionsOf(db, id);
+                Assert.AreEqual(db.Recipes.Count(r => !JournalPages.MakesSeed(db, r) && (r.result == id || r.items.Contains(id))), found.Length, id);
+                Assert.IsTrue(found.All(r => !JournalPages.MakesSeed(db, r)), id);
+            }
+            var seedItem = db.Recipes.First(r => JournalPages.MakesSeed(db, r)).items[0];
+            Assert.Greater(JournalPages.ReactionsOf(db, seedItem).Length, 0, "a Mythic is made from something");
         }
     }
 }

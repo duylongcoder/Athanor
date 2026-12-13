@@ -1,13 +1,11 @@
-using System.Collections.Generic;
 using System.Linq;
 using Athanor.Game;
 using Athanor.Gameplay;
 using NUnit.Framework;
-using UnityEngine;
 
 namespace Athanor.Tests
 {
-    /// <summary>The journal's recipe lines (Release 1, Task 4c): an icon before every found material's name, one per name, kept with a wrapped name.</summary>
+    /// <summary>The reactions on a material's page: pictures that open other pages, and "?" cells that count what is left without saying which.</summary>
     public class JournalRecipeIconTests
     {
         const string Prefab = "Assets/Prefabs/Views/Journal.prefab";
@@ -22,130 +20,90 @@ namespace Athanor.Tests
             return f;
         }
 
-        static string[] Ids(JournalView v) => v.LineIcons.Select(i => i.id).ToArray();
-
-        static int ActiveIcons(JournalView v) => v.GetComponentsInChildren<SpriteRenderer>().Count(r => r.name == "recipeIcon");
-
-        static bool IsSeed(ContentDb db, string id) => JournalPages.SeedIds(db).Contains(id);
-
-        static RecipeData TwoItem(ContentDb db) => db.Recipes.First(r => r.items.Length == 2 && !IsSeed(db, r.result) && r.items.All(i => db.Material(i).tier == 0));
+        static string[] Pictures(JournalRow row) => row.cells.Where(c => c.gameObject.activeSelf).Select(c => c.icon.name).ToArray();
+        static JournalRow[] Shown(JournalView v) => v.Rows.Where(r => r.gameObject.activeSelf).ToArray();
+        static RecipeData TwoItem(ContentDb db) => db.Recipes.First(r => r.items.Length == 2 && !JournalPages.MakesSeed(db, r) && r.items.All(i => db.Material(i).tier == 0));
+        static ContentDb Db() => new ContentDb(ContentAssets.Data());
 
         [Test]
-        public void ReactionLine_HasOneIconPerMaterial_InOrder_OnOneLine()
+        public void KnownReaction_ShowsItemsThenResult_OnTheItemsPageAndOnTheResultsPage()
         {
-            var db0 = new ContentDb(ContentAssets.Data());
-            var r = TwoItem(db0);
+            var r = TwoItem(Db());
+            var book = new Journal(); book.Learn(r.items);
+            using (Open(book, out var view, out _))
+            {
+                foreach (var id in new[] { r.items[0], r.items[1], r.result })
+                {
+                    view.ShowMaterial(id);
+                    Assert.AreEqual(1, Shown(view).Length, id);
+                    CollectionAssert.AreEqual(r.items.Append(r.result), Pictures(Shown(view)[0]), id);
+                    Assert.AreEqual("+=", string.Concat(Shown(view)[0].signs.Select(s => s.Text)), id);
+                }
+            }
+        }
+
+        [Test]
+        public void Click_OnAPicture_OpensThatMaterialsPage()
+        {
+            var r = TwoItem(Db());
             var book = new Journal(); book.Learn(r.items);
             using (Open(book, out var view, out var db))
             {
                 view.ShowMaterial(r.items[0]);
-
-                Assert.AreEqual(new[] { r.items[1], r.result }, Ids(view));
-                Assert.AreEqual(1, view.LineIcons.Select(i => i.line).Distinct().Count(), "both icons sit on the recipe's line");
-                Assert.AreEqual(2, ActiveIcons(view));
+                Shown(view)[0].cells[2].click.onClick();
+                Assert.AreEqual(db.Material(r.result).name, view.Title.Text);
             }
         }
 
         [Test]
-        public void MadeFromLine_EveryIngredient_HasAnIcon()
+        public void UnknownCells_CountWhatIsLeft_AndNoPictureGivesOneAway()
         {
-            var db0 = new ContentDb(ContentAssets.Data());
-            var r = TwoItem(db0);
-            var book = new Journal(); book.Learn(r.items);
-            using (Open(book, out var view, out _))
+            using (Open(new Journal(), out var view, out var db))
             {
-                view.ShowMaterial(r.result);
-
-                Assert.AreEqual(r.items, Ids(view));
+                foreach (var m in db.Starters)
+                {
+                    int left = JournalPages.ReactionsOf(db, m.id).Length;
+                    view.ShowMaterial(m.id);
+                    Assert.AreEqual(System.Math.Min(8, left), view.UnknownCells, m.id);
+                    Assert.AreEqual(left == 0 ? "" : Loc.T("ui.journal.left", ("n", left)), view.UnknownText, m.id);
+                    Assert.IsEmpty(Shown(view), m.id);
+                }
             }
         }
 
         [Test]
-        public void LockedStarter_InALine_GetsNoIcon()
+        public void EverythingFound_HasNoUnknownCells_AndThePagerReachesEveryReaction()
         {
-            var db0 = new ContentDb(ContentAssets.Data());
-            var r = TwoItem(db0);
-            var book = new Journal(); book.Learn(r.items);
-            using (Open(book, out var view, out _, id => false))      // no starter is open: the ingredients are not found
-            {
-                view.ShowMaterial(r.result);
-
-                Assert.IsEmpty(Ids(view));
-                Assert.AreEqual(0, ActiveIcons(view));
-            }
-        }
-
-        [Test]
-        public void MadeFromLine_WorldSeedRecipe_ShowsNeitherNameNorIcon()
-        {
-            var db0 = new ContentDb(ContentAssets.Data());
-            var seeds = JournalPages.SeedIds(db0);
-            var r = db0.Recipes.First(x => seeds.Contains(x.result));
-            var book = new Journal(); book.Learn(r.items);
+            var book = new Journal(); foreach (var r in Db().Recipes) book.Learn(r.items);
             using (Open(book, out var view, out var db))
             {
-                view.ShowMaterial(r.items[0]);
-
-                CollectionAssert.DoesNotContain(Ids(view), r.result);
-                for (int k = 0; k < 15; k++) StringAssert.DoesNotContain(db.Material(r.result).name, view.LineText(k));
-                Assert.IsEmpty(Ids(view), "the only known recipe of this material makes a seed");
+                foreach (var id in JournalPages.Materials(db))
+                {
+                    var all = JournalPages.ReactionsOf(db, id);
+                    view.ShowMaterial(id);
+                    Assert.AreEqual(0, view.UnknownCells, id);
+                    int seen = 0;
+                    for (int p = 0; p < (all.Length + view.Rows.Count - 1) / view.Rows.Count; p++)
+                    {
+                        seen += Shown(view).Length;
+                        Assert.IsFalse(Shown(view).SelectMany(Pictures).Any(i => JournalPages.SeedIds(db).Contains(i)), id + ": no WorldSeed on the materials page");
+                        if (view.Pager.gameObject.activeSelf) view.Pager.GetComponent<Clickable>().onClick();
+                    }
+                    Assert.AreEqual(all.Length, seen, id);
+                }
             }
         }
 
         [Test]
-        public void WrappedLine_KeepsAnIconPerMaterial_AndEachIconIsBesideItsName()
+        public void OpenHints_FollowTheReactions_OnTheMaterialsPage()
         {
-            var db0 = new ContentDb(ContentAssets.Data());
-            var r = db0.Recipes.Where(x => !IsSeed(db0, x.result) && x.items.All(i => db0.Material(i).tier == 0))     // starters: found from the start
-                .OrderByDescending(x => x.items.Concat(new[] { x.result }).Sum(i => db0.Material(i).name.Length)).First();
-            var book = new Journal(); book.Learn(r.items);
-            using (Open(book, out var view, out var db, id => true))
-            {
-                var hub = r.items[0];
-                view.ShowMaterial(hub);
-                var rows = Enumerable.Range(0, 15).Select(view.LineText).Where(t => t.StartsWith("  +") || t.StartsWith("     ")).ToArray();
-                var others = r.items.ToList(); others.Remove(hub);
-
-                Assert.Greater(rows.Length, 1, "the longest recipe wraps");
-                Assert.AreEqual(others.Count + 1, view.LineIcons.Count);
-                Assert.AreEqual(others.Concat(new[] { r.result }).ToArray(), Ids(view));
-                Assert.Greater(view.LineIcons.Select(i => i.line).Distinct().Count(), 1, "the icons spread over the wrapped lines");
-            }
-        }
-
-        [Test]
-        public void IconPool_ResetsOnANewSelection_AndOnAPageChange()
-        {
-            var db0 = new ContentDb(ContentAssets.Data());
-            var r = TwoItem(db0);
-            var book = new Journal(); book.Learn(r.items);
+            var db0 = Db(); string id = db0.Starters[0].id;
+            var book = new Journal(); book.AddHint(id, Kind.Beast); book.AddHeatHint(id, 14);
             using (Open(book, out var view, out _))
             {
-                view.ShowMaterial(r.items[0]);
-                Assert.AreEqual(2, ActiveIcons(view));
-                int pool = view.GetComponentsInChildren<SpriteRenderer>(true).Count(x => x.name == "recipeIcon");
-
-                view.NextClick.onClick();                   // the page changes: the selection moves to its first material, which has no found recipe
-
-                Assert.IsEmpty(view.LineIcons);
-                Assert.AreEqual(0, ActiveIcons(view));
-                view.PrevClick.onClick(); view.ShowMaterial(r.items[0]);
-                Assert.AreEqual(2, ActiveIcons(view));
-                Assert.AreEqual(pool, view.GetComponentsInChildren<SpriteRenderer>(true).Count(x => x.name == "recipeIcon"), "the same sprites are reused");
-            }
-        }
-
-        [Test]
-        public void Icon_LinePitch_IconFitsIt()
-        {
-            using (Open(new Journal(), out var view, out _))
-            {
-                var so = new UnityEditor.SerializedObject(view);
-                int icon = so.FindProperty("layout.iconSize").intValue;
-                var l = so.FindProperty("lines");
-                float pitch = Mathf.Abs(((Label)l.GetArrayElementAtIndex(1).objectReferenceValue).transform.position.y - ((Label)l.GetArrayElementAtIndex(0).objectReferenceValue).transform.position.y);
-                Assert.LessOrEqual(icon + 1, pitch, "an icon leaves a pixel between neighbouring lines");
-                Assert.AreEqual(0, icon % 2, "even, so it sits on whole pixels");
+                view.ShowMaterial(id);
+                Assert.AreEqual(2, Shown(view).Length);
+                Assert.IsTrue(Shown(view).All(r => r.hint.Text != "" && Pictures(r).Length == 0));
             }
         }
     }

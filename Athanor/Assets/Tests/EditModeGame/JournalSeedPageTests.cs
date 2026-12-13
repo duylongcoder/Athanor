@@ -5,126 +5,107 @@ using NUnit.Framework;
 
 namespace Athanor.Tests
 {
-    /// <summary>The seed page of the Journal (Release 1, Task 5b): locked until a WorldSeed is planted, then only the planted seeds; the main journal's total; the ending's seed.</summary>
+    /// <summary>The seeds page of the Journal: three cards, named once planted, their chapters and chapter text; the materials page's total leaves the seeds out.</summary>
     public class JournalSeedPageTests
     {
         const string Prefab = "Assets/Prefabs/Views/Journal.prefab";
 
-        static PrefabFixture Open(Journal book, string[] planted, out JournalView view, out ContentDb db)
+        static PrefabFixture Open(Journal book, Profile profile, out JournalView view, out ContentDb db)
         {
             var f = new PrefabFixture(Prefab);
             db = new ContentDb(ContentAssets.Data());
             view = f.Get<JournalView>();
             view.Bind(db);
-            view.Open(book, null, planted);
+            view.Open(book, null, profile);
             return f;
         }
 
         static string[] Seeds() => JournalPages.SeedIds(new ContentDb(ContentAssets.Data()));
 
-        static string AllText(JournalView v) => string.Join("\n", Enumerable.Range(0, 15).Select(v.LineText));
+        static Profile Planted(string seed, int depth, params int[] chapters) => Profile.FromData(new ProfileData
+        {
+            planted = new[] { seed }, seeds = new[] { new SeedLogData { seed = seed, bestDepth = depth, chapters = chapters } },
+        }, new ContentDb(ContentAssets.Data()));
+
+        static void Press(KitTouch part) => part.GetComponent<Clickable>().onClick();
 
         [Test]
-        public void Locked_NoPlantedSeed_HasNoSeedsButton()
+        public void NothingPlanted_NamesNoSeed_AndEveryChapterIsMissing()
         {
-            using (Open(new Journal(), new string[0], out var view, out _))
+            using (Open(new Journal(), null, out var view, out _))
             {
-                Assert.IsFalse(view.SeedsTabShown);
-                Assert.IsFalse(view.SeedsClick.gameObject.activeInHierarchy);
-                Assert.IsEmpty(view.GetComponentsInChildren<JournalCell>(true).Where(c => Seeds().Contains(c.icon.name)), "no object for any seed while locked");
+                Press(view.SeedsTab);
+                Assert.AreEqual(3, view.Seeds.Count);
+                Assert.IsTrue(view.Seeds.All(s => s.title.Text == Loc.T("ui.journal.seed_unplanted") && s.depth.Text == ""));
+                Assert.IsTrue(view.ChapterRows.All(c => c.text.Text == "…" && !c.click.enabled));
             }
-            using (Open(new Journal(), null, out var view, out _)) Assert.IsFalse(view.SeedsTabShown);      // an old caller passes nothing
         }
 
         [Test]
-        public void Unlocked_FirstPlanting_ShowsTheButton_AndOpeningPageListsOnlyThatSeed()
+        public void PlantedSeed_IsNamedWithItsDepthAndChapters_AndTheOthersStayUnnamed()
         {
             var s = Seeds();
-            using (Open(new Journal(), new[] { s[1] }, out var view, out var db))
+            using (Open(new Journal(), Planted(s[1], 31, 1, 5), out var view, out var db))
             {
-                Assert.IsTrue(view.SeedsTabShown);
-                view.SeedsClick.onClick();
-                Assert.IsTrue(view.SeedPage);
-                CollectionAssert.AreEqual(new[] { s[1] }, view.SeedsListed);
-                CollectionAssert.AreEqual(new[] { s[1] }, view.SeedIconsDrawn);
-                StringAssert.Contains(db.Material(s[1]).name, AllText(view));
-                foreach (var other in s.Where(x => x != s[1]))
+                Press(view.SeedsTab);                                   // opens on the planted seed
+                Assert.AreEqual(db.Material(s[1]).name, view.Seeds[1].title.Text);
+                Assert.AreEqual(Loc.T("ui.runover.deepest_planting", ("n", 31)), view.Seeds[1].depth.Text);
+                CollectionAssert.AreEqual(new[] { 1, 5 }, Enumerable.Range(1, 8).Where(n => view.Seeds[1].chapters[n - 1].click.enabled));
+                CollectionAssert.AreEqual(new[] { 1, 5 }, Enumerable.Range(1, 8).Where(n => view.ChapterRows[n - 1].click.enabled));
+                foreach (int other in new[] { 0, 2 }) Assert.AreEqual(Loc.T("ui.journal.seed_unplanted"), view.Seeds[other].title.Text);
+            }
+        }
+
+        [Test]
+        public void ClickOnAChapter_OpensItsWholeText_AndAnotherCardReturnsToTheList()
+        {
+            var s = Seeds();
+            using (Open(new Journal(), Planted(s[0], 12, 2), out var view, out _))
+            {
+                Press(view.SeedsTab);
+                Assert.IsNull(view.OpenChapterText);
+                view.ChapterRows[1].click.onClick();
+                Assert.AreEqual(Loc.T("story.chapter.2." + s[0]), view.OpenChapterText);
+                view.Seeds[1].click.onClick();
+                Assert.IsNull(view.OpenChapterText);
+            }
+        }
+
+        [Test]
+        public void EveryChapter_HasItsTextInBothLanguages()
+        {
+            try
+            {
+                foreach (var lang in new[] { Loc.English, Loc.Vietnamese })
                 {
-                    StringAssert.DoesNotContain(db.Material(other).name, AllText(view));
-                    Assert.IsFalse(view.LineIcons.Any(i => i.id == other));
+                    Loc.Set(lang);
+                    foreach (var s in Seeds()) for (int n = 1; n <= 8; n++) Assert.AreEqual(2, Loc.T("story.chapter." + n + "." + s).Split('\n').Length, lang + " " + s + " " + n);
                 }
             }
+            finally { Loc.Set(Loc.English); }
         }
 
         [Test]
-        public void SeedPage_ListsPlantedSeedsInPlantingOrder_EachWithItsRecipeIcons()
+        public void Reopening_StartsOnTheMaterialsPage()
         {
-            var s = Seeds();
-            var order = new[] { s[2], s[0], s[1] };
-            using (Open(new Journal(), order, out var view, out var db))
+            using (Open(new Journal(), Planted(Seeds()[0], 12, 2), out var view, out _))
             {
-                view.SeedsClick.onClick();
-                CollectionAssert.AreEqual(order, view.SeedsListed);
-                var named = view.LineIcons.Where(i => order.Contains(i.id)).Select(i => i.id).ToArray();
-                CollectionAssert.AreEqual(order, named);                                            // the seeds' own icons, in planting order
-                foreach (var id in order)
-                {
-                    var recipe = db.Recipes.First(r => r.result == id);
-                    foreach (var m in recipe.items) Assert.IsTrue(view.LineIcons.Any(i => i.id == m), id + " recipe icon " + m);
-                }
+                Press(view.SeedsTab);
+                view.Open(new Journal());
+                Assert.IsTrue(view.MaterialsTab.Open);
+                Assert.IsFalse(view.SeedsTab.Open);
             }
         }
 
         [Test]
-        public void SeedPage_NeverNamesOrDrawsAnUnplantedSeed_AndIgnoresUnknownIds()
+        public void FoundCount_NeverCountsSeedRecipes()
         {
-            var s = Seeds();
-            using (Open(new Journal(), new[] { s[0], "nope", "iron_ore", s[0] }, out var view, out var db))
-            {
-                view.SeedsClick.onClick();
-                CollectionAssert.AreEqual(new[] { s[0] }, view.SeedsListed);          // a duplicate, an unknown id and a non-seed are dropped
-                Assert.IsEmpty(view.GetComponentsInChildren<JournalCell>(true).Where(c => s.Skip(1).Contains(c.icon.name)), "an unplanted seed has no cell, drawn or not");
-                foreach (var other in s.Skip(1)) { StringAssert.DoesNotContain(db.Material(other).name, AllText(view)); CollectionAssert.DoesNotContain(view.SeedIconsDrawn, other); }
-            }
-        }
-
-        [Test]
-        public void SeedPage_ClosesBackToTheMainJournal_AndAReopenStartsThere()
-        {
-            var s = Seeds();
-            using (Open(new Journal(), new[] { s[0] }, out var view, out var db))
-            {
-                var count = view.MaterialsCountText;
-                StringAssert.Contains(" / ", count);
-                view.SeedsClick.onClick();
-                view.SeedsClick.onClick();                                              // the same button, now Back
-                Assert.IsFalse(view.SeedPage);
-                Assert.AreEqual(count, view.MaterialsCountText, "the materials count comes back after Seeds then Back");
-                Assert.IsEmpty(view.SeedIconsDrawn);
-                Assert.IsTrue(view.PrevClick.gameObject.activeSelf && view.NextClick.gameObject.activeSelf);
-                StringAssert.DoesNotContain(db.Material(s[0]).name, AllText(view));
-                view.SeedsClick.onClick();
-                view.Open(new Journal(), null, new[] { s[0] });
-                Assert.IsFalse(view.SeedPage);
-            }
-        }
-
-        [Test]
-        public void SeedPage_CountsAndIconsOfTheMainJournal_NeverMentionSeeds()
-        {
-            var s = Seeds();
             var db0 = new ContentDb(ContentAssets.Data());
             var book = new Journal();
-            foreach (var r in db0.Recipes.Where(r => s.Contains(r.result))) book.Learn(r.items);      // the player knows all three seed recipes
-            using (Open(book, new string[0], out var view, out var db))
-            {
-                int total = db.Recipes.Count(r => !s.Contains(r.result));
-                Assert.AreEqual(db.Recipes.Count - 3, total);
-                Assert.AreEqual(Loc.T("ui.journal.found", ("known", 0), ("total", total)), FoundText(view));    // 84, and the 3 known seed recipes are not counted
-            }
+            foreach (var r in db0.Recipes.Where(r => JournalPages.MakesSeed(db0, r))) book.Learn(r.items);      // the player knows all three seed recipes
+            using (Open(book, null, out var view, out var db))
+                Assert.AreEqual(Loc.T("ui.journal.found", ("known", 0), ("total", db.Recipes.Count - 3)), view.FoundText);
         }
-
-        static string FoundText(JournalView v) => ((Label)new UnityEditor.SerializedObject(v).FindProperty("found").objectReferenceValue).Text;
 
         [Test]
         public void EndingSeed_IsTheMadeSeed_ElseTheContentsUltimate()
