@@ -139,7 +139,7 @@ namespace Athanor.Tests
                 var run = new RunState(db, new Journal(), seed, 1, RunOptions.Full(Unlocks.All(db)));
                 var bot = new AutoPlayer(db);
                 // Act + Assert, after every move
-                for (int guard = 0; guard < 600 && !Over(run); guard++)
+                for (int guard = 0; guard < 120 * db.FinalDepth && !Over(run); guard++)
                 {
                     if (bot.Decide(run) == AutoMove.ReadyToIgnite)
                     {
@@ -209,6 +209,7 @@ namespace Athanor.Tests
                     case RunPhase.GiftOffer:
                         TestContent.TakeAny(run, rng);
                         break;
+                    case RunPhase.SeedChoice: TestContent.SeedMove(run, rng); break;
                     case RunPhase.AspectOffer:
                         run.ChooseAspect(run.AspectOffer[rng.Range(run.AspectOffer.Count)].Data.id);
                         break;
@@ -253,6 +254,7 @@ namespace Athanor.Tests
                         TestContent.TakeAny(run, rng);
                         trace.Append(" held ").Append(string.Join(",", run.Catalysts.Select(c => c.id)));
                         break;
+                    case RunPhase.SeedChoice: TestContent.SeedMove(run, rng); break;
                     case RunPhase.AspectOffer:
                         trace.Append(" aspects ").Append(string.Join(",", run.AspectOffer.Select(x => x.Data.id)));
                         run.ChooseAspect(run.AspectOffer[rng.Range(run.AspectOffer.Count)].Data.id);

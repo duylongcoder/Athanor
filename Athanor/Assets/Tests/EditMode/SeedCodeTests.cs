@@ -147,6 +147,7 @@ namespace Athanor.Tests
             switch (run.Phase)
             {
                 case RunPhase.DepthCleared: case RunPhase.GiftOffer: TestContent.TakeAny(run, rng); break;
+                case RunPhase.SeedChoice: TestContent.SeedMove(run, rng); break;
                 case RunPhase.AspectOffer: run.ChooseAspect(run.AspectOffer[rng.Range(run.AspectOffer.Count)].Data.id); break;
                 case RunPhase.EventOffer: run.ChooseEventOption(rng.Range(run.EventOptions.Count)); break;
                 case RunPhase.Playing:

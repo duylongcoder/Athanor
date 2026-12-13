@@ -1349,7 +1349,7 @@ namespace Athanor.Tests
         {
             var run = new RunState(db, new Journal(), seed, 1, RunOptions.Full(unlocks));
             var bot = new AutoPlayer(db);
-            for (int guard = 0; guard < 600 && run.Phase != RunPhase.Won && run.Phase != RunPhase.Lost; guard++)
+            for (int guard = 0; guard < 120 * db.FinalDepth && run.Phase != RunPhase.Won && run.Phase != RunPhase.Lost; guard++)
                 if (bot.Decide(run) == AutoMove.ReadyToIgnite) run.Ignite();
             return run;
         }
