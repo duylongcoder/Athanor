@@ -25,11 +25,11 @@ namespace Athanor.Game
     {
         public const string MusicTitle = "music.title", MusicIntro = "music.intro", MusicEnding = "music.ending";
 
-        /// <summary>Depth music for window view <paramref name="v"/> (1..4); null for view 5, which has none.</summary>
-        public static string MusicDepth(int v) => v >= 1 && v <= 4 ? "music.depth" + v : null;
+        /// <summary>The music of a group of depths (1..5, <see cref="SoundPlan.Group"/>). Group 5 has no track of its own yet: it keeps the lowest drone, depth4.</summary>
+        public static string MusicDepth(int group) => "music.depth" + Mathf.Min(group, 4);
 
-        /// <summary>Bed for window view <paramref name="v"/>.</summary>
-        public static string Bed(int v) => "amb.bed" + v;
+        /// <summary>The bed of a group of depths.</summary>
+        public static string Bed(int group) => "amb.bed" + group;
 
         /// <summary>All 7 music and 5 bed ids.</summary>
         public static readonly string[] All =
@@ -47,13 +47,16 @@ namespace Athanor.Game
         const int IntroSilentScene = 5;      // the intro music drops out on entering this scene (1-based) and returns on the next
         const float IntroOutFade = 0.35f, IntroBackFade = 1.8f;
 
+        /// <summary>Which of the five groups of ten depths (1..5) a depth belongs to: each has its own music, bed and spot sounds.</summary>
+        public static int Group(int depth) => (Mathf.Clamp(depth, 1, DepthLook.Depths) - 1) / 10 + 1;
+
         /// <summary>
-        /// The music for a screen. <paramref name="depth"/> is the current (on Descent, the new) depth; Endless keeps view 5.
+        /// The music for a screen. <paramref name="depth"/> is the current (on Descent, the new) depth.
         /// <paramref name="introScene"/> (1..7, 0 before the first) matters only in the Intro: scene 5 is silent, scene 6 brings the music back.
         /// </summary>
         public static LoopCue Music(FlowState state, int depth, bool inRun, bool paused, bool cutscene, int introScene = 0)
         {
-            int v = DepthLook.View(depth);
+            int v = Group(depth);
             LoopCue c;
             switch (state)
             {
@@ -79,7 +82,7 @@ namespace Athanor.Game
         /// <summary>The bed for a screen; only in a run (the Journal and Goals opened from Title have none).</summary>
         public static LoopCue Bed(FlowState state, int depth, bool inRun, bool paused, bool cutscene)
         {
-            string bed = Track.Bed(DepthLook.View(depth));
+            string bed = Track.Bed(Group(depth));
             LoopCue c;
             switch (state)
             {

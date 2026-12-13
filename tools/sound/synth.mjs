@@ -117,7 +117,27 @@ function curve(points, n, rate) {
   return g;
 }
 
-/** Renders one tracks.json entry to Float64 samples in -peak..peak. */
+/**
+ * Scales y to an RMS level (dBFS). Peaks past CEILING are turned down, not clipped: the gain is the least any sample within
+ * 10 ms needs, averaged over the same window, so it moves smoothly and no peak gets through. A loop wraps round its end.
+ */
+const CEILING = 0.7; // -3.1 dBFS
+function level(y, db, rate, loop) {
+  const n = y.length, w = Math.round(rate * 0.01), at = (i) => (loop ? (i + n) % n : Math.max(0, Math.min(n - 1, i)));
+  const rmsOf = (x) => Math.sqrt(x.reduce((a, v) => a + v * v, 0) / n), want = 10 ** (db / 20);
+  let gain = want / rmsOf(y), out = y;
+  for (let pass = 0; pass < 6; pass++) {
+    const need = y.map((v) => Math.min(1, CEILING / (Math.abs(v * gain) || 1)));
+    const least = need.map((_, i) => { let m = 1; for (let k = -w; k <= w; k++) m = Math.min(m, need[at(i + k)]); return m; });
+    let sum = 0;
+    for (let k = -w; k <= w; k++) sum += least[at(k)];
+    out = y.map((v, i) => { const g = sum / (2 * w + 1); sum += least[at(i + w + 1)] - least[at(i - w)]; return v * gain * g; });
+    gain *= want / rmsOf(out);
+  }
+  return out;
+}
+
+/** Renders one tracks.json entry to Float64 samples at its "rms" level. */
 export function renderTrack(tr) {
   const rate = tr.rate, T = tr.length, n = Math.round(T * rate), loop = !!tr.loop;
   const rng = mulberry32(hash(tr.id) ^ (tr.seed || 0));
@@ -174,8 +194,7 @@ export function renderTrack(tr) {
     for (let k = 1; k < Math.min(n, Math.round(tr.seam * rate)); k++) { const s = Math.abs(y[k] - y[k - 1]); if (s < bs) { bs = s; best = k; } }
     y = Float64Array.from({ length: n }, (_, i) => y[(i + best) % n]);
   }
-  const m = peakOf(y) || 1;
-  return y.map((v) => (v * tr.peak) / m);
+  return level(y, tr.rms, rate, loop);
 }
 
 export function wavBytes(x, rate) {

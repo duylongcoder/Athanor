@@ -10,23 +10,40 @@ namespace Athanor.Game
         public const string UiClick = "ui.click", UiBack = "ui.back", UiToggle = "ui.toggle", UiOpen = "ui.open",
             BenchPlace = "bench.place", BenchRemove = "bench.remove", BenchRedraw = "bench.redraw", BenchIgnite = "bench.ignite",
             ReactPop = "react.pop", ReactCombo = "react.combo", ReactBig = "react.big", ReactPull = "react.pull",
-            ReactFizzle = "react.fizzle", ReactHint = "react.hint", ReactSputter = "react.sputter",
+            ReactThump = "react.thump", ReactFizzle = "react.fizzle", ReactHint = "react.hint", ReactSputter = "react.sputter",
             RackCollect = "rack.collect", DiscoverStinger = "discover.stinger",
             RunDescend = "run.descend", RunWin = "run.win", RunLose = "run.lose",
             GoalToast = "goal.toast", ChoicePick = "choice.pick",
             AmbDrip = "amb.drip", AmbBreath = "amb.breath", AmbRoot = "amb.root", AmbFlicker = "amb.flicker";
 
-        /// <summary>Every cue id, once each.</summary>
+        /// <summary>Cues without a clip of their own: several clips played together (<see cref="Blends"/>), so they cost no download.</summary>
+        public const string Surge = "surge", Blast = "blast", TargetMet = "target.met", ScoreTick = "score.tick",
+            SeedCrack = "seed.crack", SeedPlant = "seed.plant", CardFlip = "card.flip", CardAsh = "card.ash";
+
+        /// <summary>What each of those plays: the clip's cue, its gain and its pitch.</summary>
+        public static readonly IReadOnlyDictionary<string, (string cue, float gain, float pitch)[]> Blends = new Dictionary<string, (string, float, float)[]>
+        {
+            { Surge, new[] { (ReactBig, 0.9f, 1.12f), (ReactThump, 0.9f, 1f), (GoalToast, 1f, 1f) } },
+            { Blast, new[] { (ReactBig, 1f, 0.7f), (ReactFizzle, 1f, 0.7f), (ReactThump, 1f, 0.7f), (RunLose, 0.45f, 1.25f) } },
+            { TargetMet, new[] { (RunWin, 0.67f, 1f), (ReactThump, 0.6f, 1f) } },
+            { ScoreTick, new[] { (RackCollect, 0.4f, 1.2f) } },
+            { SeedCrack, new[] { (BenchPlace, 1f, 0.55f), (ReactSputter, 1f, 1.4f), (ReactThump, 0.7f, 1.3f) } },
+            { SeedPlant, new[] { (BenchPlace, 0.8f, 0.5f), (AmbRoot, 0.8f, 1f), (ReactHint, 1f, 0.5f) } },
+            { CardFlip, new[] { (UiOpen, 1f, 0.8f), (BenchPlace, 0.6f, 1.3f) } },
+            { CardAsh, new[] { (ReactFizzle, 1f, 0.75f), (ReactSputter, 0.7f, 0.6f) } },
+        };
+
+        /// <summary>Every cue id with a clip, once each.</summary>
         public static readonly string[] All =
         {
             UiClick, UiBack, UiToggle, UiOpen, BenchPlace, BenchRemove, BenchRedraw, BenchIgnite,
-            ReactPop, ReactCombo, ReactBig, ReactPull, ReactFizzle, ReactHint, ReactSputter,
+            ReactPop, ReactCombo, ReactBig, ReactPull, ReactThump, ReactFizzle, ReactHint, ReactSputter,
             RackCollect, DiscoverStinger, RunDescend, RunWin, RunLose, GoalToast, ChoicePick,
             AmbDrip, AmbBreath, AmbRoot, AmbFlicker,
         };
     }
 
-    /// <summary>The volume curve shared by sound effects, beds and music.</summary>
+    /// <summary>The volume curves: one for sound effects, one for beds and music.</summary>
     public static class Mix
     {
         /// <summary>Linear gain for a 0..10 volume setting: (v/10) squared, the setting clamped first.</summary>
@@ -35,6 +52,9 @@ namespace Athanor.Game
             float v = Mathf.Clamp(volume, 0, 10) / 10f;
             return v * v;
         }
+
+        /// <summary>Linear gain of the loops (music, beds) and the room's spot sounds: v/10, so the default settings leave the quiet tracks loud enough to hear.</summary>
+        public static float LoopGain(int volume) => Mathf.Clamp(volume, 0, 10) / 10f;
     }
 
     /// <summary>
@@ -47,12 +67,14 @@ namespace Athanor.Game
 
         /// <summary>The player's SFX setting, 0..10 (from Settings.sfx).</summary>
         public static int Volume = 8;
+        /// <summary>The player's ambience setting, 0..10 (from Settings.ambience): the level of the room's spot sounds, the "amb." cues.</summary>
+        public static int Ambience = 6;
         /// <summary>Receives (cue, gain, pitch) for every cue that passes the plan.</summary>
         public static Action<string, float, float> Sink;
 
         /// <summary>Back to the declared defaults before the first scene (domain reload off).</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        public static void ResetStatics() { Volume = 8; Sink = null; }
+        public static void ResetStatics() { Volume = 8; Ambience = 6; Sink = null; }
 
         /// <summary>Pitch multiplier of the n-th link of a chain: one pentatonic step per link, capped at 16 semitones; a negative chain counts as 0.</summary>
         public static float ChainPitch(int chain)
@@ -68,7 +90,11 @@ namespace Athanor.Game
         /// <summary>Request a cue. Dropped silently while muted or at volume 0; a cue never waits to play later.</summary>
         public static void Play(string cue, float pitch = 1f)
         {
-            if (Plan(AudioMute.Muted, Volume)) Sink?.Invoke(cue, Mix.Gain(Volume), pitch);
+            bool room = cue.StartsWith("amb.", StringComparison.Ordinal);
+            if (!Plan(AudioMute.Muted, room ? Ambience : Volume)) return;
+            float gain = room ? Mix.LoopGain(Ambience) : Mix.Gain(Volume);
+            if (!Cue.Blends.TryGetValue(cue, out var layers)) { Sink?.Invoke(cue, gain, pitch); return; }
+            foreach (var l in layers) Sink?.Invoke(l.cue, gain * l.gain, pitch * l.pitch);
         }
     }
 

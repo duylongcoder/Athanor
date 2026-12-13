@@ -65,6 +65,33 @@ namespace Athanor.Tests
         }
 
         [Test]
+        public void Play_ABlend_PlaysClipsOnly()
+        {
+            foreach (var blend in Cue.Blends)
+            {
+                var cues = new System.Collections.Generic.List<string>();
+                Sfx.Sink = (c, g, p) => { cues.Add(c); Assert.Greater(g, 0, blend.Key); Assert.Greater(p, 0, blend.Key); };
+                Sfx.Play(blend.Key);
+                Assert.AreEqual(blend.Value.Length, cues.Count, blend.Key);
+                CollectionAssert.IsSubsetOf(cues, Cue.All, blend.Key);
+                CollectionAssert.DoesNotContain(Cue.All, blend.Key);
+            }
+        }
+
+        [Test]
+        public void Play_ARoomSound_FollowsTheAmbienceSetting()
+        {
+            float gain = -1;
+            Sfx.Sink = (c, g, p) => gain = g;
+            Sfx.Volume = 0; Sfx.Ambience = 3;
+            Sfx.Play(Cue.AmbDrip);
+            Assert.AreEqual(0.3f, gain, 1e-5f);
+            gain = -1; Sfx.Volume = 8; Sfx.Ambience = 0;
+            Sfx.Play(Cue.AmbDrip);
+            Assert.AreEqual(-1f, gain);
+        }
+
+        [Test]
         public void Play_VolumeZero_IsSilent()
         {
             int calls = 0;

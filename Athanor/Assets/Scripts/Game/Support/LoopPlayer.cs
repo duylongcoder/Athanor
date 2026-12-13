@@ -26,7 +26,7 @@ namespace Athanor.Game
     {
         [SerializeField] LoopTrack[] tracks = new LoopTrack[0];
 
-        /// <summary>The volume setting, 0..10 (Settings.music or Settings.sfx); null counts as 10.</summary>
+        /// <summary>The volume setting, 0..10 (Settings.music or Settings.ambience); null counts as 10.</summary>
         public Func<int> Volume;
 
         AudioSource[] src;
@@ -78,7 +78,7 @@ namespace Athanor.Game
         public void Tick(float dt)
         {
             if (src == null) return;
-            float master = Mix.Gain(Volume != null ? Volume() : 10);
+            float master = Mix.LoopGain(Volume != null ? Volume() : 10);
             for (int i = 0; i < 2; i++)
             {
                 float target = i == active && Track != null ? level * master * trackVolume[i] : 0f;
