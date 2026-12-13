@@ -295,8 +295,8 @@ namespace Athanor.Game
         /// <summary>The new material pops out between the two tiles, then arcs down into its well on the rack.</summary>
         IEnumerator ToRack(MaterialData m, Color colour, Vector3 from, int slot, float pace)
         {
-            var halo = Spawn.Glow(bench.transform, from, look.haloSize, colour.Alpha(look.haloAlpha), look.haloOrder);
-            var icon = Spawn.Sprite(bench.transform, m.id, from, look.iconOrder);
+            var halo = Spawn.Glow(bench.FlyIns, from, look.haloSize, colour.Alpha(look.haloAlpha), look.haloOrder);
+            var icon = Spawn.Sprite(bench.FlyIns, m.id, from, look.iconOrder);
             float pop = timing.rackPop * pace, fly = timing.rackFly * pace;
             var up = from + look.rackUp;
             yield return Motion.Seq()
