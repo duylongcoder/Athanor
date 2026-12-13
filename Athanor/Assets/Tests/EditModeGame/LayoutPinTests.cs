@@ -127,7 +127,7 @@ namespace Athanor.Tests
             var so = new SerializedObject(Part<HudView>("Assets/Prefabs/Parts/Hud.prefab"));
             AssertFloats(so, "layout", new Dictionary<string, float>
             {
-                { "rowEn", 10 }, { "rowVi", 12 }, { "noteCharsEn", 19 }, { "noteCharsVi", 17 }, { "redrawLabelY", 3 }, { "pressedDy", 2 },
+                { "row", 12 }, { "noteCharsEn", 19 }, { "noteCharsVi", 17 }, { "redrawLabelY", 3 }, { "pressedDy", 2 },
                 { "catalystPitch", 35 }, { "catalystSpread", 105 }, { "catalystSideBySide", 4 }, { "aspectPitch", 29 },
                 { "noteX", 10 }, { "noteTopAspects", 130 }, { "noteTop", 88 }, { "potencyX", 70 }, { "potencyTightX", 17 }, { "potencyY", 49 },
                 { "barWidth", 132 }, { "barHeight", 5 }, { "tightFrom", 70 }, { "tightGap", 4 }, { "tightTo", 153 },
@@ -147,7 +147,7 @@ namespace Athanor.Tests
         {
             var hud = Part<HudView>("Assets/Prefabs/Parts/Hud.prefab");
             var label = MainSceneFixture.Field<Label>(hud, "igniteText");
-            Assert.AreEqual(Px.At(575, 306), label.transform.position);
+            Assert.AreEqual(Px.At(575, 313), label.transform.position);
         }
 
         [Test]
@@ -330,9 +330,9 @@ namespace Athanor.Tests
             AssertFloats(so, "layout", new Dictionary<string, float>
             {
                 { "centerX", 320 }, { "logoY", 96 }, { "logoRise", 10 }, { "outlineSpread", 2 },
-                { "progressY", 334 }, { "progressYVi", 332 }, { "creditY", 348 }, { "creditYVi", 346 }, { "cellInset", 1 },
+                { "progressY", 334 }, { "progressYVi", 334 }, { "creditY", 348 }, { "creditYVi", 348 }, { "cellInset", 1 },
                 { "pitch", 28 }, { "firstRow", 54 },
-                { "dividerX", 24 }, { "dividerW", 272 }, { "dividerH", 1 }, { "dividerY", 140 }, { "resetY", 144 },
+                { "dividerX", 24 }, { "dividerW", 272 }, { "dividerH", 1 }, { "dividerY", 140 }, { "resetY", 146 },
                 { "viewX", 24 }, { "viewY", 52 }, { "viewW", 268 }, { "viewH", 86 }, { "barX", 295 }, { "barW", 3 }, { "barMin", 8 },
                 { "wheelStep", 14 }, { "dragSlop", 4 }, { "numberDx", 14 }, { "pipStep", 10 },
                 { "labelX", 188 }, { "labelDy", 4 }, { "valueDy", 3 }, { "valueDx", 26 }, { "boxInset", 8 }, { "boxSize", 10 }, { "fillInset", 9 }, { "fillSize", 8 },
@@ -367,7 +367,7 @@ namespace Athanor.Tests
             AssertFloats(so, "layout", new Dictionary<string, float>
             {
                 { "pad", 8 }, { "titleDy", 4 }, { "bodyDy", 21 }, { "starsDy", 22 }, { "tierDy", 19 }, { "tierGap", 4 }, { "edgeMargin", 2 },
-                { "border", 4 }, { "longText", 62 }, { "tightSpacing", -30 },
+                { "border", 4 }, { "longText", 62 }, { "tightSpacing", -10 },
             });
             AssertVec2(so, "layout.pivot", 0.5f, 0.5f);
         }
@@ -376,7 +376,7 @@ namespace Athanor.Tests
         public void Tooltip_Size_HasTodaysNumbers()
         {
             var so = View<Tooltip>("Bench");
-            AssertFloats(so, "size", new Dictionary<string, float> { { "width", 176 }, { "baseHeight", 58 }, { "tierRow", 12 } });
+            AssertFloats(so, "size", new Dictionary<string, float> { { "width", 204 }, { "baseHeight", 58 }, { "tierRow", 12 } });
         }
 
         [Test]

@@ -3,6 +3,7 @@ using System.Reflection;
 using Athanor.Gameplay;
 using Athanor.Game;
 using NUnit.Framework;
+using TMPro;
 using DG.Tweening;
 using UnityEditor;
 using UnityEngine;
@@ -29,6 +30,31 @@ namespace Athanor.Tests
         static string KeyOf(Label l) => (string)typeof(Label).GetField("key", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(l);
 
         static void Relabel(Label l) => typeof(Label).GetMethod("Relabel", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(l, null);
+
+        [Test]
+        public void EveryText_InPrefabsAndScenes_UsesOneOfTheThreeFonts()
+        {
+            EditorGlobals.Inject();
+            var bad = new List<string>();
+            void Check(GameObject root, string where)
+            {
+                var owner = new Dictionary<TMP_Text, Label>();
+                foreach (var l in root.GetComponentsInChildren<Label>(true)) { owner[l.main] = l; if (l.shadow != null) owner[l.shadow] = l; }
+                foreach (var t in root.GetComponentsInChildren<TMP_Text>(true))
+                {
+                    if (!owner.TryGetValue(t, out var l)) bad.Add(where + ": no Label for " + t.name);
+                    else if (t.font == null || t.font != Fonts.FontFor(l.kind) || t.fontSize != Fonts.SizeFor(l.kind, l.size)) bad.Add(where + ": " + l.name + " '" + t.text + "'");
+                }
+            }
+            foreach (var guid in AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Prefabs" }))
+            {
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                Check(AssetDatabase.LoadAssetAtPath<GameObject>(path), path);
+            }
+            using (var main = new MainSceneFixture())
+                foreach (var root in main.Flow.gameObject.scene.GetRootGameObjects()) Check(root, "Main.unity");
+            CollectionAssert.IsEmpty(bad, "run Athanor > Fix > Swap Fonts");
+        }
 
         [Test]
         public void Relabel_KeyedLabelInPrefab_FollowsTheLanguage()
