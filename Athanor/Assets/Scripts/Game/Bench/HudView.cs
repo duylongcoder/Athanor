@@ -28,8 +28,8 @@ namespace Athanor.Game
         [Serializable]
         public struct Layout
         {
-            /// <summary>The pitch of the small note rows, English and Vietnamese (Crux at 16 needs 12 px, Pixel Operator 8 keeps 10).</summary>
-            public int rowEn, rowVi;
+            /// <summary>The pitch of the small note rows.</summary>
+            public int row;
             /// <summary>Characters per line of the sputter note, English and Vietnamese.</summary>
             public int noteCharsEn, noteCharsVi;
             /// <summary>The Redraw button in art space: under the right panel, right below the redraws-left counter.</summary>
@@ -118,8 +118,6 @@ namespace Athanor.Game
         /// <summary>The Redraw button is live: a redraw is left and the bench is being played (not an offer, not a cleared depth).</summary>
         public static bool CanRedraw(RunState run) => run != null && run.Phase == RunPhase.Playing && run.RedrawsLeft > 0;
         public static string Number(long n) => Loc.Number(n);
-        /// <summary>Pitch of the small rows: Crux at 16 needs 12 px, Pixel Operator 8 keeps 10.</summary>
-        int Row => Loc.Vi ? layout.rowVi : layout.rowEn;
 
         /// <summary>Hooks the hit boxes to the hover and click handlers. Once per instance: the pointer calls them, nothing else does.</summary>
         public void Bind()
@@ -206,7 +204,7 @@ namespace Athanor.Game
             // what this depth's event left behind (shut and warm tiles show on the bench itself)
             int line = 0; float top = run.Aspects.Count > 0 ? layout.noteTopAspects : layout.noteTop;
             foreach (var l in depthNote) l.Text = "";
-            void Say(string text) { if (line < depthNote.Length) { depthNote[line].Text = text; depthNote[line].transform.position = Px.At(layout.noteX, top + line * Row); line++; } }
+            void Say(string text) { if (line < depthNote.Length) { depthNote[line].Text = text; depthNote[line].transform.position = Px.At(layout.noteX, top + line * layout.row); line++; } }
             if (atDepth == 0)
             {
                 if (run.RiShift != 0) Say(Loc.T("ui.hud.depth_ri", ("n", run.RiShift)));

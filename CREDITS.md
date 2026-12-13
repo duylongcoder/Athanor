@@ -4,13 +4,11 @@
 
 | Font | Author | Licence | Used for |
 |---|---|---|---|
-| Alagard | Hewett Tsoi | CC BY 3.0 (as listed on OpenGameArt) | Headings and numbers |
-| BitPotion | Joeb Rogers | CC BY 4.0 (author's itch.io page, checked 2026-11-12) | Reading text |
-| Pixel Operator (Bold, 8) | Jayvee Enaguas (HarvettFox96) | CC0 1.0 | Card names and tiny labels |
-| Coder's Crux | Nal (NAL) | CC BY 3.0 | Title, name and tiny text in Vietnamese; Phase 5 UI text |
+| Alagard | Hewett Tsoi | CC BY 3.0 (as listed on OpenGameArt) | The logo on the title screen |
+| Ark Pixel 10 and 12 | TakWolf | SIL OFL 1.1 (`Athanor/Assets/Art/Fonts/ArkPixel-OFL.txt`) | All other text, English and Vietnamese |
 
-Alagard, BitPotion and Coder's Crux require attribution: keep this file with any copy of the game, and keep the credit
-line on the title screen.
+Alagard requires attribution, and Ark Pixel's licence must travel with the font files: keep this file and `ArkPixel-OFL.txt` with any
+copy of the game, and keep the credit line on the title screen.
 
 ## Effects
 

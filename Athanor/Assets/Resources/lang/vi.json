@@ -33,7 +33,7 @@
     {"key": "ui.title.erase_body", "text": "Xóa mục tiêu và mở khóa? Không thể hoàn tác.", "en": "Erase goals and unlocks? This cannot be undone."},
     {"key": "ui.title.erase_keep", "text": "Sổ tay vẫn được giữ.", "en": "The journal is kept."},
     {"key": "ui.title.erase", "text": "Xóa", "en": "Erase"},
-    {"key": "ui.title.fonts", "text": "PHÔNG: ALAGARD, CODER'S CRUX BY NAL", "en": "FONTS: ALAGARD, BITPOTION, PIXEL OPERATOR, CODER'S CRUX BY NAL"},
+    {"key": "ui.title.fonts", "text": "PHÔNG: ALAGARD CỦA HEWETT TSOI, ARK PIXEL CỦA TAKWOLF", "en": "FONTS: ALAGARD BY HEWETT TSOI, ARK PIXEL BY TAKWOLF"},
     {"key": "ui.settings.title", "text": "Cài đặt", "en": "Settings"},
     {"key": "ui.settings.sfx", "text": "Âm thanh", "en": "Sound effects"},
     {"key": "ui.settings.music", "text": "Nhạc", "en": "Music"},

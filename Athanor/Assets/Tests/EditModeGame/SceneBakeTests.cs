@@ -166,7 +166,6 @@ namespace Athanor.Tests
             var rays = F<Transform[]>(s, "rays"); var faces = F<SpriteRenderer[]>(s, "rayFaces");
             AllSet(rays, 12, "rays"); AllSet(faces, 12, "rayFaces");
             for (int k = 0; k < rays.Length; k++) Assert.AreSame(rays[k].GetChild(0).GetComponent<SpriteRenderer>(), faces[k], "ray " + k);
-            Assert.IsTrue(F<Label>(s, "big").LineBox, "the depth name keeps its line box");
         }
     }
 }

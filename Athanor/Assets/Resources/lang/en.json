@@ -33,7 +33,7 @@
     {"key": "ui.title.erase_body", "text": "Erase goals and unlocks? This cannot be undone."},
     {"key": "ui.title.erase_keep", "text": "The journal is kept."},
     {"key": "ui.title.erase", "text": "Erase"},
-    {"key": "ui.title.fonts", "text": "FONTS: ALAGARD, BITPOTION, PIXEL OPERATOR, CODER'S CRUX BY NAL"},
+    {"key": "ui.title.fonts", "text": "FONTS: ALAGARD BY HEWETT TSOI, ARK PIXEL BY TAKWOLF"},
     {"key": "ui.settings.title", "text": "Settings"},
     {"key": "ui.settings.sfx", "text": "Sound effects"},
     {"key": "ui.settings.music", "text": "Music"},
