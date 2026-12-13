@@ -142,6 +142,7 @@ namespace Athanor.EditorTools
             UiKit.PrimaryButton(window, "Vietnamese", 80, y + 166, 112, 22, on, "").Text.Text = "Tiếng Việt";
             UiKit.SecondaryButton(window, "English", 198, y + 166, 112, 22, on, "").Text.Text = "English";
             UiKit.Link(window, "Reset progress", 80, y + 218, on, "ui.title.reset");
+            for (int i = 0; i < 2; i++) Press(UiKit.PrimaryButton(window, "Begin " + i, 356, y + 72 + i * 50, 176, 36, on, "ui.title.begin", true), i);      // the menu's big button, at rest and pointed at
             UiKit.PrimaryButton(window, "Done", 456, y + 203, 106, 24, on, "ui.common.close");
         }
 
