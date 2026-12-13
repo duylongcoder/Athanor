@@ -9,9 +9,8 @@ namespace Athanor.Game
     {
         public Sprite[] sprites;
         public FlipbookSheet[] sheets;
-        public TMP_FontAsset title, body, label, tiny;
-        /// <summary>SVN-Coder's Crux, baked at 16: all four text kinds in Vietnamese.</summary>
-        public TMP_FontAsset crux;
+        /// <summary>title: Alagard 16, the logo only. head: Ark Pixel 12 (titles, buttons, big numbers). text: Ark Pixel 10 (everything else).</summary>
+        public TMP_FontAsset title, head, text;
         public Material lit, unlit, glow;
 
         Dictionary<string, Sprite> spriteByName;

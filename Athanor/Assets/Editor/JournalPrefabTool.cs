@@ -59,7 +59,7 @@ namespace Athanor.EditorTools
                 Color[] on = { Hex("#3b0d1e"), Hex("#7a1626"), Hex("#c22b2b"), Hex("#ee6a3c") }, off = { Hex("#1c1a26"), Hex("#3a3646"), Hex("#514c5c"), Hex("#6e6878") };
                 var lay = so.FindProperty("layout");
                 SetColors(lay.FindPropertyRelative("btnOn"), on); SetColors(lay.FindPropertyRelative("btnOff"), off);
-                lay.FindPropertyRelative("bandSize").intValue = 16; lay.FindPropertyRelative("bandSizeVi").intValue = 12;                    // Tiny doubles in Vietnamese (Crux): 12 reads as 24
+                lay.FindPropertyRelative("bandSize").intValue = 16; lay.FindPropertyRelative("bandSizeVi").intValue = 12;                    // both draw Ark Pixel 10 at its native size
                 lay.FindPropertyRelative("btnText").colorValue = Hex("#ffe48a");       // 4.55 : 1 on the red body
                 lay.FindPropertyRelative("btnTextOff").colorValue = Hex("#8a8498");    // 2.30 : 1 on the grey body: readable, plainly off
                 so.ApplyModifiedPropertiesWithoutUndo();

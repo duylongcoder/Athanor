@@ -193,7 +193,7 @@ builds a view at run time. Edit a screen in the Inspector, not in C#.
   `[Serializable]`; a serialized `string` is `""`; a `Sprite.Create` sprite is never kept by a prefab (clear it before saving, make
   it again in `Bind`); renaming a serialized field needs `[FormerlySerializedAs]` (UL301).
 
-**Support.** `Label` (TextMeshPro wrapper with `Lines`/`LineBox`, font per role, Vietnamese vertical bias), `UiButton`, `Loc`
+**Support.** `Label` (TextMeshPro wrapper; `Fonts` gives the font, the size and the vertical bias of its role, the same in both languages), `UiButton`, `Loc`
 (`Use`, `InitFromPlayer`, `Changed`), `Art`/`ArtLibrary` (fonts, sprites by content id, built by `Athanor > Refresh Art Library`),
 `PointerInput`, `Motion` (the tween wrapper over DOTween: one-shot tweens snapped to pixels, `Seq`/`Group`, `Wait`, `StopOn`), `Haptics`, `AudioMute` (a hook; no sound ships), `Dev` (compiled out of release).
 
@@ -314,8 +314,8 @@ pixelfx (`github.com/patch-gg/pixelfx`, MIT; the companion `git.patch.gg/patch/p
 scripts and both clones were removed from this repo in Phase 6. Spark particles are `SparkMesh` (ParticleSystem was measured at
 about 264 KB of wasm and rejected).
 
-**Fonts and credits.** Alagard (headings, numbers), BitPotion (reading text), Pixel Operator (tiny labels), Coder's Crux (Vietnamese
-roles and Phase 5 UI text). Attribution lives in `CREDITS.md`; keep the credit line on the title screen. DOTween (free) lives in
+**Fonts and credits.** Ark Pixel 12 (titles, buttons, big numbers), Ark Pixel 10 (everything else), Alagard (the logo only), always at a
+whole multiple of the native size; `Athanor > Fix > Swap Fonts` sets every stored label. Attribution lives in `CREDITS.md`; keep the credit line on the title screen. DOTween (free) lives in
 `Athanor/Assets/Plugins/Demigiant/DOTween` (DLL, XML docs, readme and the Utils module; no Editor panel): fine while the repo is private, re-decide before any public release (`CREDITS.md`).
 
 ---
@@ -372,7 +372,7 @@ One line each. A decision is written here before it is relied on. Superseded and
   so each lands on its sound cue; same file names and import path (`Assets/Art/Fx/Sheets`, `Athanor > Import Effect Sheets`).
 - 2026-11-15: Vietnamese is written by `localizer-vi` in plain modern Vietnamese, "bạn" for the player; item names stay English; "The
   Keeper" stays unnamed in Vietnamese lines; forced capitals are kept, HUD rows grow to 12 to 13 px, and a string that still
-  overflows switches to normal case; SVN-Determination Sans is deleted (no licence), Coder's Crux serves all four Vietnamese roles.
+  overflows switches to normal case; SVN-Determination Sans is deleted (no licence). The font part is replaced by the 2026-12-12 decision on Ark Pixel.
 - 2026-11-15: Settings is a fourth title button; vibration pulses only on a discovery (20 ms), a cleared depth (40 ms) and a run's end
   (60 ms), only where `Haptics.Supported`; the pause menu is on all platforms with `Time.timeScale = 0`, Quit to title discards the
   run uncounted; audio mutes when the tab is hidden; the rotate-device layer is HTML/CSS in the WebGL template, shown on
@@ -469,6 +469,7 @@ One line each. A decision is written here before it is relied on. Superseded and
 - 2026-12-04 (default from PLAN-R3 § 3, owner may change): with an event every 5 depths, the four events that could no longer appear move: `cracked_altar` and `forgotten_satchel` to 5-100, `names_in_wall` to 5, `warm_roots` to 10; `quiet_room` weight 3 to 1.
 - 2026-12-04 (rules wave 1, details of the owner's decisions above): with every slot held, an event's catalyst gift is a swap too (`RunPhase.GiftOffer`); skipping an offer is allowed only when every slot is held; a timed catalyst that ends at the coming depth still fills its slot at the offer; the bot values a timed catalyst at its rank x min(1, depths left / 5). `RunSave` stays in Gameplay as the replay harness of hard rule H7 only; the game no longer stores runs. Events come only at depths that are a multiple of `rules.eventEvery` (5), always one there.
 - 2026-12-12 (owner): **a run is 50 depths**, not 100 (supersedes the length in Release 2, 2026-12-03). The target curve does not change; depth 50 is "The Planting Floor"; events reach depth 50. A profile that went deeper keeps its record.
+- 2026-12-12 (owner): **Ark Pixel draws every language.** Ark Pixel 12 for titles, buttons and big numbers, Ark Pixel 10 for the rest, Alagard for the logo only; every size is a whole multiple of the native size. BitPotion, Pixel Operator and Coder's Crux are deleted.
 - 2026-11-26: **the project uses DOTween** for tweens and sequences (owner instruction); migrated 2026-11-27. Every tween goes through `Motion` (`Move`, `MoveLocal`, `Arc`, `Scale`, `Fade`, `Custom`, `Delay`, `Seq`, `Group`, `Wait`, `StopOn`), and each helper sets its own ease and guards a destroyed target. `GameManager` calls `DOTween.Init(false, true, LogBehaviour.ErrorsOnly)` and `SetTweensCapacity(200, 50)`; `Motion.ResetStatics` clears DOTween at `SubsystemRegistration` (domain reload is off). Only the core API is used. Installed: `DOTween.dll` (a plain precompiled reference; the test asmdef lists it in `precompiledReferences`), its XML docs, the readme and `Modules/DOTweenModuleUtils.cs` (DOTween looks it up at `Init` and logs an error without it). Not installed: the Editor panel and the other Modules. `Assets/csc.rsp` defines `DOTWEEN_NOPHYSICS` and `DOTWEEN_NOPHYSICS2D`, so the Utils module compiles no `Rigidbody` code and a 2D game keeps the physics modules out of the WebGL build (size not measured yet). Constraints that carry over: no real-time waits in tests (UL104), WebGL single thread, cutscene look unchanged (golden shots 0 %, traces identical).
 - 2026-11-29 (owner): a **tutorial step lights named regions**, not kinds. `TutorialAreaDef` is a region (`TutorialRegion`: `Slot0`-`Slot8` = bench tile 0-8, `FullBench`, `Hand`, `Catalyst`, `IgniteRow` = `Bench/Rack`, `IgniteButton`, plus `Offer`, `JournalButton`, `Redraw`, `Journal*`, `EventHub`), `clicksPass` and a margin. Each region has one `TutorialHole` object under `Tutorial/Holes`; fixed regions keep their rect on that hole (edited in the Scene view). The scripted trials (Reaction, Miss, Chain, Catalyst) are script state only, no longer part of an area. `DepthPotency` is not built (no step lights it).
 - 2026-11-26 (`58c5eb4b`, moved from `MEMORY.md` on 2026-12-07): **a dark tutorial step always blocks clicks**: `TutorialManager.Blocks(step)` = `dark || lockPad`, so the dim never lets a click through outside the `TutorialHole` windows; `TutorialFlowTests` pin it.
@@ -689,7 +690,7 @@ little deeper.
 - Tutorial voice is plain and neutral on purpose (a label, not the story's voice). Each step highlights the thing it names and locks
   every other click until it is done; a click on the text box skips to the next line. Lines are one or two short lines and are
   worded so no lone word wraps in the 288 px box.
-- Intro text is written out in the top slots (BitPotion 16 px, cream `#f0dcc0` with a dark shadow); the letterbox bars are y 0 to 30
+- Intro text is written out in the top slots (Ark Pixel 10, cream `#f0dcc0` with a dark shadow); the letterbox bars are y 0 to 30
   and 330 to 360. The nine approved intro lines are word for word; the last three sit together in scene 7, as the intro does now.
   Opening line of the world: "Nothing down here is labelled." Closing line: "Plant it, and the cellar will grow a little deeper."
 

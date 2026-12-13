@@ -49,9 +49,8 @@ namespace Athanor.Game
             var words = m.name.Split(' ');
             string a = words[0], b = words.Length > 1 ? string.Join(" ", words, 1, words.Length - 1) : null;
             line1.Text = a; line1.transform.localPosition = new Vector3(0, b == null ? layout.nameOneLine : layout.nameTwoLines, 0);
-            line1.Lines = b == null ? 1 : 2;
             line2.gameObject.SetActive(b != null);
-            if (b != null) { line2.Text = b; line2.Lines = 2; }
+            if (b != null) line2.Text = b;
             kind.Text = Loc.Upper(Loc.Kind(m.kind)); kind.Color = Px.Hex(KindColors.Of(m.kind));
             var rarity = Rarities.RarityOf(m);      // a starter has none: no star
             if (rarity == "") stars.Show(0, Color.white); else stars.Show(rarity);

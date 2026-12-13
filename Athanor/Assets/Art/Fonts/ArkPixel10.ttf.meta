@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 0716c52be7a9602198ac65462d0950c6
+guid: 8722fc1c8a91f42808e6d76fb4aa6c5b
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - BitPotionExt
+  - Ark Pixel 10px Prop latin
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

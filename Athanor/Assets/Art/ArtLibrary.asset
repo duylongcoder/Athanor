@@ -302,10 +302,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1491a5f1ff30441f590324501b4846f8, type: 2}
   - {fileID: 11400000, guid: 84cf26ca34e724e6898408c645047a91, type: 2}
   title: {fileID: 11400000, guid: 7183a54f917e21d7481c075421061ca5, type: 2}
-  body: {fileID: 11400000, guid: 6619754ac51596562a5485c36ec7a19e, type: 2}
-  label: {fileID: 11400000, guid: 50b5893b2fa80f10398f1a7f2b86088f, type: 2}
-  tiny: {fileID: 11400000, guid: 42689784bc733c9469ee1f7eaa273c08, type: 2}
-  crux: {fileID: 11400000, guid: 1b1e80c48f1644194944d75045445bba, type: 2}
+  head: {fileID: 11400000, guid: ff3ff0ea96cba4b28a5c9c1ad41a4a2d, type: 2}
+  text: {fileID: 11400000, guid: 13e8cd4a598d54c7b8b7543af265d979, type: 2}
   lit: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   unlit: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   glow: {fileID: 2100000, guid: 41d705c580b54d198d6ae9c654671269, type: 2}

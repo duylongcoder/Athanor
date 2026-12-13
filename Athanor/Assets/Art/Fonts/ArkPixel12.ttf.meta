@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 9308dc6550a5f40eb9fb1e3ae7d6970b
+guid: c30149df4c85e4b1e94866d502bf19b1
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - SVN-Coder's Crux
+  - Ark Pixel 12px Prop latin
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
