@@ -61,7 +61,7 @@ namespace Athanor.EditorTools
             Put(mood.ambient, root["World"], "Lighting/Ambient Light");
             Put(mood.volume, root["World"], "Lighting/Post Processing");
             Put(window, root["World"], "Window");
-            foreach (var screen in new[] { "title", "bench", "eventView", "choice", "runOver", "pause", "journalView", "goalsView", "toast" })
+            foreach (var screen in new[] { "title", "bench", "eventView", "choice", "seedChoice", "runOver", "pause", "journalView", "goalsView", "toast" })
             {
                 var view = Ref(flow, screen);
                 Put(view, root["Screens"], view.name);

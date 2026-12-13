@@ -108,8 +108,12 @@ namespace Athanor.Tests
         public void NoteText_TempAspect_NamesTheAspectAndHowLong(string lang, int n, string expected) =>
             Assert.AreEqual(expected, Text(lang, new EventNote { key = "note.temp_aspect", item = Item, n = n, plural = true }));
 
+        /// <summary>The chips under an option, read in order: "60% Doubled Tile / 40% Volatile Tile".</summary>
+        static string Chips(EventOption o, ContentDb db) =>
+            string.Join(" / ", Wording.OptionChips(o, db).ConvertAll(c => (c.percent > 0 ? c.percent + "% " : "") + c.words));
+
         [Test]
-        public void OptionSummary_TimedAspect_NamesTheAspectAndHowLong()
+        public void OptionChips_TimedAspect_NamesTheAspectAndHowLong()
         {
             // Arrange
             EditorGlobals.Inject();
@@ -117,11 +121,11 @@ namespace Athanor.Tests
             var db = new ContentDb(ContentAssets.Data());
             var option = System.Array.Find(ContentAssets.Data().events, e => e.id == "kindled_brazier").options[0];
             // Act and assert
-            Assert.AreEqual("Kiln Tile for 2 depths", Wording.OptionSummary(option, db));
+            Assert.AreEqual("Kiln Tile for 2 depths", Chips(option, db));
         }
 
         [Test]
-        public void OptionSummary_GambleOfTimedAspects_NamesThemOnly_SoTheLineFits()
+        public void OptionChips_GambleOfTimedAspects_NamesThemOnly_SoTheLineFits()
         {
             // Arrange
             EditorGlobals.Inject();
@@ -129,7 +133,27 @@ namespace Athanor.Tests
             var db = new ContentDb(ContentAssets.Data());
             var option = System.Array.Find(ContentAssets.Data().events, e => e.id == "mirror_pool").options[0];
             // Act and assert
-            Assert.AreEqual("60% Doubled Tile / 40% Volatile Tile", Wording.OptionSummary(option, db));
+            Assert.AreEqual("60% Doubled Tile / 40% Volatile Tile", Chips(option, db));
         }
+
+        [Test]
+        public void OptionChips_CostThenGain_AreRedThenGreen()
+        {
+            EditorGlobals.Inject();
+            Loc.Set(Loc.English);
+            var db = new ContentDb(ContentAssets.Data());
+            var option = System.Array.Find(ContentAssets.Data().events, e => e.id == "cracked_altar").options[0];
+            var chips = Wording.OptionChips(option, db);
+            Assert.AreEqual(2, chips.Count);
+            Assert.IsFalse(chips[0].good, "the cost: " + chips[0].words);
+            Assert.IsTrue(chips[1].good, "the gain: " + chips[1].words);
+        }
+
+        [TestCase("note.gave_up", 0, false)]
+        [TestCase("note.trials", -1, false)]
+        [TestCase("note.trials", 1, true)]
+        [TestCase("note.found", 0, true)]
+        public void Good_Note_TellsGainFromLoss(string key, int n, bool good) =>
+            Assert.AreEqual(good, Wording.Good(new EventNote { key = key, n = n }, new ContentDb(ContentAssets.Data())));
     }
 }

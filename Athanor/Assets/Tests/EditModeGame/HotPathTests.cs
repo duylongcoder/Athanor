@@ -207,13 +207,12 @@ namespace Athanor.Tests
         }
 
         [Test]
-        public void Tick_IdleEventView_AllocatesNothing()
+        public void Tick_EventNiche_AllocatesNothing()
         {
             using var f = new PrefabFixture(EventPrefab);
-            var view = f.Get<EventView>();
-            typeof(EventView).GetField("count", NonPublic).SetValue(view, 2);
-            view.Tick(0.016f);
-            Assert.That(() => view.Tick(0.016f), Is.Not.AllocatingGCMemory());
+            var niche = f.Get<EventView>().Niche;
+            niche.Tick(0.016f);
+            Assert.That(() => niche.Tick(0.033f), Is.Not.AllocatingGCMemory());
         }
 
         [Test]

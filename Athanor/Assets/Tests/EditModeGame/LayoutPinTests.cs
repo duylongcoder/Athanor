@@ -263,22 +263,23 @@ namespace Athanor.Tests
             var so = View<CatalystChoiceView>("CatalystChoice");
             AssertFloats(so, "timing", new Dictionary<string, float>
             {
-                { "dealBase", 0.5f }, { "dealPerCard", 0.1f }, { "dealFly", 0.5f }, { "shadeDiv", 2.5f }, { "stagger", 0.1f }, { "away", 0.55f }, { "hopShare", 0.45f },
+                { "shade", 0.2f }, { "dealFly", 0.34f }, { "stagger", 0.09f }, { "away", 0.25f }, { "centre", 0.35f }, { "sealWait", 0.5f }, { "turn", 0.4f }, { "take", 0.35f }, { "fadeOut", 0.2f },
             });
             AssertVec2(so, "timing.pickFlash", 0.22f, 0.35f);
             AssertFloats(so, "layout", new Dictionary<string, float>
             {
-                { "dim", 0.8f }, { "startDrop", -300 }, { "fallDrop", -330 }, { "hop", 10 }, { "hoverLift", 8 }, { "liftSpeed", 80 },
+                { "dim", 0.76f }, { "startDrop", -260 }, { "fallDrop", -300 }, { "hoverLift", 6 }, { "liftSpeed", 80 }, { "takeScale", 0.2f },
             });
-            AssertHex(so, "layout.kicker", "#a8854e"); AssertHex(so, "layout.kickerCost", "#9a3414");
-            AssertBurst(so, "layout.pickBurst", 40, 150, 0.8f, 440 + 8, 60, 2.2f, 1.7f, 0.6f, 1);
+            AssertHex(so, "layout.cost", "#ff8a6a");
+            AssertBurst(so, "layout.pickBurst", 40, 150, 0.8f, 455, 60, 2.2f, 1.7f, 0.6f, 1);
         }
 
         [Test]
         public void CatalystChoiceView_CardRow_HasTodaysNumbers()
         {
             var so = View<CatalystChoiceView>("CatalystChoice");
-            AssertFloats(so, "cardRow", new Dictionary<string, float> { { "width", 150 }, { "height", 180 }, { "gap", 18 }, { "top", 112 } });
+            AssertFloats(so, "cardRow", new Dictionary<string, float> { { "width", 126 }, { "height", 178 }, { "gap", 12 }, { "top", 82 } });
+            AssertFloats(so, "aspectRow", new Dictionary<string, float> { { "width", 150 }, { "height", 196 }, { "gap", 18 }, { "top", 82 } });
         }
 
         [Test]
@@ -292,24 +293,23 @@ namespace Athanor.Tests
         public void RunOverView_GoalLineFits_HasTodaysNumber()
         {
             var so = View<RunOverView>("RunOver");
-            AssertFloats(so, "", new Dictionary<string, float> { { "goalLineFits", 25 } });
+            AssertFloats(so, "", new Dictionary<string, float> { { "goalLineFits", 40 } });
         }
 
         [Test]
         public void EventView_Prefab_KeepsTodaysLayout()
         {
             var so = View<EventView>("Event");
-            AssertFloats(so, "timing", new Dictionary<string, float> { { "fadeIn", 0.35f }, { "fadeOut", 0.2f }, { "slide", 0.35f }, { "shadeAlpha", 0.62f }, { "slideFrom", -40 } });
+            AssertFloats(so, "timing", new Dictionary<string, float> { { "fadeIn", 0.35f }, { "fadeOut", 0.2f }, { "slide", 0.35f }, { "shadeAlpha", 0.72f }, { "slideFrom", -40 } });
             AssertVec2(so, "timing.noteFlash", 0.12f, 0.25f);
-            AssertRgba(so, "layout.overTint", new Color(1.25f, 1.15f, 1.05f, 1));
-            AssertFloats(so, "layout", new Dictionary<string, float> { { "labelUp", 9 }, { "labelDown", 7 } });
+            AssertFloats(so, "layout", new Dictionary<string, float> { { "optionsBottom", 252 }, { "optionStep", 44 }, { "labelAlone", 24 }, { "labelOver", 16 } });
         }
 
         [Test]
         public void RunOverView_Prefab_KeepsTodaysTiming()
         {
             var so = View<RunOverView>("RunOver");
-            AssertFloats(so, "timing", new Dictionary<string, float> { { "fadeIn", 0.35f }, { "slide", 0.35f }, { "shadeAlpha", 0.62f }, { "slideFrom", -40 } });
+            AssertFloats(so, "timing", new Dictionary<string, float> { { "fadeIn", 0.35f }, { "slide", 0.35f }, { "shadeAlpha", 0.72f }, { "slideFrom", -40 } });
         }
 
         [Test]

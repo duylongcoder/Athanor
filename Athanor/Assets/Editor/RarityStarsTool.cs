@@ -12,7 +12,7 @@ namespace Athanor.EditorTools
     {
         static readonly string[] Prefabs =
         {
-            "Assets/Prefabs/Parts/Card.prefab", "Assets/Prefabs/Views/Bench.prefab", "Assets/Prefabs/Views/Journal.prefab", "Assets/Prefabs/Views/CatalystChoice.prefab",
+            "Assets/Prefabs/Parts/Card.prefab", "Assets/Prefabs/Views/Bench.prefab", "Assets/Prefabs/Views/Journal.prefab",
         };
         static readonly Vector2[] Offsets = { new Vector2(-1, 0), new Vector2(1, 0), new Vector2(0, -1), new Vector2(0, 1) };
 

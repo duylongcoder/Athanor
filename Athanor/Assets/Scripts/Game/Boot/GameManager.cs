@@ -142,6 +142,8 @@ namespace Athanor.Game
         [SerializeField] CatalystChoiceView choice;
         /// <summary>The event dialog at the start of a depth (a prefab in Main.unity).</summary>
         [SerializeField] EventView eventView;
+        /// <summary>Plant or carry the WorldSeed (a prefab in Main.unity).</summary>
+        [SerializeField] SeedChoiceView seedChoice;
         /// <summary>The goal-complete toasts (a prefab in Main.unity).</summary>
         [SerializeField] GoalToast toast;
         readonly List<GoalReward> goalsThisRun = new List<GoalReward>();
@@ -181,6 +183,7 @@ namespace Athanor.Game
             if (toast == null) throw new System.InvalidOperationException("GameManager: toast is not set in the scene");
             if (eventView == null) throw new System.InvalidOperationException("GameManager: eventView is not set in the scene");
             if (choice == null) throw new System.InvalidOperationException("GameManager: choice is not set in the scene");
+            if (seedChoice == null) throw new System.InvalidOperationException("GameManager: seedChoice is not set in the scene (run Athanor.EditorTools.SeedChoiceSetupTool.Run)");
             if (pause == null) throw new System.InvalidOperationException("GameManager: pause is not set in the scene");
             if (screenFx == null) throw new System.InvalidOperationException("GameManager: screenFx is not set in the scene");
             if (sparks == null) throw new System.InvalidOperationException("GameManager: sparks is not set in the scene");
@@ -238,6 +241,7 @@ namespace Athanor.Game
             runOver.Bind();
             runOver.GoalsClicked += OpenGoals;
             eventView.Bind(fx);
+            seedChoice.Bind(fx);
             goalsView.Bind(Db);
             goalsView.Closed += CloseGoals;
             toast.Bind(fx);
@@ -434,8 +438,13 @@ namespace Athanor.Game
             while (Run.Phase == RunPhase.AspectOffer || Run.Phase == RunPhase.EventOffer || Run.Phase == RunPhase.GiftOffer)
             {
                 if (Auto) { Runs.AutoPlayer.Decide(Run); Bench.Refresh(); continue; }       // the scripted player needs no screen
-                // shortcut: an event's catalyst gift with every slot held is passed (as in 0.6.0), until the swap screen is built
-                if (Run.Phase == RunPhase.GiftOffer) Run.ChooseCatalyst(null);
+                if (Run.Phase == RunPhase.GiftOffer)          // an event's catalyst with every slot held: swap one, or pass
+                {
+                    flow.Enter(FlowState.CatalystChoice);
+                    string taken = null, dropped = null;
+                    yield return choice.Choose(Run, (id, drop) => { taken = id; dropped = drop; });
+                    Run.ChooseCatalyst(taken, dropped);
+                }
                 else if (Run.Phase == RunPhase.AspectOffer)
                 {
                     flow.Enter(FlowState.AspectChoice);
@@ -558,14 +567,12 @@ namespace Athanor.Game
             // the run is settled first: whatever is skipped from here on, nothing can be lost
             var outcome = Runs.Settle();
             Profile.IgniteResolved(outcome);
-            // shortcut: a seed is planted at once (it wins on the spot, as before), until the Plant / Carry screen is built: FlowState.SeedChoice
-            if (Run.Phase == RunPhase.SeedChoice) { if (Auto) Runs.AutoPlayer.Decide(Run); else Run.PlantSeed(); }
+            // the scripted player answers Plant / Carry with the Ignite; the player is asked once it has played out (AfterIgnite)
+            if (Run.Phase == RunPhase.SeedChoice && (Auto || (tut != null && tut.AutoDrive))) Runs.AutoPlayer.Decide(Run);
             Dev.Hook("[ignite] d" + Run.Depth + " +" + outcome.Gained + " =" + Run.Potency + " " + Run.Phase + " "
                 + string.Join(",", outcome.Events.Where(e => e.Result != null).Select(e => e.Result)));
             // the end of a run is counted with the Ignite that ended it: closing the page during the ending cannot lose a win
-            bool ended = Run.Phase == RunPhase.Won || Run.Phase == RunPhase.Lost;
-            if (ended) Profile.RunEnded(Run);
-            var earned = Progress.EvaluateGoals();
+            var earned = CountRun();
             Bench.ClearLinks();
             // the run is settled already: keep the Redraw button as it was until the chain has played (Bench.Refresh below updates it)
             Bench.Hud.Show(Run, Db, Journal, false, keepRedraw: true);
@@ -575,8 +582,30 @@ namespace Athanor.Game
             // goals this Ignite completed are announced now that it has played out, so they never interrupt it
             // (those of a run's last Ignite wait for the summary, after the ending)
             goalsThisRun.AddRange(earned);
-            if (!ended) ToastGoals(earned);
+            if (!Ended) ToastGoals(earned);
+            yield return AfterIgnite(earned);
+        }
 
+        bool Ended => Run.Phase == RunPhase.Won || Run.Phase == RunPhase.Lost;
+
+        /// <summary>Counts the run when it has just ended, and stores the profile with the goals that completed. Call once after each step that can end a run.</summary>
+        List<GoalReward> CountRun()
+        {
+            if (Ended) Profile.RunEnded(Run);
+            return Progress.EvaluateGoals();
+        }
+
+        /// <summary>Where the run goes once an Ignite has played out: the Plant / Carry choice if one is open, then down, on, or to its end.</summary>
+        IEnumerator AfterIgnite(List<GoalReward> earned)
+        {
+            if (Run.Phase == RunPhase.SeedChoice)
+            {
+                flow.Enter(FlowState.SeedChoice);
+                yield return seedChoice.Show(Run, () => earned = CountRun());
+                goalsThisRun.AddRange(earned);
+                if (!Ended) ToastGoals(earned);
+                Bench.Refresh();
+            }
             switch (Run.Phase)
             {
                 case RunPhase.DepthCleared: yield return Descend(); break;
@@ -603,19 +632,13 @@ namespace Athanor.Game
             flow.InCutscene = false;
             flow.Enter(FlowState.CatalystChoice);
             Dev.Hook("[choice] " + Run.Depth);      // development builds only: tools/web evidence scripts wait for it
-            // shortcut: with every slot held the offer is passed unseen (as in 0.6.0), until the swap screen (ATHANOR.md § 4, 2026-12-04) is built
-            if (Run.CatalystSlotsFull) Run.ChooseCatalyst(null);
-            else
-            {
-                string picked = null;
-                if (tut != null) yield return tut.OnOffer();
-                var offer = (IReadOnlyList<CatalystData>)Run.CatalystOffer;
-                bool autoPick = Auto || (tut != null && tut.AutoDrive);
-                yield return choice.Choose(offer, id => picked = id, autoPick ? runTiming.autoChoiceWait : -1);
-                string pickedName = offer.First(c => c.id == picked).name;
-                Run.ChooseCatalyst(picked);
-                if (tut != null) { tut.OfferTaken(); tut.AfterChoose(picked, pickedName); }
-            }
+            string picked = null, dropped = null;
+            if (tut != null) yield return tut.OnOffer();
+            bool autoPick = Auto || (tut != null && tut.AutoDrive);
+            yield return choice.Choose(Run, (id, drop) => { picked = id; dropped = drop; }, autoPick ? runTiming.autoChoiceWait : -1);
+            string pickedName = Run.CatalystOffer.FirstOrDefault(c => c.id == picked)?.name ?? "";
+            Run.ChooseCatalyst(picked, dropped);
+            if (tut != null) { tut.OfferTaken(); tut.AfterChoose(picked, pickedName); }
             descentTo = 0;
             Profile.DepthBegan(Run.Depth);
             CheckGoals();
@@ -647,7 +670,7 @@ namespace Athanor.Game
             flow.Enter(FlowState.RunOver);
             Dev.Hook("[runover] " + (won ? "won" : "lost"));
             RunOver.ShowCode(RunCode());
-            yield return RunOver.Show(won, Run, Journal, Db, goalsThisRun);
+            yield return RunOver.Show(won, Run, Journal, Db, Profile, goalsThisRun);
             runEnded = true;
         }
 

@@ -27,14 +27,6 @@ namespace Athanor.EditorTools
             (typeof(HudView), "igniteText", "m_LocalPosition.y", -126, -133),       // centred on the button's face
             (typeof(HudView), "trials", "m_LocalPosition.y", 132, 127),             // clear of the sockets above
             (typeof(HudView), "redraws", "m_LocalPosition.y", 132, 127),
-            (typeof(EventView), "rows.Array.data[0].summary", "m_LocalPosition.y", -13, -16),      // clear of the button above
-            (typeof(EventView), "rows.Array.data[1].summary", "m_LocalPosition.y", -13, -16),
-            (typeof(EventView), "rows.Array.data[2].summary", "m_LocalPosition.y", -13, -16),
-            (typeof(EventView), "text", "m_lineSpacing", -30, 0),
-            (typeof(EventView), "outcome", "m_lineSpacing", -30, 0),
-            (typeof(CatalystChoiceView), "cards.Array.data[0].text", "m_lineSpacing", -30, 0),
-            (typeof(CatalystChoiceView), "cards.Array.data[1].text", "m_lineSpacing", -30, 0),
-            (typeof(CatalystChoiceView), "cards.Array.data[2].text", "m_lineSpacing", -30, 0),
             (typeof(TitleView), "resetLabel", "m_LocalPosition.y", -29, -31),         // the same place as resetY
             (typeof(TitleView), "layout.resetY", null, 144, 146),                   // clear of the divider
             (typeof(TitleView), "layout.progressYVi", null, 332, 334),              // Vietnamese sits where English does

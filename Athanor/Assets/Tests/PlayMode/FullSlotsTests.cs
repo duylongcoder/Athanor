@@ -181,7 +181,8 @@ namespace Athanor.Tests
                 Time.timeScale = Speed;
                 var bot = new AutoPlayer(game.Db);
                 var choice = MainScene.Find<CatalystChoiceView>();
-                var card = Field<Clickable>(((Array)Field<object>(choice, "cards")).GetValue(0), "click");
+                var card = choice.CardFace(0).GetComponent<Clickable>();
+                var keep = choice.Keep.GetComponent<Clickable>();
                 var view = MainScene.Find<EventView>();
                 var rows = (Array)Field<object>(view, "rows");
                 var proceed = Field<UiButton>(view, "proceed").GetComponent<Clickable>();
@@ -200,9 +201,9 @@ namespace Athanor.Tests
                         if (r.Phase != RunPhase.Playing || !LayOut(r, bot)) break;
                         game.Ignite();
                     }
-                    else if (game.State == FlowState.CatalystChoice || game.State == FlowState.AspectChoice) card.onClick();
+                    else if (game.State == FlowState.CatalystChoice || game.State == FlowState.AspectChoice) (keep.isActiveAndEnabled ? keep : card).onClick();
                     else if (game.State == FlowState.Event && r.Phase == RunPhase.EventOffer && view.gameObject.activeSelf)
-                        Field<Clickable>(rows.GetValue(PlayerOption(r)), "click").onClick();
+                        Field<UiButton>(rows.GetValue(PlayerOption(r)), "button").GetComponent<Clickable>().onClick();
                     else if (game.State == FlowState.Event && proceed.gameObject.activeInHierarchy) proceed.onClick();
                 }
                 run = game.Run;
