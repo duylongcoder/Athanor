@@ -31,7 +31,6 @@ for (const t of eventTypes) save(`Icons/evt_${t.toLowerCase()}.png`, EVENT_ICONS
 // scenery
 save('Background/workshop_wall.png', S.benchWall());
 saveCropped('Background/window.png', S.windowPane());
-for (let d = 1; d <= 5; d++) saveCropped(`Background/window_d${d}.png`, S.windowView(d));
 saveCropped('Background/workshop_table.png', S.benchTable());
 save('Background/moon_shaft.png', S.moonShaft());
 save('Background/candle.png', S.candle().canvas());
@@ -49,7 +48,6 @@ save('Fx/floor_ring.png', S.ring(60, 14));
 for (let k = 0; k < 4; k++) save(`Fx/liquid_${k}.png`, S.liquid(k * 0.55));
 save('Fx/pillar.png', S.pillar());
 save('Fx/ray.png', S.ray());
-save('Fx/window_drip.png', S.windowDrip());
 
 // tiles
 const tiles = [];
@@ -96,11 +94,7 @@ goalsPage.drawImage(ui.goals, 20, 15); goalsPage.drawImage(ui.option_up, 176, 20
 writeFileSync(join(here, 'out/goals.png'), goalsPage.png());
 console.log(`${count} sprites written to Athanor/Assets/Art, layout.json to Editor`);
 
-// window views: export-window.mjs stays its own script (it can run alone) but one command rebuilds all art.
+// HD-2D depth layers (pre-blurred far art, near corners, mist) -> Art/Depth: export-depth.mjs stays its own script (it can run alone) but one command rebuilds all art.
 // A failure there is reported by name and fails this command; nothing is swallowed.
-const win = spawnSync(process.execPath, [join(here, 'export-window.mjs')], { stdio: 'inherit' });
-if (win.status !== 0) { console.error(`export-window.mjs failed (${win.error ? win.error.message : 'exit ' + win.status}); window views may be stale`); process.exit(win.status || 1); }
-
-// HD-2D depth layers (pre-blurred far art, near corners, mist) -> Art/Depth, same pattern.
 const dep = spawnSync(process.execPath, [join(here, 'export-depth.mjs')], { stdio: 'inherit' });
 if (dep.status !== 0) { console.error(`export-depth.mjs failed (${dep.error ? dep.error.message : 'exit ' + dep.status})`); process.exit(dep.status || 1); }

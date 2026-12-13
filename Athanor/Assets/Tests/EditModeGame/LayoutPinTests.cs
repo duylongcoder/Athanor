@@ -488,24 +488,6 @@ namespace Athanor.Tests
         }
 
         [Test]
-        public void WindowView_MainScene_KeepsTodaysEffects()
-        {
-            using (var main = new MainSceneFixture())
-            {
-                var so = new SerializedObject(main.FlowField<WindowView>("window"));
-                Pin(so, "timing", "dustPeriod", 9, "dripPeriod", 3.2f, "dripFall", 0.3f, "breathePeriod", 5, "flickerPeriod", 7, "flickerDip", 0.28f, "flickerRate", 22, "rootStep", 0.45f);
-                AssertVec2(so, "layout.moteX", 4, 14); AssertVec2(so, "layout.moteY", -22, 40); AssertVec2(so, "layout.dripX", -16, 16);
-                AssertVec2(so, "layout.glowAt", 22, -12); AssertVec2(so, "layout.pointAt", 12, -30);
-                Pin(so, "layout", "dripTop", 34, "dripDrop", 66);
-                AssertRgba(so, "look.mote", new Color(0.85f, 0.85f, 0.8f, 0.55f)); AssertRgba(so, "look.glow", new Color(1, 0.68f, 0.28f, 0.08f));
-                AssertRgba(so, "look.point", new Color(1, 0.82f, 0.4f, 0.5f));
-                Pin(so, "look", "glowSwing", 0.2f, "dipBase", 0.1f, "dipSwing", 0.5f);
-                Color32 bg = so.FindProperty("look.rootBackground").colorValue;
-                Assert.AreEqual(new Color32(23, 19, 28, 255), bg, "the roots' background");
-            }
-        }
-
-        [Test]
         public void Tutorial_MainScene_KeepsTodaysStyle()
         {
             using (var main = new MainSceneFixture())

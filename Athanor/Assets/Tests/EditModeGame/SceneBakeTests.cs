@@ -63,24 +63,25 @@ namespace Athanor.Tests
         }
 
         [Test]
-        public void Window_Baked_HasPaneAndEveryEffectSprite_AndShowStartsAnEffect()
+        public void Window_Baked_ShowsTheDepthsScene_AndTheRoomTakesItsLight()
         {
             var w = main.FlowField<WindowView>("window");
             Assert.IsNotNull(w, "GameManager.window");
             Assert.AreNotSame(main.Flow.gameObject, w.gameObject, "its own scene object, not GameManager's");
-            Assert.IsNotNull(F<SpriteRenderer>(w, "pane"), "the workshop's window sprite");
-            Assert.IsNotNull(F<SpriteRenderer>(w, "glow")); Assert.IsNotNull(F<SpriteRenderer>(w, "point"));
-            var motes = F<SpriteRenderer[]>(w, "motes"); var drips = F<SpriteRenderer[]>(w, "drips");
-            Assert.AreEqual(6, motes.Length); Assert.AreEqual(2, drips.Length);
-            foreach (var m in motes) { Assert.IsNotNull(m); Assert.IsFalse(m.enabled, "hidden until a depth shows"); }
-            foreach (var d in drips) { Assert.IsNotNull(d); Assert.IsFalse(d.enabled); }
+            var pane = F<SpriteRenderer>(w, "pane"); var glow = F<SpriteRenderer>(w, "glow");
+            Assert.IsNotNull(pane, "the workshop's window sprite"); Assert.IsNotNull(glow);
+            Assert.IsFalse(glow.enabled, "hidden until a depth shows");
+            var dust = main.Flow.depthStage.mood.dust;
+            Assert.IsNotNull(dust, "DepthMood.dust (WindowSetupTool.Run)");
+            CollectionAssert.AreEqual(new[] { glow }, glow.GetComponentInParent<DepthLayer>(true).GetComponentsInChildren<SpriteRenderer>(true), "no sprite of the old effects is left");
 
+            var night = pane.sprite; var moonlit = dust.tint;
             w.Bind();
-            w.Show(1);
-            typeof(WindowView).GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(w, null);
-            Assert.IsTrue(motes[0].enabled, "depth 1: dust motes");
-            w.ShowNight();
-            Assert.IsFalse(motes[0].enabled, "the night sky has no effect");
+            w.Show(26); main.Flow.depthStage.ShowMood(26, true);
+            Assert.AreNotSame(night, pane.sprite); Assert.AreEqual(4, w.Picture, "depth 26 shows the roots again"); Assert.IsTrue(glow.enabled);
+            Assert.AreEqual(DepthLook.Dust(26), dust.tint);
+            w.ShowNight(); main.Flow.depthStage.ShowMood(1, false);
+            Assert.AreSame(night, pane.sprite); Assert.IsFalse(glow.enabled); Assert.AreEqual(moonlit, dust.tint);
         }
 
         [Test]

@@ -30,10 +30,10 @@ namespace Athanor.Game
         /// <summary>Flat mode for a cutscene (true) and back to the bench (false).</summary>
         public void SetFlat(bool flat) { rig.Flat = flat; }
 
-        /// <summary>Lighting, post effects, fog and window view for a depth (1..5).</summary>
-        public void ShowMood(int depth, bool themedWindow)
+        /// <summary>Lighting, post effects, fog and dust for a depth; window: coloured by the depth's window scene.</summary>
+        public void ShowMood(int depth, bool window)
         {
-            if (mood != null) mood.Set(Mathf.Clamp(depth, 1, 5), themedWindow);
+            if (mood != null) mood.Set(Mathf.Max(1, depth), window);
         }
 
         /// <summary>The look of a depth (1..5; others are clamped): ambient colour, moon, accent.</summary>

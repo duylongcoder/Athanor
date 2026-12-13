@@ -42,7 +42,7 @@ namespace Athanor.Game
         public bool SoundInRun => State == FlowState.Journal ? flow.JournalFrom != FlowState.Title : State != FlowState.Goals && Run != null;
         /// <summary>The intro panel on screen (1..7; 0 before the first and outside the intro): the intro music follows it.</summary>
         public int IntroScene => story != null ? story.IntroScene : 0;
-        /// <summary>The window picture now showing (1..5; 0 the night sky): the ambience spots follow it.</summary>
+        /// <summary>The window scene now showing (1..25; 0 the night sky): the ambience spots follow it.</summary>
         public int WindowPicture => window != null ? window.Picture : 0;
         int descentTo;
         readonly ScreenFlow flow = new ScreenFlow();
@@ -536,9 +536,8 @@ namespace Athanor.Game
         void Mood(int depth, bool inRun = true)
         {
             if (window == null) return;
-            if (depthStage != null) depthStage.ShowMood(depth, DepthLook.ThemedWindow(inRun, tut != null, sandbox));
-            // the picture through the window is drawn per run and depth (the light follows the depth), inside a normal run only; the title and the tutorials keep the night sky
-            if (DepthLook.ThemedWindow(inRun, tut != null, sandbox)) window.Show(DepthLook.WindowView(Runs.LastSeed, depth)); else window.ShowNight();
+            if (depthStage != null) depthStage.ShowMood(depth, inRun);
+            if (inRun) window.Show(depth); else window.ShowNight();      // the title keeps the night sky
         }
 
         // ---- Ignite ------------------------------------------------------------------------------
