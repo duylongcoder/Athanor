@@ -29,6 +29,9 @@ namespace Athanor.Game
         readonly List<Lane> lanes = new List<Lane>();
 
         [SerializeField] Material particleGlow;
+        [SerializeField] Transform group;
+        /// <summary>Where the lanes and the one-shot effect sheets of the bench are made: Main.unity's Effects/Spawned Effects, else this object.</summary>
+        public Transform Group => group != null ? group : transform;
 
         void Awake()
         {
@@ -124,7 +127,7 @@ namespace Athanor.Game
         Lane LaneFor(int order)
         {
             if (laneByOrder.TryGetValue(order, out var l)) return l;
-            l = new Lane { order = order, mesh = SparkMesh.Create(transform, "sparks " + order, order, Art.Lib.Sprite("dot"), Art.Lib.Sprite("sparkle")) };
+            l = new Lane { order = order, mesh = SparkMesh.Create(Group, "sparks " + order, order, Art.Lib.Sprite("dot"), Art.Lib.Sprite("sparkle")) };
             laneByOrder[order] = l;
             lanes.Add(l);
             return l;

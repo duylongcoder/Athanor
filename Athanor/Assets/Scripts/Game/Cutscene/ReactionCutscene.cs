@@ -126,6 +126,8 @@ namespace Athanor.Game
         [SerializeField] Sprite[] liquidFrames;
         [SerializeField] Label headerLeft, headerRight, skipHint, banner, title, plus, times, total;
         [SerializeField] Transform ui;
+        /// <summary>The room's group for the effect sheets of the burst, made at run time.</summary>
+        [SerializeField] Transform bursts;
 
         ReactionEvent ev; ContentDb db;
         Color colRes;
@@ -208,9 +210,9 @@ namespace Athanor.Game
                     var rim = Px.At(CX, layout.rimY);
                     var spark = bursting.burst; spark.color = Mul(colRes, spark.color);
                     spark.Play(fx.Sparks, rim);
-                    Fx.Spawn("implosion", rim, room.transform, bursting.implosionOrder);
+                    Fx.Spawn("implosion", rim, bursts, bursting.implosionOrder);
                     Sfx.Play(Cue.DiscoverStinger);      // same frame as the implosion: its hit lands at the sheet's peak
-                    Fx.Spawn("holy-pillar", rim, room.transform, O + 6);
+                    Fx.Spawn("holy-pillar", rim, bursts, O + 6);
                 }
                 Emit(before, T);
                 Draw(T);
