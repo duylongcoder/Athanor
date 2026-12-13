@@ -30,7 +30,7 @@ namespace Athanor.Tests
         }
 
         [Test] public void EveryMaterialFitsTheJournalGrid() =>
-            Assert.That(data.materials.Length, Is.LessThanOrEqualTo(120));   // JournalView: two pages of 10 columns x 6 rows
+            Assert.That(JournalPages.Materials(db).Length, Is.LessThanOrEqualTo(JournalPages.Capacity));
 
         [Test] public void ComboRecipes_ByItemCount_FallInTheExpectedRanges()
         {

@@ -29,9 +29,9 @@ namespace Athanor.Tests
 
             // the Journal steps light the page's recipe lines, the index line and the hints
             var jv = main.Flow.JournalView;
-            Assert.AreEqual(new Rect(356, 156, 236, 60), jv.RecipesRect);
-            Assert.AreEqual(new Rect(356, 136, 236, 22), jv.IndexRect);
-            Assert.AreEqual(new Rect(51, 253, 272, 36), jv.HintsRect);
+            Assert.AreEqual(new Rect(356, 145, 240, 156), jv.RecipesRect);
+            Assert.AreEqual(new Rect(430, 97, 140, 15), jv.IndexRect);
+            Assert.AreEqual(new Rect(41, 271, 274, 53), jv.HintsRect);
             var five = tutorial.Holes(tutorial.Step("2.5"));
             Assert.AreEqual(jv.RecipesRect, five[1]);
         }

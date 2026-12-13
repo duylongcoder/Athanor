@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using Athanor.Gameplay;
 using Athanor.Game;
@@ -492,7 +493,7 @@ namespace Athanor.Tests
 
                 view.Bind(db);
 
-                Assert.AreEqual(JournalPages.Build(db).Count, view.GetComponentsInChildren<JournalCell>(true).Length, "one per journalled material (no WorldSeed)");
+                Assert.AreEqual(JournalPages.Materials(db).Length, view.GetComponentsInChildren<JournalCell>(true).Count(c => c.name.StartsWith("Cell ")), "one per journalled material (no WorldSeed)");
             }
             finally { f.Destroy(); }
         }
@@ -514,28 +515,6 @@ namespace Athanor.Tests
                 view.GetComponentsInChildren<JournalCell>(true)[index].click.onClick();
 
                 Assert.AreEqual(starter.name, view.Title.Text);
-            }
-            finally { f.Destroy(); }
-        }
-
-        [Test]
-        public void Click_JournalPrefabNext_TurnsTheGridPage()
-        {
-            var f = new PrefabFixture(JournalPrefab);
-            try
-            {
-                var view = f.Get<JournalView>();
-                view.Bind(Content());
-                view.Open(new Journal());
-                var cells = view.GetComponentsInChildren<JournalCell>(true);
-                Assume.That(view.PageCount, Is.GreaterThan(1), "content has a second page of materials");
-                Assert.IsTrue(cells[0].icon.gameObject.activeSelf);
-                Assert.IsFalse(cells[cells.Length - 1].icon.gameObject.activeSelf);
-
-                view.NextClick.onClick();
-
-                Assert.IsFalse(cells[0].icon.gameObject.activeSelf);
-                Assert.AreEqual(1, view.Page);
             }
             finally { f.Destroy(); }
         }

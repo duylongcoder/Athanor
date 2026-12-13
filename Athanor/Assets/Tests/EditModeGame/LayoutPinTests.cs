@@ -217,26 +217,15 @@ namespace Athanor.Tests
         [Test]
         public void JournalView_Prefab_KeepsTodaysLayout()
         {
-            // the old statics: X 20, Y 15, PageX 324, PageY 30, PageW 260, GridX 33, HintsY 240, Cols 10, Cell 27
+            // the numbers of the 2026-12 mock (screens.js, journal)
             var so = View<JournalView>("Journal");
-            AssertRect(so, "layout.indexRect", 20 + 324 + 12, 15 + 30 + 91, 260 - 24, 22);
-            AssertRect(so, "layout.recipesRect", 20 + 324 + 12, 15 + 30 + 111, 260 - 24, 60);
-            AssertRect(so, "layout.hintsRect", 20 + 33 - 2, 15 + 240 - 2, 10 * 27 + 2, 14 + 2 * 11);
+            AssertRect(so, "layout.indexRect", 430, 97, 140, 15);
+            AssertRect(so, "layout.recipesRect", 356, 145, 240, 156);
+            AssertRect(so, "layout.hintsRect", 41, 271, 274, 53);
             AssertFloats(so, "layout", new Dictionary<string, float>
             {
-                { "titleTop", 62 }, { "titleTopLong", 72 }, { "titleLongChars", 13 }, { "titleSize", 32 }, { "titleSizeLong", 16 }, { "iconSize", 8 },
-            });
-            AssertHex(so, "layout.hint", "#4a1f7a");
-            AssertRgba(so, "layout.unknown", new Color(0.16f, 0.1f, 0.05f, 0.4f));
-        }
-
-        [Test]
-        public void JournalView_Grid_HasTodaysNumbers()
-        {
-            var so = View<JournalView>("Journal");
-            AssertFloats(so, "grid", new Dictionary<string, float>
-            {
-                { "x", 20 }, { "y", 15 }, { "cell", 27 }, { "well", 25 }, { "gridX", 33 }, { "gridY", 60 }, { "pageX", 324 }, { "pageY", 30 }, { "pageW", 260 }, { "wrapAt", 38 },
+                { "gridX", 43 }, { "gridY", 54 }, { "pitch", 27 }, { "cell", 25 }, { "rowX", 370 }, { "rowStep", 33 }, { "nameGap", 16 }, { "pageRight", 594 },
+                { "oneLine", 4 }, { "upperLine", -2 }, { "lowerLine", 10 },
             });
         }
 
@@ -244,17 +233,7 @@ namespace Athanor.Tests
         public void GoalsView_Prefab_KeepsTodaysLayout()
         {
             var so = View<GoalsView>("Goals");
-            AssertFloats(so, "layout", new Dictionary<string, float> { { "barHeight", 3 }, { "barDy", -14.5f } });
-        }
-
-        [Test]
-        public void GoalsView_Grid_HasTodaysNumbers()
-        {
-            var so = View<GoalsView>("Goals");
-            AssertFloats(so, "grid", new Dictionary<string, float>
-            {
-                { "x", 20 }, { "y", 15 }, { "leftX", 14 }, { "rightX", 304 }, { "top", 30 }, { "colW", 282 }, { "rowH", 20 }, { "headH", 14 }, { "pad", 10 }, { "barW", 92 }, { "dotSize", 4 },
-            });
+            AssertFloats(so, "layout", new Dictionary<string, float> { { "leftX", 45 }, { "rightX", 336 }, { "top", 50 }, { "headH", 15 }, { "rowH", 20 }, { "gap", 7 } });
         }
 
         [Test]
@@ -356,7 +335,7 @@ namespace Athanor.Tests
         {
             var so = View<GoalToast>("GoalToast");
             AssertBurst(so, "layout.burst", 18, 90, 0.6f, 490 + 3, 20, 2.2f, 1.7f, 0.6f, 1);
-            AssertFloats(so, "layout", new Dictionary<string, float> { { "hideGap", 2 }, { "x", 170 }, { "y", 4 }, { "width", 300 }, { "height", 36 } });
+            AssertFloats(so, "layout", new Dictionary<string, float> { { "hideGap", 2 }, { "x", 160 }, { "y", 4 }, { "width", 320 }, { "height", 40 } });
             AssertFloats(so, "timing", new Dictionary<string, float> { { "stay", 2.5f }, { "slide", 0.25f } });
         }
 

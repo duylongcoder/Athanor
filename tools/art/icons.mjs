@@ -83,6 +83,17 @@ function emberCoal() {
   s.px(8, 11, O[2]); s.px(17, 18, O[2]); s.px(15, 9, O[4]); s.px(18, 7, O[3]); s.px(12, 6, O[3]);
   return s.outline();
 }
+/** A broken slab of cooled slag: a flat, pale, pitted crust over a thick edge of green glass (Ember Coal is round, dark and orange). */
+function forgeSlag() {
+  const s = spr(), K = R.ash, G = R.teal;
+  s.poly([[2, 11], [8, 15], [8, 21], [3, 17]], (x, y) => (y < 14 + x * 0.3 ? G[3] : G[2]));
+  s.poly([[8, 15], [17, 14], [16, 20], [8, 21]], (x, y) => (x + y < 27 ? G[2] : x + y < 33 ? G[1] : G[0]));
+  s.poly([[17, 14], [22, 8], [21, 14], [16, 20]], G[0]);
+  s.poly([[2, 11], [7, 5], [13, 6], [16, 3], [22, 8], [17, 14], [8, 15]], (x, y) => (x + y * 1.4 < 18 ? K[4] : x + y < 27 ? K[3] : K[2]));
+  for (const [x, y] of [[7, 9], [12, 11], [16, 7], [10, 7], [18, 10]]) { s.px(x, y, K[1]); s.px(x + 1, y, K[2]); }
+  s.line(8, 15, 17, 14, K[4]); s.line(4, 13, 4, 15, G[4]); s.line(10, 17, 12, 17, G[4]); s.px(10, 18, '#ffffff'); s.px(19, 15, G[2]);
+  return s.outline();
+}
 function crystals(M) {
   const s = spr();
   s.ell(12, 21, 9, 2.4, (nx) => R.stone[nx < -0.3 ? 2 : 1]);
@@ -575,7 +586,7 @@ const ICONS = {
   glowmoss: moss, moonpetal: () => flowerRound(R.blue, R.gold), sunbloom: () => flowerSun(R.orange, R.wood), dusk_cap: () => mushroom(R.violet, R.teal[4]), mandrake,
   phoenix_feather: feather, dragon_scale: () => scale(R.teal), wyrm_fang: fang, basilisk_eye: eye, unicorn_horn: horn, pixie_wing: wing, steam_wisp: steamWisp,
   // Phase 2: combo materials
-  hearth_glass: () => cubes(R.orange), wyrm_ichor: () => potionTall(R.green), forge_slag: () => ore(R.dark, R.orange, R.red[3]),
+  hearth_glass: () => cubes(R.orange), wyrm_ichor: () => potionTall(R.green), forge_slag: forgeSlag,
   primal_bloom: () => flowerRound(R.pink, R.gold), thunder_ingot: () => ingot(R.blue, '#ffffff'), witch_salve: () => potionRound(R.violet),
   chimera_hide: () => scale(R.orange), void_pearl: () => pearl(voidDark, '#f4dcff'), titan_alloy: () => ingot(R.stone, R.orange[3]),
   dream_spore: () => mushroom(R.pink, R.blue[4]), philosopher_s_salt: () => bowlPowder(R.red), chrysopoeia: () => ingot(R.gold, R.red[3]),
