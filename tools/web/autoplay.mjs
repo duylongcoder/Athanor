@@ -87,7 +87,7 @@ try {
   // so a fresh profile plays a normal run; the scripted player stays on through the intro and the start of the run.
   await click(20, 20, 300);                                  // focus the canvas for the key (a corner of the title does nothing)
   await setAuto(true);
-  await click(320, 227, 1500);                               // Begin
+  await click(118, 122, 1500);                               // Begin
   for (let i = 0; i < 22; i++) await click(60, 180, 450);    // through the intro
   await sleep(2500);
   await click(320, 200, 1800);                               // the middle aspect
@@ -122,7 +122,7 @@ try {
   await shot('r3_second_run_end');
   await click(390, 255, 2500);                               // Title, if that run is over too
   await shot('q3_title');
-  await click(320, 287, 900);                                // Goals, from the title
+  await click(118, 192, 900);                                // Goals, from the title
   await shot('q4_goals_from_title');
 } catch (e) {
   console.log('TEST ERROR', e.message);
