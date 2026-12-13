@@ -6,6 +6,15 @@ namespace Athanor.Tests
     public class SettingsTests
     {
         [Test]
+        public void AmbienceShakeAndLessFlash_SurviveTheRoundTrip()
+        {
+            var back = Settings.FromJson(new Settings { ambience = 3, shake = false, lessFlash = true }.ToJson());
+            Assert.AreEqual(3, back.ambience); Assert.IsFalse(back.shake); Assert.IsTrue(back.lessFlash);
+            var old = Settings.FromJson("{\"version\":1,\"music\":5}");
+            Assert.AreEqual(6, old.ambience); Assert.IsTrue(old.shake); Assert.IsFalse(old.lessFlash);
+        }
+
+        [Test]
         public void New_NoArguments_HasDefaultValues()
         {
             var s = new Settings();
