@@ -131,7 +131,7 @@ namespace Athanor.Tests
             var view = ReadyBench(f);
             var tip = Field<Tooltip>(view, "tip");
             Assert.IsFalse(tip.gameObject.activeSelf, "no tip before the pointer rests");
-            Field<Clickable>(view.Hud, "redrawHit").onEnter();           // the pointer rests on Redraw
+            Field<UiButton>(view.Hud, "redraw").GetComponent<Clickable>().onEnter();           // the pointer rests on Redraw
             view.Tick(0.2f); view.Tick(0.2f);                            // past the tip delay: the tip is built once
             Assert.IsTrue(tip.gameObject.activeSelf, "the tip is up");
             Assert.IsNotEmpty(Field<Label>(tip, "title").Text, "and it says something");
@@ -151,7 +151,7 @@ namespace Athanor.Tests
             view.InputEnabled = true;
             PointerInput.Resolve(new Vector2(-10000, -10000));
             var body = Field<Label>(Field<Tooltip>(view, "tip"), "body");
-            Field<Clickable>(view.Hud, "redrawHit").onEnter();
+            Field<UiButton>(view.Hud, "redraw").GetComponent<Clickable>().onEnter();
             view.Tick(0.2f); view.Tick(0.2f);
             string before = body.Text;
             Assert.IsNotEmpty(before, "the Redraw tip says how many are left");

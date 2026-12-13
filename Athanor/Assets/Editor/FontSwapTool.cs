@@ -23,10 +23,6 @@ namespace Athanor.EditorTools
         /// </summary>
         static readonly (System.Type view, string path, string property, float from, float to)[] Fits =
         {
-            (typeof(HudView), "depth", "m_LocalPosition.y", 171, 168),              // the marks stay inside the panel
-            (typeof(HudView), "igniteText", "m_LocalPosition.y", -126, -133),       // centred on the button's face
-            (typeof(HudView), "trials", "m_LocalPosition.y", 132, 127),             // clear of the sockets above
-            (typeof(HudView), "redraws", "m_LocalPosition.y", 132, 127),
             (typeof(EventView), "rows.Array.data[0].summary", "m_LocalPosition.y", -13, -16),      // clear of the button above
             (typeof(EventView), "rows.Array.data[1].summary", "m_LocalPosition.y", -13, -16),
             (typeof(EventView), "rows.Array.data[2].summary", "m_LocalPosition.y", -13, -16),

@@ -54,7 +54,11 @@ namespace Athanor.Game
             var room = window ? Color.Lerp(p.ambient, light, WindowShare).Times(1 - DeepDark * DepthLook.Deep(depth)) : p.ambient;
             if (ambient != null) ambient.color = room;
             if (moon != null) { moonRest ??= moon.color; moon.intensity = p.moon; moon.color = window ? light : moonRest.Value; }
-            if (dust != null) { dustRest ??= dust.tint; dust.tint = window ? DepthLook.Dust(depth) : dustRest.Value; }
+            if (dust != null)
+            {
+                dustRest ??= dust.tint; dust.tint = window ? DepthLook.Dust(depth) : dustRest.Value;
+                dust.falls = window && DepthLook.AirFalls(depth); dust.drops = window && DepthLook.DripsWater(depth);
+            }
             var profile = volume == null ? null : Application.isPlaying ? volume.profile : volume.sharedProfile;
             if (profile != null)
             {

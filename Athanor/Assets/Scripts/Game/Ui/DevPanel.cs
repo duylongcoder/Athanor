@@ -5,14 +5,14 @@ using UnityEngine;
 namespace Athanor.Game
 {
     /// <summary>
-    /// The dev-mode cheat menu: a small bar under the HUD's Catalyst panel that slides a list of cheats open row by row.
+    /// The dev-mode cheat menu: a small bar beside the HUD's depth panel that slides a list of cheats open row by row.
     /// Built in code, only when <see cref="Dev.Available"/>, so the shipped prefabs and a release build do not contain it.
     /// It shows while <see cref="CanShow"/> says so (dev mode on, the bench is being played) and reports a pick through <see cref="Picked"/>.
     /// </summary>
     public sealed class DevPanel : MonoBehaviour
     {
-        /// <summary>Art px (y down): the bar's corner and size, the menu's top, a row's pitch and height, the menu's width. The bar sits left of Redraw, the menu in the empty area below.</summary>
-        const float BarX = 488, BarY = 88, BarW = 64, BarH = 16, MenuY = 108, RowPitch = 20, RowH = 18, MenuW = 144;
+        /// <summary>Art px (y down): the bar's corner and size, the menu's top, a row's pitch and height, the menu's width. The bar sits between the depth panel and the window, the menu below it.</summary>
+        const float BarX = 180, BarY = 8, BarW = 64, BarH = 16, MenuY = 28, RowPitch = 20, RowH = 18, MenuW = 144;
         /// <summary>Seconds between two rows sliding in or out, and the draw order (under the pause button's 650).</summary>
         const float Step = 0.05f;
         const int Order = 640;

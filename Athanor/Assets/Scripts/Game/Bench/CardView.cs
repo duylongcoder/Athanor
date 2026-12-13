@@ -11,6 +11,7 @@ namespace Athanor.Game
         public const float TextInset = 2;
         public int handIndex;
         public string id;
+        string fullName;
         public Vector3 home;              // world position of the card's centre when at rest
         public bool Lifted, Selected, Dimmed;
 
@@ -23,8 +24,8 @@ namespace Athanor.Game
         [System.Serializable]
         public struct Layout
         {
-            /// <summary>The name's height from the card's middle: a one-line name, and the first of two lines.</summary>
-            public float nameOneLine, nameTwoLines;
+            /// <summary>The name's height from the card's middle: a one-line name, and the first of two lines. It takes one line when that fits with nameMargin left over.</summary>
+            public float nameOneLine, nameTwoLines, nameMargin;
             /// <summary>The icon slides left no further than this (it stays inside its window).</summary>
             public float pictureSlideMax;
             /// <summary>A dealt card starts this far below its place.</summary>
@@ -46,16 +47,24 @@ namespace Athanor.Game
             id = m.id; baseOrder = order;
             glow.color = string.IsNullOrEmpty(m.glow) ? Color.clear : Px.Hex(m.glow, 0.45f);
             icon.sprite = Art.Lib.Sprite(m.id);
-            var words = m.name.Split(' ');
-            string a = words[0], b = words.Length > 1 ? string.Join(" ", words, 1, words.Length - 1) : null;
-            line1.Text = a; line1.transform.localPosition = new Vector3(0, b == null ? layout.nameOneLine : layout.nameTwoLines, 0);
-            line2.gameObject.SetActive(b != null);
-            if (b != null) line2.Text = b;
+            fullName = m.name;
+            WriteName(W);
             kind.Text = Loc.Upper(Loc.Kind(m.kind)); kind.Color = Px.Hex(KindColors.Of(m.kind));
             var rarity = Rarities.RarityOf(m);      // a starter has none: no star
             if (rarity == "") stars.Show(0, Color.white); else stars.Show(rarity);
             shownOrder = -1; SetOrder(order);       // -1: apply the order whatever the card showed before
             shownAlpha = float.NaN;                 // the label colours were just reset: Tick writes the alpha again
+        }
+
+        /// <summary>The name on one line when it fits the width that shows, else its first word over the rest.</summary>
+        void WriteName(float visible)
+        {
+            int cut = fullName.IndexOf(' ');
+            line1.Text = fullName;
+            bool two = cut > 0 && line1.Width > visible - layout.nameMargin;
+            if (two) { line1.Text = fullName.Substring(0, cut); line2.Text = fullName.Substring(cut + 1); }
+            line2.gameObject.SetActive(two);
+            line1.transform.localPosition = new Vector3(0, two ? layout.nameTwoLines : layout.nameOneLine, 0);
         }
 
         /// <summary>
@@ -65,6 +74,7 @@ namespace Athanor.Game
         /// </summary>
         public void Fan(float visible, int front)
         {
+            WriteName(visible);
             // Never so far that the lettering starts outside this card's border, over the card before (this card is drawn on
             // top of it). A name wider than the part that shows runs under the next card, which covers it (B34). Floor: Slide rounds.
             float widest = Mathf.Max(line1.Width, line2.gameObject.activeSelf ? line2.Width : 0, kind.Width);

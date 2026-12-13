@@ -41,6 +41,10 @@ namespace Athanor.Game
         public static Color Light(int depth) => Shifted(WindowScenes.All[Scene(depth) - 1].Tint, depth);
         public static Color Dust(int depth) => Shifted(WindowScenes.All[Scene(depth) - 1].Air, depth);
 
+        /// <summary>The air of a depth falls instead of rising: drops of water in the scenes of the waterfall and the black lake, ash at the ash door.</summary>
+        public static bool DripsWater(int depth) => Scene(depth) == 2 || Scene(depth) == 15;
+        public static bool AirFalls(int depth) => DripsWater(depth) || Scene(depth) == 12;
+
         static Color Shifted(int rgb, int depth) => Hue(depth).Apply(new Color32((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, 255));
 
         /// <summary>How far down a depth is: 0 at depth 1, 1 at the last.</summary>

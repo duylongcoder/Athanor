@@ -127,27 +127,22 @@ namespace Athanor.Tests
             var so = new SerializedObject(Part<HudView>("Assets/Prefabs/Parts/Hud.prefab"));
             AssertFloats(so, "layout", new Dictionary<string, float>
             {
-                { "row", 12 }, { "noteCharsEn", 19 }, { "noteCharsVi", 17 }, { "redrawLabelY", 3 }, { "pressedDy", 2 },
-                { "catalystPitch", 35 }, { "catalystSpread", 105 }, { "catalystSideBySide", 4 }, { "aspectPitch", 29 },
-                { "noteX", 10 }, { "noteTopAspects", 130 }, { "noteTop", 88 }, { "potencyX", 70 }, { "potencyTightX", 17 }, { "potencyY", 49 },
-                { "barWidth", 132 }, { "barHeight", 5 }, { "tightFrom", 70 }, { "tightGap", 4 }, { "tightTo", 153 },
+                { "potencyRight", 163 }, { "potencyGap", 4 }, { "nearTarget", 0.75f }, { "noteTopAspects", 130 }, { "noteTop", 99 },
+                { "noteHead", 18 }, { "noteRow", 12 }, { "notePad", 16 },
             });
-            AssertRect(so, "layout.redrawRect", 556, 88, 76, 20); AssertRect(so, "layout.pauseRect", 12, 152, 28, 20);
-            AssertV2(so, "layout.socketOrigin", 488, 24); AssertV2(so, "layout.socketSize", 30, 30); AssertV2(so, "layout.iconOffset", 3, 3); AssertV2(so, "layout.iconSize", 24, 24);
-            AssertV2(so, "layout.aspectAnchor", 22, 111); AssertV2(so, "layout.potencyAnchor", 96, 56); AssertV2(so, "layout.barOrigin", 18, 70); AssertV2(so, "layout.pulseAlpha", 0.1f, 0.2f);
-            Assert.AreEqual(new Vector3(0.25f, 1.25f, 1), so.FindProperty("layout.barTipScale").vector3Value);
-            AssertColour(so, "redrawUp", 0x1d5a52); AssertColour(so, "redrawOver", 0x26706a); AssertColour(so, "redrawPressed", 0x143f3a); AssertColour(so, "redrawOff", 0x3a2e28);
-            var pulse = so.FindProperty("layout.pulseColor").colorValue;
-            Assert.AreEqual(new Color(1, 0.75f, 0.35f, 1), pulse);
-            Assert.AreEqual(new Color(0.55f, 0.5f, 0.75f, 1), so.FindProperty("noTargetBar").colorValue);
+            AssertV2(so, "layout.potencyAnchor", 90, 81); AssertV2(so, "layout.pulseAlpha", 0, 0.25f);
+            AssertColour(so, "layout.pulseColor", 0xff6a2a); AssertColour(so, "layout.tipColor", 0xffcf5a);
+            AssertColour(so, "layout.catalystFrame", 0x6b4528); AssertColour(so, "layout.aspectFrame", 0xc8903c);
+            AssertColour(so, "layout.potencyColor", 0xf0dcc0); AssertColour(so, "layout.metColor", 0xffe27a); AssertColour(so, "layout.bumpColor", 0xffffff);
+            var hud = Part<HudView>("Assets/Prefabs/Parts/Hud.prefab");
+            Assert.AreEqual(new Rect(552, 57, 75, 30), hud.RedrawRect); Assert.AreEqual(new Rect(12, 202, 28, 20), hud.PauseRect);
         }
 
         [Test]
-        public void HudView_IgniteLabel_SitsWhereTheCodePutIt()
+        public void HudView_IgniteButton_SitsWhereTheMockPutsIt()
         {
-            var hud = Part<HudView>("Assets/Prefabs/Parts/Hud.prefab");
-            var label = MainSceneFixture.Field<Label>(hud, "igniteText");
-            Assert.AreEqual(Px.At(575, 313), label.transform.position);
+            var button = MainSceneFixture.Field<UiButton>(Part<HudView>("Assets/Prefabs/Parts/Hud.prefab"), "ignite");
+            Assert.AreEqual(Px.At(524, 292), button.transform.position);
         }
 
         [Test]
@@ -161,7 +156,7 @@ namespace Athanor.Tests
             Assert.AreEqual(new Vector3(0, CardView.H / 2f, 0), bench.FindProperty("layout.cardTipLift").vector3Value);
             AssertFloats(bench, "layout", new Dictionary<string, float>
             {
-                { "ghostLift", 6 }, { "handX", 128 }, { "handW", 386 }, { "cardY", 290 }, { "handMaxPitch", 76 },
+                { "ghostLift", 6 }, { "handX", 128 }, { "handW", 386 }, { "cardY", 289 }, { "handMaxPitch", 75 },
                 { "slotHit", 14 }, { "tileHitHalfWidth", 13 }, { "tileHitBelow", 3 }, { "tileHitAbove", 24 },
             });
             AssertFloats(bench, "timing", new Dictionary<string, float> { { "dealStagger", 0.05f }, { "tipDelay", 0.3f } });

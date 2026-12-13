@@ -701,8 +701,8 @@ namespace Athanor.Tests
             {
                 var view = f.Get<HudView>();
                 view.Bind();
-                var socket = HudField<Clickable[]>(view, "socketHit");
-                var aspect = HudField<Clickable[]>(view, "aspectHit");
+                var socket = System.Array.ConvertAll(HudField<KitSlot[]>(view, "catalystSlot"), s => s.GetComponent<Clickable>());
+                var aspect = System.Array.ConvertAll(HudField<KitSlot[]>(view, "aspectSlot"), s => s.GetComponent<Clickable>());
 
                 socket[2].onEnter();
                 aspect[1].onEnter();
@@ -729,7 +729,7 @@ namespace Athanor.Tests
                 var run = new RunState(db, new Journal(), 5);
                 var view = f.Get<HudView>();
                 view.Bind();
-                var hit = HudField<Clickable>(view, "redrawHit");
+                var hit = HudField<UiButton>(view, "redraw").GetComponent<Clickable>();
                 int raised = 0;
                 view.RedrawClicked += () => raised++;
 
@@ -765,7 +765,7 @@ namespace Athanor.Tests
                 HudField<Clickable>(view, "pauseHit").onEnter();
                 HudField<Clickable>(view, "pauseHit").onClick();
                 HudField<Clickable>(view, "journalHit").onClick();
-                HudField<Clickable>(view, "igniteHit").onClick();          // nothing to ignite: swallowed
+                HudField<UiButton>(view, "ignite").GetComponent<Clickable>().onClick();          // nothing to ignite: swallowed
 
                 Assert.AreEqual(1, pause);
                 Assert.IsTrue(view.PauseHovered);
@@ -829,13 +829,13 @@ namespace Athanor.Tests
                 Assert.Greater(starters, 0);
                 var first = db.Material(run.Hand[cards[0].handIndex]);
                 Assert.AreEqual(first.id, cards[0].id);
-                Assert.AreEqual(first.name.Split(' ')[0], Field<Label>(cards[0], "line1").Text);
+                StringAssert.StartsWith(Field<Label>(cards[0], "line1").Text, first.name);
             }
             finally { f.Destroy(); }
         }
 
         [Test]
-        public void Show_CardPrefab_OneWordNameHidesTheSecondLine()
+        public void Show_CardPrefab_OnlyANameTooWideForOneLineHasASecond()
         {
             var f = new PrefabFixture("Assets/Prefabs/Parts/Card.prefab");
             try
@@ -846,7 +846,7 @@ namespace Athanor.Tests
                 {
                     if (m.tier != 0) continue;
                     if (one == null && !m.name.Contains(" ")) one = m;
-                    if (two == null && m.name.Contains(" ")) two = m;
+                    if (m.name.Contains(" ") && (two == null || m.name.Length > two.name.Length)) two = m;
                 }
                 var card = f.Get<CardView>();
 

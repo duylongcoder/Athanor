@@ -38,6 +38,8 @@ namespace Athanor.Game
         public string ClickCue { get; set; } = Cue.UiClick;
         /// <summary>Raised on a click while the button is enabled.</summary>
         public event Action Clicked;
+        /// <summary>Raised with true when the pointer comes onto the button and false when it leaves, disabled or not (tooltips).</summary>
+        public event Action<bool> Hovered;
         /// <summary>The button's label, for text that carries an argument.</summary>
         public Label Text => label;
         /// <summary>A greyed button: no hover, no press, and a click does nothing.</summary>
@@ -50,8 +52,8 @@ namespace Athanor.Game
         {
             var c = GetComponent<Clickable>();
             c.onClick = () => { if (disabled) return; if (!string.IsNullOrEmpty(ClickCue)) Sfx.Play(ClickCue); Clicked?.Invoke(); };
-            c.onEnter = () => over = !disabled;
-            c.onExit = () => { over = false; down = false; };
+            c.onEnter = () => { over = !disabled; Hovered?.Invoke(true); };
+            c.onExit = () => { over = false; down = false; Hovered?.Invoke(false); };
             c.onDown = () => down = !disabled;
             c.onUp = () => down = false;
         }
