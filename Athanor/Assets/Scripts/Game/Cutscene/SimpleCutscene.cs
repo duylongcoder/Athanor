@@ -117,6 +117,8 @@ namespace Athanor.Game
         // the parts below are the Story Cutscene object of Main.unity (authored in the scene); the three loops are made at run time
         [SerializeField] GameObject room, workshop, bench;
         [SerializeField] Transform root;
+        /// <summary>The group under root that the three particle loops are made in.</summary>
+        [SerializeField] Transform streams;
         [SerializeField] SpriteRenderer shade, glow, ring, rune, icon, iconGlow;
         [SerializeField] SpriteRenderer[] bars = new SpriteRenderer[4];
         [SerializeField] Transform[] rays = new Transform[12];
@@ -486,9 +488,9 @@ namespace Athanor.Game
             // the looping streams: embers off the fire, motes rushing upward while descending, motes off the rune
             if (emberLoop == null)
             {
-                emberLoop = new Loop(root, "embers", emberSpec);
-                streakLoop = new Loop(root, "streaks", streakSpec);
-                runeLoop = new Loop(root, "rune motes", moteSpec);
+                emberLoop = new Loop(streams, "embers", emberSpec);
+                streakLoop = new Loop(streams, "streaks", streakSpec);
+                runeLoop = new Loop(streams, "rune motes", moteSpec);
             }
             emberLoop.Draw(t, embers, look.emberColor);
             streakLoop.Draw(t, streaks, tint.Times(look.streakBright).Alpha(look.streakAlpha));

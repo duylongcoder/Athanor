@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 namespace Athanor.EditorTools
 {
     /// <summary>
-    /// Creates Main.unity › Managers and its components, and fills their asset fields (database, english, vietnamese) from
+    /// Creates Main.unity › Managers (under Systems once HierarchyTool has run) and its components, and fills their asset fields (database, english, vietnamese) from
     /// their asset paths when empty. Idempotent: run it again after a task adds a manager. Menu: Athanor/Migrate/Add Managers to Main.
     /// </summary>
     public static class ManagerSceneMigration
@@ -33,7 +33,7 @@ namespace Athanor.EditorTools
 
         public static void Apply(Scene scene)
         {
-            var root = scene.GetRootGameObjects().FirstOrDefault(g => g.name == "Managers");
+            var root = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Transform>(true)).FirstOrDefault(t => t.name == "Managers")?.gameObject;
             if (root == null) { root = new GameObject("Managers"); SceneManager.MoveGameObjectToScene(root, scene); root.transform.SetAsFirstSibling(); }
             Fill(Ensure<ContentManager>(root), "database", "Assets/Content/ContentDatabase.asset");
             Ensure<SaveManager>(root);

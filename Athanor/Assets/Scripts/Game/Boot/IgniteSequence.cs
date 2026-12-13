@@ -183,7 +183,7 @@ namespace Athanor.Game
             var mid = Between(e);
             FlashTiles(e, look.fizzleFlash);
             look.fizzleBurst.Play(fx.Sparks, mid);
-            Fx.Spawn("poof", mid, null, look.fizzleBurst.order);
+            Fx.Spawn("poof", mid, fx.Sparks.Group, look.fizzleBurst.order);
             Sfx.Play(Cue.ReactFizzle);      // same frame as the sheet: the clip's transient sits at the poof's peak
             if (e.Hint != null) Sfx.Play(Cue.ReactHint);
             // a plain fizzle is over quickly; one that taught something lingers and says so
@@ -245,7 +245,7 @@ namespace Athanor.Game
             burst.speed += links * look.speedPerChain;
             burst.color = Mul(colour, burst.color);
             burst.Play(fx.Sparks, mid);
-            Fx.Spawn("collect-burst", mid, null, look.reactBurst.order);
+            Fx.Spawn("collect-burst", mid, fx.Sparks.Group, look.reactBurst.order);
             Sfx.Play(Cue.ReactPop, Sfx.ChainPitch(chain));      // same frame as the sheet (transient at its flash disc)
             if (size >= 3) Sfx.Play(Cue.ReactCombo);
             if (big) Sfx.Play(Cue.ReactBig);
