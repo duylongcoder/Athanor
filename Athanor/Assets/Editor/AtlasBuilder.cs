@@ -56,12 +56,12 @@ public static class AtlasBuilder
     public static readonly (string name, string rule, Func<string, string, bool> match)[] Groups =
     {
         ("Bench", "Fx/tile_face_*, Fx/tile_ring_*, and the bench UI: rack, rack_slot_lit, cross, mark",
-            (dir, n) => (dir == "Fx" && (n.StartsWith("tile_face_") || n.StartsWith("tile_ring_"))) || (dir == "Art/UI" && BenchUi.Contains(n))),
-        ("UI", "the rest of Art/UI (HUD, buttons, cards, panels, journal, goals, dialogs)", (dir, n) => dir == "Art/UI"),
-        ("CatalystIcons", "Icons/cat_*", (dir, n) => dir == "Art/Icons" && n.StartsWith("cat_")),
-        ("AspectIcons", "Icons/asp_*", (dir, n) => dir == "Art/Icons" && n.StartsWith("asp_")),
-        ("EventIcons", "Icons/evt_*", (dir, n) => dir == "Art/Icons" && n.StartsWith("evt_")),
-        ("ItemIcons", "the rest of Art/Icons (one per material)", (dir, n) => dir == "Art/Icons"),
+            (dir, n) => (dir == "Fx" && (n.StartsWith("tile_face_") || n.StartsWith("tile_ring_"))) || (dir == "UI" && BenchUi.Contains(n))),
+        ("UI", "the rest of Art/UI (HUD, buttons, cards, panels, journal, goals, dialogs) and UI/Kit (the shared parts)", (dir, n) => dir == "UI" || dir == "UI/Kit"),
+        ("CatalystIcons", "Icons/cat_*", (dir, n) => dir == "Icons" && n.StartsWith("cat_")),
+        ("AspectIcons", "Icons/asp_*", (dir, n) => dir == "Icons" && n.StartsWith("asp_")),
+        ("EventIcons", "Icons/evt_*", (dir, n) => dir == "Icons" && n.StartsWith("evt_")),
+        ("ItemIcons", "the rest of Art/Icons (one per material)", (dir, n) => dir == "Icons"),
         ("Fx", "the rest of Art/Fx (dot, glow, sparkle, rune, rings, rays, pillar, liquid sheet), the flame sheets, Fx/Sheets/*",
             (dir, n) => dir == "Fx" || dir == "Fx/Sheets" || (dir == "Background" && n.StartsWith("flame_"))),
         ("Cutscene", "cutscene room and its props: cutscene_room, cauldron, logs",
