@@ -377,7 +377,7 @@ namespace Athanor.EditorTools
                 var warning = p.Text("Warning", UiKit.TextStyle.Small, Align.Centre, Px.Hex("#ff9a7a"), true, 4, TopMiddle, 0, 147, 112, 12);
                 p.Add<Clickable>();
                 var card = p.Add<KitCardBack>();
-                Set(card, ("text", name), ("promise", promise), ("warning", warning), ("glow", glow), ("glowAlpha", new Vector2(0.3f, 0.55f)));
+                Set(card, ("text", name), ("promise", promise), ("warning", warning), ("glow", glow), ("glowAlpha", new Vector2(0.3f, 0.55f)), ("lineStep", 12));
                 card.Bind();
             });
         }

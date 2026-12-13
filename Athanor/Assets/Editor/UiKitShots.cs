@@ -107,7 +107,7 @@ namespace Athanor.EditorTools
             UiKit.WoodPanel(paper, "Odd wood", 276, 276, 121, 63, on);
 
             var cards = Group(root, "Cards");
-            UiKit.Text(cards, "Title", UiKit.TextStyle.Big, 484, 34, on, "ui.title.settings", C.title, Align.Centre);
+            UiKit.Text(paper, "Title", UiKit.TextStyle.Big, 336, 316, on * 2, "ui.title.settings", C.title, Align.Centre);
             Card(UiKit.CardFace(cards, "Face", 414, 4, 108, 150, 0), "bellows");
             var small = UiKit.CardFace(cards, "Face hover", 526, 4, 108, 150, 0); Card(small, "bestiary"); Point(small);
             Sealed(UiKit.CardBack(cards, "Back", 414, 178, 108, 178, 0)); var lit = UiKit.CardBack(cards, "Back hover", 526, 178, 108, 178, 0); Sealed(lit); Point(lit);

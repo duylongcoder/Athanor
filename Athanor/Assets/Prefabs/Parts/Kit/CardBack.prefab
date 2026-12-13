@@ -220,7 +220,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -1295,6 +1295,7 @@ MonoBehaviour:
   warning: {fileID: 8285251203075172690}
   glow: {fileID: 3540828207895878986}
   glowAlpha: {x: 0.3, y: 0.55}
+  lineStep: 12
 --- !u!1 &4963742205821529821
 GameObject:
   m_ObjectHideFlags: 0
