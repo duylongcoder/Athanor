@@ -20,19 +20,10 @@ namespace Athanor.Game.Tests
 
         [TestCase(6)] [TestCase(9)] [TestCase(50)]
         public void View_DeeperThanFive_KeepsTheLast(int depth)
-        {
-            Assert.AreEqual(5, DepthLook.View(depth));
-            Assert.AreEqual("window_d5", DepthLook.WindowSprite(depth));
-        }
+            => Assert.AreEqual(5, DepthLook.View(depth));
 
         [TestCase(0)] [TestCase(-1)]
-        public void View_BelowOne_IsTheFirst(int depth) => Assert.AreEqual("window_d1", DepthLook.WindowSprite(depth));
-
-        [Test]
-        public void WindowSprite_AnyDepth_NamesTheArtSprite()
-        {
-            for (int d = 1; d <= DepthLook.Authored; d++) Assert.AreEqual("window_d" + d, DepthLook.WindowSprite(d));
-        }
+        public void View_BelowOne_IsTheFirst(int depth) => Assert.AreEqual(1, DepthLook.View(depth));
 
         [Test]
         public void ShowsRunIntro_OnlyDepthOneOfANormalRun_IsTrue()
@@ -46,59 +37,18 @@ namespace Athanor.Game.Tests
         }
 
         [Test]
-        public void ThemedWindow_OutsideANormalRun_IsFalse()
+        public void Scene_EachHalfOfTheRun_ShowsEverySceneOnce()
         {
-            Assert.IsTrue(DepthLook.ThemedWindow(true, false, false));
-            Assert.IsFalse(DepthLook.ThemedWindow(false, false, false), "title");
-            Assert.IsFalse(DepthLook.ThemedWindow(true, true, false), "tutorial");
-            Assert.IsFalse(DepthLook.ThemedWindow(true, false, true), "How to play");
-        }
-
-        static readonly int[] Seeds = Enumerable.Range(0, 50).Select(i => i * 7919 + 13).ToArray();
-
-        [Test]
-        public void WindowView_SameSeedAndDepth_SamePicture()
-        {
-            // pinned from the murmur3 finaliser of (seed, depth): a change to the hash changes which picture a run shows
-            foreach (var (seed, depth, view) in new[] { (11, 1, 3), (11, 2, 2), (11, 3, 2), (22, 3, 2), (22, 4, 3), (7, 5, 2), (123, 9, 3) })
-                Assert.AreEqual(view, DepthLook.WindowView(seed, depth), $"seed {seed} depth {depth}");
+            var all = Enumerable.Range(1, DepthLook.Scenes).ToArray();
+            CollectionAssert.AreEqual(all, all.Select(DepthLook.Scene).ToArray());
+            CollectionAssert.AreEquivalent(all, all.Select(d => DepthLook.Scene(d + DepthLook.Scenes)).ToArray());
+            Assert.AreEqual(5, DepthLook.Scene(DepthLook.Depths), "the last depth: the seed");
         }
 
         [Test]
-        public void WindowView_AnyDepthUpTo120_IsOneToFive()
+        public void Hue_OnlyTheSecondHalf_IsTurned_AndTheLastKeepsTheSeedsColours()
         {
-            foreach (int s in Seeds.Concat(new[] { 0, -1, int.MinValue, int.MaxValue }))
-                for (int d = 1; d <= 120; d++) Assert.That(DepthLook.WindowView(s, d), Is.InRange(1, 5), $"seed {s} depth {d}");
-        }
-
-        [Test]
-        public void WindowView_OneDepthAcrossSeeds_ShowsAllFivePictures()
-        {
-            foreach (int d in new[] { 1, 2, 6 })
-                CollectionAssert.AreEquivalent(new[] { 1, 2, 3, 4, 5 }, Seeds.Select(s => DepthLook.WindowView(s, d)).Distinct().ToArray(), "depth " + d);
-        }
-
-        [Test]
-        public void WindowView_ConsecutiveDepths_MayShowTheSamePicture()
-        {
-            Assert.IsTrue(Seeds.Any(s => Enumerable.Range(1, 9).Any(d => DepthLook.WindowView(s, d) == DepthLook.WindowView(s, d + 1))));
-        }
-
-        [Test]
-        public void WindowView_DifferentSeeds_GiveDifferentTenDepthSequences()
-        {
-            string Seq(int s) => string.Concat(Enumerable.Range(1, 10).Select(d => DepthLook.WindowView(s, d)));
-            int distinct = Seeds.Select(Seq).Distinct().Count();
-            Assert.GreaterOrEqual(distinct, 40, "distinct sequences of 50 seeds");
-        }
-
-        [Test]
-        public void WindowView_TutorialAndSandbox_KeepTheNightSky()
-        {
-            // the picture is only asked for when ThemedWindow is true; outside a normal run the night sky stays
-            Assert.IsFalse(DepthLook.ThemedWindow(true, true, false));
-            Assert.IsFalse(DepthLook.ThemedWindow(true, false, true));
-            Assert.IsFalse(DepthLook.ThemedWindow(false, false, false));
+            for (int d = 1; d <= DepthLook.Depths; d++) Assert.AreEqual(d > DepthLook.Scenes && d < DepthLook.Depths, DepthLook.Hue(d).On, "depth " + d);
         }
     }
 }

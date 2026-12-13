@@ -90,7 +90,6 @@ export function fog(w, h, seed) {
 export function buildDepth() {
   const o = {};
   o.workshop_wall_far = blur(S.benchWall(), FAR_SIGMA, 0, true);
-  for (let d = 1; d <= 5; d++) { const v = S.windowView(d), b = v.bounds(); o[`window_d${d}_far`] = blur(v.crop(b.x, b.y, b.w, b.h), FAR_SIGMA, FAR_PAD); }
   o.candle_far = blur(S.candle().canvas(), FAR_SIGMA, FAR_PAD);
   for (let k = 0; k < 8; k++) o[`flame_small_far_${k}`] = blur(S.flame(false, k * 0.171, 0.3), FAR_SIGMA, FAR_PAD);
   const sharp = { fg_corner_left_sharp: cornerLeft(), fg_corner_right_sharp: cornerRight() };
