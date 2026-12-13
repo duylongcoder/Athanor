@@ -416,6 +416,7 @@ namespace Athanor.Game
         IEnumerator RunTutorial()
         {
             yield return tut.Drive();
+            Run.SetOverheat(OverheatMode.On);
             var pending = heldGoals.ToArray(); heldGoals.Clear();
             bool replay = sandbox;
             tut = null;
@@ -557,10 +558,12 @@ namespace Athanor.Game
             // the run is settled first: whatever is skipped from here on, nothing can be lost
             var outcome = Runs.Settle();
             Profile.IgniteResolved(outcome);
-            Dev.Hook("[ignite] d" + Run.Depth + " +" + outcome.Gained + " =" + Run.Potency + " " + outcome.PhaseAfter + " "
+            // shortcut: a seed is planted at once (it wins on the spot, as before), until the Plant / Carry screen is built: FlowState.SeedChoice
+            if (Run.Phase == RunPhase.SeedChoice) { if (Auto) Runs.AutoPlayer.Decide(Run); else Run.PlantSeed(); }
+            Dev.Hook("[ignite] d" + Run.Depth + " +" + outcome.Gained + " =" + Run.Potency + " " + Run.Phase + " "
                 + string.Join(",", outcome.Events.Where(e => e.Result != null).Select(e => e.Result)));
             // the end of a run is counted with the Ignite that ended it: closing the page during the ending cannot lose a win
-            bool ended = outcome.PhaseAfter == RunPhase.Won || outcome.PhaseAfter == RunPhase.Lost;
+            bool ended = Run.Phase == RunPhase.Won || Run.Phase == RunPhase.Lost;
             if (ended) Profile.RunEnded(Run);
             var earned = Progress.EvaluateGoals();
             Bench.ClearLinks();
@@ -574,7 +577,7 @@ namespace Athanor.Game
             goalsThisRun.AddRange(earned);
             if (!ended) ToastGoals(earned);
 
-            switch (outcome.PhaseAfter)
+            switch (Run.Phase)
             {
                 case RunPhase.DepthCleared: yield return Descend(); break;
                 case RunPhase.Lost: yield return EndRun(false, earned); break;

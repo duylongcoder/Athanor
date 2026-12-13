@@ -2,8 +2,8 @@ using System;
 
 namespace Athanor.Gameplay
 {
-    /// <summary>The screens the game moves between.</summary>
-    public enum FlowState { Boot, Title, Intro, Bench, Resolving, Journal, Descent, CatalystChoice, Ending, RunOver, AspectChoice, Event, Goals }
+    /// <summary>The screens the game moves between. SeedChoice: plant the WorldSeed or carry it on (RunPhase.SeedChoice).</summary>
+    public enum FlowState { Boot, Title, Intro, Bench, Resolving, Journal, Descent, CatalystChoice, Ending, RunOver, AspectChoice, Event, Goals, SeedChoice }
 
     /// <summary>The screen state machine: which screen is up and which moves are allowed. No Unity types.</summary>
     public sealed class ScreenFlow

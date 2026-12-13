@@ -69,6 +69,42 @@ namespace Athanor.Gameplay
         public long[] potencyByTier;
         /// <summary>The recipe rarity floor, one row per result rarity; ContentDb refuses a recipe that breaks it.</summary>
         public RarityFloorData[] rarityFloor = new RarityFloorData[0];
+        /// <summary>The risk rules; null: the content has none, and making the ultimate wins at once.</summary>
+        public RiskData risk;
+    }
+
+    /// <summary>
+    /// The numbers of the risk rules (owner 2026-12-12). Every chance is a whole percent, so the editor and the web build roll the very same
+    /// (H7). The values here are the approved ones; the game reads them from GameRules.asset.
+    /// </summary>
+    [Serializable]
+    public class RiskData
+    {
+        /// <summary>Overheat: a reaction is overheated when the heat round its hub is heatOver above what it needs, or above heatFloor when it needs less.</summary>
+        public int heatFloor = 10, heatOver = 8;
+        /// <summary>Surge: chance per point of heat past the line, its ceiling, and what it multiplies the reaction's score by.</summary>
+        public int surgePer = 4, surgeCap = 40, surgeMult = 3;
+        /// <summary>Blast (the whole Ignite is lost): chance per point of heat past the line, and its ceiling.</summary>
+        public int blastPer = 3, blastCap = 30;
+
+        /// <summary>Carrying a seed: it is rolled for after every depth that is a multiple of crackEvery.</summary>
+        public int crackEvery = 5;
+        /// <summary>The first roll's chance to crack, what each later roll adds, and the ceiling.</summary>
+        public int crackBase = 5, crackStep = 7, crackCap = 60;
+        /// <summary>What each depth the seed was carried adds to every reaction's score.</summary>
+        public int carryPercent = 50;
+
+        /// <summary>The sealed card: the chance of ash, the chance of a Legendary per depth, and its ceiling.</summary>
+        public int ash = 15, sealedLegendaryPer = 2, sealedLegendaryCap = 40;
+
+        /// <summary>Ending chapters drawn by planting: one, and one more every chapterEvery depths, up to chapterMax.</summary>
+        public int chapterEvery = 40, chapterMax = 3;
+        /// <summary>A drawn chapter is rare at 1% a depth up to chapterRareCap, legendary at 1% a depth past chapterLegendaryFrom up to its cap.</summary>
+        public int chapterRareCap = 60, chapterLegendaryFrom = 20, chapterLegendaryCap = 20;
+        /// <summary>Chapters of each seed by rarity, numbered in this order.</summary>
+        public int chaptersCommon = 4, chaptersRare = 3, chaptersLegendary = 1;
+
+        public RiskData Copy() => (RiskData)MemberwiseClone();
     }
 
     [Serializable]
@@ -106,7 +142,11 @@ namespace Athanor.Gameplay
         public string lastLore;
         /// <summary>WorldSeed ids in the order they were first made (the seed page). Absent in older saves: JsonUtility leaves it null, which loads as empty.</summary>
         public string[] planted;
+        /// <summary>What each planted seed gave (best depth, ending chapters). Absent in saves from before the chapters: loads as none.</summary>
+        public SeedLogData[] seeds;
     }
+    /// <summary>chapters: the numbers collected (1 to 8), ascending.</summary>
+    [Serializable] public class SeedLogData { public string seed; public int bestDepth; public int[] chapters; }
 
     public static class Rarities
     {

@@ -28,6 +28,7 @@ namespace Athanor.Gameplay
         readonly HashSet<string> starters = new HashSet<string>(), catalysts = new HashSet<string>();
         readonly List<string> planted = new List<string>();
         readonly List<RewardLogData> rewards = new List<RewardLogData>();
+        readonly Dictionary<string, SeedLogData> seeds = new Dictionary<string, SeedLogData>();
 
         public Profile(int rewardSeed = 1) { RewardSeed = rewardSeed; }
 
@@ -39,6 +40,12 @@ namespace Athanor.Gameplay
         public IReadOnlyList<string> Planted => planted;
         /// <summary>At least one WorldSeed was made: the seed page of the Journal is unlocked.</summary>
         public bool PlantedAny => planted.Count > 0;
+        /// <summary>The numbers (1 to 8) of this WorldSeed's ending chapters collected so far, ascending.</summary>
+        public IReadOnlyList<int> ChaptersOf(string seed) => seeds.TryGetValue(seed, out var log) ? log.chapters : new int[0];
+        /// <summary>The deepest this WorldSeed was planted; 0 when it was not (or only before depths were kept).</summary>
+        public int BestPlantDepth(string seed) => seeds.TryGetValue(seed, out var log) ? log.bestDepth : 0;
+        /// <summary>What the run that ended last drew, in order, for the ending screen; empty when it planted nothing. Not saved.</summary>
+        public IReadOnlyList<ChapterDraw> LastChapters { get; private set; } = new ChapterDraw[0];
         public bool IsComplete(string goalId) => completed.Contains(goalId);
         /// <summary>The player's level (DECISIONS D08): 1, plus one for each goal completed. Each level up is a goal, and each goal unlocks an item.</summary>
         public int Level => 1 + completed.Count;
@@ -70,11 +77,22 @@ namespace Athanor.Gameplay
         /// <summary>Call once when a run reaches Won or Lost.</summary>
         public void RunEnded(RunState run)
         {
+            LastChapters = new ChapterDraw[0];
             DepthReached = Math.Max(DepthReached, run.Depth);
             if (run.Phase != RunPhase.Won) return;
             RunsWon++;
             if (run.RedrawsUsed == 0) WonNoRedraw++;
-            if (run.MadeSeed != null && !planted.Contains(run.MadeSeed)) planted.Add(run.MadeSeed);   // MadeSeed is only ever a WorldSeed
+            if (run.MadeSeed == null) return;
+            if (!planted.Contains(run.MadeSeed)) planted.Add(run.MadeSeed);   // MadeSeed is only ever a WorldSeed
+            if (run.Risk == null) return;
+            // dice of their own, split from the run's seed like the run's: the same planting on the same profile draws the same chapters
+            var drawn = RiskRules.DrawChapters(run.Risk, run.MadeSeed, run.PlantDepth, ChaptersOf(run.MadeSeed), new Rng(run.Seed ^ 0x1F83D9AB));
+            seeds[run.MadeSeed] = new SeedLogData
+            {
+                seed = run.MadeSeed, bestDepth = Math.Max(BestPlantDepth(run.MadeSeed), run.PlantDepth),
+                chapters = ChaptersOf(run.MadeSeed).Concat(drawn.Select(c => c.Number)).Distinct().OrderBy(n => n).ToArray(),
+            };
+            LastChapters = drawn;
         }
 
         // ---- goals --------------------------------------------------------------------------------
@@ -133,6 +151,7 @@ namespace Athanor.Gameplay
             ignites = Ignites, chainLongest = ChainLongest, comboLargest = ComboLargest, bestIgnite = BestIgnite,
             completed = completed.ToArray(), unlockedStarters = starters.ToArray(), unlockedCatalysts = catalysts.ToArray(),
             rewards = rewards.ToArray(), lastLore = LastLore, planted = planted.ToArray(),
+            seeds = seeds.Values.ToArray(),
         };
 
         /// <summary>Never throws: anything malformed or no longer in the content is skipped. db may be null (nothing is checked).</summary>
@@ -154,6 +173,16 @@ namespace Athanor.Gameplay
                 if (!string.IsNullOrEmpty(id) && (db == null || db.Catalyst(id) != null)) p.catalysts.Add(id);
             foreach (var id in d.planted ?? new string[0])
                 if (!string.IsNullOrEmpty(id) && !p.planted.Contains(id) && (db == null || (db.Has(id) && Rarities.RarityOf(db.Material(id)) == Rarities.WorldSeed))) p.planted.Add(id);
+            foreach (var s in d.seeds ?? new SeedLogData[0])
+            {
+                if (s == null || string.IsNullOrEmpty(s.seed) || db != null && (!db.Has(s.seed) || Rarities.RarityOf(db.Material(s.seed)) != Rarities.WorldSeed)) continue;
+                int count = db?.Rules.risk == null ? int.MaxValue : RiskRules.ChapterCount(db.Rules.risk);
+                p.seeds[s.seed] = new SeedLogData
+                {
+                    seed = s.seed, bestDepth = Math.Max(0, s.bestDepth),
+                    chapters = (s.chapters ?? new int[0]).Where(n => n >= 1 && n <= count).Distinct().OrderBy(n => n).ToArray(),
+                };
+            }
             foreach (var r in d.rewards ?? new RewardLogData[0])
                 if (r != null && !string.IsNullOrEmpty(r.goal) && p.completed.Contains(r.goal)) p.rewards.Add(r);
             return p;
@@ -239,6 +268,10 @@ namespace Athanor.Gameplay
         public string LastLore;
         /// <summary>How unlocked starters reach the hand. 2 (the game): from their own pouch, PouchCards a hand. 0: two copies in the satchel. 1: one copy in the satchel. 0 and 1 are kept for the balance report.</summary>
         public int PouchMode = 2;
+        /// <summary>How Overheat plays at the start (the tutorial begins with it Off); RunState.SetOverheat changes it later.</summary>
+        public OverheatMode Overheat;
+        /// <summary>A run saved before the risk rules (RunSave): it goes on without them.</summary>
+        public bool OldRules;
         public static readonly RunOptions Legacy = new RunOptions();
         public static RunOptions Full(Unlocks unlocks) => new RunOptions { Unlocks = unlocks, Aspects = true, Events = true };
     }

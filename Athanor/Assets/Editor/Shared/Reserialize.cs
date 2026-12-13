@@ -24,4 +24,8 @@ public static class Reserialize
         AssetDatabase.ForceReserializeAssets(paths);
         UnityEngine.Debug.Log("[Reserialize] " + paths.Count + " assets");
     }
+
+    /// <summary>Stores the fields added to GameRules with their values in GameRules.asset. Batch: -executeMethod Reserialize.GameRules, then ContentSnapshot.RunBatch.</summary>
+    [MenuItem("Athanor/Content/Reserialize Game Rules")]
+    public static void GameRules() => AssetDatabase.ForceReserializeAssets(new[] { ContentAssets.RulesPath });
 }

@@ -136,14 +136,8 @@ static class SelfCheck
         double with = Seeds(seeded), without = Seeds(never);
         Check(with > 0 && without < with, $"the WorldSeed chance takes seeds away ({with}% -> {without}%)");
 
-        // ---- overheat
-        Risk.P = new RiskParams();
-        Check(Risk.Over(17, 0) == 0 && Risk.Over(18, 0) == 1 && Risk.Over(37, 30) == 0 && Risk.Over(38, 30) == 1, "overheat starts 8 above max(need, 10)");
-        Check(Risk.Bang(1) == .04 && Risk.Bang(99) == .40 && Risk.Boom(1) == .03 && Risk.Boom(99) == .30, "bang and boom rates, capped");
-        Risk.P = null;
-        Check(Risk.Over(99, 0) == 0, "no risk asked: nothing overheats");
-
-        var boom = Small(); boom.types = new[] { "hardcore" }; boom.risk = new RiskParams { boomPer = 1, boomCap = 1, boomLimit = 1 };
+        // ---- overheat (the sums themselves are checked by Assets/Tests/EditMode/RiskRulesTests.cs)
+        var boom = Small(); boom.types = new[] { "hardcore" }; boom.risk = new RiskParams { boomPer = 1, bangCap = 0, boomCap = 1, boomLimit = 1 };
         var b1 = Go(boom); var b2 = Go(boom);
         Check(Stable(b1) == Stable(b2), "explosions replay from the seed");
         var heat = b1.GetProperty("configs")[0].GetProperty("overheat");
@@ -154,51 +148,39 @@ static class SelfCheck
 
         try { Go(new Params { risk = new RiskParams { boomPer = 2 } }); Check(false, "a chance above 100% is refused"); } catch (ArgumentException) { Check(true, "a chance above 100% is refused"); }
         // ---- carrying the seed
-        Risk.P = new RiskParams();
-        Check(Math.Abs(Risk.Crack(1, 0) - .05) < 1e-9 && Math.Abs(Risk.Crack(4, 0) - .26) < 1e-9 && Risk.Crack(50, 0) == .60, "crack: 5%, 12%, 19%, 26%..., capped at 60%");
-        Check(Math.Abs(Risk.Crack(1, 2) - .0375) < 1e-9 && Risk.Crack(50, 9) == .30, "unused trials cut the crack, by half at most");
-        Check(Risk.RollsAfter(15) && !Risk.RollsAfter(14), "the crack rolls only after depths 5, 10, 15...");
-        Risk.P = null;
-
         JsonElement Carry(Action<RiskParams> set) { var p = Small(); p.players = 10; p.types = new[] { "hardcore" }; p.profiles = new[] { 100 }; p.risk = new RiskParams { overheat = false }; set(p.risk); return Go(p).GetProperty("configs")[0].GetProperty("carry"); }
         double Of(JsonElement e, string name) => e.GetProperty(name).GetDouble();
         var now = Carry(r => r.plantAt = 0);
         Check(Of(now, "made") > 0 && Of(now, "cracked") == 0 && Of(now, "planted") == Of(now, "made"), "planting at once never loses a seed");
-        var all = Carry(r => { r.plantAt = 1; r.crackA = 1; r.crackCap = 1; r.skillMax = 0; });
-        Check(Of(all, "planted") == 0 && Of(all, "cracked") > 0, "a certain crack ends every carried run at its first roll");
+        int First(JsonElement e, string name) => e.GetProperty(name)[0].GetInt32();
+        var all = Carry(r => { r.plantAt = 1; r.crackA = 1; r.crackCap = 1; });
+        Check(First(all, "rolled") > 0 && First(all, "rolled") == First(all, "crackedAt"), "a certain crack ends every carried run at its first roll");
         var safe = Carry(r => { r.plantAt = 1; r.crackA = 0; r.crackB = 0; });
-        Check(Of(safe, "cracked") == 0 && safe.GetProperty("plantDepth").EnumerateArray().Select((n, d) => (n: n.GetInt32(), d)).All(x => x.n == 0 || x.d + 1 == 100), "no crack and never planting: only the last depth plants");
-        var boomed = Carry(r => { r.plantAt = 0; r.overheat = true; r.boomPer = 1; r.boomCap = 1; r.boomLimit = 1; });
+        Check(Of(safe, "cracked") == 0 && safe.GetProperty("plantDepth").EnumerateArray().Last().GetInt32() > 0, "no crack and planting only when it must: seeds reach the last depth");
+        var boomed = Carry(r => { r.plantAt = 0; r.overheat = true; r.boomPer = 1; r.bangCap = 0; r.boomCap = 1; r.boomLimit = 1; });
         Check(Of(boomed, "made") == Of(boomed, "planted"), "a later explosion does not take a seed already made");
 
         // one bench laid by hand: azoth in the middle, on a heated tile of a warm bench, makes the seed; moondust + glowmoss beside it react after
         var db = Simulation.Content();
         (RunState run, IgniteOutcome o, Journal journal) Lay(int depth, RiskParams risk)
         {
-            Risk.P = risk;
+            db.Rules.risk = risk.ToData();
             var journal = new Journal(); var run = new RunState(db, journal, 1, depth);
             var hand = (System.Collections.Generic.List<string>)typeof(RunState).GetField("hand", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(run);
             run.Rules.RiBonus[4] += 20; run.Rules.HeatPlus = 2;
             foreach (var (id, t) in new[] { ("azoth", 4), ("living_gold", 1), ("heaven_s_ash", 3), ("moondust", 7), ("glowmoss", 8) }) { hand.Insert(0, id); run.Place(0, t); }
-            var o = run.Ignite(); Risk.P = null;
+            var o = run.Ignite();
             return (run, o, journal);
         }
         var cool = Lay(5, new RiskParams { overheat = false });
         Check(cool.run.SeedHeld == "worldseed_flowing" && cool.run.SeedDepth == 5 && !cool.run.Hand.Any(db.IsUltimate), "a seed goes to its own slot, not the rack");
-        Check(cool.run.Potency >= cool.run.Target && cool.run.CrackRolls == 1 && cool.run.PlantDepth == 0, "a seed made on the Ignite that clears depth 5 is carried and rolls once");
-        var asked = Lay(5, new RiskParams { overheat = false, plantAt = .01 });
-        Check(asked.run.CrackRolls == 0 && asked.run.PlantDepth == 5 && asked.run.Phase == RunPhase.Won, "a crack above the player's limit: planted, not rolled");
-        var after = Lay(5, new RiskParams { heatOver = 10, boomPer = 1, boomCap = 1 });
+        Check(cool.run.SeedChoiceDescends && cool.run.CrackRollsNow && cool.run.CrackRolls == 0 && cool.run.PlantDepth == 0, "a seed made on the Ignite that clears depth 5 asks first: plant, or carry on through a roll");
+        var after = Lay(5, new RiskParams { heatOver = 10, boomPer = 1, bangCap = 0, boomCap = 1 });
         Check(after.o.Exploded && after.o.Events.Count(e => e.Result != null) == 2 && after.run.SeedHeld != null && after.run.Potency == 0, "a seed made before the explosion in the same Ignite is kept, the score is not");
-        var self = Lay(5, new RiskParams { heatOver = 0, boomPer = 1, boomCap = 1 });
+        var self = Lay(5, new RiskParams { heatOver = 0, boomPer = 1, bangCap = 0, boomCap = 1 });
         Check(self.o.Exploded && self.run.SeedHeld == null && self.run.MadeSeed == null && self.journal.IsKnown(new[] { "azoth", "living_gold", "heaven_s_ash" }), "a seed whose own reaction explodes is not made, but its recipe is learnt");
 
         // ---- the sealed card
-        Risk.P = new RiskParams();
-        Check(Risk.SealedRarity("Common", 1, .5) == "Uncommon" && Risk.SealedRarity("Rare", 1, .5) == "Legendary" && Risk.SealedRarity("Legendary", 1, .5) == "Legendary", "the sealed card is one rarity up");
-        Check(Risk.SealedRarity("Common", 10, .19) == "Legendary" && Risk.SealedRarity("Common", 90, .41) == "Uncommon", "+2% Legendary a depth, capped at 40%");
-        Risk.P = null;
-
         JsonElement Sealed(int pct, Action<RiskParams> set) { var p = Small(); p.runs = 20; p.types = new[] { "hardcore" }; p.profiles = new[] { pct }; p.risk = new RiskParams { overheat = false, carry = false }; set(p.risk); return Go(p).GetProperty("configs")[0].GetProperty("sealedCard"); }
         Check(Of(Sealed(0, r => r.ash = 0), "offered") > 0, "a fresh profile is offered sealed cards without running out");
         Check(Of(Sealed(100, r => r.ash = 1), "taken") == 0, "nobody takes a card that is always ash");
@@ -207,7 +189,7 @@ static class SelfCheck
         Check(Of(six, "ashes") > 0 && Of(six, "lostToAsh") == 0, "ash never costs a held catalyst");
 
         // the odds told (and weighed by the bot) are the odds dealt
-        Risk.P = new RiskParams { overheat = false };
+        db.Rules.risk = new RiskParams { overheat = false }.ToData();
         int flips = 0, ashes = 0, legends = 0; double told = 0;
         for (int i = 1; i <= 3000; i++)
         {
@@ -220,7 +202,6 @@ static class SelfCheck
             var card = run.FlipSealed(); flips++;
             if (card == null) ashes++; else if (card.rarity == "Legendary") legends++;
         }
-        Risk.P = null;
         Check(flips > 2500 && Math.Abs(ashes / (double)flips - .15) < .02 && Math.Abs(legends / (double)(flips - ashes) - told / flips) < .03,
             $"sealed cards come at the odds told ({legends / (double)(flips - ashes):0.000} legendary, told {told / flips:0.000}; ash {ashes / (double)flips:0.000})");
 

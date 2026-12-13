@@ -60,6 +60,7 @@ namespace Athanor.Tests
             if (run.Phase == RunPhase.AspectOffer) run.ChooseAspect(run.AspectOffer[rng.Next(run.AspectOffer.Count)].Data.id);
             else if (run.Phase == RunPhase.EventOffer) run.ChooseEventOption(rng.Next(run.EventOptions.Count));
             else if (run.Phase == RunPhase.DepthCleared || run.Phase == RunPhase.GiftOffer) TakeAny(run, rng);
+            else if (run.Phase == RunPhase.SeedChoice) { if (run.CanCarry && rng.Next(2) == 0) run.CarrySeed(); else run.PlantSeed(); }
             else return false;
             return true;
         }
@@ -134,10 +135,13 @@ namespace Athanor.Tests
                 var ctx = run.NewContext();
                 ctx.EmptyTiles = Bench.TileCount - run.Bench.Count;
                 ctx.EmptyAtIgnite = run.Bench.Tiles.Select(t => t == null).ToArray();
-                long gain = 0; int chain = 0;
+                long gain = 0; int chain = 0; double safe = 1;
                 foreach (var step in ChainPlanner.Plan(run.Bench.Tiles, belief, run.Rules, false).Steps)
+                {
                     gain += IgniteResolver.Score(belief, step.Recipe, step.Tiles, !run.HasFired(step.Recipe), false, ++chain, run.Catalysts, ctx);
-                return gain;
+                    if (!ctx.NoBlast) safe *= 1 - RiskRules.Blast(ctx.Overheat, RiskRules.Over(ctx.Overheat, step.Heat, step.Recipe.minReactivity)) / 100.0;
+                }
+                return safe < 1 ? (long)(gain * safe) : gain;
             }
 
             public readonly List<(string a, string b)> targets = new List<(string, string)>();
@@ -204,7 +208,7 @@ namespace Athanor.Tests
                 }
                 var move = bot.Decide(run);
                 if (run.Phase != RunPhase.Playing) return false;
-                if (move == AutoMove.Redrew) return false;
+                if (move == AutoMove.Redrew || move == AutoMove.ChoseSeed) return false;
                 if (Experiment(run)) return run.CanIgnite;
                 RetryHot(run);
                 Explore(run);
@@ -543,7 +547,7 @@ namespace Athanor.Tests
             var run = new RunState(db, FullJournal(db), seed);
             var bot = new AutoPlayer(db);
             int guard = 0, used = 0;
-            while (run.Phase != RunPhase.Won && run.Phase != RunPhase.Lost && guard++ < 500)
+            while (run.Phase != RunPhase.Won && run.Phase != RunPhase.Lost && guard++ < 120 * db.FinalDepth)
             {
                 int d = run.Depth; long before = run.Potency; int tr = run.TrialsLeft;
                 if (bot.Decide(run) == AutoMove.ReadyToIgnite)
@@ -570,13 +574,13 @@ namespace Athanor.Tests
                         }
                         stats.Sputters += o.Events.Count(e => e.Sputter);
                         stats.LongestChain = Math.Max(stats.LongestChain, reactions.Count);
-                        if (o.PhaseAfter == RunPhase.DepthCleared)
+                        if (o.PhaseAfter == RunPhase.DepthCleared || run.SeedChoiceDescends)
                         {
                             stats.ClearedIn.Add(d + ":" + used);
                             if (d == 1 && used == 1) stats.FirstTrialClears++;
                         }
                     }
-                    if (o.PhaseAfter == RunPhase.DepthCleared) used = 0;
+                    if (o.PhaseAfter == RunPhase.DepthCleared || run.SeedChoiceDescends) used = 0;
                 }
                 if (log != null && run.Phase != RunPhase.DepthCleared && (run.TrialsLeft != tr || run.Depth != d))
                     log.Add("d" + d + " t" + tr + " +" + (run.Depth == d ? run.Potency - before : -1) + " deck " + run.SatchelSize + " hand " + string.Join(",", run.Hand));
@@ -587,6 +591,7 @@ namespace Athanor.Tests
         /// <summary>A random catalyst move: a card by a roll; with every slot held, a roll also picks the one dropped or a skip.</summary>
         static void TakeAny(RunState run, Random rng)
         {
+            if (run.HasSealed && rng.Next(run.CatalystOffer.Count + 1) == 0) run.FlipSealed();
             var offer = run.CatalystOffer;
             if (offer.Count == 0) { run.ChooseCatalyst(null); return; }
             string pick = offer[rng.Next(offer.Count)].id;
@@ -603,11 +608,7 @@ namespace Athanor.Tests
             int guard = 0;
             while (run.Phase != RunPhase.Won && run.Phase != RunPhase.Lost && guard++ < 500)
             {
-                if (run.Phase == RunPhase.DepthCleared)
-                {
-                    TakeAny(run, rng);
-                    continue;
-                }
+                if (RandomChoice(run, rng)) continue;
                 for (int t = 0; t < Bench.TileCount; t++) run.Unplace(t);
                 int want = 2 + rng.Next(Math.Min(6, run.Hand.Count - 1));
                 for (int tries = 0; tries < 60 && (run.Bench.Count < want || !run.CanIgnite) && run.Hand.Count > 0; tries++)

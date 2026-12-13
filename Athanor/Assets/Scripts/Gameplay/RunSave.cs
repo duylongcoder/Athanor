@@ -5,9 +5,9 @@ using System.Linq;
 namespace Athanor.Gameplay
 {
     /// <summary>The moves a player can make in a run; each one RunState records when it succeeds.</summary>
-    public enum RunActionKind { Place, Unplace, Redraw, Deal, Ignite, ChooseCatalyst, ChooseAspect, ChooseEvent, Cheat }
+    public enum RunActionKind { Place, Unplace, Redraw, Deal, Ignite, ChooseCatalyst, ChooseAspect, ChooseEvent, Cheat, PlantSeed, CarrySeed, FlipSealed, SetOverheat }
 
-    /// <summary>One recorded move. a and b are its numbers (hand index and tile, option index, cheat), id its content id or the dealt ids,
+    /// <summary>One recorded move. a and b are its numbers (hand index and tile, option index, cheat, overheat mode), id its content id or the dealt ids,
     /// drop the held catalyst a swap gave up (null: none).</summary>
     [Serializable]
     public struct RunAction
@@ -28,7 +28,7 @@ namespace Athanor.Gameplay
         public int version = RunSave.Version;
         public int seed;
         public bool aspects, events;
-        public int quietBefore, pouchMode;
+        public int quietBefore, pouchMode, overheat;
         public string lastLore;
         public string[] firstOffer = new string[0];
         public string[] unlocks = new string[0];
@@ -42,14 +42,17 @@ namespace Athanor.Gameplay
     /// </summary>
     public static class RunSave
     {
-        /// <summary>Shape: bump when RunSaveData or the meaning of a move changes; an older save is then not restored.</summary>
-        public const int Version = 2;   // 2: catalyst swaps (RunAction.drop), event cadence (release 0.7.0)
+        /// <summary>Shape: bump when RunSaveData or the meaning of a move changes; a save older than BeforeRisk is not restored.</summary>
+        public const int Version = 3;   // 2: catalyst swaps (RunAction.drop), event cadence (release 0.7.0); 3: the risk rules
+        /// <summary>A save from before the risk rules: its moves only fit the old rules, so the run is restored, and ends, under them.</summary>
+        const int BeforeRisk = 2;
 
         public static RunSaveData Capture(RunState run) => new RunSaveData
         {
+            version = run.Options.OldRules ? BeforeRisk : Version,
             seed = run.Seed,
             aspects = run.Options.Aspects, events = run.Options.Events,
-            quietBefore = run.Options.QuietBefore, pouchMode = run.Options.PouchMode,
+            quietBefore = run.Options.QuietBefore, pouchMode = run.Options.PouchMode, overheat = (int)run.Options.Overheat,
             lastLore = run.Options.LastLore,
             firstOffer = run.Options.FirstOffer ?? new string[0],
             unlocks = run.OpenIds.ToArray(),
@@ -65,11 +68,12 @@ namespace Athanor.Gameplay
         {
             why = null;
             if (save == null) { why = "no save"; return null; }
-            if (save.version != Version) { why = "save version " + save.version + ", expected " + Version; return null; }
+            if (save.version != Version && save.version != BeforeRisk) { why = "save version " + save.version + ", expected " + Version; return null; }
             var options = new RunOptions
             {
                 Unlocks = Unlocks.Of(save.unlocks ?? new string[0]),
                 Aspects = save.aspects, Events = save.events, QuietBefore = save.quietBefore, PouchMode = save.pouchMode,
+                OldRules = save.version == BeforeRisk, Overheat = (OverheatMode)save.overheat,
                 LastLore = string.IsNullOrEmpty(save.lastLore) ? null : save.lastLore,
                 FirstOffer = save.firstOffer != null && save.firstOffer.Length > 0 ? save.firstOffer : null,
             };
@@ -95,6 +99,19 @@ namespace Athanor.Gameplay
                 case RunActionKind.Redraw: return run.Redraw() ? null : "refused";
                 case RunActionKind.Deal: return run.Deal((x.id ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)) ? null : "refused";
                 case RunActionKind.Cheat: return run.Cheat((DevCheat)x.a) ? null : "refused";
+                case RunActionKind.SetOverheat: run.SetOverheat((OverheatMode)x.a); return null;
+                case RunActionKind.PlantSeed:
+                    if (run.Phase != RunPhase.SeedChoice) return "no seed choice open";
+                    run.PlantSeed();
+                    return null;
+                case RunActionKind.CarrySeed:
+                    if (!run.CanCarry) return "the seed cannot be carried";
+                    run.CarrySeed();
+                    return null;
+                case RunActionKind.FlipSealed:
+                    if (!run.HasSealed) return "no sealed card";
+                    run.FlipSealed();
+                    return null;
                 case RunActionKind.Ignite:
                     if (!run.CanIgnite) return "nothing can react";
                     run.Ignite();

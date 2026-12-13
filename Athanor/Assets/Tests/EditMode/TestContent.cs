@@ -71,6 +71,7 @@ namespace Athanor.Tests
         /// <summary>A random player's catalyst move: a card by a roll; with every slot held a roll also picks the one dropped, or a skip.</summary>
         public static void TakeAny(RunState run, Rng rng)
         {
+            if (run.HasSealed && rng.Range(4) == 0) run.FlipSealed();
             var offer = run.CatalystOffer;
             if (offer.Count == 0) { run.ChooseCatalyst(null); return; }
             string pick = offer[rng.Range(offer.Count)].id;
@@ -78,6 +79,9 @@ namespace Athanor.Tests
             int k = rng.Range(run.Catalysts.Count + 1);
             if (k == run.Catalysts.Count) run.ChooseCatalyst(null); else run.ChooseCatalyst(pick, run.Catalysts[k].id);
         }
+
+        /// <summary>A random player's seed choice: carries it on more often than not, while it can.</summary>
+        public static void SeedMove(RunState run, Rng rng) { if (run.CanCarry && rng.Range(4) != 0) run.CarrySeed(); else run.PlantSeed(); }
 
         public static MaterialData Mat(string id, string kind, int tier, int reactivity = 5) =>
             new MaterialData { id = id, name = id, kind = kind, tier = tier, glow = "", reactivity = reactivity };

@@ -55,7 +55,32 @@
                 "noStarter": false,
                 "minItems": 3
             }
-        ]
+        ],
+        "risk": {
+            "heatFloor": 10,
+            "heatOver": 8,
+            "surgePer": 4,
+            "surgeCap": 40,
+            "surgeMult": 3,
+            "blastPer": 3,
+            "blastCap": 30,
+            "crackEvery": 5,
+            "crackBase": 5,
+            "crackStep": 7,
+            "crackCap": 60,
+            "carryPercent": 50,
+            "ash": 15,
+            "sealedLegendaryPer": 2,
+            "sealedLegendaryCap": 40,
+            "chapterEvery": 40,
+            "chapterMax": 3,
+            "chapterRareCap": 60,
+            "chapterLegendaryFrom": 20,
+            "chapterLegendaryCap": 20,
+            "chaptersCommon": 4,
+            "chaptersRare": 3,
+            "chaptersLegendary": 1
+        }
     },
     "materials": [
         {

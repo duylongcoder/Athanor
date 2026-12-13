@@ -15,6 +15,7 @@ namespace Athanor.Gameplay
         public string[] Items;   // what stood on Tiles when the step was found
         public RecipeData Recipe;
         public bool Sputter;
+        public int Heat;         // round the hub when the step was found; 0 on a kiln, which asks for none
     }
 
     public sealed class ChainPlan
@@ -63,8 +64,8 @@ namespace Athanor.Gameplay
         public static RecipeData ShortAt(string[] tiles, int hub, ContentDb db, bool diagonals) => Find(tiles, hub, db, BenchRules.Plain(diagonals), true)?.Recipe;
         public static RecipeData ShortAt(string[] tiles, int hub, ContentDb db, BenchRules rules) => Find(tiles, hub, db, rules ?? BenchRules.None, true)?.Recipe;
 
-        /// <summary>lacking: false finds what fires here; true finds what would, given more heat.</summary>
-        static ChainStep Find(string[] tiles, int hub, ContentDb db, BenchRules rules, bool lacking)
+        /// <summary>lacking: false finds what fires here; true finds what would, given more heat. only: no recipe outside this journal is seen.</summary>
+        static ChainStep Find(string[] tiles, int hub, ContentDb db, BenchRules rules, bool lacking, Journal only = null)
         {
             if (hub < 0 || hub >= tiles.Length) return null;
             string centre = tiles[hub];
@@ -77,6 +78,7 @@ namespace Athanor.Gameplay
             {
                 var recipe = recipes[i];
                 if ((heat < recipe.minReactivity) != lacking) continue;   // too dull round the hub: as if there were no recipe
+                if (only != null && !only.IsKnown(recipe.items)) continue;
                 int count = 0;
                 bool hubTaken = false, fits = true;
                 foreach (var item in recipe.items)
@@ -100,7 +102,7 @@ namespace Athanor.Gameplay
                 System.Array.Sort(all, 1, count);
                 var items = new string[all.Length];
                 for (int k = 0; k < all.Length; k++) items[k] = tiles[all[k]];
-                return new ChainStep { Hub = hub, Tiles = all, Items = items, Recipe = recipe };
+                return new ChainStep { Hub = hub, Tiles = all, Items = items, Recipe = recipe, Heat = rules.Kiln[hub] ? 0 : heat };
             }
             return null;
         }
@@ -109,7 +111,8 @@ namespace Athanor.Gameplay
         public static ChainPlan Plan(string[] tiles, ContentDb db, bool diagonals, bool sputters = true) =>
             Plan(tiles, db, BenchRules.Plain(diagonals), sputters);
 
-        public static ChainPlan Plan(string[] tiles, ContentDb db, BenchRules rules, bool sputters = true)
+        /// <summary>only: plans with the recipes of this journal alone, as the player would; null: with all there are.</summary>
+        public static ChainPlan Plan(string[] tiles, ContentDb db, BenchRules rules, bool sputters = true, Journal only = null)
         {
             rules = rules ?? BenchRules.None;
             var now = (string[])tiles.Clone();
@@ -127,8 +130,8 @@ namespace Athanor.Gameplay
                     order[at] = t;
                 }
                 // a pivot tile that can react goes first, whatever the others' Reaction Index
-                ChainStep step = rules.Pivot >= 0 ? Find(now, rules.Pivot, db, rules, false) : null;
-                for (int k = 0; k < n && step == null; k++) step = Find(now, order[k], db, rules, false);
+                ChainStep step = rules.Pivot >= 0 ? Find(now, rules.Pivot, db, rules, false, only) : null;
+                for (int k = 0; k < n && step == null; k++) step = Find(now, order[k], db, rules, false, only);
                 if (step == null) break;
 
                 // combos that were standing ready and are about to lose a material
@@ -136,7 +139,7 @@ namespace Athanor.Gameplay
                 for (int t = 0; sputters && t < now.Length; t++)
                 {
                     if (t == step.Hub || now[t] == null) continue;
-                    var other = Find(now, t, db, rules, false);
+                    var other = Find(now, t, db, rules, false, only);
                     if (other == null || other.Tiles.Length < SputterSize || !other.Tiles.Intersect(step.Tiles).Any()) continue;
                     if (SameTiles(other, step) || (spoiled != null && spoiled.Any(s => SameTiles(s, other)))) continue;
                     other.Sputter = true;

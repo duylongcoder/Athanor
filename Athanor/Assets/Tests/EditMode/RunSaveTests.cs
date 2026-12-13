@@ -18,7 +18,8 @@ namespace Athanor.Tests
             r.Phase + " d" + r.Depth + " p" + r.Potency + " t" + r.TrialsLeft + " r" + r.RedrawsLeft + " hand[" + string.Join(",", r.Hand) + "]"
             + " bench[" + string.Join(",", r.Bench.Tiles.Select(t => t ?? "-")) + "] cat[" + string.Join(",", r.Catalysts.Select(c => c.id)) + "]"
             + " asp[" + string.Join(",", r.Aspects.Select(a => a.Data.id + "@" + string.Join("/", a.Tiles))) + "] ev " + (r.CurrentEvent?.id ?? "-")
-            + " offer[" + string.Join(",", r.CatalystOffer.Select(c => c.id)) + string.Join(",", r.AspectOffer.Select(a => a.Data.id)) + "] satchel " + r.SatchelSize;
+            + " offer[" + string.Join(",", r.CatalystOffer.Select(c => c.id)) + string.Join(",", r.AspectOffer.Select(a => a.Data.id)) + "] satchel " + r.SatchelSize
+            + " seed " + (r.SeedHeld ?? "-") + r.SeedDepth + " planted " + r.PlantDepth + " rolls " + r.CrackRolls + (r.HasSealed ? " sealed" : "");
 
         [Test]
         public void Restore_AtEveryMoveOfARandomRun_IsTheSameRun()
@@ -128,6 +129,7 @@ namespace Athanor.Tests
             switch (run.Phase)
             {
                 case RunPhase.DepthCleared: case RunPhase.GiftOffer: TestContent.TakeAny(run, rng); return;
+                case RunPhase.SeedChoice: TestContent.SeedMove(run, rng); return;
                 case RunPhase.AspectOffer: run.ChooseAspect(run.AspectOffer[rng.Range(run.AspectOffer.Count)].Data.id); return;
                 case RunPhase.EventOffer: run.ChooseEventOption(rng.Range(run.EventOptions.Count)); return;
                 case RunPhase.Playing:

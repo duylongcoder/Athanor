@@ -8,7 +8,7 @@ namespace Athanor.Gameplay
     /// cluster (a recipe laid round a hub) or one card at a time, asking the chain planner what the
     /// bench would do, and keeps the best. Used to prove the content is winnable and as a debug autoplay.
     /// </summary>
-    public enum AutoMove { None, ChoseCatalyst, Redrew, ReadyToIgnite, ChoseAspect, ChoseEvent }
+    public enum AutoMove { None, ChoseCatalyst, Redrew, ReadyToIgnite, ChoseAspect, ChoseEvent, ChoseSeed }
 
     public sealed class AutoPlayer
     {
@@ -31,6 +31,10 @@ namespace Athanor.Gameplay
         public bool RedrawWhenIdle = true;
         /// <summary>For a player who does not know the whole tree: with no route to the last substance, work toward the highest materials it can make.</summary>
         public bool SeekFrontier = false;
+        /// <summary>Does not press Ignite on a bench likelier than this (percent) to explode, unless the run ends there anyway.</summary>
+        public int BlastLimit = 15;
+        /// <summary>Plants the seed when the crack roll about to be taken is likelier than this (percent). 0: plants at once.</summary>
+        public int PlantAt = 25;
         /// <summary>Materials this player is working toward while it knows no route to the last substance (material, how many).</summary>
         public Dictionary<string, int> Wanted;
         /// <summary>This player knows how to make the material from starting materials (or it is one).</summary>
@@ -85,6 +89,20 @@ namespace Athanor.Gameplay
             return depthsLeft > 0 ? w * System.Math.Min(1, depthsLeft / TimedHorizon) : w;
         }
 
+        /// <summary>What a new card has to beat: the weakest held one when every slot is held, else nothing.</summary>
+        static double Floor(RunState run) => run.CatalystSlotsFull ? run.Catalysts.Min(c => Worth(c, run.CatalystDepthsLeft(c))) : 0;
+        static double OpenWorth(RunState run)
+        {
+            double floor = Floor(run);
+            return run.CatalystOffer.Select(c => System.Math.Max(0, Worth(c, c.depths) - floor)).DefaultIfEmpty(0).Max();
+        }
+        /// <summary>The sealed card on average, ash counted as nothing.</summary>
+        static double SealedWorth(RunState run)
+        {
+            double floor = Floor(run);
+            return (1 - run.Risk.ash / 100.0) * run.SealedOdds().Sum(o => o.share * System.Math.Max(0, Worth(o.card, o.card.depths) - floor));
+        }
+
         /// <summary>One whole decision, including pressing Ignite.</summary>
         public void Step(RunState run)
         {
@@ -94,8 +112,14 @@ namespace Athanor.Gameplay
         /// <summary>Picks a catalyst, or redraws, or lays the bench out and leaves the Ignite to the caller.</summary>
         public AutoMove Decide(RunState run)
         {
+            if (run.Phase == RunPhase.SeedChoice)
+            {
+                if (PlantAt <= 0 || !run.CanCarry || run.CrackRollsNow && run.NextCrack > PlantAt) run.PlantSeed(); else run.CarrySeed();
+                return AutoMove.ChoseSeed;
+            }
             if (run.Phase == RunPhase.DepthCleared || run.Phase == RunPhase.GiftOffer)
             {
+                if (run.HasSealed && SealedWorth(run) > OpenWorth(run)) run.FlipSealed();   // what was under it is now the offer
                 var pick = run.CatalystOffer.OrderByDescending(c => Worth(c, c.depths)).FirstOrDefault();
                 if (!run.CatalystSlotsFull) { run.ChooseCatalyst(pick?.id); return AutoMove.ChoseCatalyst; }
                 // every slot held: swap the weakest held one for the best offered when that is better, else skip
@@ -392,14 +416,21 @@ namespace Athanor.Gameplay
             ctx.EmptyTiles = empty;
             var plan = ChainPlanner.Plan(tiles, db, rules, false);
             long gain = 0; bool won = false;
-            double score = 0;
+            double score = 0, safe = 1; long hoped = 0;   // safe: the chance that nothing explodes; hoped: the gain with the surges averaged in
             firedLocal.Clear(); usedNeed.Clear();
             foreach (var step in plan.Steps)
             {
                 chain++;
                 string key = db.KeyOf(step.Recipe);
                 bool first = !run.HasFired(step.Recipe) && firedLocal.Add(key);
-                gain += IgniteResolver.Score(db, step.Recipe, step.Tiles, first, false, chain, cats, ctx);
+                long points = IgniteResolver.Score(db, step.Recipe, step.Tiles, first, false, chain, cats, ctx);
+                gain += points; hoped += points;
+                int hot = RiskRules.Over(ctx.Overheat, step.Heat, step.Recipe.minReactivity);
+                if (hot > 0)
+                {
+                    hoped += (long)(points * (ctx.Overheat.surgeMult - 1) * (RiskRules.Surge(ctx.Overheat, hot) / 100.0));
+                    if (!ctx.NoBlast) safe *= 1 - RiskRules.Blast(ctx.Overheat, hot) / 100.0;
+                }
                 if (db.IsUltimate(step.Recipe.result)) won = true;
             }
             // what the chain leaves standing is kept: worth the reactions it took, if it is wanted
@@ -416,6 +447,7 @@ namespace Athanor.Gameplay
                 }
             }
             foreach (var m in usedNeed) need[m]++;
+            score *= safe;
             // every discovery laid down is spent, whatever happens to it
             int spent = 0;
             foreach (var pair in held)
@@ -429,17 +461,19 @@ namespace Athanor.Gameplay
                 score -= short_ * (2000.0 * cost[c] + 300 * tier[c]);
             }
             lastUseful = useful;
-            if (won) score += 1e9;
+            if (won && run.SeedHeld == null) score += 1e9 * safe;
             // a full rack pushes the weakest out
             int over = discoveriesHeld - spent + kept - db.Rules.rackSize;
             if (over > 0) score -= 3000.0 * over;
             // potency toward the depth target
             if (remaining > 0)
             {
-                if (gain >= remaining) score += 6000;
-                else if (trialsLeft <= 1) score += gain - 1e6;   // this would end the run
-                else score += 2000.0 * gain / ((double)remaining / trialsLeft);
+                if (gain >= remaining) score += 6000 * safe - (trialsLeft <= 1 ? 1e6 * (1 - safe) : 0);
+                else if (trialsLeft <= 1) score += hoped * safe - 1e6;   // this would end the run
+                else score += 2000.0 * hoped * safe / ((double)remaining / trialsLeft);
             }
+            // too hot for this player, unless the run ends here anyway
+            if (1 - safe > BlastLimit / 100.0 && !(remaining > 0 && trialsLeft <= 1)) score -= 1e7;
             // starting materials left in hand: worth keeping only with a partner to react with
             foreach (var pair in inHand)
                 if (pair.Value > 0 && tier[pair.Key] == 0) score += pair.Value * (HasPartnerInHand(pair.Key) ? 30 : -160);

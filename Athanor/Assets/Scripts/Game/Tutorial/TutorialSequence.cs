@@ -43,10 +43,10 @@ namespace Athanor.Game
 
         public string[] FirstOfferIds() => firstOffer.Select(c => c.id).ToArray();
 
-        /// <summary>The run options of the tutorial run: the game's, with the quiet start and the fixed first offer.</summary>
+        /// <summary>The run options of the tutorial run: the game's, with the quiet start, the fixed first offer and no Overheat until it is taught.</summary>
         public RunOptions Options(Unlocks unlocks) => new RunOptions
         {
-            Unlocks = unlocks, Aspects = true, Events = true, QuietBefore = quietBefore, FirstOffer = FirstOfferIds(),
+            Unlocks = unlocks, Aspects = true, Events = true, QuietBefore = quietBefore, FirstOffer = FirstOfferIds(), Overheat = OverheatMode.Off,
         };
 
         public static TutorialTrial ToTrial(TutorialTrialDef d) => d == null ? null : new TutorialTrial

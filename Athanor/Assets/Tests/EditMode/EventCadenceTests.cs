@@ -49,6 +49,7 @@ namespace Athanor.Tests
                 switch (r.Phase)
                 {
                     case RunPhase.EventOffer: met.Add(r.Depth + ":" + r.CurrentEvent.id); r.ChooseEventOption(0); break;
+                    case RunPhase.SeedChoice: if (r.CanCarry) r.CarrySeed(); else r.PlantSeed(); break;
                     case RunPhase.AspectOffer: r.ChooseAspect(r.AspectOffer[0].Data.id); break;
                     case RunPhase.DepthCleared: case RunPhase.GiftOffer:
                         r.ChooseCatalyst(r.CatalystSlotsFull || r.CatalystOffer.Count == 0 ? null : r.CatalystOffer[0].id);
