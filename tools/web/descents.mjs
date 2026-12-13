@@ -84,7 +84,7 @@ try {
   for (let i = 0; i < 240 && !loaded; i++) { await sleep(500); loaded = await send('Runtime.evaluate', { expression: "document.querySelector('#loading') === null", returnByValue: true }).then((r) => r.result.value).catch(() => false); }
   if (!loaded) throw new Error('the build did not load');
   await sleep(4000);
-  if (lang === 'vi') { await click(320, 317, 800); await click(375, 146, 900); await click(320, 244, 900); }   // Settings, Language, Back
+  if (lang === 'vi') { await click(118, 222, 800); await click(136, 239, 900); await click(509, 277, 900); }   // Settings, Vietnamese, Done
   await shot(`title_${lang}`);                                // the title keeps the original night sky
   // (headless Chrome draws a frame only when a picture is asked for, so every wait below takes pictures)
   const frame = () => send('Page.captureScreenshot', { format: 'jpeg', quality: 20 });

@@ -77,9 +77,6 @@ try {
     await mouse('mousePressed', ax, ay); await pump(120);
     await mouse('mouseReleased', ax, ay); await pump(wait);
   };
-  const wheel = async (steps) => {                      // one 14 px step per event (settings-scroll.md 1.5); negative = up
-    for (let k = 0; k < Math.abs(steps); k++) { const [x, y] = toScreen(320, 170); await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x, y, deltaX: 0, deltaY: Math.sign(steps) * 100 }); await pump(200); }
-  };
   const count = (re, from = 0) => logs.slice(from).filter((l) => re.test(l)).length;
   const waitLog = async (re, from, ms) => { for (const t = Date.now(); Date.now() - t < ms && count(re, from) === 0;) { await sleep(60); await frame(); } return count(re, from) > 0; };
   const audio = () => ev('(() => { const a = window.__audio; return { states: a.ctx.map((c) => c.state), started: a.started, stopped: a.stopped, live: a.live.size }; })()');
@@ -126,16 +123,12 @@ try {
       }
       if (autoOn() !== want) throw new Error('the scripted player did not turn ' + (want ? 'on' : 'off'));
     };
-    const PAUSE = [26, 162], RESUME = [244, 138], QUIT = [244, 210], QUIT_YES = [392, 238];
-    const settings = async (lang) => {                  // Title > Settings: top, scrolled to the end, back to the top
-      await click(320, 317, 900); await shot(`settings_${lang}_top`);
-      await wheel(2); await shot(`settings_${lang}_scrolled`);
-      await wheel(-2);
-    };
+    const PAUSE = [26, 162], RESUME = [145, 113], QUIT = [145, 214], QUIT_YES = [145, 200];
+    const VI = [136, 239], EN = [254, 239], DONE = [509, 277];      // in the settings window
     const toBench = async () => {                       // Begin, then through intro / aspect offer / event with the scripted player on
       const from0 = logs.length;
       await setAuto(true);
-      await click(320, 227, 1500);
+      await click(118, 122, 1500);
       for (let i = 0; i < 22 && count(/\[start\] (aspects|ready)/, from0) === 0; i++) await click(60, 180, 450);
       if (!await waitLog(/\[start\] (aspects|ready)/, from0, 20000)) throw new Error('neither the aspect offer nor the bench appeared');
       if (count(/\[start\] aspects/, from0) > 0) {
@@ -159,18 +152,18 @@ try {
     await click(20, 20, 300);                            // the first gesture
     if (process.env.FILM_ONLY) { await toBench(); }      // FILM_ONLY=1: straight to the filmed Ignites, as fast pictures (jpeg 95) catch the implosion frames
     else {
-    await settings('en');
+    await click(118, 222, 900); await shot('settings_en');
     const nLoc = count(/\[loc\]/);
-    await click(375, 142, 900);                          // Language: Vietnamese
-    check('the Language row is at (375,142)', count(/\[loc\] vi/, 0) > 0 && count(/\[loc\]/) > nLoc);
-    await shot('settings_vi_top'); await wheel(2); await shot('settings_vi_scrolled'); await wheel(-2);
-    await click(320, 244, 900);                          // Back
+    await click(...VI, 900);
+    check('the Vietnamese button is at (136,239)', count(/\[loc\] vi/, 0) > 0 && count(/\[loc\]/) > nLoc);
+    await shot('settings_vi');
+    await click(...DONE, 900);
     await toBench(); await pauseShot('vi');
     const nQuit = count(/\[pause\] quit/);
     await click(...QUIT, 800); await click(...QUIT_YES, 300);
-    check('Quit at (244,210) reaches the game', await waitLog(/\[pause\] quit/, logs.length - 1, 8000) || count(/\[pause\] quit/) > nQuit);
+    check('Leave run at (145,214) reaches the game', await waitLog(/\[pause\] quit/, logs.length - 1, 8000) || count(/\[pause\] quit/) > nQuit);
     await pump(4000);
-    await click(320, 317, 900); await click(375, 142, 900); await click(320, 244, 900);   // back to English
+    await click(118, 222, 900); await click(...EN, 900); await click(...DONE, 900);   // back to English
     await toBench(); await pauseShot('en');
     await click(...RESUME, 900);
     await setAuto(true);

@@ -23,7 +23,7 @@ namespace Athanor.EditorShared
     {
         "title", "title.settings", "title.askskip", "bench.tutorial", "bench.crowded", "bench.dev", "journal.fresh", "journal.known", "goals.fresh",
         "choice.three", "event.options", "event.outcome", "runover.won", "runover.lost", "pause.menu", "pause.quit", "toast.one",
-        "title.weekly", "title.progress", "title.settings.end", "bench.hand8",
+        "title.weekly", "title.progress", "bench.hand8",
     };
 
     /// <summary>The shot names, in the order they are written.</summary>
@@ -115,11 +115,10 @@ namespace Athanor.EditorShared
         switch (name)
         {
             case "title": return Title(t => { });
-            case "title.settings": return Title(t => Click(t.transform.Find("Button ui.title.settings")));
-            case "title.settings.end": return Title(t => { Click(t.transform.Find("Button ui.title.settings")); t.ScrollTo(500); });
+            case "title.settings": return Title(t => Click(t.transform.Find("Menu/Settings")));
             case "title.askskip": return Title(t => t.AskSkip(_ => { }));
-            case "title.weekly": return Title(t => t.AskWeekly(SampleCode, _ => { }));
-            case "title.progress": return Title(t => t.Progress(12, 80, 4, 22, 5));
+            case "title.weekly": return Title(t => t.ShowWeekly(true));
+            case "title.progress": return Title(t => t.Progress(12, 80, 4, 22, 5, 12, () => Loc.DepthName(Db(), 12)));
             case "bench.tutorial": return BenchTutorial();
             case "bench.crowded": return BenchCrowded();
             case "bench.dev": return BenchDev();
@@ -186,7 +185,10 @@ namespace Athanor.EditorShared
         // pulse at its midpoint, so the shot does not depend on how long the Editor took
         Set(view, "age", 5f);
         typeof(TitleView).GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(view, null);
-        Get<SpriteRenderer>(view, "glow").color = new Color(1f, 0.55f, 0.2f, 0.28f + 0.12f * 0.5f);
+        view.ShowWeekly(false);
+        void Pin(SpriteRenderer r, float alpha) => r.color = r.color.Alpha(alpha);
+        Pin(Get<SpriteRenderer>(view, "logoGlow"), 0.28f); Pin(Get<SpriteRenderer>(view, "tableGlow"), 0.22f);
+        foreach (var rune in Get<SpriteRenderer[]>(view, "runes")) Pin(rune, 0.4f);
         then(view);
         return go;
     }
@@ -348,8 +350,12 @@ namespace Athanor.EditorShared
         var menu = go.GetComponent<PauseMenu>();
         menu.Bind(new Settings());
         menu.RunCode = () => SampleCode;
+        var run = new RunState(Db(), new Journal(), 5);
+        var held = Get<List<CatalystData>>(run, "catalysts");
+        for (int i = 0; i < 3; i++) held.Add(Db().Catalysts[i]);
+        menu.Run = () => run;
         menu.Open();
-        if (quitQuestion) Click(go.transform.Find("Pause menu").Find("Button ui.pause.quit"));
+        if (quitQuestion) Click(go.transform.Find("Menu/Window/Actions/Leave"));
         return go;
     }
 

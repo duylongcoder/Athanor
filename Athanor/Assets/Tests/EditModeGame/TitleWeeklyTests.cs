@@ -4,73 +4,50 @@ using NUnit.Framework;
 
 namespace Athanor.Tests
 {
-    /// <summary>The title offers the run of the week with the two-answer dialog, and its progress line names the player's level.</summary>
+    /// <summary>The run of the week is a note on the title's wall, and the line at the foot names the level and the deepest depth.</summary>
     public class TitleWeeklyTests
     {
-        const string TitlePrefab = "Assets/Prefabs/Views/Title.prefab";
+        PrefabFixture f; TitleView view;
 
-        static string Texts(UnityEngine.Transform t) => string.Join("|", System.Array.ConvertAll(t.GetComponentsInChildren<Label>(true), l => l.Text));
+        [SetUp] public void Open()
+        {
+            f = new PrefabFixture("Assets/Prefabs/Views/Title.prefab");
+            view = f.Get<TitleView>();
+            view.Bind(new Settings(), TestFx.Make(f.Root.transform));
+            view.Open(0, 0, 0, 0);
+        }
+
+        [TearDown] public void Close() { f.Destroy(); Loc.Set(Loc.English); }
+
+        string Foot => f.Root.transform.Find("Footer/Progress").GetComponent<Label>().Text;
 
         [Test]
-        public void AskWeekly_TitlePrefab_ShowsTheCodeAndPlayItAnswersTrue()
+        public void WeeklyNote_Play_IsItsOwnAnswer_NotBegin()
         {
-            var f = new PrefabFixture(TitlePrefab);
-            try
-            {
-                // Arrange
-                var view = f.Get<TitleView>();
-                view.Bind(new Settings(), TestFx.Make(f.Root.transform));
-                view.Open(0, 0, 0, 0);
-                bool? answer = null;
-                // Act
-                view.AskWeekly("7KQ2-M9XA-0C4T", go => answer = go);
-                var dialog = f.Root.transform.Find("Skip");
-                string texts = Texts(dialog);
-                dialog.Find("Button ui.title.skip_prompt_play").GetComponent<Clickable>().onClick();
-                // Assert
-                StringAssert.Contains(Loc.T("ui.title.weekly_title"), texts);
-                StringAssert.Contains(Loc.T("ui.run.code", ("code", "7KQ2-M9XA-0C4T")), texts);
-                StringAssert.Contains(Loc.T("ui.title.weekly_play"), texts);
-                Assert.AreEqual(true, answer);
-            }
-            finally { f.Destroy(); }
+            view.ShowWeekly(true);
+            f.Root.transform.Find("Weekly Note/Play").GetComponent<Clickable>().onClick();
+            Assert.IsTrue(view.WeeklyPressed); Assert.IsFalse(view.BeginPressed);
+            view.Open(0, 0, 0, 0);
+            Assert.IsFalse(view.WeeklyPressed, "a new title forgets it");
         }
 
         [Test]
-        public void AskWeekly_NewRun_AnswersFalse()
+        public void WeeklyNote_NotOffered_IsNotOnTheWall()
         {
-            var f = new PrefabFixture(TitlePrefab);
-            try
-            {
-                // Arrange
-                var view = f.Get<TitleView>();
-                view.Bind(new Settings(), TestFx.Make(f.Root.transform));
-                view.Open(0, 0, 0, 0);
-                bool? answer = null;
-                view.AskWeekly("7KQ2-M9XA-0C4T", go => answer = go);
-                // Act
-                f.Root.transform.Find("Skip").Find("Button ui.title.skip_tutorial").GetComponent<Clickable>().onClick();
-                // Assert
-                Assert.AreEqual(false, answer);
-            }
-            finally { f.Destroy(); }
+            view.ShowWeekly(false);
+            Assert.IsFalse(f.Root.transform.Find("Weekly Note").gameObject.activeSelf);
         }
 
         [Test]
-        public void Open_SomeGoalsDone_TheProgressLineNamesTheLevel()
+        public void Foot_SaysNothingToANewPlayer_ThenTheLevel_ThenTheDeepestDepthInTodaysLanguage()
         {
-            var f = new PrefabFixture(TitlePrefab);
-            try
-            {
-                // Arrange
-                var view = f.Get<TitleView>();
-                view.Bind(new Settings(), TestFx.Make(f.Root.transform));
-                // Act
-                view.Open(12, 80, 4, 22, 5);
-                // Assert
-                StringAssert.Contains(Loc.T("ui.title.progress", ("level", 5), ("known", 12), ("total", 80), ("done", 4), ("goals", 22)), Texts(f.Root.transform));
-            }
-            finally { f.Destroy(); }
+            Assert.AreEqual("", Foot);
+            view.Progress(12, 80, 4, 22, 5);
+            Assert.AreEqual(Loc.T("ui.title.level", ("level", 5)), Foot);
+            view.Progress(12, 80, 4, 22, 5, 12, () => Loc.Vi ? "Cửa Tro" : "The Ash Door");
+            StringAssert.Contains("The Ash Door", Foot);
+            Loc.Set(Loc.Vietnamese);
+            Assert.AreEqual(Loc.T("ui.title.progress", ("level", 5), ("n", 12), ("name", "Cửa Tro")), Foot);
         }
     }
 }

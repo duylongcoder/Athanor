@@ -159,7 +159,7 @@ namespace Athanor.Game
         /// <summary>A replay of the tutorial: a throwaway journal and profile, nothing written to storage.</summary>
         bool sandbox => flow.Sandbox;
         enum TitleChoice { Begin, HowToPlay, Intro, Weekly }
-        int weeklyWeek;          // the week whose run the title offered and the player took
+        int weeklyWeek;          // the week whose run the player took from the title's note
         TitleChoice titleChoice;
         readonly List<GoalReward> heldGoals = new List<GoalReward>();
 
@@ -226,7 +226,7 @@ namespace Athanor.Game
             window.Bind();
             if (depthStage != null) { depthStage.window = window; if (depthStage.effects != null) depthStage.effects.window = window; window.Soft = depthStage.effects == null || depthStage.effects.effectsOn; }
             title.Bind(Settings, fx);
-            title.SettingsClosed += SaveSettings;
+            title.SettingsChanged += SaveSettings;
             title.JournalClicked += OpenJournal;
             title.GoalsClicked += OpenGoals;
             title.ResetConfirmed += ResetProgress;
@@ -244,6 +244,9 @@ namespace Athanor.Game
             pause.Bind(Settings);
             pause.CanOpen = CanPause;
             pause.RunCode = RunCode;
+            pause.Run = () => Run;
+            pause.CanRead = () => tut == null;        // a tutorial step waits for the journal to open
+            pause.JournalClicked += OpenJournal;
             pause.Opened += OnPauseOpened;
             pause.Closed += OnPauseClosed;
             pause.QuitConfirmed += AbandonRun;
@@ -263,8 +266,14 @@ namespace Athanor.Game
 
         void OnRedraw() { if (State == FlowState.Bench && Run.Redraw()) { Sfx.Play(Cue.BenchRedraw); Bench.Refresh(true); } }
 
-        void OnPauseOpened() => Bench.InputEnabled = false;
-        void OnPauseClosed() { if (State == FlowState.Bench) Bench.InputEnabled = true; }
+        string pausedLanguage;
+        void OnPauseOpened() { Bench.InputEnabled = false; pausedLanguage = Loc.Code; }
+        void OnPauseClosed()
+        {
+            if (State != FlowState.Bench) return;
+            if (Loc.Code != pausedLanguage) Bench.Refresh();        // the language can change in the pause's settings: cards and HUD are written by Refresh
+            Bench.InputEnabled = true;
+        }
         void OpenPause() => pause.Open();
 
         /// <summary>Opens the Journal as the bench's Journal button would (the tutorial's auto-drive).</summary>
@@ -278,8 +287,8 @@ namespace Athanor.Game
             if (runOver != null) runOver.GoalsClicked -= OpenGoals;
             if (goalsView != null) goalsView.Closed -= CloseGoals;
             if (journalView != null) journalView.Closed -= CloseJournal;
-            if (title != null) { title.SettingsClosed -= SaveSettings; title.JournalClicked -= OpenJournal; title.GoalsClicked -= OpenGoals; title.ResetConfirmed -= ResetProgress; }
-            if (pause != null) { pause.Opened -= OnPauseOpened; pause.Closed -= OnPauseClosed; pause.QuitConfirmed -= AbandonRun; pause.SettingsChanged -= SaveSettings; }
+            if (title != null) { title.SettingsChanged -= SaveSettings; title.JournalClicked -= OpenJournal; title.GoalsClicked -= OpenGoals; title.ResetConfirmed -= ResetProgress; }
+            if (pause != null) { pause.JournalClicked -= OpenJournal; pause.Opened -= OnPauseOpened; pause.Closed -= OnPauseClosed; pause.QuitConfirmed -= AbandonRun; pause.SettingsChanged -= SaveSettings; }
             if (Bench != null && Bench.Hud != null) Bench.Hud.PauseClicked -= OpenPause;
             if (devPanel != null) devPanel.Picked -= OnCheat;
             if (Bench != null) { Bench.IgniteRequested -= Ignite; Bench.RedrawRequested -= OnRedraw; Bench.JournalRequested -= OpenJournal; }
@@ -329,8 +338,10 @@ namespace Athanor.Game
         {
             flow.Enter(FlowState.Title);
             Bench.gameObject.SetActive(false);
-            Mood(1, false);
-            title.Open(JournalPages.RecipesFound(Db, Journal), JournalPages.RecipeTotal(Db), Profile.Completed.Count, Db.Goals.Count, Profile.Level);
+            TitleWindow();
+            title.Open(JournalPages.RecipesFound(Db, Journal), JournalPages.RecipeTotal(Db), Profile.Completed.Count, Db.Goals.Count, Profile.Level, Deepest, DeepestName);
+            // the run of the week (the rotating event) is for a player past the tutorial
+            title.ShowWeekly(TutorialGate.Plan(SaveManager.Instance.TutorialDone, Journal.KnownPairs.Count) == TutorialPlan.None);
             // a journal kept from before there were goals pays out the journal goals at once
             CheckGoals(false);
             yield return fx.Screen.FadeIn(runTiming.titleFadeIn);
@@ -340,6 +351,7 @@ namespace Athanor.Game
                 if (Auto && State == FlowState.Title) break;
                 if (State == FlowState.Title && title.IntroPressed) { titleChoice = TitleChoice.Intro; break; }
                 if (State == FlowState.Title && title.HowToPressed) { titleChoice = TitleChoice.HowToPlay; break; }
+                if (State == FlowState.Title && title.WeeklyPressed) { titleChoice = TitleChoice.Weekly; weeklyWeek = WeeklyRun.WeekOf(GameClock.UtcNow()); break; }
                 if (State == FlowState.Title && title.BeginPressed)
                 {
                     // a journal with entries and a tutorial never finished: ask once
@@ -351,17 +363,6 @@ namespace Athanor.Game
                         // Skip starts the run now (owner Q3); Play it is the sandbox replay (Q4)
                         titleChoice = TutorialRules.AnswerSkipQuestion(answer == 1) ? TitleChoice.HowToPlay : TitleChoice.Begin;
                         break;
-                    }
-                    // the run of the week (the rotating event), offered once a week to a player past the tutorial
-                    int week = WeeklyRun.WeekOf(GameClock.UtcNow());
-                    if (!Auto && TutorialGate.Plan(SaveManager.Instance.TutorialDone, Journal.KnownPairs.Count) == TutorialPlan.None && WeeklyRun.ShouldAsk(week, Save.WeekAsked))
-                    {
-                        Save.WeekAsked = week;
-                        Dev.Hook("[title] ask weekly " + week);
-                        int answer = 0; title.AskWeekly(WeeklyRun.CodeOf(Db, week), play => answer = play ? 1 : 2);
-                        while (answer == 0) yield return null;
-                        title.ClearBegin();
-                        if (answer == 1) { titleChoice = TitleChoice.Weekly; weeklyWeek = week; break; }
                     }
                     break;
                 }
@@ -469,13 +470,14 @@ namespace Athanor.Game
             if (done.Count == 0) return;
             if (inRun) goalsThisRun.AddRange(done);
             ToastGoals(done);
-            if (State == FlowState.Title) title.Progress(JournalPages.RecipesFound(Db, Journal), JournalPages.RecipeTotal(Db), Profile.Completed.Count, Db.Goals.Count, Profile.Level);
+            if (State == FlowState.Title) TitleProgress();
         }
 
         void OpenJournal()
         {
             if (!flow.OpenJournal(title.Asking)) return;
             if (flow.JournalFrom == FlowState.Bench) Bench.InputEnabled = false;
+            if (pause.IsOpen) pause.StepAside();
             // on the title what counts is what the profile has now; in a run, what the run was started with
             journalView.Open(Journal, flow.JournalFrom == FlowState.Title ? Unlocks.For(Db, Profile).IsOpen : (System.Func<string, bool>)Progress.RunUnlocks.IsOpen, Profile);
         }
@@ -499,8 +501,18 @@ namespace Athanor.Game
             Progress.ResetProgress();
             toast.Clear();
             CheckGoals(false);           // the journal still counts toward the journal goals
-            title.Progress(JournalPages.RecipesFound(Db, Journal), JournalPages.RecipeTotal(Db), Profile.Completed.Count, Db.Goals.Count, Profile.Level);
+            TitleProgress();
+            TitleWindow();
         }
+
+        /// <summary>The deepest depth the player has reached (0: none yet).</summary>
+        int Deepest => Mathf.Min(Profile.DepthReached, Db.FinalDepth);
+        string DeepestName() => Loc.DepthName(Db, Deepest);
+
+        void TitleProgress() => title.Progress(JournalPages.RecipesFound(Db, Journal), JournalPages.RecipeTotal(Db), Profile.Completed.Count, Db.Goals.Count, Profile.Level, Deepest, DeepestName);
+
+        /// <summary>The workshop behind the title: the window of the deepest depth reached, or the night sky for a new player.</summary>
+        void TitleWindow() => Mood(Mathf.Max(1, Deepest), Deepest > 0);
 
         /// <summary>A pause may open only while the bench is the player's: not in a cutscene, an offer, the descent or the same frame Esc closed a screen.</summary>
         /// <summary>
@@ -530,15 +542,16 @@ namespace Athanor.Game
         {
             escGuardFrame = Time.frameCount;
             if (!flow.CloseJournal()) return;
-            if (State == FlowState.Bench) Bench.InputEnabled = true;
+            if (pause.IsOpen) pause.Return();
+            else if (State == FlowState.Bench) Bench.InputEnabled = true;
         }
 
         /// <summary>Lighting for a depth, read from the scene's presets (<see cref="DepthStage.Look"/>): the deeper, the stranger the colour and the weaker the moon.</summary>
-        void Mood(int depth, bool inRun = true)
+        void Mood(int depth, bool scene = true)
         {
             if (window == null) return;
-            if (depthStage != null) depthStage.ShowMood(depth, inRun);
-            if (inRun) window.Show(depth); else window.ShowNight();      // the title keeps the night sky
+            if (depthStage != null) depthStage.ShowMood(depth, scene);
+            if (scene) window.Show(depth); else window.ShowNight();      // a new player's title keeps the night sky
         }
 
         // ---- Ignite ------------------------------------------------------------------------------
