@@ -282,13 +282,6 @@ namespace Athanor.Tests
         }
 
         [Test]
-        public void TitleView_PanelBox_HasTodaysNumbers()
-        {
-            var so = View<TitleView>("Title");
-            AssertFloats(so, "panelBox", new Dictionary<string, float> { { "x", 160 }, { "y", 75 }, { "cellX", 300 }, { "cellW", 150 }, { "cellH", 26 } });
-        }
-
-        [Test]
         public void RunOverView_GoalLineFits_HasTodaysNumber()
         {
             var so = View<RunOverView>("RunOver");
@@ -313,41 +306,24 @@ namespace Athanor.Tests
         }
 
         [Test]
-        public void PauseMenu_Prefab_KeepsTodaysLayout()
+        public void SettingsView_Prefab_KeepsTodaysLook()
         {
-            var so = View<PauseMenu>("Pause");
-            AssertFloats(so, "layout", new Dictionary<string, float>
-            {
-                { "dialogTop", 75 }, { "buttonX", 184 }, { "settingsX", 336 }, { "howToDy", 80 }, { "quitDy", 122 }, { "hintX", 244 }, { "hintDy", 107 },
-                { "sfxDy", 50 }, { "musicDy", 80 }, { "vibDy", 110 },
-            });
+            var so = View<SettingsView>("Settings");
+            AssertFloats(so, "look", new Dictionary<string, float> { { "knobLeft", 208 }, { "knobRight", 222 }, { "firstRow", 65 }, { "pitch", 24 }, { "tightPitch", 20 } });
+            AssertHex(so, "look.stepOn", "#ffc84a"); AssertHex(so, "look.stepOff", "#3a2619"); AssertHex(so, "look.trackOn", "#3f7a2a");
         }
 
         [Test]
-        public void TitleView_Prefab_KeepsTodaysLayout()
+        public void TitleView_Prefab_KeepsTodaysTiming()
         {
             var so = View<TitleView>("Title");
-            AssertFloats(so, "layout", new Dictionary<string, float>
-            {
-                { "centerX", 320 }, { "logoY", 96 }, { "logoRise", 10 }, { "outlineSpread", 2 },
-                { "progressY", 334 }, { "progressYVi", 334 }, { "creditY", 348 }, { "creditYVi", 348 }, { "cellInset", 1 },
-                { "pitch", 28 }, { "firstRow", 54 },
-                { "dividerX", 24 }, { "dividerW", 272 }, { "dividerH", 1 }, { "dividerY", 140 }, { "resetY", 146 },
-                { "viewX", 24 }, { "viewY", 52 }, { "viewW", 268 }, { "viewH", 86 }, { "barX", 295 }, { "barW", 3 }, { "barMin", 8 },
-                { "wheelStep", 14 }, { "dragSlop", 4 }, { "numberDx", 14 }, { "pipStep", 10 },
-                { "labelX", 188 }, { "labelDy", 4 }, { "valueDy", 3 }, { "valueDx", 26 }, { "boxInset", 8 }, { "boxSize", 10 }, { "fillInset", 9 }, { "fillSize", 8 },
-            });
-            AssertHex(so, "layout.resetRest", "#7a5a3a"); AssertHex(so, "layout.resetOver", "#ee6a3c");
-            AssertHex(so, "layout.cellRest", "#2a1810"); AssertHex(so, "layout.cellOver", "#4a2c14");
             AssertFloats(so, "timing", new Dictionary<string, float>
             {
-                { "fadeIn", 1.2f }, { "subDelay", 0.6f }, { "subFade", 0.8f }, { "glowBase", 0.28f }, { "glowSwing", 0.12f }, { "glowSpeed", 1.7f },
-                { "emberRate", 9 }, { "emberY", 300 }, { "emberSize", 4 }, { "emberFall", 0.3f },
+                { "fadeIn", 0.8f }, { "subDelay", 0.4f }, { "subFade", 0.6f }, { "logoDrop", 14 }, { "logoGlow", 0.28f }, { "logoFlicker", 0.05f }, { "flickerSpeed", 9 },
+                { "pulseSpeed", 1.7f }, { "tableGlow", 0.16f }, { "tableSwing", 0.12f }, { "runeGlow", 0.25f }, { "runeSwing", 0.3f },
+                { "emberRate", 4 }, { "emberY", 196 }, { "emberLife", 5 },
             });
-            // the glow's alpha is computed each frame; only its rgb was a literal
-            var glow = so.FindProperty("timing.glow").colorValue;
-            Assert.AreEqual(1f, glow.r, 1e-4f, "timing.glow.r"); Assert.AreEqual(0.55f, glow.g, 1e-4f, "timing.glow.g"); Assert.AreEqual(0.2f, glow.b, 1e-4f, "timing.glow.b");
-            AssertVec2(so, "timing.emberX", 120, 520); AssertVec2(so, "timing.emberVx", -6, 6); AssertVec2(so, "timing.emberVy", 18, 42);
+            AssertVec2(so, "timing.emberX", 245, 395); AssertVec2(so, "timing.emberVx", -5, 5); AssertVec2(so, "timing.emberVy", 15, 33);
             AssertRgba(so, "timing.ember", new Color(2.2f, 1.2f, 0.4f, 0.9f));
         }
 

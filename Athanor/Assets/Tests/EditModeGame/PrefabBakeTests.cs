@@ -340,7 +340,7 @@ namespace Athanor.Tests
         const string PausePrefab = "Assets/Prefabs/Views/Pause.prefab";
 
         static Clickable PauseClick(GameObject root, string dialog, string button) =>
-            root.transform.Find(dialog).Find("Button " + button).GetComponent<Clickable>();
+            root.transform.Find(dialog + "/" + button).GetComponent<Clickable>();
 
         [Test]
         public void Open_PausePrefab_ShowsTheMenu()
@@ -353,7 +353,7 @@ namespace Athanor.Tests
 
                 Assert.IsTrue(menu.Open());
 
-                Assert.IsTrue(f.Root.transform.Find("Pause menu").gameObject.activeSelf);
+                Assert.IsTrue(f.Root.transform.Find("Menu").gameObject.activeSelf);
                 Assert.IsTrue(menu.IsOpen);
                 Assert.AreEqual(0f, Time.timeScale);
             }
@@ -370,7 +370,7 @@ namespace Athanor.Tests
                 menu.Bind(new Settings());
                 menu.Open();
 
-                PauseClick(f.Root, "Pause menu", "ui.pause.resume").onClick();
+                PauseClick(f.Root, "Menu/Window/Actions", "Resume").onClick();
 
                 Assert.IsFalse(menu.IsOpen);
                 Assert.AreEqual(1f, Time.timeScale);
@@ -387,9 +387,9 @@ namespace Athanor.Tests
                 var menu = f.Get<PauseMenu>();
                 menu.Bind(new Settings());
                 menu.Open();
-                PauseClick(f.Root, "Pause menu", "ui.pause.quit").onClick();
+                PauseClick(f.Root, "Menu/Window/Actions", "Leave").onClick();
 
-                PauseClick(f.Root, "Quit confirm", "ui.common.cancel").onClick();
+                PauseClick(f.Root, "Menu/Window/Leave Question", "Stay").onClick();
 
                 Assert.IsFalse(menu.Confirming);
                 Assert.IsTrue(menu.IsOpen);
@@ -409,7 +409,7 @@ namespace Athanor.Tests
                 menu.Open();
 
                 // the full-screen shade is the first child of the menu; its click is "a click outside"
-                f.Root.transform.Find("Pause menu").GetChild(0).GetComponent<Clickable>().onClick();
+                f.Root.transform.Find("Menu").GetChild(0).GetComponent<Clickable>().onClick();
 
                 Assert.IsFalse(menu.IsOpen);
                 Assert.AreEqual(1f, Time.timeScale);
@@ -578,7 +578,7 @@ namespace Athanor.Tests
 
         const string TitlePrefab = "Assets/Prefabs/Views/Title.prefab";
 
-        static Clickable TitleClick(GameObject root, string button) => root.transform.Find("Button " + button).GetComponent<Clickable>();
+        static Clickable TitleClick(GameObject root, string button) => root.transform.Find(button).GetComponent<Clickable>();
 
         static T TitleField<T>(TitleView view, string name) =>
             (T)typeof(TitleView).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(view);
@@ -610,7 +610,7 @@ namespace Athanor.Tests
                 view.Bind(new Settings(), TestFx.Make(f.Root.transform));
                 view.Open(0, 0, 0, 0);
 
-                TitleClick(f.Root, "ui.title.begin").onClick();
+                TitleClick(f.Root, "Menu/Begin").onClick();
 
                 Assert.IsTrue(view.BeginPressed);
             }
@@ -627,20 +627,20 @@ namespace Athanor.Tests
                 var view = f.Get<TitleView>();
                 view.Bind(settings, TestFx.Make(f.Root.transform));
                 view.Open(0, 0, 0, 0);
-                int closed = 0;
-                view.SettingsClosed += () => closed++;
+                int changed = 0;
+                view.SettingsChanged += () => changed++;
 
-                TitleClick(f.Root, "ui.title.settings").onClick();
+                TitleClick(f.Root, "Menu/Settings").onClick();
                 Assert.IsTrue(view.Asking);
-                f.Root.transform.Find("Settings").Find("Rows").Find("cell language").Find("hit").GetComponent<Clickable>().onClick();
+                f.Root.transform.Find("Settings/Window/Language/Vietnamese").GetComponent<Clickable>().onClick();
 
                 Assert.IsTrue(Loc.Vi);
                 Assert.AreEqual(Loc.Vietnamese, settings.language);
 
-                f.Root.transform.Find("Settings").Find("Button ui.common.back").GetComponent<Clickable>().onClick();
+                f.Root.transform.Find("Settings/Window/Footer/Done").GetComponent<Clickable>().onClick();
 
                 Assert.IsFalse(view.Asking);
-                Assert.AreEqual(1, closed);
+                Assert.AreEqual(1, changed);
             }
             finally { f.Destroy(); }
         }
@@ -656,14 +656,14 @@ namespace Athanor.Tests
                 view.Open(0, 0, 0, 0);
                 int reset = 0;
                 view.ResetConfirmed += () => reset++;
-                TitleClick(f.Root, "ui.title.settings").onClick();
+                TitleClick(f.Root, "Menu/Settings").onClick();
 
-                TitleField<Label>(view, "resetLabel").GetComponent<Clickable>().onClick();
-                Assert.IsTrue(f.Root.transform.Find("Confirm").gameObject.activeSelf);
-                f.Root.transform.Find("Confirm").Find("Button ui.title.erase").GetComponent<Clickable>().onClick();
+                TitleClick(f.Root, "Settings/Window/Footer/Erase Progress").onClick();
+                Assert.IsTrue(f.Root.transform.Find("Settings/Erase Question").gameObject.activeSelf);
+                f.Root.transform.Find("Settings/Erase Question/Answers/Erase").GetComponent<Clickable>().onClick();
 
                 Assert.AreEqual(1, reset);
-                Assert.IsFalse(f.Root.transform.Find("Confirm").gameObject.activeSelf);
+                Assert.IsFalse(f.Root.transform.Find("Settings/Erase Question").gameObject.activeSelf);
             }
             finally { f.Destroy(); }
         }
@@ -680,10 +680,10 @@ namespace Athanor.Tests
                 bool? answer = null;
                 view.AskSkip(play => answer = play);
 
-                f.Root.transform.Find("Skip").Find("Button ui.title.skip_prompt_play").GetComponent<Clickable>().onClick();
+                f.Root.transform.Find("Skip Question/Window/Answers/Play").GetComponent<Clickable>().onClick();
 
                 Assert.AreEqual(true, answer);
-                Assert.IsFalse(f.Root.transform.Find("Skip").gameObject.activeSelf);
+                Assert.IsFalse(f.Root.transform.Find("Skip Question").gameObject.activeSelf);
             }
             finally { f.Destroy(); }
         }

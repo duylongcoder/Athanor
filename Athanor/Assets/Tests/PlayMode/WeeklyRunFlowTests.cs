@@ -8,8 +8,7 @@ using UnityEngine.TestTools;
 namespace Athanor.Tests
 {
     /// <summary>
-    /// The run of the week: in a week not yet asked, Begin offers it; Play it starts the week's seed with the open-by-default unlocks;
-    /// the week is then marked asked, so the next Begin goes straight to a fresh run.
+    /// The run of the week: past the tutorial its note hangs on the title; Play starts the week's seed with the open-by-default unlocks.
     /// </summary>
     public class WeeklyRunFlowTests
     {
@@ -22,12 +21,12 @@ namespace Athanor.Tests
         }
 
         [UnityTest, Timeout(600000)]
-        public IEnumerator Begin_AWeekNotYetAsked_OffersTheWeeksRunAndPlaysIt()
+        public IEnumerator WeeklyNote_PastTheTutorial_PlaysTheWeeksRun()
         {
             // Arrange
             var prefs = new PrefsSnapshot(introSeen: true, tutorialDone: true, weeklyAsked: false);
             int week = WeeklyRun.WeekOf(PrefsSnapshot.Today);
-            bool asked = false; int seed = 0, askedWeek = 0; string unlocks = null, expectedUnlocks = null;
+            bool offered = false; int seed = 0; string unlocks = null, expectedUnlocks = null;
             try
             {
                 yield return MainScene.Load();
@@ -36,15 +35,12 @@ namespace Athanor.Tests
                 yield return WaitFor(() => game.State == FlowState.Title);
                 var title = MainScene.Find<TitleView>();
                 // Act
-                title.RequestBegin();
-                var dialog = title.transform.Find("Skip");
-                yield return WaitFor(() => dialog.gameObject.activeSelf);
-                asked = dialog.gameObject.activeSelf;
-                dialog.Find("Button ui.title.skip_prompt_play").GetComponent<Clickable>().onClick();
+                var note = title.transform.Find("Weekly Note");
+                offered = note.gameObject.activeInHierarchy;
+                note.Find("Play").GetComponent<Clickable>().onClick();
                 yield return WaitFor(() => game.Run != null && (game.State == FlowState.AspectChoice || game.State == FlowState.Bench));
                 seed = game.Run.Seed;
                 unlocks = string.Join(",", game.Run.OpenIds);
-                askedWeek = Save.WeekAsked;
                 expectedUnlocks = string.Join(",", WeeklyRun.UnlocksOf(ContentManager.Instance.Db).Ids);
             }
             finally { Time.timeScale = 1f; prefs.Dispose(); }
@@ -53,10 +49,9 @@ namespace Athanor.Tests
             yield return null;
             LogAssert.ignoreFailingMessages = false;
             // Assert
-            Assert.IsTrue(asked, "Begin did not offer the run of the week");
+            Assert.IsTrue(offered, "the title did not offer the run of the week");
             Assert.AreEqual(WeeklyRun.SeedOf(week), seed);
             Assert.AreEqual(expectedUnlocks, unlocks);
-            Assert.AreEqual(week, askedWeek, "the week was not marked asked");
         }
     }
 }

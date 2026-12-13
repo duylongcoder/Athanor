@@ -75,10 +75,10 @@ namespace Athanor.Tests
             menu.Open();
             menu.Toggle(); menu.Open();                                   // closed, reopened
             // the confirm is reached through the Quit button; drive it as the button does
-            var quit = go.transform.Find("Pause menu").Find("Button ui.pause.quit").GetComponent<Clickable>();
+            var quit = go.transform.Find("Menu/Window/Actions/Leave").GetComponent<Clickable>();
             quit.onClick();
             Assert.IsTrue(menu.Confirming); Assert.AreEqual(0f, Time.timeScale);
-            go.transform.Find("Quit confirm").Find("Button ui.pause.quit_confirm").GetComponent<Clickable>().onClick();
+            go.transform.Find("Menu/Window/Leave Question/Leave").GetComponent<Clickable>().onClick();
             Assert.AreEqual(1f, seen); Assert.AreEqual(1f, Time.timeScale); Assert.IsFalse(menu.IsOpen);
         }
 
@@ -87,7 +87,7 @@ namespace Athanor.Tests
         {
             Assert.IsFalse(menu.IsOpen);
             menu.Toggle(); Assert.IsTrue(menu.IsOpen);
-            go.transform.Find("Pause menu").Find("Button ui.pause.quit").GetComponent<Clickable>().onClick();
+            go.transform.Find("Menu/Window/Actions/Leave").GetComponent<Clickable>().onClick();
             Assert.IsTrue(menu.Confirming);
             menu.Toggle(); Assert.IsTrue(menu.IsOpen); Assert.IsFalse(menu.Confirming); Assert.AreEqual(0f, Time.timeScale);
             menu.Toggle(); Assert.IsFalse(menu.IsOpen); Assert.AreEqual(1f, Time.timeScale);
@@ -114,48 +114,50 @@ namespace Athanor.Tests
         }
 
         [Test]
-        public void VibrationButton_NoHaptics_IsHidden()
+        public void Settings_OpenOnTop_AndEscComesBackToTheMenu_StillPaused()
         {
-            var b = go.transform.Find("Pause menu").Find("Button ui.pause.vibration").gameObject;
-            Haptics.ForceSupported = false; menu.Open(); Assert.IsFalse(b.activeSelf); menu.Close();
-            Haptics.ForceSupported = true; menu.Open(); Assert.IsTrue(b.activeSelf); menu.Close();
-        }
-
-        [Test]
-        public void SoundAndMusicButtons_StepAndWrap_AndSayTheLevel()
-        {
-            var s = new Settings { sfx = 9, music = 10 };
-            menu.Bind(s);
             int saved = 0; menu.SettingsChanged += () => saved++;
             menu.Open();
-            var sfx = go.transform.Find("Pause menu").Find("Button ui.pause.sfx").GetComponent<Clickable>();
-            var music = go.transform.Find("Pause menu").Find("Button ui.pause.music").GetComponent<Clickable>();
-            sfx.onClick(); Assert.AreEqual(10, s.sfx); Assert.AreEqual(10, Sfx.Volume);
-            Assert.AreEqual("Sound: 10", sfx.GetComponent<UiButton>().Text.Text);
-            sfx.onClick(); Assert.AreEqual(0, s.sfx); Assert.AreEqual("Sound: 0", sfx.GetComponent<UiButton>().Text.Text);
-            music.onClick(); Assert.AreEqual(0, s.music); Assert.AreEqual("Music: 0", music.GetComponent<UiButton>().Text.Text);
-            Assert.AreEqual(3, saved, "each press asks the owner to save");
-            Sfx.ResetStatics();
+            go.transform.Find("Menu/Window/Actions/Settings").GetComponent<Clickable>().onClick();
+            var settings = go.GetComponentInChildren<SettingsView>(true);
+            Assert.IsTrue(settings.IsOpen); Assert.IsFalse(go.transform.Find("Menu").gameObject.activeSelf);
+            settings.Flip(SettingsView.Option.Sway); Assert.AreEqual(1, saved);
+            menu.Toggle();
+            Assert.IsFalse(settings.IsOpen); Assert.IsTrue(go.transform.Find("Menu").gameObject.activeSelf);
+            Assert.IsTrue(menu.IsOpen); Assert.AreEqual(0f, Time.timeScale);
         }
 
         [Test]
-        public void TwoColumns_WithoutVibration_SitWhereTheSpecSaysAndNothingMoves()
+        public void Journal_StepsAside_TimeStaysStopped_AndEscIsTheJournals()
         {
-            var menuRoot = go.transform.Find("Pause menu");
-            System.Func<string, Vector3> at = n => menuRoot.Find(n).position;
-            Haptics.ForceSupported = true; menu.Open(); menu.Close();
-            Assert.AreEqual(Px.Mid(184, 125, 120, 26), at("Button ui.pause.resume"));
-            Assert.AreEqual(Px.Mid(184, 155, 120, 26), at("Button ui.title.how_to_play"));
-            Assert.AreEqual(Px.Mid(184, 197, 120, 26), at("Button ui.pause.quit"));
-            Assert.AreEqual(Px.Mid(336, 125, 120, 26), at("Button ui.pause.sfx"));
-            Assert.AreEqual(Px.Mid(336, 155, 120, 26), at("Button ui.pause.music"));
-            Assert.AreEqual(Px.Mid(336, 185, 120, 26), at("Button ui.pause.vibration"));
-            var before = at("Button ui.pause.quit");
-            Haptics.ForceSupported = false; menu.Open();
-            Assert.IsFalse(menuRoot.Find("Button ui.pause.vibration").gameObject.activeSelf);
-            Assert.AreEqual(before, at("Button ui.pause.quit"), "Vibration hides without moving the others");
-            Assert.AreEqual(Px.Mid(336, 155, 120, 26), at("Button ui.pause.music"));
-            menu.Close();
+            int asked = 0; menu.JournalClicked += () => { asked++; menu.StepAside(); };
+            menu.Open();
+            go.transform.Find("Menu/Window/Actions/Journal").GetComponent<Clickable>().onClick();
+            Assert.AreEqual(1, asked);
+            menu.Toggle();
+            Assert.IsTrue(menu.IsOpen); Assert.AreEqual(0f, Time.timeScale);
+            menu.Return();
+            Assert.IsTrue(go.transform.Find("Menu").gameObject.activeSelf);
+        }
+
+        [Test]
+        public void Journal_InTheTutorial_IsGreyed()
+        {
+            menu.CanRead = () => false; menu.Open();
+            Assert.IsTrue(go.transform.Find("Menu/Window/Actions/Journal").GetComponent<UiButton>().Disabled);
+        }
+
+        [Test]
+        public void Run_ShowsOneRowPerCatalystHeld()
+        {
+            var db = new ContentDb(ContentAssets.Data());
+            var run = new RunState(db, new Journal(), 5);
+            MainSceneFixture.Field<System.Collections.Generic.List<CatalystData>>(run, "catalysts").Add(db.Catalysts[0]);
+            menu.Run = () => run; menu.Open();
+            var rows = go.transform.Find("Menu/Window/Run/Catalysts");
+            Assert.IsTrue(rows.GetChild(0).gameObject.activeSelf); Assert.IsFalse(rows.GetChild(1).gameObject.activeSelf);
+            Assert.AreEqual(db.Catalysts[0].name, rows.Find("Catalyst 0/Name").GetComponent<Label>().Text);
+            Assert.AreEqual(Loc.P("ui.pause.slots_free", db.Rules.catalystSlots - 1), go.transform.Find("Menu/Window/Run/Free Slots").GetComponent<Label>().Text);
         }
 
         [Test]
