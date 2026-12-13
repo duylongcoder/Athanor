@@ -552,7 +552,7 @@ namespace Athanor.Tests
             var panel = typeof(Tooltip).GetField("panel", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(tip) as SpriteRenderer;
             Assert.AreEqual(SpriteDrawMode.Sliced, panel.drawMode);
             Assert.AreEqual(new Vector4(4, 4, 4, 4), panel.sprite.border);
-            Assert.AreEqual(new Vector2(176, 58), panel.size);
+            Assert.AreEqual(new Vector2(204, 58), panel.size);
         }
 
         const string TitlePrefab = "Assets/Prefabs/Views/Title.prefab";

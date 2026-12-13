@@ -130,7 +130,7 @@ namespace Athanor.EditorTools
             f.Colors("look.", ("stepOn", "#ffc84a"), ("stepOff", "#3a2619"), ("trackOn", "#3f7a2a"), ("trackOff", "#3a2619"), ("knobOn", "#e8ffc0"), ("knobOff", "#8a7050"), ("nameOver", "#ffe9b0"));
             // the knob's centre from the switch group, which stands on the row's corner
             f.Numbers("look.", ("knobLeft", 202 + 6), ("knobRight", 216 + 6));
-            f.Whole("look.", ("firstRow", first), ("pitch", pitch), ("tightPitch", 20));
+            f.Whole("look.", ("firstRow", first), ("pitch", pitch), ("tightPitch", 19));
         }
 
         // ---------------------------------------------------------------- title

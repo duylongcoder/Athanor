@@ -84,7 +84,7 @@ namespace Athanor.Tests
             var word = (Label)typeof(HudView).GetField("potencyWord", NonPublic).GetValue(hud);
             hud.Tick(0.016f);
             Assert.IsTrue(word.gameObject.activeSelf, "a short number keeps the word");
-            hud.SetPotency(100000000000L, instant: true);
+            hud.SetPotency(1000000000000000L, instant: true);   // 16 digits: at the Hud layout a 12-digit number is 67 px and leaves the word room
             hud.Tick(0.016f);
             Assert.IsFalse(word.gameObject.activeSelf, "a number long enough to run into the target takes the word's place");
             hud.SetPotency(120, instant: true);

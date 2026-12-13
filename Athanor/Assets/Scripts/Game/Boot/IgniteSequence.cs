@@ -131,7 +131,7 @@ namespace Athanor.Game
         /// or the third link of a chain, are 2 (<see cref="IsBig"/>).
         /// </summary>
         public static int TierOf(ReactionEvent e, int chain, long target, float hugeShare, int bigSize, int bigChain) =>
-            e.Surge || e.Exploded || (target > 0 && e.Potency >= hugeShare * target) ? 3 : IsBig(e.Tiles.Length, chain, bigSize, bigChain) ? 2 : 1;
+            e.Surge || e.Exploded || (target > 0 && e.Potency >= (decimal)hugeShare * target) ? 3 : IsBig(e.Tiles.Length, chain, bigSize, bigChain) ? 2 : 1;   // decimal: float 0.4f * 100 is not exactly 40
 
         /// <summary>A reaction that earns the bigger look: bigSize tiles or more, or the link of the chain numbered bigChain (from 0) or later.</summary>
         public static bool IsBig(int size, int chain, int bigSize, int bigChain) => size >= bigSize || chain >= bigChain;

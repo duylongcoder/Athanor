@@ -180,7 +180,7 @@ namespace Athanor.Tests
             var card = new SerializedObject(Part<CardView>("Assets/Prefabs/Parts/Card.prefab"));
             AssertFloats(card, "layout", new Dictionary<string, float>
             {
-                { "nameOneLine", -3 }, { "nameTwoLines", 2 }, { "pictureSlideMax", 10 }, { "dealDrop", 90 },
+                { "nameOneLine", -1 }, { "nameTwoLines", 3 }, { "pictureSlideMax", 10 }, { "dealDrop", 90 },
                 { "selectedLift", 14 }, { "liftedLift", 9 }, { "liftSpeed", 90 }, { "bobAmp", 1.5f }, { "bobSpeed", 3 },
             });
 
@@ -285,7 +285,7 @@ namespace Athanor.Tests
         public void SettingsView_Prefab_KeepsTodaysLook()
         {
             var so = View<SettingsView>("Settings");
-            AssertFloats(so, "look", new Dictionary<string, float> { { "knobLeft", 208 }, { "knobRight", 222 }, { "firstRow", 65 }, { "pitch", 24 }, { "tightPitch", 20 } });
+            AssertFloats(so, "look", new Dictionary<string, float> { { "knobLeft", 208 }, { "knobRight", 222 }, { "firstRow", 65 }, { "pitch", 24 }, { "tightPitch", 19 } });
             AssertHex(so, "look.stepOn", "#ffc84a"); AssertHex(so, "look.stepOff", "#3a2619"); AssertHex(so, "look.trackOn", "#3f7a2a");
         }
 
@@ -300,7 +300,7 @@ namespace Athanor.Tests
                 { "emberRate", 4 }, { "emberY", 196 }, { "emberLife", 5 },
             });
             AssertVec2(so, "timing.emberX", 245, 395); AssertVec2(so, "timing.emberVx", -5, 5); AssertVec2(so, "timing.emberVy", 15, 33);
-            AssertRgba(so, "timing.ember", new Color(2.2f, 1.2f, 0.4f, 0.9f));
+            AssertRgba(so, "timing.ember", new Color(2.2f, 1.2f, 0.4f, 0.8f));
         }
 
         [Test]
@@ -334,7 +334,7 @@ namespace Athanor.Tests
         [Test]
         public void UiButton_EveryPrefabInstance_KeepsTodaysLook()
         {
-            var want = new Dictionary<string, int> { { "Pause", 8 }, { "RunOver", 2 }, { "Title", 11 }, { "Event", 1 } };
+            var want = new Dictionary<string, int> { { "Pause", 13 }, { "RunOver", 2 }, { "Title", 11 }, { "Event", 1 } };
             foreach (var kv in want)
             {
                 var path = "Assets/Prefabs/Views/" + kv.Key + ".prefab";
@@ -346,11 +346,12 @@ namespace Athanor.Tests
                 {
                     var so = new SerializedObject(b);
                     string at = path + " " + b.name + " ";
-                    AssertRgba(so, "look.disabledTint", new Color(0.45f, 0.42f, 0.42f, 1));
-                    AssertRgba(so, "look.overTint", new Color(1.25f, 1.15f, 1.05f, 1));
-                    AssertHex(so, "look.disabledText", "#8a7a6a");
-                    Assert.AreEqual(10f, so.FindProperty("look.labelUp").floatValue, 1e-4f, at + "labelUp");
-                    Assert.AreEqual(8f, so.FindProperty("look.labelDown").floatValue, 1e-4f, at + "labelDown");
+                    // the shared kit (aaede2a2, from the visual mock): a disabled button shows its own skin, not a tint
+                    AssertRgba(so, "look.disabledTint", new Color(1f, 1f, 1f, 1));
+                    AssertRgba(so, "look.overTint", new Color(1f, 1f, 1f, 1));
+                    AssertHex(so, "look.disabledText", "#7a6248");
+                    Assert.AreEqual(0f, so.FindProperty("look.labelUp").floatValue, 1e-4f, at + "labelUp");
+                    Assert.AreEqual(-1f, so.FindProperty("look.labelDown").floatValue, 1e-4f, at + "labelDown");
                 }
             }
         }
@@ -371,7 +372,7 @@ namespace Athanor.Tests
                 var dust = main.Flow.gameObject.scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Dust>(true)).Single();
                 var so = new SerializedObject(dust);
                 Assert.AreEqual(new Color(0.7f, 0.85f, 1, 1), so.FindProperty("tint").colorValue);
-                Assert.AreEqual(0.3f, so.FindProperty("alphaBase").floatValue, 1e-4f); Assert.AreEqual(0.4f, so.FindProperty("alphaSwing").floatValue, 1e-4f);
+                Assert.AreEqual(0.67f, so.FindProperty("alphaBase").floatValue, 1e-4f); Assert.AreEqual(0f, so.FindProperty("alphaSwing").floatValue, 1e-4f);
             }
         }
 

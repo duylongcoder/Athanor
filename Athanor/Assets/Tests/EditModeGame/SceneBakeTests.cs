@@ -21,11 +21,11 @@ namespace Athanor.Tests
         [Test]
         public void TutorialSteps_RedrawAndJournalSteps_MatchTheViews()
         {
-            // the Redraw step lights the button's rectangle (556,88,76,20) plus the area's margin (2)
+            // the Redraw step lights the button's rectangle (552,57,75,30, the mock's place) plus the area's margin (2)
             var tutorial = main.FlowField<TutorialManager>("tutorial");
             tutorial.Bind(main.Flow);
             main.Flow.JournalView.Bind(new ContentDb(ContentAssets.Data()));
-            Assert.AreEqual(new Rect(554, 86, 80, 24), tutorial.Holes(tutorial.Step("3.0"))[0]);
+            Assert.AreEqual(new Rect(550, 55, 79, 34), tutorial.Holes(tutorial.Step("3.0"))[0]);
 
             // the Journal steps light the page's recipe lines, the index line and the hints
             var jv = main.Flow.JournalView;

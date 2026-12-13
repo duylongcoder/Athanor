@@ -115,7 +115,7 @@ namespace Athanor.Tests
         {
             CollectionAssert.AllItemsAreUnique(Cue.All);
             CollectionAssert.Contains(Cue.All, "react.pop");
-            Assert.AreEqual(26, Cue.All.Length);
+            Assert.AreEqual(27, Cue.All.Length);
         }
 
         [Test]

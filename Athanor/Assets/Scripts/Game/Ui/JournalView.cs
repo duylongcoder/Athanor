@@ -263,7 +263,7 @@ namespace Athanor.Game
             bigWell.color = known ? colors.well : colors.wellUnknown;
             bigGlow.enabled = known; bigGlow.color = Kit.Rarity(rarity).Alpha(bigGlow.color.a);
             title.Text = NameOf(m.id);
-            knownGroup.SetActive(known); reactionsGroup.SetActive(known); note.gameObject.SetActive(!known);
+            knownGroup.SetActive(known); reactionsGroup.SetActive(known); unknownGroup.SetActive(false); note.gameObject.SetActive(!known);
             if (!known) { note.Text = Loc.T(m.tier == 0 ? "ui.journal.locked_text" : "ui.journal.empty"); return; }
 
             kindChip.Show(Loc.Upper(Loc.Kind(m.kind)), colors.kindChip, colors.kinds[(int)Enum.Parse(typeof(Kind), m.kind)]);
