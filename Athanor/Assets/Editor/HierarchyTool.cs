@@ -113,10 +113,7 @@ namespace Athanor.EditorTools
             Put(window, "pane", shop, "Window Pane/Window Picture");
             Move(shop, "WindowFx", "Window Pane/Window Effects");
             var effects = shop.Find("Window Pane/Window Effects");
-            Put(window, "motes", effects, "Motes/Dust Mote {0}");
-            Put(window, "drips", effects, "Drips/Drip {0}");
-            Put(window, "glow", effects, "Lights/Amber Glow");
-            Put(window, "point", effects, "Lights/Gold Point");
+            Put(window, "glow", effects, "Lights/Window Glow");
         }
 
         static void Room(Transform room)

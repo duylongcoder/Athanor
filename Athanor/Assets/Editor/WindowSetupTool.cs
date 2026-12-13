@@ -25,7 +25,7 @@ namespace Athanor.EditorTools
 
             var view = new SerializedObject(One<WindowView>());
             var glow = (SpriteRenderer)view.FindProperty("glow").objectReferenceValue;
-            glow.name = "Window glow";
+            glow.name = "Window Glow";
             glow.sortingOrder = ((SpriteRenderer)view.FindProperty("pane").objectReferenceValue).sortingOrder - 1;      // on the wall, behind the glass: in front it washes the scene out
             // the old effects lie with the glow under one depth layer, whatever groups are between them
             var old = glow.GetComponentInParent<DepthLayer>(true).GetComponentsInChildren<SpriteRenderer>(true).Where(r => r != glow).ToArray();
