@@ -19,7 +19,7 @@ namespace Athanor.Game
         /// <summary>Sets the two layers (the builder and tests; the scene serializes them).</summary>
         public void Bind(LoopPlayer musicLayer, LoopPlayer bedLayer) { music = musicLayer; bed = bedLayer; has = false; }
 
-        /// <summary>Hooks the volume settings (0..10) to the layers: music to Settings.music, the bed to Settings.sfx.</summary>
+        /// <summary>Hooks the volume settings (0..10) to the layers: music to Settings.music, the bed to Settings.ambience.</summary>
         public void SetVolumes(System.Func<int> musicVolume, System.Func<int> bedVolume) { music.Volume = musicVolume; bed.Volume = bedVolume; }
 
         /// <summary>Apply the plan for these inputs to both layers, unless they are the same as last time.</summary>
@@ -39,7 +39,7 @@ namespace Athanor.Game
             if (PointerInput.Down) { music.Resume(); bed.Resume(); }
             Tick(game.State, game.SoundDepth, game.SoundInRun, game.Paused, game.Flow.InCutscene, game.IntroScene);
             // spots: only at the bench, with the window in view, not paused and not in a cutscene
-            if (spots != null) spots.Tick(Time.deltaTime, game.WindowPicture, (game.State == FlowState.Bench || game.State == FlowState.Resolving) && !game.Paused && !game.Flow.InCutscene);
+            if (spots != null) spots.Tick(Time.deltaTime, SoundPlan.Group(game.SoundDepth), (game.State == FlowState.Bench || game.State == FlowState.Resolving) && !game.Paused && !game.Flow.InCutscene);
         }
     }
 }

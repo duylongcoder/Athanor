@@ -107,13 +107,14 @@ function trackChecks(t) {
   const names = all.map((x) => x.id);
   if (new Set(names).size !== names.length) fail("tracks.json has duplicate ids");
   sameIds("tracks", names, csIds("SoundPlan.cs", "Track"), "SoundPlan.cs (Track)");
-  const sum = { music: 0, bed: 0 }, bedRms = {};
+  const sum = { music: 0, bed: 0 };
   for (const e of all) {
     const dir = path.join(audio, e.kind === "bed" ? "Ambience" : "Music");
     const w = checkFile(dir, e, e.kind);
     if (!w) continue;
     sum[e.kind] += w.bytes;
-    if (e.kind === "bed") bedRms[e.id] = rms(w.s, 0, w.s.length);
+    const loud = dB(rms(w.s, 0, w.s.length)); // every track of a kind is equally loud (mock visual-2026-12)
+    if (Math.abs(loud - e.rms) > 0.3) fail(`${e.id}: RMS ${loud.toFixed(1)} dBFS, tracks.json says ${e.rms}`);
     const n = w.s.length, rate = w.rate;
     if (e.loop) {
       if (Math.abs(w.s[0] - w.s[n - 1]) / 32767 > 0.01) fail(`${e.id}: loop seam, first and last samples differ by ${(Math.abs(w.s[0] - w.s[n - 1]) / 32767).toFixed(4)} (max 0.01)`);
@@ -127,8 +128,6 @@ function trackChecks(t) {
       if (Math.abs(n / rate - e.length) > 0.5 / rate) fail(`${e.id}: loop is ${n / rate} s, tracks.json says ${e.length} s`);
     } else if (Math.abs(n / rate - e.length) > e.length * 0.1) fail(`${e.id}: one-shot is ${(n / rate).toFixed(2)} s, stated ${e.length} s`);
   }
-  const quiet = bedRms["amb.bed5"]; // plan: bed 5 is near silence, the quietest of the five
-  for (const [id, r] of Object.entries(bedRms)) if (id !== "amb.bed5" && quiet >= r) fail(`amb.bed5 must be the quietest bed (RMS ${dB(quiet).toFixed(1)} dB vs ${id} ${dB(r).toFixed(1)} dB)`);
   for (const [kind, dir] of [["music", "Music"], ["bed", "Ambience"]]) {
     const d = path.join(audio, dir);
     if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) if (f.endsWith(".wav") && !all.some((x) => x.kind === kind && `${x.id}.wav` === f)) fail(`${dir}/${f} is not in tracks.json`);

@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6627eb92abc0a6a495e9acba0c4903f, type: 3}
+  m_Name: plasma-explosion
+  m_EditorClassIdentifier: Athanor.Game::Athanor.Game.FlipbookSheet
+  frames:
+  - {fileID: -159189415, guid: 0c6e77540b05545dd9911bfed9ed69eb, type: 3}
+  - {fileID: -1035235848, guid: 0c6e77540b05545dd9911bfed9ed69eb, type: 3}
+  - {fileID: 516257416, guid: 0c6e77540b05545dd9911bfed9ed69eb, type: 3}
+  - {fileID: -920610018, guid: 0c6e77540b05545dd9911bfed9ed69eb, type: 3}
+  - {fileID: 2708763, guid: 0c6e77540b05545dd9911bfed9ed69eb, type: 3}
+  - {fileID: -988900557, guid: 0c6e77540b05545dd9911bfed9ed69eb, type: 3}
+  - {fileID: -2147260102, guid: 0c6e77540b05545dd9911bfed9ed69eb, type: 3}
+  - {fileID: 204633911, guid: 0c6e77540b05545dd9911bfed9ed69eb, type: 3}
+  - {fileID: 873763213, guid: 0c6e77540b05545dd9911bfed9ed69eb, type: 3}
+  - {fileID: -277598332, guid: 0c6e77540b05545dd9911bfed9ed69eb, type: 3}
+  durations:
+  - 0.066
+  - 0.066
+  - 0.066
+  - 0.066
+  - 0.066
+  - 0.066
+  - 0.066
+  - 0.066
+  - 0.066
+  - 0.066
+  loop: 0

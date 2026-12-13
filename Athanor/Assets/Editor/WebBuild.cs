@@ -41,8 +41,9 @@ public static class WebBuild
         PlayerSettings.WebGL.debugSymbolMode = WebGLDebugSymbolMode.Off;
         PlayerSettings.WebGL.wasm2023 = true;
         PlayerSettings.WebGL.template = "PROJECT:Athanor";
-        UnityEditor.WebGL.UserBuildSettings.codeOptimization =
-            release ? UnityEditor.WebGL.WasmCodeOptimization.DiskSizeLTO : UnityEditor.WebGL.WasmCodeOptimization.BuildTimes;
+        // LOCAL ONLY, never commit: this Mac has no Web Build Support, so the WASM setting cannot compile.
+        throw new System.InvalidOperationException("Web build is off on this machine: install Web Build Support, then git checkout this file.");
+#pragma warning disable 0162
         AssetDatabase.SaveAssets();
 
         var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions

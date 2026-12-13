@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6627eb92abc0a6a495e9acba0c4903f, type: 3}
+  m_Name: crit-hit
+  m_EditorClassIdentifier: Athanor.Game::Athanor.Game.FlipbookSheet
+  frames:
+  - {fileID: 738516634, guid: 64876ccda7b4648f2a2a4bb5465d8e8b, type: 3}
+  - {fileID: -1337486861, guid: 64876ccda7b4648f2a2a4bb5465d8e8b, type: 3}
+  - {fileID: -87925851, guid: 64876ccda7b4648f2a2a4bb5465d8e8b, type: 3}
+  - {fileID: -2065339454, guid: 64876ccda7b4648f2a2a4bb5465d8e8b, type: 3}
+  - {fileID: 390413300, guid: 64876ccda7b4648f2a2a4bb5465d8e8b, type: 3}
+  - {fileID: 1451512833, guid: 64876ccda7b4648f2a2a4bb5465d8e8b, type: 3}
+  - {fileID: -872482177, guid: 64876ccda7b4648f2a2a4bb5465d8e8b, type: 3}
+  - {fileID: 1918912067, guid: 64876ccda7b4648f2a2a4bb5465d8e8b, type: 3}
+  - {fileID: 1444578160, guid: 64876ccda7b4648f2a2a4bb5465d8e8b, type: 3}
+  - {fileID: 448466184, guid: 64876ccda7b4648f2a2a4bb5465d8e8b, type: 3}
+  - {fileID: -2047885155, guid: 64876ccda7b4648f2a2a4bb5465d8e8b, type: 3}
+  - {fileID: 1444551953, guid: 64876ccda7b4648f2a2a4bb5465d8e8b, type: 3}
+  - {fileID: 833643091, guid: 64876ccda7b4648f2a2a4bb5465d8e8b, type: 3}
+  - {fileID: 547218070, guid: 64876ccda7b4648f2a2a4bb5465d8e8b, type: 3}
+  durations:
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  - 0.033
+  loop: 0

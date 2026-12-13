@@ -43,8 +43,8 @@ public static class ArtLibraryBuilder
         lib.text = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Art/Fonts/ArkPixel10.asset");
         lib.lit = AssetDatabase.LoadAssetAtPath<Material>(UrpMaterials + "Sprite-Lit-Default.mat");
         lib.unlit = AssetDatabase.LoadAssetAtPath<Material>(UrpMaterials + "Sprite-Unlit-Default.mat");
-        var glow = AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/ParticleGlow.mat");
-        lib.glow = glow;
+        // not Resources/ParticleGlow.mat: that one is for meshes and reads vertex colours only, so a SpriteRenderer's colour is lost (all white)
+        lib.glow = AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Shaders/Glow.mat");
         EditorUtility.SetDirty(lib);
         return lib;
     }

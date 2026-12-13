@@ -1,0 +1,641 @@
+fileFormatVersion: 2
+guid: 0c6e77540b05545dd9911bfed9ed69eb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8975533847832637318
+    second: plasma-explosion_0
+  - first:
+      213: 3929756382927627778
+    second: plasma-explosion_1
+  - first:
+      213: -5339573645083025292
+    second: plasma-explosion_2
+  - first:
+      213: 4380113650214371103
+    second: plasma-explosion_3
+  - first:
+      213: 8395449598786809495
+    second: plasma-explosion_4
+  - first:
+      213: 4485966066325338235
+    second: plasma-explosion_5
+  - first:
+      213: -4808053970508483282
+    second: plasma-explosion_6
+  - first:
+      213: -884877892930577050
+    second: plasma-explosion_7
+  - first:
+      213: -3045058704378346118
+    second: plasma-explosion_8
+  - first:
+      213: 6997792967565540455
+    second: plasma-explosion_9
+  - first:
+      213: -8720237239237316555
+    second: plasma-explosion_10
+  - first:
+      213: 6974888291752829747
+    second: plasma-explosion_11
+  - first:
+      213: 4228306247355560790
+    second: plasma-explosion_12
+  - first:
+      213: 6113496276967639428
+    second: plasma-explosion_13
+  - first:
+      213: -399094611327711884
+    second: plasma-explosion_14
+  - first:
+      213: -1236282466992536206
+    second: plasma-explosion_15
+  - first:
+      213: 5088744848479858155
+    second: plasma-explosion_16
+  - first:
+      213: 7858248273628793582
+    second: plasma-explosion_17
+  - first:
+      213: 1358493287329722704
+    second: plasma-explosion_18
+  - first:
+      213: 459246234973027437
+    second: plasma-explosion_19
+  - first:
+      213: 3496058582419086874
+    second: plasma-explosion_20
+  - first:
+      213: 5087102737567089261
+    second: plasma-explosion_21
+  - first:
+      213: 1638414009130223858
+    second: plasma-explosion_22
+  - first:
+      213: 4143385080747520694
+    second: plasma-explosion_23
+  - first:
+      213: -360397694717982552
+    second: plasma-explosion_24
+  - first:
+      213: 7855348220301929212
+    second: plasma-explosion_25
+  - first:
+      213: -1797952546106732485
+    second: plasma-explosion_26
+  - first:
+      213: -523463534026349143
+    second: plasma-explosion_27
+  - first:
+      213: 4094905239491993955
+    second: plasma-explosion_28
+  - first:
+      213: 7880584960543425644
+    second: plasma-explosion_29
+  - first:
+      213: -1726800032678071470
+    second: plasma-explosion_30
+  - first:
+      213: -6012528974604892263
+    second: plasma-explosion_31
+  - first:
+      213: 7636664166591722488
+    second: plasma-explosion_32
+  - first:
+      213: 2693340985305877667
+    second: plasma-explosion_33
+  - first:
+      213: 5992077424519696953
+    second: plasma-explosion_34
+  - first:
+      213: -5986012862768373802
+    second: plasma-explosion_35
+  - first:
+      213: 3206842144306592240
+    second: plasma-explosion_36
+  - first:
+      213: -4829352027191033309
+    second: plasma-explosion_37
+  - first:
+      213: -3351553670141943858
+    second: plasma-explosion_38
+  - first:
+      213: 466066354267288174
+    second: plasma-explosion_39
+  - first:
+      213: 2216310256684612617
+    second: plasma-explosion_40
+  - first:
+      213: -8635753522619594606
+    second: plasma-explosion_41
+  - first:
+      213: -7666304375268874684
+    second: plasma-explosion_42
+  - first:
+      213: -6031396745599130268
+    second: plasma-explosion_43
+  - first:
+      213: 6984304240544643625
+    second: plasma-explosion_44
+  - first:
+      213: 7148373468559777483
+    second: plasma-explosion_45
+  - first:
+      213: -3459473581003820046
+    second: plasma-explosion_46
+  - first:
+      213: -9005869969930164863
+    second: plasma-explosion_47
+  - first:
+      213: 7337183339878941476
+    second: plasma-explosion_48
+  - first:
+      213: -3075188617539958362
+    second: plasma-explosion_49
+  - first:
+      213: -2232704076509318579
+    second: plasma-explosion_50
+  - first:
+      213: 3131229290201929302
+    second: plasma-explosion_51
+  - first:
+      213: 1294754965566342053
+    second: plasma-explosion_52
+  - first:
+      213: 5937299592939787246
+    second: plasma-explosion_53
+  - first:
+      213: -4121214929864438814
+    second: plasma-explosion_54
+  - first:
+      213: -5858013291952041276
+    second: plasma-explosion_55
+  - first:
+      213: 813077022285702556
+    second: plasma-explosion_56
+  - first:
+      213: 7983870435311780036
+    second: plasma-explosion_57
+  - first:
+      213: -424287192992422702
+    second: plasma-explosion_58
+  - first:
+      213: 4744674335280088141
+    second: plasma-explosion_59
+  - first:
+      213: 7131544154375892815
+    second: plasma-explosion_60
+  - first:
+      213: -125916236913865141
+    second: plasma-explosion_61
+  - first:
+      213: -4031447736305280087
+    second: plasma-explosion_62
+  - first:
+      213: 5787538578469582928
+    second: plasma-explosion_63
+  - first:
+      213: 2264097019220481611
+    second: plasma-explosion_64
+  - first:
+      213: -3612315027157544073
+    second: plasma-explosion_65
+  - first:
+      213: -6885423471502910171
+    second: plasma-explosion_66
+  - first:
+      213: 2327008199518313393
+    second: plasma-explosion_67
+  - first:
+      213: 1087358653453475391
+    second: plasma-explosion_68
+  - first:
+      213: -4490023025511656836
+    second: plasma-explosion_69
+  - first:
+      213: -146796383243415538
+    second: plasma-explosion_70
+  - first:
+      213: 7552021445669775596
+    second: plasma-explosion_71
+  - first:
+      213: 7265707798342026787
+    second: plasma-explosion_72
+  - first:
+      213: -2018116083955017643
+    second: plasma-explosion_73
+  - first:
+      213: -511033676021909332
+    second: plasma-explosion_74
+  - first:
+      213: 5220803138358887797
+    second: plasma-explosion_75
+  - first:
+      213: 4327720081063686364
+    second: plasma-explosion_76
+  - first:
+      213: -981080566831846081
+    second: plasma-explosion_77
+  - first:
+      213: -6161574264138886451
+    second: plasma-explosion_78
+  - first:
+      213: 4420418854315413226
+    second: plasma-explosion_79
+  - first:
+      213: -5547142901305476920
+    second: plasma-explosion_80
+  - first:
+      213: 6817620150660498582
+    second: plasma-explosion_81
+  - first:
+      213: -3926021601894245417
+    second: plasma-explosion_82
+  - first:
+      213: 4349639814022792037
+    second: plasma-explosion_83
+  - first:
+      213: 7930534599219230498
+    second: plasma-explosion_84
+  - first:
+      213: 4153614921837439870
+    second: plasma-explosion_85
+  - first:
+      213: -1266882255345581746
+    second: plasma-explosion_86
+  - first:
+      213: -2410686516972476761
+    second: plasma-explosion_87
+  - first:
+      213: 3137393580400167241
+    second: plasma-explosion_88
+  - first:
+      213: -6715773828902786243
+    second: plasma-explosion_89
+  - first:
+      213: -9039885557637866755
+    second: plasma-explosion_90
+  - first:
+      213: -5533393450290422515
+    second: plasma-explosion_91
+  - first:
+      213: 3267915467953420520
+    second: plasma-explosion_92
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: plasma-explosion_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 183
+        width: 199
+        height: 183
+      alignment: 9
+      pivot: {x: 0.50753766, y: 0.49726775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acf0b07608150485eb99c216d41e3f1b
+      internalID: -159189415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plasma-explosion_001
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 183
+        width: 199
+        height: 183
+      alignment: 9
+      pivot: {x: 0.50753766, y: 0.49726775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9578e5a6aace447e0aae3888f99c8b23
+      internalID: -1035235848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plasma-explosion_002
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 183
+        width: 199
+        height: 183
+      alignment: 9
+      pivot: {x: 0.50753766, y: 0.49726775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a6201c59102449058dd5205176279cd
+      internalID: 516257416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plasma-explosion_003
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 183
+        width: 199
+        height: 183
+      alignment: 9
+      pivot: {x: 0.50753766, y: 0.49726775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ea361c19e9494f35b1ebddf26a61f09
+      internalID: -920610018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plasma-explosion_004
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 183
+        width: 199
+        height: 183
+      alignment: 9
+      pivot: {x: 0.50753766, y: 0.49726775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f2779ad2eba14304b18b110921c4c52
+      internalID: 2708763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plasma-explosion_005
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 199
+        height: 183
+      alignment: 9
+      pivot: {x: 0.50753766, y: 0.49726775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 765984e571a614d23a99d018022ecc3f
+      internalID: -988900557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plasma-explosion_006
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 0
+        width: 199
+        height: 183
+      alignment: 9
+      pivot: {x: 0.50753766, y: 0.49726775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42210815f483d43f6bf1069bf626ed18
+      internalID: -2147260102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plasma-explosion_007
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 0
+        width: 199
+        height: 183
+      alignment: 9
+      pivot: {x: 0.50753766, y: 0.49726775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bef30a485d55405fa269481140263df
+      internalID: 204633911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plasma-explosion_008
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 0
+        width: 199
+        height: 183
+      alignment: 9
+      pivot: {x: 0.50753766, y: 0.49726775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d67522ef809842148ca8d0a6a7f793d
+      internalID: 873763213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plasma-explosion_009
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 0
+        width: 199
+        height: 183
+      alignment: 9
+      pivot: {x: 0.50753766, y: 0.49726775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8aff946f701b1431a964203618cfdf3b
+      internalID: -277598332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ed62e51448a164103b36c1a7c4b18ad8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      plasma-explosion_000: -159189415
+      plasma-explosion_001: -1035235848
+      plasma-explosion_002: 516257416
+      plasma-explosion_003: -920610018
+      plasma-explosion_004: 2708763
+      plasma-explosion_005: -988900557
+      plasma-explosion_006: -2147260102
+      plasma-explosion_007: 204633911
+      plasma-explosion_008: 873763213
+      plasma-explosion_009: -277598332
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
