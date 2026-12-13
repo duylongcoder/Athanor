@@ -14,13 +14,14 @@ Tuỳ chọn: `--players 30 --runs 200 --seed 0 --port 5078 --out file.html --pa
 
 Sau khi đổi content: `Athanor > Content > Write Snapshot` trong Unity, rồi chạy lại.
 
-## Luật rủi ro đang thử (`risk`)
+## Luật rủi ro (`risk`)
 
 Quá nhiệt, Ôm Seed, lá úp (Bọc kín) và chương ending. Thiết kế: SecondBrain `03-Projects/Athanor/01-Design/2026-12-11-risk-and-deep-endgame-design.md`.
-Không có `risk` trong file params thì mọi luật này tắt. `{"risk":{}}` bật tất cả với số khởi đầu; ghi đè từng số theo tên trường trong `Risk.cs`,
+Luật nằm trong game (`RiskRules`, `RunRisk.cs`); không có `risk` trong file params thì chạy với số đã duyệt, như game. Ghi đè từng số theo tên trường trong `Risk.cs`,
 ví dụ `{"risk":{"plantAt":0.15,"boomLimit":0.3}}`. Tắt từng luật: `"overheat":false`, `"carry":false`, `"sealedCard":false`.
 
-- `plantAt`: bot trồng khi tỉ lệ nứt kế tiếp vượt mức này. 0: trồng ngay. 1: không bao giờ tự trồng.
+- Tỉ lệ được làm tròn về phần trăm nguyên, như game. `skillCut`, `skillMax` đã bỏ (chủ dự án 2026-12-12).
+- `plantAt`: bot trồng khi tỉ lệ nứt kế tiếp vượt mức này. 0: trồng ngay. 1: chỉ trồng khi không ôm tiếp được.
 - `boomLimit`: bot không bấm Ignite khi bàn dễ Nổ hơn mức này, trừ lượt cuối của depth khi chưa đủ điểm.
 - Kết quả mỗi config có thêm `overheat`, `carry`, `sealedCard`, `chapters`.
 - Khi ôm Seed, `seedDepth` và `seedAt` là depth làm ra Seed, không phải depth kết thúc run.

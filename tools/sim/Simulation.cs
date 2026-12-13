@@ -35,7 +35,7 @@ public sealed class Params
     public double chanceB { get; set; } = 3;
     /// <summary>Descent counts at most this many depths below the first; 0: no cap (the game today).</summary>
     public int descentCap { get; set; }
-    /// <summary>The risk rules (Risk.cs); null: off, the game as it is today.</summary>
+    /// <summary>The risk rules (Risk.cs); null: the approved values, as the game has them.</summary>
     public RiskParams risk { get; set; }
 }
 
@@ -77,15 +77,16 @@ public static class Simulation
         Range("handBase", p.handBase.Value, r.handMin, 12); Range("catalystSlots", p.catalystSlots.Value, 1, 12); Range("offerSize", p.offerSize.Value, 1, 6);
         Range("eventEvery", p.eventEvery.Value, 0, 100); Range("firstReactionMult", p.firstReactionMult.Value, 1, 10);
         Range("chanceA", p.chanceA, 0, 1); Range("chanceB", p.chanceB, 0.1, 20); Range("descentCap", p.descentCap, 0, 100);
-        if (p.risk is RiskParams k)
+        var k = p.risk ??= new RiskParams();
         {
             Range("heatFloor", k.heatFloor, 0, 100); Range("heatOver", k.heatOver, 0, 100); Range("bangMult", k.bangMult, 1, 20);
             Range("bangPer", k.bangPer, 0, 1); Range("bangCap", k.bangCap, 0, 1); Range("boomPer", k.boomPer, 0, 1); Range("boomCap", k.boomCap, 0, 1); Range("boomLimit", k.boomLimit, 0, 1);
             Range("crackEvery", k.crackEvery, 1, 100); Range("carryMult", k.carryMult, 0, 10);
             Range("crackA", k.crackA, 0, 1); Range("crackB", k.crackB, 0, 1); Range("crackCap", k.crackCap, 0, 1);
-            Range("skillCut", k.skillCut, 0, 1); Range("skillMax", k.skillMax, 0, 1); Range("plantAt", k.plantAt, 0, 1);
+            Range("plantAt", k.plantAt, 0, 1);
             Range("ash", k.ash, 0, 1); Range("legendPer", k.legendPer, 0, 1); Range("legendCap", k.legendCap, 0, 1); Range("legendFrom", k.legendFrom, 0, 100); Range("chapterEvery", k.chapterEvery, 1, 100); Range("chapterMax", k.chapterMax, 1, 8);
         }
+        r.risk = k.ToData();
 
         d.depthTargets = p.targets; d.targetGrowth = (float)p.targetGrowth.Value; r.potencyByTier = p.potencyByTier;
         r.trials = p.trials.Value; r.trialsFinalDepth = p.trialsFinalDepth.Value; r.redraws = p.redraws.Value; r.handBase = p.handBase.Value;
@@ -211,14 +212,14 @@ public static class Simulation
             var career = Sim.Play(db, false, player, p.runs, random: type == "random", casual: type == "free", start: journal, who: profile,
                 ignited: (run, o) => { current.Potency[run.Depth] = run.Potency; current.Ignites++; if (run.MadeSeed != null && current.SeedIgnites == 0) current.SeedIgnites = current.Ignites;
                     Interlocked.Increment(ref ignites);
-                    if (o.Overheated > 0) current.Hot++;
-                    current.Bangs += o.Events.Count(e => e.Bang);
+                    if (o.Events.Any(e => e.Over > 0)) current.Hot++;
+                    current.Bangs += o.Events.Count(e => e.Surge);
                     if (o.Exploded) { current.Booms++; current.StartersLost += o.StartersLost; if (o.Gained != 0 || o.RackGained != 0) current.KeptAfterBoom++; }
                 },
                 ended: run =>
                 {
                     current.Depth = run.Depth; current.Seed = run.MadeSeed != null;
-                    current.SeedDepth = run.SeedHeld != null ? run.SeedDepth : run.Depth;   // carried: where it was made, not where the run ended
+                    current.SeedDepth = run.MadeSeed != null ? run.SeedDepth : run.Depth;   // where it was made, not where the run ended
                     current.Plant = run.PlantDepth; current.Cracked = run.Cracked; current.CrackRolls = run.CrackRolls;
                     current.SealedOffered = run.SealedOffered; current.SealedTaken = run.SealedTaken; current.SealedAsh = run.SealedAsh; current.SealedFull = run.SealedFull;
                     current.SealedTakenFull = run.SealedTakenFull; current.SealedSwapped = run.SealedSwapped; current.LostToAsh = run.LostToAsh;
@@ -282,16 +283,16 @@ public static class Simulation
             }).ToArray(),
             endDepth = Enumerable.Range(1, db.FinalDepth).Select(d => all.Count(x => x.Depth == d)).ToArray(),
             score, progress, catalysts,
-            carry = p.risk == null || !p.risk.carry ? null : Carried(all, db.FinalDepth),
-            chapters = p.risk == null || !p.risk.carry ? null : ChapterRuns(all, db.FinalDepth, p.risk),
-            sealedCard = p.risk == null || !p.risk.sealedCard ? null : new
+            carry = !p.risk.carry ? null : Carried(all, db.FinalDepth),
+            chapters = !p.risk.carry ? null : ChapterRuns(all, db.FinalDepth, p.risk),
+            sealedCard = !p.risk.sealedCard ? null : new
             {
                 offered = all.Sum(x => x.SealedOffered), taken = all.Sum(x => x.SealedTaken), ashes = all.Sum(x => x.SealedAsh), offeredFull = all.Sum(x => x.SealedFull),
                 takenRate = Pct(all.Sum(x => x.SealedTaken), all.Sum(x => x.SealedOffered)), ashRate = Pct(all.Sum(x => x.SealedAsh), all.Sum(x => x.SealedTaken)),
                 takenFullRate = Pct(all.Sum(x => x.SealedTakenFull), all.Sum(x => x.SealedFull)), swapRate = Pct(all.Sum(x => x.SealedSwapped), all.Sum(x => x.SealedTakenFull)),
                 lostToAsh = all.Sum(x => x.LostToAsh),
             },
-            overheat = p.risk == null ? null : new
+            overheat = !p.risk.overheat ? null : new
             {
                 ignitesHot = Pct(all.Sum(x => x.Hot), (int)ignites), bangs = all.Sum(x => x.Bangs), booms = all.Sum(x => x.Booms),
                 boomRate = Pct(all.Sum(x => x.Booms), (int)ignites), firstRunMet = Pct(careers.Count(c => c[0].Hot > 0), careers.Length),
@@ -309,7 +310,8 @@ public static class Simulation
         {
             var db = Build(p);
             WhatIf.Chance = p.chance; WhatIf.A = p.chanceA; WhatIf.B = p.chanceB;
-            Risk.P = p.risk;
+            WhatIf.PlantAt = p.risk.carry ? (int)Math.Round(p.risk.plantAt * 100) : 0; WhatIf.BlastLimit = (int)Math.Round(p.risk.boomLimit * 100);
+            WhatIf.Farm = p.risk.farm; WhatIf.Sealed = p.risk.sealedCard;
             WhatIf.DescentSteps = p.descentCap > 0 ? p.descentCap : int.MaxValue;
             var clock = Stopwatch.StartNew();
             var configs = new List<object>(); long ignites = 0; int runs = 0;
