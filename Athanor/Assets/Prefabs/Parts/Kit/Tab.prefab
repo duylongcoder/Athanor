@@ -154,7 +154,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -2906425736292217901, guid: 6619754ac51596562a5485c36ec7a19e, type: 2}
+  - {fileID: 6771132849059647221, guid: 13e8cd4a598d54c7b8b7543af265d979, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -200,8 +200,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 6619754ac51596562a5485c36ec7a19e, type: 2}
-  m_sharedMaterial: {fileID: -2906425736292217901, guid: 6619754ac51596562a5485c36ec7a19e, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 13e8cd4a598d54c7b8b7543af265d979, type: 2}
+  m_sharedMaterial: {fileID: 6771132849059647221, guid: 13e8cd4a598d54c7b8b7543af265d979, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -225,8 +225,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 16
-  m_fontSizeBase: 16
+  m_fontSize: 10
+  m_fontSizeBase: 10
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -238,7 +238,7 @@ MonoBehaviour:
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: -21.484375
+  m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -448,8 +448,6 @@ MonoBehaviour:
   kind: 1
   size: 16
   key: 
-  lines: 1
-  lineBox: 0
 --- !u!1 &6143711518395899378
 GameObject:
   m_ObjectHideFlags: 0
@@ -512,7 +510,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -2906425736292217901, guid: 6619754ac51596562a5485c36ec7a19e, type: 2}
+  - {fileID: 6771132849059647221, guid: 13e8cd4a598d54c7b8b7543af265d979, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -558,8 +556,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 6619754ac51596562a5485c36ec7a19e, type: 2}
-  m_sharedMaterial: {fileID: -2906425736292217901, guid: 6619754ac51596562a5485c36ec7a19e, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 13e8cd4a598d54c7b8b7543af265d979, type: 2}
+  m_sharedMaterial: {fileID: 6771132849059647221, guid: 13e8cd4a598d54c7b8b7543af265d979, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -583,8 +581,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 16
-  m_fontSizeBase: 16
+  m_fontSize: 10
+  m_fontSizeBase: 10
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -596,7 +594,7 @@ MonoBehaviour:
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: -21.484375
+  m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
