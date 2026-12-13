@@ -88,5 +88,9 @@ namespace Athanor.Gameplay
         public bool[] EmptyAtIgnite;        // for Seed tiles; null: none empty
         public bool TripleFirst;            // an event: the first reaction of this Ignite scores triple
         public Func<string, bool> IsStarter;
+        public RiskData Overheat;           // null: nothing overheats
+        public bool NoBlast;                // the tutorial: an explosion rolled does not happen
+        public Rng Dice;                    // rolls what overheats; null: nothing is rolled (a plan or a preview)
+        public double Carry = 1;            // carrying a seed: every reaction is worth this many times more
     }
 }

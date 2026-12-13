@@ -30,6 +30,9 @@ namespace Athanor.Gameplay
         public bool Sputter;
         public int Chain;          // 1 for the first reaction of the Ignite, 2 for the second...
         public long Potency;
+        public int Over;           // how far past the overheat line it was (RiskRules.Over); 0: not overheated
+        public bool Surge;         // it overheated and scored surgeMult times more
+        public bool Exploded;      // it overheated and blew up: the last event, nothing was made and the whole Ignite scores 0
         public HintData Hint;      // on a fizzle, when there was something new to hint at
     }
 
@@ -38,6 +41,7 @@ namespace Athanor.Gameplay
         public List<ReactionEvent> Events = new List<ReactionEvent>();
         public string[] Final;     // the bench after the chain
         public bool[] Made;        // true where a material made during this Ignite still stands
+        public bool Exploded;      // the bench is bare and every event scores 0
     }
 
     public static class IgniteResolver
@@ -93,9 +97,24 @@ namespace Athanor.Gameplay
                     e.Chain = ++chain;
                     e.Discovery = journal.Learn(step.Items);
                     e.FirstThisRun = firedThisRun.Add(db.KeyOf(step.Recipe));
-                    e.Potency = Score(db, step.Recipe, step.Tiles, e.FirstThisRun, e.Discovery, chain, catalysts, ctx);
+                    e.Over = RiskRules.Over(ctx.Overheat, step.Heat, step.Recipe.minReactivity);
+                    if (e.Over > 0 && ctx.Dice != null)
+                    {
+                        // one roll an overheated reaction: the lowest numbers explode, the next ones surge
+                        int roll = RiskRules.Roll(ctx.Dice), blast = RiskRules.Blast(ctx.Overheat, e.Over);
+                        if (RiskRules.Hits(roll, blast)) e.Exploded = !ctx.NoBlast;
+                        else e.Surge = RiskRules.Hits(roll, blast + RiskRules.Surge(ctx.Overheat, e.Over));
+                    }
+                    e.Potency = Score(db, step.Recipe, step.Tiles, e.FirstThisRun, e.Discovery, chain, catalysts, ctx, e.Surge ? ctx.Overheat.surgeMult : 1);
                 }
                 result.Events.Add(e);
+                if (e.Exploded)
+                {
+                    // the chain stops here and nothing on the bench is left; what was learnt stays learnt
+                    foreach (var x in result.Events) x.Potency = 0;
+                    result.Final = new string[Bench.TileCount]; result.Made = new bool[Bench.TileCount]; result.Exploded = true;
+                    return result;
+                }
             }
 
             var after = new Bench();
@@ -114,14 +133,15 @@ namespace Athanor.Gameplay
 
         /// <summary>
         /// Potency of one reaction: the result's base, times one less than the number of materials used,
-        /// doubled the first time this run, times its place in the chain, then the catalysts and the hub's tile.
+        /// doubled the first time this run, times its place in the chain, then the catalysts and the hub's tile, then the surge of an
+        /// overheated reaction and the carried seed. Flat bonuses come after all of these.
         /// </summary>
         public static long Score(ContentDb db, RecipeData recipe, int[] tiles, bool firstThisRun, bool discovery, int chain,
             int emptyTiles, IReadOnlyList<CatalystData> catalysts) =>
             Score(db, recipe, tiles, firstThisRun, discovery, chain, catalysts, new ScoreContext { EmptyTiles = emptyTiles });
 
         public static long Score(ContentDb db, RecipeData recipe, int[] tiles, bool firstThisRun, bool discovery, int chain,
-            IReadOnlyList<CatalystData> catalysts, ScoreContext ctx)
+            IReadOnlyList<CatalystData> catalysts, ScoreContext ctx, int surge = 1)
         {
             var rules = ctx.Rules ?? BenchRules.None;
             int hub = tiles[0], tier = db.Material(recipe.result).tier, items = recipe.items.Length;
@@ -159,6 +179,7 @@ namespace Athanor.Gameplay
             if (ctx.EmptyAtIgnite != null)
                 for (int t = 0; t < Bench.TileCount; t++)
                     if (rules.SeedBonus[t] > 0 && ctx.EmptyAtIgnite[t] && rules.Touch(hub, t)) bonus += rules.SeedBonus[t];
+            p *= surge * ctx.Carry;
             return Saturate(p, bonus);
         }
 

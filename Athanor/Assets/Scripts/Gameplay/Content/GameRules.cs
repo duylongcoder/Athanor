@@ -45,6 +45,9 @@ namespace Athanor.Gameplay
         [Tooltip("Depths (1-based) at which the run offers an aspect.")] public int[] aspectDepths = new int[0];
         [Tooltip("2 or more: an event comes only at depths that are a multiple of this, and then always (noEventWeight is not used there). 0 or 1: every depth draws against noEventWeight.")]
         [Min(0)] public int eventEvery;
+        [Header("Risk (Overheat, carrying the seed, the sealed card, ending chapters)")]
+        [Tooltip("Chances are whole percents. Design: SecondBrain 01-Design/2026-12-11-risk-and-deep-endgame-design.md. What each number does: RiskData.")]
+        public RiskData risk = new RiskData();
         [Header("Recipes")]
         [Tooltip("The recipe rarity floor, one row per result rarity (owner 2026-12-04). A row with nothing set allows anything.")]
         public RarityFloorRow[] rarityFloor = new RarityFloorRow[0];
@@ -64,7 +67,7 @@ namespace Athanor.Gameplay
             handMin = handMin, handBase = handBase, trials = trials, trialsFinalDepth = trialsFinalDepth, redraws = redraws,
             starterCopies = starterCopies, offerSize = offerSize, catalystSlots = catalystSlots, rackSize = rackSize, pouchCards = pouchCards, maxRi = maxRi,
             firstReactionMult = firstReactionMult, aspectDepths = (int[])aspectDepths.Clone(), eventEvery = eventEvery, potencyByTier = (long[])potencyByTier.Clone(),
-            rarityFloor = rarityFloor.Select(f => f.ToData()).ToArray(),
+            rarityFloor = rarityFloor.Select(f => f.ToData()).ToArray(), risk = risk.Copy(),
         };
     }
 }

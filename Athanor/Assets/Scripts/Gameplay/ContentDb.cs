@@ -228,6 +228,21 @@ namespace Athanor.Gameplay
             var top = data.materials.Length == 0 ? 0 : data.materials.Max(m => m.tier);
             if (r.potencyByTier == null || r.potencyByTier.Length < top + 1)
                 throw new ArgumentException("rules.potencyByTier must have an entry for every tier up to " + top);
+            if (r.risk != null) ValidateRisk(r.risk);
+        }
+
+        static void ValidateRisk(RiskData k)
+        {
+            void Percent(string name, int v) { if (v < 0 || v > 100) throw new ArgumentException("rules.risk." + name + " must be 0 to 100"); }
+            Percent("surgePer", k.surgePer); Percent("blastPer", k.blastPer); Percent("surgeCap + blastCap", k.surgeCap + k.blastCap);
+            Percent("surgeCap", k.surgeCap); Percent("blastCap", k.blastCap);
+            Percent("crackBase", k.crackBase); Percent("crackStep", k.crackStep); Percent("crackCap", k.crackCap);
+            Percent("ash", k.ash); Percent("sealedLegendaryPer", k.sealedLegendaryPer); Percent("sealedLegendaryCap", k.sealedLegendaryCap);
+            Percent("chapterRareCap", k.chapterRareCap); Percent("chapterLegendaryCap", k.chapterLegendaryCap);
+            Percent("chapterRareCap + chapterLegendaryCap", k.chapterRareCap + k.chapterLegendaryCap);
+            if (k.heatFloor < 0 || k.heatOver < 0 || k.carryPercent < 0 || k.chapterLegendaryFrom < 0) throw new ArgumentException("rules.risk: heatFloor, heatOver, carryPercent and chapterLegendaryFrom must be 0 or more");
+            if (k.surgeMult < 1 || k.crackEvery < 1 || k.chapterEvery < 1 || k.chapterMax < 1) throw new ArgumentException("rules.risk: surgeMult, crackEvery, chapterEvery and chapterMax must be 1 or more");
+            if (k.chaptersCommon < 1 || k.chaptersRare < 1 || k.chaptersLegendary < 1) throw new ArgumentException("rules.risk: each seed needs a chapter of every rarity");
         }
 
         /// <summary>The locked items of one reward bucket, by id.</summary>

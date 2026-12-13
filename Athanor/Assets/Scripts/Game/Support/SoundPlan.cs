@@ -64,7 +64,7 @@ namespace Athanor.Game
                       : new LoopCue(Track.MusicIntro, 1f, MusicFade);
                     break;
                 case FlowState.Bench: case FlowState.Resolving: case FlowState.CatalystChoice:
-                case FlowState.AspectChoice: case FlowState.Event:
+                case FlowState.AspectChoice: case FlowState.Event: case FlowState.SeedChoice:
                     c = new LoopCue(Track.MusicDepth(v), 1f, MusicFade); break;
                 case FlowState.Journal: case FlowState.Goals:
                     c = new LoopCue(inRun ? Track.MusicDepth(v) : Track.MusicTitle, Journal, MusicFade); break;
@@ -84,7 +84,7 @@ namespace Athanor.Game
             switch (state)
             {
                 case FlowState.Bench: case FlowState.Resolving: case FlowState.CatalystChoice:
-                case FlowState.AspectChoice: case FlowState.Event: case FlowState.Descent:
+                case FlowState.AspectChoice: case FlowState.Event: case FlowState.SeedChoice: case FlowState.Descent:
                     c = new LoopCue(bed, 1f, BedFade); break;
                 case FlowState.Journal: case FlowState.Goals:
                     c = new LoopCue(inRun ? bed : null, inRun ? Journal : 0f, BedFade); break;

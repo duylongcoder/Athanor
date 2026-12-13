@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace Athanor.Gameplay
 {
-    public enum RunPhase { Playing, DepthCleared, Lost, Won, AspectOffer, EventOffer, GiftOffer }
+    public enum RunPhase { Playing, DepthCleared, Lost, Won, AspectOffer, EventOffer, GiftOffer, SeedChoice }
 
     /// <summary>What the dev-mode cheat menu can do to a run.</summary>
     public enum DevCheat { ClearDepth, AddTrials, AddRedraws }
@@ -16,6 +16,8 @@ namespace Athanor.Gameplay
         public List<string> Dropped = new List<string>();   // discoveries pushed off a full rack
         public string[] Final;                              // the bench as the chain left it
         public bool[] Made;                                 // true where a material made this Ignite stood at the end
+        public bool Exploded;                               // an overheated reaction blew up: 0 potency, every discovery on the bench lost
+        public string SeedMade;                             // the WorldSeed that went into the seed slot, or null
         public RunPhase PhaseAfter;
     }
 
@@ -48,6 +50,9 @@ namespace Athanor.Gameplay
             rng = new Rng(seed ^ 0x5bd1e995);
             aspectRng = new Rng(seed ^ 0x2545F491);
             eventRng = new Rng(seed ^ 0x7F4A7C15);
+            risk = this.options.OldRules ? null : db.Rules.risk;
+            Overheat = this.options.Overheat;
+            heatRng = new Rng(seed ^ 0x1B873593); crackRng = new Rng(seed ^ 0x38495AB5); sealRng = new Rng(seed ^ 0x52DCE729);
             // Starters won from goals do not thin the satchel: they wait in a pouch of their own, and each hand
             // takes rules.pouchCards of them on top of the usual draw. (Mode 0 and 1 put them in the satchel; kept for the balance report.)
             var own = db.Starters.Where(m => IsOpen(m.id) && (this.options.PouchMode < 2 || !m.locked));
@@ -78,7 +83,7 @@ namespace Athanor.Gameplay
         public int RedrawsLeft { get; private set; }
         public int DiscoveriesThisRun { get; private set; }
         public RunPhase Phase { get; private set; }
-        /// <summary>The id of the WorldSeed whose making won the run, or null (not won, or won by a named low-tier ultimate). Callers fall back to ContentDb.Ultimate.</summary>
+        /// <summary>The id of the first WorldSeed made this run, or null (none, or a named low-tier ultimate). Callers fall back to ContentDb.Ultimate.</summary>
         public string MadeSeed { get; private set; }
         public Bench Bench { get; } = new Bench();
         public IReadOnlyList<string> Hand => hand;
@@ -252,7 +257,8 @@ namespace Athanor.Gameplay
         }
 
         /// <summary>What a reaction's score depends on here and now (also used by the scripted player to plan).</summary>
-        public ScoreContext NewContext() => new ScoreContext { Depth = Depth, Rules = Rules, TripleFirst = tripleFirst };
+        public ScoreContext NewContext() => new ScoreContext { Depth = Depth, Rules = Rules, TripleFirst = tripleFirst,
+            Overheat = Overheat == OverheatMode.Off ? null : risk, NoBlast = Overheat == OverheatMode.NoBlast, Carry = CarryMult };
 
         /// <summary>
         /// What this layout (9 tiles, null where empty) would do if ignited now. Nothing changes: the journal and the
@@ -271,9 +277,12 @@ namespace Athanor.Gameplay
             if (!CanIgnite) throw new InvalidOperationException("nothing on the bench can react");
             Record(RunActionKind.Ignite);
             var placed = (string[])Bench.Tiles.Clone();
-            var resolved = IgniteResolver.Resolve(Bench, db, journal, fired, catalysts, NewContext());
+            var context = NewContext();
+            context.Dice = heatRng;
+            var resolved = IgniteResolver.Resolve(Bench, db, journal, fired, catalysts, context);
             var events = resolved.Events;
             long gained = 0; bool madeUltimate = false, discovered = false, reacted = false;
+            string seedMade = null;
             var made = new List<string>();
             foreach (var e in events)
             {
@@ -281,10 +290,13 @@ namespace Athanor.Gameplay
                 if (e.Discovery) { DiscoveriesThisRun++; discovered = true; }
                 if (e.Result == null) continue;
                 reacted = true;
+                if (e.Exploded) continue;                                                // it made nothing
                 if (db.IsUltimate(e.Result))
                 {
                     madeUltimate = true;
                     if (MadeSeed == null && Rarities.RarityOf(db.Material(e.Result)) == Rarities.WorldSeed) MadeSeed = e.Result;
+                    // into its slot as it is made: an explosion later in the chain does not take it
+                    if (risk != null && SeedHeld == null) { SeedHeld = seedMade = e.Result; SeedDepth = Depth; }
                 }
                 else if (HasAspectOn(AspectEffects.Echo, e.Hub)) made.Add(e.Result);      // an echo keeps a copy
             }
@@ -298,7 +310,7 @@ namespace Athanor.Gameplay
                 if (IsStarter(id))
                 {
                     // burnt up for the rest of the run; but the satchel is never thinned below a hand, or the run could not go on
-                    if (HasAspectOn(AspectEffects.Volatile, t) && DeckOf(id).Total > MinSatchel) DeckOf(id).Lose(id);
+                    if (!resolved.Exploded && HasAspectOn(AspectEffects.Volatile, t) && DeckOf(id).Total > MinSatchel) DeckOf(id).Lose(id);
                     else DeckOf(id).Discard(new[] { id });
                 }
                 else if (HasAspectOn(AspectEffects.Anchor, t)) made.Add(id);          // an anchored discovery comes back
@@ -306,24 +318,38 @@ namespace Athanor.Gameplay
             }
             for (int t = 0; t < Bench.TileCount; t++)
                 if (resolved.Made[t] && resolved.Final[t] != null) made.Add(resolved.Final[t]);
+            if (resolved.Exploded) made.Clear();                                         // no Echo, Anchor or Salvage saves anything
+            if (risk != null) made.RemoveAll(db.IsUltimate);                             // a seed has its own slot
             foreach (var a in aspects)
                 if (a.Data.effect == AspectEffects.Fallow && placed[a.Tiles[0]] == null) fallowPending++;
             var dropped = new List<string>();
             foreach (var id in made) AddToRack(id, dropped);
             Bench.Clear();
             Potency = gained >= long.MaxValue - Potency ? long.MaxValue : Potency + gained;   // hard rule H1: never wraps round
-            if (discovered && Has(Effects.FreeDiscovery) && !freeDiscoveryUsed) freeDiscoveryUsed = true;   // this one costs no trial
+            if (!resolved.Exploded && discovered && Has(Effects.FreeDiscovery) && !freeDiscoveryUsed) freeDiscoveryUsed = true;   // this one costs no trial
             else TrialsLeft--;
 
-            if (madeUltimate) Phase = RunPhase.Won;
-            else if (Depth < db.FinalDepth && Potency >= Target) { Phase = RunPhase.DepthCleared; BuildOffer(); }
-            else if (TrialsLeft <= 0)
+            bool cleared = Depth < db.FinalDepth && Potency >= Target;
+            if (risk == null ? madeUltimate : SeedHeld != null && Depth >= db.FinalDepth) Plant();   // at the last depth there is nowhere left to carry it
+            else if (seedMade != null || SeedHeld != null && cleared) { clearedWithSeed = cleared; Phase = RunPhase.SeedChoice; }
+            else GoOn(cleared);
+            return new IgniteOutcome { Events = events, Gained = gained, PhaseAfter = Phase, Dropped = dropped, Final = resolved.Final, Made = resolved.Made,
+                Exploded = resolved.Exploded, SeedMade = seedMade };
+        }
+
+        bool HasSecondChance => Has(Effects.SecondChance) && !secondChanceUsed;
+
+        /// <summary>After an Ignite (and the seed choice, when it opened one): the offer of a cleared depth, the next trial, or the end.</summary>
+        void GoOn(bool cleared)
+        {
+            if (cleared) { Phase = RunPhase.DepthCleared; BuildOffer(); return; }
+            if (TrialsLeft <= 0)
             {
-                if (Has(Effects.SecondChance) && !secondChanceUsed) { secondChanceUsed = true; TrialsLeft = Sum(Effects.SecondChance); FillHand(); }
-                else Phase = RunPhase.Lost;
+                if (!HasSecondChance) { Phase = RunPhase.Lost; return; }
+                secondChanceUsed = true; TrialsLeft = Sum(Effects.SecondChance);
             }
-            else FillHand();
-            return new IgniteOutcome { Events = events, Gained = gained, PhaseAfter = Phase, Dropped = dropped, Final = resolved.Final, Made = resolved.Made };
+            Phase = RunPhase.Playing;
+            FillHand();
         }
 
         /// <summary>Puts a discovery on the rack; when the rack is full the weakest one already there makes room.</summary>
@@ -349,6 +375,7 @@ namespace Athanor.Gameplay
             }
             var pool = db.Catalysts.Where(c => IsOpen(c.id) && catalysts.All(o => o.id != c.id)).ToList();
             offer = db.DrawCatalysts(pool, db.Rules.offerSize, rng);
+            Seal();
         }
 
         /// <summary>
@@ -375,7 +402,7 @@ namespace Athanor.Gameplay
             int handWas = HandSize;
             if (pick != null) Hold(pick, Phase == RunPhase.GiftOffer ? Depth : Depth + 1, slot);
             Record(RunActionKind.ChooseCatalyst, id: id, drop: drop);
-            offer = new List<CatalystData>();
+            offer = new List<CatalystData>(); sealedPool = null;
             if (Phase == RunPhase.GiftOffer)
             {
                 // the event's gift: the same depth goes on

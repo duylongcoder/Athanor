@@ -37,7 +37,22 @@ namespace Athanor.Gameplay
             if (shut > MaxShutTiles) return "H4 " + shut + " tiles are shut, more than " + MaxShutTiles;
             if (run.Rules.Blocked[Bench.Centre]) return "H4 the centre tile is shut (the 5-item recipes need it)";
             if (run.SatchelSize < db.Rules.handMin + 2) return "H5 the satchel holds " + run.SatchelSize + ", under a hand and two";
+            string seed = CheckSeed(run, db);
+            if (seed != null) return seed;
             if (run.Phase == RunPhase.Playing && !Playable(run)) return "H8 the bench cannot be ignited with this hand";
+            return null;
+        }
+
+        /// <summary>The seed slot (H11): a seed is there, never in the hand, from the depth it was made until it is planted or cracks.</summary>
+        static string CheckSeed(RunState run, ContentDb db)
+        {
+            if (run.Risk == null) return run.SeedHeld == null ? null : "H11 a run without the risk rules holds a seed";
+            if (run.Hand.Any(db.IsUltimate)) return "H11 a seed is in the hand, not in its slot";
+            if (run.SeedHeld != null && (!db.IsUltimate(run.SeedHeld) || run.SeedDepth < 1 || run.SeedDepth > run.Depth)) return "H11 the seed slot holds " + run.SeedHeld + " from depth " + run.SeedDepth;
+            if (run.SeedHeld == null && (run.Phase == RunPhase.SeedChoice || run.Phase == RunPhase.Won)) return "H11 " + run.Phase + " without a seed";
+            if (run.SeedHeld != null && run.Phase == RunPhase.Playing && run.Depth == db.FinalDepth) return "H11 a seed is carried past its planting at the last depth";
+            if (run.Cracked && (run.Phase != RunPhase.Lost || run.SeedHeld != null)) return "H11 the seed cracked and the run goes on";
+            if ((run.Phase == RunPhase.Won) != (run.PlantDepth > 0)) return "H11 planted at " + run.PlantDepth + " in phase " + run.Phase;
             return null;
         }
 
@@ -53,7 +68,7 @@ namespace Athanor.Gameplay
             return db.TargetFor(db.FinalDepth) == 0 ? null : "H10 the last depth asks " + db.TargetFor(db.FinalDepth);
         }
 
-        /// <summary>The rules of one Ignite: every reaction scores within range, the chain ends, nothing is made from nothing.</summary>
+        /// <summary>The rules of one Ignite: every reaction scores within range, the chain ends, nothing is made from nothing, an explosion leaves nothing.</summary>
         public static string CheckIgnite(IgniteOutcome o, int placed)
         {
             int reactions = 0, consumed = 0; long sum = 0;
@@ -67,6 +82,7 @@ namespace Athanor.Gameplay
             if (sum != o.Gained) return "H1 the Ignite gained " + o.Gained + " but its reactions add up to " + sum;
             if (reactions > Bench.TileCount - 1) return "H2 the chain ran " + reactions + " reactions";
             int standing = o.Final.Count(t => t != null);
+            if (o.Exploded) return o.Gained == 0 && standing == 0 ? null : "H12 an exploded Ignite scored " + o.Gained + " and left " + standing + " materials";
             if (standing != placed - consumed) return "H3 " + standing + " materials stand after the chain, expected " + (placed - consumed);
             return null;
         }
