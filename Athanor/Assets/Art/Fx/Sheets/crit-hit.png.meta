@@ -1,0 +1,739 @@
+fileFormatVersion: 2
+guid: 64876ccda7b4648f2a2a4bb5465d8e8b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4369011357524687277
+    second: crit-hit_0
+  - first:
+      213: -297844076976810083
+    second: crit-hit_1
+  - first:
+      213: -8200132521919925340
+    second: crit-hit_2
+  - first:
+      213: 7743899381453492403
+    second: crit-hit_3
+  - first:
+      213: 528165452534719004
+    second: crit-hit_4
+  - first:
+      213: -3540734541024520491
+    second: crit-hit_5
+  - first:
+      213: -410507946389906897
+    second: crit-hit_6
+  - first:
+      213: -3839671700666199293
+    second: crit-hit_7
+  - first:
+      213: -6977224884097360652
+    second: crit-hit_8
+  - first:
+      213: -538270973860949231
+    second: crit-hit_9
+  - first:
+      213: -6238697433778686716
+    second: crit-hit_10
+  - first:
+      213: 4327344798142722992
+    second: crit-hit_11
+  - first:
+      213: 5348802917158264326
+    second: crit-hit_12
+  - first:
+      213: 3841586576970021503
+    second: crit-hit_13
+  - first:
+      213: -5739144732061211871
+    second: crit-hit_14
+  - first:
+      213: -3148498132808401446
+    second: crit-hit_15
+  - first:
+      213: 6043568463567272288
+    second: crit-hit_16
+  - first:
+      213: 572446308465737991
+    second: crit-hit_17
+  - first:
+      213: -4239415561464462110
+    second: crit-hit_18
+  - first:
+      213: -1397549969327908694
+    second: crit-hit_19
+  - first:
+      213: 168794161250089927
+    second: crit-hit_20
+  - first:
+      213: 1331939402761652198
+    second: crit-hit_21
+  - first:
+      213: -8439091651201035383
+    second: crit-hit_22
+  - first:
+      213: -7113465455985468307
+    second: crit-hit_23
+  - first:
+      213: -6617073010109241427
+    second: crit-hit_24
+  - first:
+      213: 1327034781955882565
+    second: crit-hit_25
+  - first:
+      213: 3908292706336192863
+    second: crit-hit_26
+  - first:
+      213: -5377122519483785916
+    second: crit-hit_27
+  - first:
+      213: -4378145768610150165
+    second: crit-hit_28
+  - first:
+      213: -4784909481744112144
+    second: crit-hit_29
+  - first:
+      213: 4838392651778573896
+    second: crit-hit_30
+  - first:
+      213: -6373504590581190131
+    second: crit-hit_31
+  - first:
+      213: -2348764971764126299
+    second: crit-hit_32
+  - first:
+      213: -7509095843547596716
+    second: crit-hit_33
+  - first:
+      213: -658823601844312295
+    second: crit-hit_34
+  - first:
+      213: -2087718468980654367
+    second: crit-hit_35
+  - first:
+      213: 2260332915495515780
+    second: crit-hit_36
+  - first:
+      213: -7820852833200993983
+    second: crit-hit_37
+  - first:
+      213: -9095639639017065373
+    second: crit-hit_38
+  - first:
+      213: 4481779787332156172
+    second: crit-hit_39
+  - first:
+      213: -5497478870714236083
+    second: crit-hit_40
+  - first:
+      213: 3788570547076464027
+    second: crit-hit_41
+  - first:
+      213: 5266245776694811042
+    second: crit-hit_42
+  - first:
+      213: 761520658149758989
+    second: crit-hit_43
+  - first:
+      213: -1455809145355390170
+    second: crit-hit_44
+  - first:
+      213: 2024693878260062583
+    second: crit-hit_45
+  - first:
+      213: -3667828263134922923
+    second: crit-hit_46
+  - first:
+      213: 1003055165698826525
+    second: crit-hit_47
+  - first:
+      213: 4739025376793155985
+    second: crit-hit_48
+  - first:
+      213: 8974837038590328153
+    second: crit-hit_49
+  - first:
+      213: -8855444511067193160
+    second: crit-hit_50
+  - first:
+      213: -3916062738165014383
+    second: crit-hit_51
+  - first:
+      213: -7147419816264557903
+    second: crit-hit_52
+  - first:
+      213: 3733732543148810641
+    second: crit-hit_53
+  - first:
+      213: -1624614415609458466
+    second: crit-hit_54
+  - first:
+      213: 2810595768524858809
+    second: crit-hit_55
+  - first:
+      213: -79099180644275276
+    second: crit-hit_56
+  - first:
+      213: 6307748456094092264
+    second: crit-hit_57
+  - first:
+      213: -2406677343073114226
+    second: crit-hit_58
+  - first:
+      213: 8767364050265470892
+    second: crit-hit_59
+  - first:
+      213: 9194940479550609327
+    second: crit-hit_60
+  - first:
+      213: 3694741301515586029
+    second: crit-hit_61
+  - first:
+      213: -2401808984370350908
+    second: crit-hit_62
+  - first:
+      213: -7694485108445685124
+    second: crit-hit_63
+  - first:
+      213: -3428343508031947734
+    second: crit-hit_64
+  - first:
+      213: 8637765610645794794
+    second: crit-hit_65
+  - first:
+      213: 5736716134912853900
+    second: crit-hit_66
+  - first:
+      213: 5248574766507398904
+    second: crit-hit_67
+  - first:
+      213: 4349814336331743800
+    second: crit-hit_68
+  - first:
+      213: 3688265221881250299
+    second: crit-hit_69
+  - first:
+      213: -2606552067098277271
+    second: crit-hit_70
+  - first:
+      213: 4691825805252261323
+    second: crit-hit_71
+  - first:
+      213: 3144622602603352180
+    second: crit-hit_72
+  - first:
+      213: 6020508481155714602
+    second: crit-hit_73
+  - first:
+      213: -3956454683668209606
+    second: crit-hit_74
+  - first:
+      213: -4598057327523289697
+    second: crit-hit_75
+  - first:
+      213: 5588042323595538784
+    second: crit-hit_76
+  - first:
+      213: -9156112117307073155
+    second: crit-hit_77
+  - first:
+      213: 382353296157150943
+    second: crit-hit_78
+  - first:
+      213: -4254170382354439884
+    second: crit-hit_79
+  - first:
+      213: -884245743674660304
+    second: crit-hit_80
+  - first:
+      213: 630104484835838843
+    second: crit-hit_81
+  - first:
+      213: 327805439676259231
+    second: crit-hit_82
+  - first:
+      213: -2828698838623569829
+    second: crit-hit_83
+  - first:
+      213: 6837913883612798243
+    second: crit-hit_84
+  - first:
+      213: 144249358897366771
+    second: crit-hit_85
+  - first:
+      213: 5396669249952108486
+    second: crit-hit_86
+  - first:
+      213: 2131001237523814051
+    second: crit-hit_87
+  - first:
+      213: 5298589851807564321
+    second: crit-hit_88
+  - first:
+      213: 6594783363822208176
+    second: crit-hit_89
+  - first:
+      213: -6519108095909457151
+    second: crit-hit_90
+  - first:
+      213: -50426491223472611
+    second: crit-hit_91
+  - first:
+      213: 9005105988695921862
+    second: crit-hit_92
+  - first:
+      213: 8964419947970344840
+    second: crit-hit_93
+  - first:
+      213: 6466372318332997530
+    second: crit-hit_94
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: crit-hit_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 168
+        width: 154
+        height: 84
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.39285713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7c67b7ba7df149e286eb3fa69536a72
+      internalID: 738516634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crit-hit_001
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 168
+        width: 154
+        height: 84
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.39285713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fa4dc39dc1f1440ba6a10eb1c8dc074
+      internalID: -1337486861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crit-hit_002
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 168
+        width: 154
+        height: 84
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.39285713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 867f67d95a6b04499aa8463250bd0279
+      internalID: -87925851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crit-hit_003
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 168
+        width: 154
+        height: 84
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.39285713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7424cde617d554f368b53a0c65c1ac5a
+      internalID: -2065339454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crit-hit_004
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 168
+        width: 154
+        height: 84
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.39285713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5862f56d1d7b84321b1645a29142b671
+      internalID: 390413300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crit-hit_005
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 84
+        width: 154
+        height: 84
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.39285713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 623b20d8bf71446faa341559e70348c3
+      internalID: 1451512833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crit-hit_006
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 84
+        width: 154
+        height: 84
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.39285713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 557f98f6d5c374e84803aab37c8db2e2
+      internalID: -872482177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crit-hit_007
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 84
+        width: 154
+        height: 84
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.39285713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6fe60128e5be4b079e7f534f982155d
+      internalID: 1918912067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crit-hit_008
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 84
+        width: 154
+        height: 84
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.39285713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff433c453bdeb42b38acedfc79f9cbb5
+      internalID: 1444578160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crit-hit_009
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 84
+        width: 154
+        height: 84
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.39285713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d538af6e5fe554f7dad4c3955bca7066
+      internalID: 448466184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crit-hit_010
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 154
+        height: 84
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.39285713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71d7b2ac6878747e6805cfa9e1e7fe54
+      internalID: -2047885155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crit-hit_011
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 0
+        width: 154
+        height: 84
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.39285713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e13a8a2dfc8434fdebd930ece9f919b8
+      internalID: 1444551953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crit-hit_012
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 0
+        width: 154
+        height: 84
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.39285713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09554afaa7ca8451bbcb3bbf61823ff3
+      internalID: 833643091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crit-hit_013
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 0
+        width: 154
+        height: 84
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.39285713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9afd8a84753f492fba8ceb7d435adf2
+      internalID: 547218070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4f88fee0954c24920af50a2e6dfaa468
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      crit-hit_000: 738516634
+      crit-hit_001: -1337486861
+      crit-hit_002: -87925851
+      crit-hit_003: -2065339454
+      crit-hit_004: 390413300
+      crit-hit_005: 1451512833
+      crit-hit_006: -872482177
+      crit-hit_007: 1918912067
+      crit-hit_008: 1444578160
+      crit-hit_009: 448466184
+      crit-hit_010: -2047885155
+      crit-hit_011: 1444551953
+      crit-hit_012: 833643091
+      crit-hit_013: 547218070
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

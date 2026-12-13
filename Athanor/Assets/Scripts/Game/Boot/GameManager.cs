@@ -42,8 +42,6 @@ namespace Athanor.Game
         public bool SoundInRun => State == FlowState.Journal ? flow.JournalFrom != FlowState.Title : State != FlowState.Goals && Run != null;
         /// <summary>The intro panel on screen (1..7; 0 before the first and outside the intro): the intro music follows it.</summary>
         public int IntroScene => story != null ? story.IntroScene : 0;
-        /// <summary>The window scene now showing (1..25; 0 the night sky): the ambience spots follow it.</summary>
-        public int WindowPicture => window != null ? window.Picture : 0;
         int descentTo;
         readonly ScreenFlow flow = new ScreenFlow();
         /// <summary>The run summary (a prefab in Main.unity).</summary>
@@ -198,9 +196,9 @@ namespace Athanor.Game
             gameObject.AddComponent<AudioMuteHook>();
             // Main.unity has no AudioListener: without one Unity plays no sound at all (Editor log: "There are no audio listeners")
             if (mainCamera != null && FindFirstObjectByType<AudioListener>() == null) mainCamera.gameObject.AddComponent<AudioListener>();
-            Sfx.Volume = Settings.sfx;
+            Sfx.Volume = Settings.sfx; Sfx.Ambience = Settings.ambience;
             var sound = GetComponent<SoundDirector>();
-            if (sound != null) sound.SetVolumes(() => Settings.music, () => Settings.sfx);       // the bed follows the SFX setting (decision D6)
+            if (sound != null) sound.SetVolumes(() => Settings.music, () => Settings.ambience);
 #if UNITY_WEBGL && !UNITY_EDITOR
             Application.targetFrameRate = -1; QualitySettings.vSyncCount = 0;      // the browser paces frames
 #else
@@ -210,7 +208,7 @@ namespace Athanor.Game
             DOTween.SetTweensCapacity(200, 50);   // a long chain runs many FloatTexts, Consumes and rack flights at once
 
             fx = new FxRefs(screenFx, sparks);
-            screenFx.Bind(mainCamera, depthStage != null ? depthStage.sway : null);
+            screenFx.Bind(mainCamera, depthStage != null ? depthStage.sway : null, Settings);
             PointerInput.Use(depthStage != null ? depthStage.rig : null);
             if (bench == null) throw new System.InvalidOperationException("GameManager.bench is not set: put Prefabs/Views/Bench.prefab in Main.unity and assign it");
             bench.Bind(Db, fx);
@@ -220,7 +218,7 @@ namespace Athanor.Game
             Bench.JournalRequested += OpenJournal;
 
             reaction.Bind(new[] { workshop, Bench.gameObject }, fx);
-            ignite.Bind(Bench, reaction, fx, flow);
+            ignite.Bind(Bench, reaction, fx, flow, window);
             story.Bind(fx);
             story.BindRig(depthStage != null ? depthStage.rig : null);
             window.Bind();
@@ -655,7 +653,7 @@ namespace Athanor.Game
 
         void Update()
         {
-            Sfx.Volume = Settings.sfx;       // the next cue uses the setting as it is now (also while Time.timeScale is 0)
+            Sfx.Volume = Settings.sfx; Sfx.Ambience = Settings.ambience;       // the next cue uses the setting as it is now (also while Time.timeScale is 0)
             if (depthStage != null)
             {
                 depthStage.SwayOn = Settings.sway;

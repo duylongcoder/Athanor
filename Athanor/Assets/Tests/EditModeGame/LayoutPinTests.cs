@@ -66,8 +66,7 @@ namespace Athanor.Tests
                     { "paceHurry", 0.4f }, { "paceFloor", 0.55f }, { "paceDecay", 0.07f }, { "endPaceHurry", 0.4f }, { "endPace", 0.8f },
                     { "discoverHurryBase", 1 }, { "discoverHurryStep", 0.4f }, { "discoverHurryCap", 3 }, { "discoverBeat", 0.4f },
                     { "fizzleHintWait", 0.55f }, { "fizzleWait", 0.24f }, { "fizzleHintText", 1.1f }, { "sputterWait", 0.6f }, { "sputterText", 1.0f },
-                    { "drawSeconds", 0.22f }, { "drawWait", 0.2f }, { "reactWait", 0.5f }, { "pointsSeconds", 0.5f }, { "reactShake", 0.16f }, { "reactFlash", 0.2f },
-                    { "pointsText", 0.5f }, { "pointsTextPace", 0.5f }, { "comboText", 0.9f }, { "discoverShake", 0.35f },
+                    { "discoverShake", 0.35f },
                     { "rackPop", 0.3f }, { "rackFly", 0.4f }, { "rackHold", 0.12f }, { "rackStagger", 0.08f }, { "rackWaitKept", 0.85f }, { "rackWaitNone", 0.3f },
                     { "lostText", 1.6f }, { "rackTrailChance", 0.6f },
                 });
@@ -86,25 +85,28 @@ namespace Athanor.Tests
                 AssertBurst(so, "look.fizzleBurst", 10, 26, 0.7f, 150, -18, 0.62f, 0.62f, 0.7f, 0.8f);
                 AssertBurst(so, "look.sputterBurst", 5, 22, 0.6f, 150, -14, 0.55f, 0.4f, 0.75f, 0.8f);
                 AssertBurst(so, "look.discoverBurst", 26, 95, 0.5f, 150, 0, 2.2f, 2.1f, 1.8f, 1);
-                AssertBurst(so, "look.reactBurst", 14, 60, 0.55f, 150, 40, 2.2f, 2.2f, 2.2f, 1);
                 AssertBurst(so, "look.pointsLand", 8, 45, 0.3f, 172, 0, 2.4f, 1.9f, 0.7f, 1);
                 AssertBurst(so, "look.rackLand", 8, 40, 0.3f, 163, 0, 2, 2, 2, 1);
-                AssertBurst(so, "look.bigBurst", 24, 90, 0.6f, 150, 20, 1.6f, 1.6f, 1.6f, 1);
-                AssertBurst(so, "look.targetBurst", 30, 80, 0.6f, 172, 0, 2.4f, 1.9f, 0.7f, 1);
-                AssertColour(so, "look.defaultGlow", 0xf0dcc0); AssertColour(so, "look.pointsText", 0xf8d250); AssertColour(so, "look.comboText", 0xee6a3c);
-                AssertColour(so, "look.chainText", 0x6ee6c8); AssertColour(so, "look.hintText", 0xc486f4); AssertColour(so, "look.spoiledText", 0xc486f4); AssertColour(so, "look.lostText", 0xee6a3c);
+                AssertColour(so, "look.defaultGlow", 0xf0dcc0);
+                AssertColour(so, "look.hintText", 0xc486f4); AssertColour(so, "look.spoiledText", 0xc486f4); AssertColour(so, "look.lostText", 0xee6a3c);
                 Assert.AreEqual(new Vector3(0, 12, 0), so.FindProperty("look.hubLift").vector3Value);
-                Assert.AreEqual(new Vector3(0, 30, 0), so.FindProperty("look.comboTextLift").vector3Value);
                 Assert.AreEqual(new Vector2(320, 232), so.FindProperty("look.lostAt").vector2Value);
                 AssertFloats(so, "look", new Dictionary<string, float>
                 {
-                    { "burstPerChain", 5 }, { "burstChainCap", 6 }, { "burstPerExtra", 8 }, { "speedPerChain", 10 },
-                    { "shakeBase", 1 }, { "shakePerChain", 0.5f }, { "shakePerExtra", 0.6f }, { "shakeMax", 5 }, { "discoverShake", 2 },
-                    { "flashChain", 2 }, { "flashSize", 3 }, { "flashPerStep", 0.05f }, { "flashMax", 0.22f },
-                    { "bigSize", 3 }, { "bigChain", 2 }, { "targetFlash", 0.3f },
-                    { "pointsHump", 34 }, { "haloSize", 26 }, { "haloAlpha", 0.6f }, { "popScale", 2 }, { "arcHeight", 20 }, { "haloOrder", 164 }, { "iconOrder", 165 },
-                    { "drawOrder", 151 }, { "pointsOrder", 172 }, { "pointsOrder2", 171 }, { "rackTrailOrder", 163 },
+                    { "discoverShake", 2 }, { "bigSize", 3 }, { "bigChain", 2 }, { "haloSize", 26 }, { "haloAlpha", 0.6f }, { "popScale", 2 }, { "arcHeight", 20 }, { "haloOrder", 164 }, { "iconOrder", 165 },
+                    { "rackTrailOrder", 163 },
                 });
+                // the spec's table: no hold for a pair, a short one, never past 0.14 s; the shake and the flash grow with the size
+                var hold = new float[3]; float shake = 0, flash = 0;
+                for (int i = 0; i < 3; i++)
+                {
+                    var tier = so.FindProperty("beat.tiers").GetArrayElementAtIndex(i);
+                    hold[i] = tier.FindPropertyRelative("hold").floatValue;
+                    Assert.Greater(tier.FindPropertyRelative("shake").floatValue, shake); shake = tier.FindPropertyRelative("shake").floatValue;
+                    Assert.Greater(tier.FindPropertyRelative("flash").floatValue, flash); flash = tier.FindPropertyRelative("flash").floatValue;
+                }
+                Assert.AreEqual(0, hold[0]); Assert.Greater(hold[1], 0); Assert.Greater(hold[2], hold[1]); Assert.LessOrEqual(hold[2], 0.14f);
+                Assert.LessOrEqual(so.FindProperty("beat.blast.hold").floatValue, 0.14f);
             }
         }
         static T Part<T>(string prefab) where T : Component
