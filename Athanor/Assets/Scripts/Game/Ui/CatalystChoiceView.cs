@@ -77,6 +77,7 @@ namespace Athanor.Game
         readonly float[] lift = new float[Slots + 1];
         readonly string[] ids = new string[Slots];
         readonly List<CatalystData> have = new List<CatalystData>();
+        readonly Dictionary<string, Sprite> catalystArt = new Dictionary<string, Sprite>();
         int hovered = -1, count, taken, swapSlot;
         bool hasSealed, open, swapping, wired;
         string picked;
@@ -372,8 +373,14 @@ namespace Athanor.Game
 
         void ShowHeld(int i)
         {
-            if (i < have.Count) held[i].Show(Art.Lib.Sprite("cat_" + have[i].id), Art.Palette.kit.Rarity(have[i].rarity));
+            if (i < have.Count) held[i].Show(CatalystArt(have[i].id), Art.Palette.kit.Rarity(have[i].rarity));
             else held[i].Clear();
+        }
+
+        Sprite CatalystArt(string id)
+        {
+            if (!catalystArt.TryGetValue(id, out var sprite)) catalystArt[id] = sprite = Art.Lib.Sprite("cat_" + id);
+            return sprite;
         }
 
         /// <summary>What the held catalyst pointed at does; below 0: nothing.</summary>
@@ -406,7 +413,7 @@ namespace Athanor.Game
             if (swapping)
             {
                 var pulse = Art.Palette.kit.hover.Alpha(0.5f + 0.5f * Mathf.Sin(Time.time * 6));
-                for (int i = 0; i < have.Count && i < held.Length; i++) held[i].Show(Art.Lib.Sprite("cat_" + have[i].id), pulse);
+                for (int i = 0; i < have.Count && i < held.Length; i++) held[i].Show(CatalystArt(have[i].id), pulse);
             }
             if (!open || taken >= 0) return;
             for (int i = 0; i <= Slots; i++)
