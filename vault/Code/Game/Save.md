@@ -37,7 +37,7 @@ aliases: []
 [[ContentDb]], [[Journal]], [[Profile]], [[ProfileData]], [[Settings]]
 
 ## Used by
-[[AtlasBuilder]], [[GameManager]], [[GoldenShots]], [[JournalShots]], [[ProgressManager]], [[RunManager]], [[SaveManager]], [[SettingsScrollTool]], [[StarShots]], [[TutorialRules]], [[ViewCapture]]
+[[AtlasBuilder]], [[FxShots]], [[GoldenShots]], [[HudPrefabTool]], [[HudShots]], [[JournalPrefabTool]], [[JournalShots]], [[MenuPrefabTool]], [[MenuShots]], [[ProgressManager]], [[RunManager]], [[SaveManager]], [[Sheet]], [[StarShots]], [[TutorialRules]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]], [[ViewCapture]]
 
 ## Tested by
 [[PauseTests]], [[SaveTests]], [[SettingsHapticsTests]], [[TutorialFlowTests]]

@@ -12,7 +12,7 @@ aliases: []
 # ScoreContext
 
 `public sealed class ScoreContext`
-- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/BenchRules.cs:84-91`
+- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/BenchRules.cs:84-95`
 
 > What one reaction's score depends on beyond the recipe and the catalysts.
 
@@ -24,12 +24,16 @@ aliases: []
 | field | `public bool[] EmptyAtIgnite` | 88 |  |
 | field | `public bool TripleFirst` | 89 |  |
 | field | `public Func<string, bool> IsStarter` | 90 |  |
+| field | `public RiskData Overheat` | 91 |  |
+| field | `public bool NoBlast` | 92 |  |
+| field | `public Rng Dice` | 93 |  |
+| field | `public double Carry = 1` | 94 |  |
 
 ## Uses
-[[BenchRules]]
+[[BenchRules]], [[RiskData]], [[Rng]]
 
 ## Used by
 [[AutoPlayer]], [[IgniteResolver]], [[RunState]]
 
 ## Tested by
-[[Phase3Tests]], [[RunInvariantsTests]]
+[[Phase3Tests]], [[RiskRulesTests]], [[RunInvariantsTests]]

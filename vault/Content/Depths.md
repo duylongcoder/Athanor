@@ -57,57 +57,7 @@ tags: [moc/content]
 | 47 | The Winding Cellar | ultimate |
 | 48 | The Hall of Scales | ultimate |
 | 49 | The Folded Stair | ultimate |
-| 50 | The Middle Deep | ultimate |
-| 51 | The Lichen Arch | ultimate |
-| 52 | The Tin Lake | ultimate |
-| 53 | The Echo Rooms | ultimate |
-| 54 | The Charred Roots | ultimate |
-| 55 | The Still Wheel | ultimate |
-| 56 | The Spring Below | ultimate |
-| 57 | The Crystal Throat | ultimate |
-| 58 | The Seventh Kiln | ultimate |
-| 59 | The Black Orchard | ultimate |
-| 60 | The Third Landing | ultimate |
-| 61 | The Silent Mill | ultimate |
-| 62 | The Sunless Field | ultimate |
-| 63 | The Shell Hall | ultimate |
-| 64 | The Hanging Roots | ultimate |
-| 65 | The Salt Nave | ultimate |
-| 66 | The Leaning Shelves | ultimate |
-| 67 | The Mirror Pool | ultimate |
-| 68 | The Slag Steps | ultimate |
-| 69 | The Warm Hollow | ultimate |
-| 70 | The Ninth Door | ultimate |
-| 71 | The Grey Garden | ultimate |
-| 72 | The Deep Kitchen | ultimate |
-| 73 | The Spiral Well | ultimate |
-| 74 | The Pewter Hall | ultimate |
-| 75 | The Root Crown | ultimate |
-| 76 | The Stone Lungs | ultimate |
-| 77 | The Weeping Arch | ultimate |
-| 78 | The Ember Vault | ultimate |
-| 79 | The Lost Workshop | ultimate |
-| 80 | The Old Light | ultimate |
-| 81 | The Ink Cistern | ultimate |
-| 82 | The Sleeping Roots | ultimate |
-| 83 | The Hall of Lids | ultimate |
-| 84 | The Bitter Spring | ultimate |
-| 85 | The Hollow Bell | ultimate |
-| 86 | The Ash Garden | ultimate |
-| 87 | The Last Lantern | ultimate |
-| 88 | The Cold Choir | ultimate |
-| 89 | The Deep Orchard | ultimate |
-| 90 | The Iron Hush | ultimate |
-| 91 | The First Root | ultimate |
-| 92 | The Folded Dark | ultimate |
-| 93 | The Seed Hall | ultimate |
-| 94 | The Long Quiet | ultimate |
-| 95 | The Old Stair | ultimate |
-| 96 | The Warm Stone | ultimate |
-| 97 | The Low Heart | ultimate |
-| 98 | The Oldest Room | ultimate |
-| 99 | The Threshold | ultimate |
-| 100 | The Planting Floor | ultimate |
+| 50 | The Planting Floor | ultimate |
 
 Ultimate substance: [[mat.worldseed_flowing|Flowing Worldseed]]
 

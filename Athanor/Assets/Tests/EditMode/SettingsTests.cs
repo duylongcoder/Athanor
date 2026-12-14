@@ -6,7 +6,7 @@ namespace Athanor.Tests
     public class SettingsTests
     {
         [Test]
-        public void AmbienceShakeAndLessFlash_SurviveTheRoundTrip()
+        public void Settings_AmbienceShakeAndLessFlash_SurviveRoundTrip()
         {
             var back = Settings.FromJson(new Settings { ambience = 3, shake = false, lessFlash = true }.ToJson());
             Assert.AreEqual(3, back.ambience); Assert.IsFalse(back.shake); Assert.IsTrue(back.lessFlash);

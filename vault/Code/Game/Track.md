@@ -20,8 +20,8 @@ aliases: []
 | Kind | Signature | Line | Note |
 |---|---|---|---|
 | field | `public const string MusicTitle = "music.title", MusicIntro = "music.intro", MusicEnding =` | 26 |  |
-| method | `public static string MusicDepth(int v)` | 29 | Depth music for window view (1..4); null for view 5, which has none. |
-| method | `public static string Bed(int v)` | 32 | Bed for window view . |
+| method | `public static string MusicDepth(int group)` | 29 | The music of a group of depths (1..5, SoundPlan.Group). Group 5 has no track of its own yet: it keeps the lowest drone, depth4. |
+| method | `public static string Bed(int group)` | 32 | The bed of a group of depths. |
 | property | `public static readonly string[] All =` | 35 | All 7 music and 5 bed ids. |
 
 ## Used by

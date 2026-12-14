@@ -13,6 +13,6 @@ count: 3
 [[Clickable]], [[Label]], [[Loc]], [[Settings]], [[TitleView]]
 
 ## Tests
-- `AskWeekly_TitlePrefab_ShowsTheCodeAndPlayItAnswersTrue`
-- `AskWeekly_NewRun_AnswersFalse`
-- `Open_SomeGoalsDone_TheProgressLineNamesTheLevel`
+- `WeeklyNote_Play_IsItsOwnAnswer_NotBegin`
+- `WeeklyNote_NotOffered_IsNotOnTheWall`
+- `Foot_SaysNothingToANewPlayer_ThenTheLevel_ThenTheDeepestDepthInTodaysLanguage`

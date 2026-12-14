@@ -12,24 +12,25 @@ aliases: []
 # WindowView
 
 `public sealed class WindowView` : `MonoBehaviour`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Cutscene/WindowView.cs:12-242`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Cutscene/WindowView.cs:11-123`
 
-> The workshop window shows what the current depth "sees" and plays one tiny looping effect (docs/ATHANOR.md §8): 1 dust motes up a shaft, 2 drips down the glass, 3 a breathing amber glow, 4 roots creeping a row at a time, 5 a faint gold point that flickers. Effects are a fixed set of sprites moved from Time.time, so they stop with the pause and allocate nothing per frame.
+> The workshop window: the moving scene of the current depth (WindowScenes), drawn in code into one texture, and the glow it throws around itself. The clock is the game's, so the scene stands still while the game is paused. Nothing allocates per frame.
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| method | `public void Bind()` | 69 | Remembers the night sky and the pane's flat centre; the pane and the effect sprites are serialized (no pane: the view does nothing). |
-| property | `public bool Soft` | 78 | The pre-blurred window pictures (depth effects on) instead of the sharp ones (off). Redraws the pane. |
-| property | `public int Picture` | 91 | The picture now showing (1..5), or 0 for the night sky. |
-| method | `public void Show(int picture)` | 94 | Swaps the picture and starts its effect; is 1..5, chosen by DepthLook.WindowView. |
-| method | `public void ShowNight()` | 108 | Back to the original night sky with no effect (title screen, first-run tutorial, How to play). |
+| method | `public void Bind()` | 32 | Remembers the night sky and the pane's flat centre (no pane: the view does nothing). |
+| property | `public bool Soft` | 41 | The softened picture (depth effects on) instead of the sharp one (off). |
+| property | `public int Picture` | 53 | The scene now showing (1..25), or 0 for the night sky. |
+| method | `public void Show(int depth)` | 56 | Shows the scene of a depth. |
+| method | `public void ShowNight()` | 71 | Back to the night sky (the title and the middle of a descent). |
+| method | `public void PlayEvent()` | 80 | Starts the scene's rare event now. |
 
 ## Uses
-[[Art]], [[DepthLayer]], [[DepthLook]], [[Dust]], [[Px]]
+[[DepthLayer]], [[DepthLook]], [[HueShift]], [[Scene]], [[WindowCanvas]], [[WindowScenes]]
 
 ## Used by
-[[DepthLook]], [[DepthMood]], [[DepthStage]], [[DepthSwitch]], [[GameManager]]
+[[DepthStage]], [[DepthSwitch]], [[FxShots]], [[GameManager]], [[HierarchyTool]], [[IgniteSequence]], [[MenuShots]], [[WindowSetupTool]]
 
 ## Tested by
-[[DepthLookTests]], [[LayoutPinTests]], [[SceneBakeTests]]
+[[SceneBakeTests]]

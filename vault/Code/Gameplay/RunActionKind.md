@@ -15,7 +15,7 @@ aliases: []
 - Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/RunSave.cs:8-8`
 
 ## Members
-`Place`, `Unplace`, `Redraw`, `Deal`, `Ignite`, `ChooseCatalyst`, `ChooseAspect`, `ChooseEvent`, `Cheat`
+`Place`, `Unplace`, `Redraw`, `Deal`, `Ignite`, `ChooseCatalyst`, `ChooseAspect`, `ChooseEvent`, `Cheat`, `PlantSeed`, `CarrySeed`, `FlipSealed`, `SetOverheat`
 
 ## Used by
 [[GameManager]], [[RunAction]], [[RunSave]], [[RunState]]

@@ -25,7 +25,7 @@ aliases: []
 | method | `public void Clear()` | 12 |  |
 
 ## Used by
-[[AspectScope]], [[AutoPlayer]], [[BenchRules]], [[BenchView]], [[Card]], [[CatalystChoiceView]], [[FlowState]], [[GameManager]], [[IgniteResolver]], [[IgniteSequence]], [[Newcomer]], [[PointerInput]], [[RunInvariants]], [[RunState]], [[ScreenFlow]], [[Sim]], [[SimpleCutscene]], [[SoundDirector]], [[SoundPlan]], [[TutorialManager]], [[TutorialSequence]]
+[[AspectScope]], [[AutoPlayer]], [[BenchRules]], [[BenchView]], [[Card]], [[CatalystChoiceView]], [[FlowState]], [[FxShots]], [[GameManager]], [[HudPrefabTool]], [[HudShots]], [[IgniteResolver]], [[IgniteSequence]], [[Newcomer]], [[PointerInput]], [[RunInvariants]], [[RunState]], [[ScreenFlow]], [[Sim]], [[SimpleCutscene]], [[SoundDirector]], [[SoundPlan]], [[TutorialManager]], [[TutorialSequence]]
 
 ## Tested by
 [[ChainTests]], [[ContentTests]], [[DescentTimelineTests]], [[EventCadenceTests]], [[IgniteTests]], [[LoopPlayerTests]], [[MainDepthTests]], [[Phase3Tests]], [[PrefabBakeTests]], [[RunInvariantsTests]], [[RunSaveTests]], [[RunStateTests]], [[SceneBakeTests]], [[ScreenFlowTests]], [[SeedCodeTests]], [[SoundPlanTests]], [[TimedAspectTests]], [[TutorialFlowTests]], [[TutorialTests]]

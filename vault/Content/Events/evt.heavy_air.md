@@ -4,14 +4,14 @@ type: event
 id: heavy_air
 event_type: Hazard
 min_depth: 5
-max_depth: 100
+max_depth: 50
 weight: 1
 aliases: [Heavy Air]
 tags: [content/event, event/hazard]
 ---
 
 # Heavy Air
-_Hazard_ · depth 5–100 · weight 1
+_Hazard_ · depth 5–50 · weight 1
 
 The air is thick here; every move takes effort.
 

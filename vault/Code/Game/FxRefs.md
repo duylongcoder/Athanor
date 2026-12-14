@@ -27,7 +27,7 @@ aliases: []
 [[ScreenFx]], [[Sparks]]
 
 ## Used by
-[[BenchView]], [[CatalystChoiceView]], [[EventView]], [[GameManager]], [[GoalToast]], [[GoldenShots]], [[IgniteSequence]], [[ReactionCutscene]], [[SettingsScrollTool]], [[SimpleCutscene]], [[TileView]], [[TitleView]]
+[[BenchView]], [[CatalystChoiceView]], [[EventView]], [[GameManager]], [[GoalToast]], [[GoldenShots]], [[HudShots]], [[IgniteSequence]], [[MenuShots]], [[ReactionCutscene]], [[SimpleCutscene]], [[TileView]], [[TitleView]]
 
 ## Tested by
 [[DescentTimelineTests]]

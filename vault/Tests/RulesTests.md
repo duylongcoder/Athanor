@@ -14,7 +14,7 @@ count: 21
 
 ## Tests
 - `Rules_ShippedContent_HasTodaysValues`
-- `FinalDepth_ShippedContent_IsOneHundred`
+- `FinalDepth_ShippedContent_IsFifty`
 - `Constructor_HeatedAspectWithoutAmount_Throws`
 - `Constructor_SeedAspectWithoutAmount_Throws`
 - `Constructor_HeatTileEffectWithoutAmount_Throws`

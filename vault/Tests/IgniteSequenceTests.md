@@ -10,7 +10,7 @@ count: 1
 `Athanor/Assets/Tests/EditModeGame/IgniteSequenceTests.cs` — 1 tests
 
 ## Covers
-[[IgniteSequence]]
+[[IgniteSequence]], [[ReactionEvent]]
 
 ## Tests
 - `IsBig_ForThreeTilesOrTheThirdLink`

@@ -49,4 +49,4 @@ aliases: []
 [[EventView]], [[FontBuilder]], [[Loc]], [[Wording]]
 
 ## Tested by
-[[LangTests]], [[LocTests]]
+[[FontsTests]], [[LangTests]], [[LocTests]]

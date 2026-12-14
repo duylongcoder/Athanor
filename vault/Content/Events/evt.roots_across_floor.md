@@ -4,14 +4,14 @@ type: event
 id: roots_across_floor
 event_type: Boon
 min_depth: 5
-max_depth: 100
+max_depth: 50
 weight: 1
 aliases: [Roots Across the Floor]
 tags: [content/event, event/boon]
 ---
 
 # Roots Across the Floor
-_Boon_ · depth 5–100 · weight 1
+_Boon_ · depth 5–50 · weight 1
 
 Pale roots cross the floor, joining tile to tile.
 

@@ -44,7 +44,7 @@ aliases: []
 [[Align]], [[Bench]], [[CatalystTrialDef]], [[Clickable]], [[Dev]], [[FlowState]], [[FontKind]], [[GameManager]], [[HudView]], [[Journal]], [[JournalCell]], [[JournalView]], [[Label]], [[Loc]], [[Px]], [[ReactionEvent]], [[RunPhase]], [[ScoreParts]], [[Singleton]], [[Spawn]], [[Tooltip]], [[TutorialAction]], [[TutorialActionKind]], [[TutorialAreaDef]], [[TutorialHole]], [[TutorialRect]], [[TutorialRegion]], [[TutorialRules]], [[TutorialSequence]], [[TutorialStepDef]], [[TutorialStyle]], [[TutorialTrial]], [[TutorialTrialDef]]
 
 ## Used by
-[[GameManager]], [[IgniteSequence]], [[TutorialSequenceEditor]]
+[[GameManager]], [[HierarchyTool]], [[HudShots]], [[IgniteSequence]], [[TutorialSequenceEditor]]
 
 ## Tested by
 [[LayoutPinTests]], [[PauseTests]], [[SceneBakeTests]], [[TutorialFlowTests]], [[TutorialStepsBakeTests]]

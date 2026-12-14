@@ -30,7 +30,7 @@ aliases: []
 | method | `public static Color Times(this Color c, float k)` | 43 |  |
 
 ## Used by
-[[BenchView]], [[CardView]], [[CatalystChoiceView]], [[DepthMath]], [[DepthRig]], [[DepthStage]], [[DepthTable]], [[Dust]], [[GameManager]], [[GoalToast]], [[GoalsView]], [[HudView]], [[IgniteSequence]], [[JournalShots]], [[JournalView]], [[LinkView]], [[Loop]], [[Motion]], [[PauseMenu]], [[PointerInput]], [[ReactionCutscene]], [[RunOverView]], [[SimpleCutscene]], [[Spawn]], [[StarShots]], [[TileView]], [[TitleView]], [[Tooltip]], [[TutorialHole]], [[TutorialManager]], [[TutorialRect]], [[TutorialSequenceEditor]], [[ViewCapture]], [[WindowView]]
+[[BenchView]], [[CardView]], [[CatalystChoiceView]], [[DepthMath]], [[DepthRig]], [[DepthStage]], [[DepthTable]], [[Dust]], [[Fields]], [[FxShots]], [[GameManager]], [[GoalToast]], [[GoalsView]], [[HudPrefabTool]], [[HudShots]], [[HudView]], [[IgniteSequence]], [[JournalPrefabTool]], [[JournalShots]], [[JournalView]], [[LinkView]], [[Loop]], [[MenuPrefabTool]], [[MenuShots]], [[Motion]], [[PointerInput]], [[ReactionCutscene]], [[RunOverView]], [[Sheet]], [[SimpleCutscene]], [[Spawn]], [[StarShots]], [[TileView]], [[TitleView]], [[Tooltip]], [[TutorialHole]], [[TutorialManager]], [[TutorialRect]], [[TutorialSequenceEditor]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]], [[ViewCapture]]
 
 ## Tested by
-[[DepthClickTests]], [[DepthLayerTests]], [[LayoutPinTests]], [[MainDepthTests]], [[PauseTests]], [[RunOverDepthTests]], [[SettingsScrollViewTests]], [[TutorialFlowTests]]
+[[DepthClickTests]], [[DepthLayerTests]], [[LayoutPinTests]], [[MainDepthTests]], [[RunOverDepthTests]], [[TutorialFlowTests]]

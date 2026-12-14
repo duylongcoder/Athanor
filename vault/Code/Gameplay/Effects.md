@@ -12,18 +12,18 @@ aliases: []
 # Effects
 
 `public static class Effects`
-- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/ContentData.cs:132-148`
+- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/ContentData.cs:172-188`
 
 > The catalyst effect names used in the content assets.
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public const string KindDouble = "KindDouble", CentreTwice = "CentreTwice", FirstTriple = "FirstTriple", Diagonals = "Diagonals", ExtraTrial = "ExtraT` | 134 |  |
-| property | `public static readonly string[] All =` | 142 |  |
+| field | `public const string KindDouble = "KindDouble", CentreTwice = "CentreTwice", FirstTriple = "FirstTriple", Diagonals = "Diagonals", ExtraTrial = "ExtraT` | 174 |  |
+| property | `public static readonly string[] All =` | 182 |  |
 
 ## Used by
-[[AutoPlayer]], [[ContentDb]], [[IgniteResolver]], [[RunState]]
+[[AutoPlayer]], [[ContentDb]], [[IgniteResolver]], [[Option]], [[RunState]], [[SettingsView]]
 
 ## Tested by
-[[CatalystSwapTests]], [[ContentEnumTests]], [[IgniteTests]], [[Phase3Tests]], [[RarityTests]], [[RunStateTests]], [[TierScaleTests]], [[TimedCatalystTests]], [[TutorialTests]]
+[[CatalystSwapTests]], [[ContentEnumTests]], [[IgniteTests]], [[Phase3Tests]], [[RarityTests]], [[RiskRulesTests]], [[RunStateTests]], [[TierScaleTests]], [[TimedCatalystTests]], [[TutorialTests]]

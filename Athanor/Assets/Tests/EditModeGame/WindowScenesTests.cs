@@ -28,7 +28,7 @@ namespace Athanor.Game.Tests
         }
 
         [Test]
-        public void EveryScene_AllocatesNothing([NUnit.Framework.Range(1, 25)] int scene)
+        public void WindowScenes_EveryScene_AllocatesNothing([NUnit.Framework.Range(1, 25)] int scene)
         {
             var c = new WindowCanvas(); var texture = new Color32[WindowCanvas.TexW * WindowCanvas.TexH]; var hue = new HueShift(-38); var draw = WindowScenes.All[scene - 1].Draw;
             TestDelegate frame = () => { draw(c, 20, 1); c.Finish(hue); c.CopyTo(texture, true); };

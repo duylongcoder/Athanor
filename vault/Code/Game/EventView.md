@@ -31,7 +31,7 @@ aliases: []
 [[Art]], [[Clickable]], [[Cue]], [[Dev]], [[Fade]], [[FxRefs]], [[Label]], [[Lang]], [[Loc]], [[Motion]], [[RunState]], [[Sfx]], [[UiButton]], [[Wording]]
 
 ## Used by
-[[GameManager]], [[GoldenShots]]
+[[FontSwapTool]], [[GameManager]], [[GoldenShots]]
 
 ## Tested by
 [[HotPathTests]], [[LayoutPinTests]], [[PrefabBakeTests]]

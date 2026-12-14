@@ -12,14 +12,15 @@ aliases: []
 # ResolveResult
 
 `public sealed class ResolveResult`
-- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/Ignite.cs:36-41`
+- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/Ignite.cs:39-45`
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public List<ReactionEvent> Events = new List<ReactionEvent>()` | 38 |  |
-| field | `public string[] Final` | 39 |  |
-| field | `public bool[] Made` | 40 |  |
+| field | `public List<ReactionEvent> Events = new List<ReactionEvent>()` | 41 |  |
+| field | `public string[] Final` | 42 |  |
+| field | `public bool[] Made` | 43 |  |
+| field | `public bool Exploded` | 44 |  |
 
 ## Uses
 [[ReactionEvent]]

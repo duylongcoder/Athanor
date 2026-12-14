@@ -31,7 +31,7 @@ aliases: []
 [[ContentDb]], [[RunState]], [[Unlocks]]
 
 ## Used by
-[[GameManager]], [[RunManager]], [[WeeklyRun]]
+[[GameManager]], [[MenuShots]], [[RunManager]], [[WeeklyRun]]
 
 ## Tested by
 [[SeedCodeTests]], [[WeeklyRunTests]]

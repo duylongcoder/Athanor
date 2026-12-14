@@ -12,7 +12,7 @@ aliases: []
 # Flipbook
 
 `public sealed class Flipbook` : `MonoBehaviour`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Fx/Flipbook.cs:8-54`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Fx/Flipbook.cs:8-55`
 
 > Plays a FlipbookSheet on a SpriteRenderer.
 
@@ -23,7 +23,7 @@ aliases: []
 | field | `public bool playOnEnable = true, destroyOnEnd` | 11 |  |
 | field | `public event Action Finished` | 12 |  |
 | property | `public bool IsPlaying` | 17 |  |
-| method | `public void Play(FlipbookSheet s = null)` | 22 |  |
+| method | `public void Play(FlipbookSheet s = null, int from = 0)` | 23 | Plays the sheet from a frame on. |
 
 ## Uses
 [[FlipbookSheet]]

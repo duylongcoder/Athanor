@@ -10,7 +10,7 @@ count: 100
 `Athanor/Assets/Tests/EditMode/Phase3Tests.cs` — 100 tests
 
 ## Covers
-[[AspectEffects]], [[AutoMove]], [[AutoPlayer]], [[Bench]], [[BenchRules]], [[ChainPlanner]], [[ContentData]], [[ContentDb]], [[DevCheat]], [[Effects]], [[Fx]], [[IgniteOutcome]], [[IgniteResolver]], [[Journal]], [[Kind]], [[LinkPair]], [[Ops]], [[Profile]], [[ProfileData]], [[Rarities]], [[Rng]], [[RunOptions]], [[RunPhase]], [[RunState]], [[ScoreContext]], [[StatIds]], [[Unlocks]]
+[[AspectEffects]], [[AutoMove]], [[AutoPlayer]], [[Bench]], [[BenchRules]], [[ChainPlanner]], [[ContentData]], [[ContentDb]], [[DevCheat]], [[Effects]], [[Fx]], [[IgniteOutcome]], [[IgniteResolver]], [[Journal]], [[Kind]], [[LinkPair]], [[Ops]], [[Option]], [[Profile]], [[ProfileData]], [[Rarities]], [[Rng]], [[RunOptions]], [[RunPhase]], [[RunState]], [[ScoreContext]], [[StatIds]], [[Unlocks]]
 
 ## Tests
 - `FreshRecipes_AreAllStillThere_Unchanged`

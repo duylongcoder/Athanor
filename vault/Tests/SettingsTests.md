@@ -3,16 +3,17 @@ generated: true
 type: test
 file: Athanor/Assets/Tests/EditMode/SettingsTests.cs
 tags: [test]
-count: 15
+count: 16
 ---
 
 # SettingsTests
-`Athanor/Assets/Tests/EditMode/SettingsTests.cs` — 15 tests
+`Athanor/Assets/Tests/EditMode/SettingsTests.cs` — 16 tests
 
 ## Covers
 [[Settings]]
 
 ## Tests
+- `Settings_AmbienceShakeAndLessFlash_SurviveRoundTrip`
 - `New_NoArguments_HasDefaultValues`
 - `New_NoArguments_SwayIsOn`
 - `ToJson_ThenFromJson_RoundTripsSwayOff`

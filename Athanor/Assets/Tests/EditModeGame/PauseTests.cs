@@ -148,7 +148,7 @@ namespace Athanor.Tests
         }
 
         [Test]
-        public void Run_ShowsOneRowPerCatalystHeld()
+        public void Pause_Run_ShowsOneRowPerCatalystHeld()
         {
             var db = new ContentDb(ContentAssets.Data());
             var run = new RunState(db, new Journal(), 5);

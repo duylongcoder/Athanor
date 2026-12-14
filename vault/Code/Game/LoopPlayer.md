@@ -19,7 +19,7 @@ aliases: []
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public Func<int> Volume` | 30 | The volume setting, 0..10 (Settings.music or Settings.sfx); null counts as 10. |
+| field | `public Func<int> Volume` | 30 | The volume setting, 0..10 (Settings.music or Settings.ambience); null counts as 10. |
 | property | `public string Track` | 42 | The target track, null when silent. |
 | property | `public float Output` | 44 | Sum of both sources' gains right now. |
 | property | `public int Plays` | 46 | How many times a source was started (tests read it). |

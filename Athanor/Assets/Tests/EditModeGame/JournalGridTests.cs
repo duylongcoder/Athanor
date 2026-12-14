@@ -35,7 +35,7 @@ namespace Athanor.Tests
         }
 
         [Test]
-        public void CellRect_IsWhereShowMaterialPutsThePick()
+        public void JournalGrid_CellRect_IsWhereShowMaterialPutsPick()
         {
             using (Open(out var view, out var db))
             {

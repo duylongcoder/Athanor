@@ -29,7 +29,7 @@ aliases: []
 [[Art]], [[Px]], [[Spawn]]
 
 ## Used by
-[[BenchView]]
+[[BenchView]], [[HudPrefabTool]], [[HudShots]]
 
 ## Tested by
 [[HotPathTests]], [[LayoutPinTests]]

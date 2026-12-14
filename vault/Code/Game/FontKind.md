@@ -18,4 +18,7 @@ aliases: []
 `Title`, `Body`, `Name`, `Tiny`, `Logo`, `Numeral`
 
 ## Used by
-[[BenchView]], [[DevPanel]], [[Fonts]], [[JournalPrefabTool]], [[Label]], [[Spawn]], [[TutorialManager]]
+[[BenchView]], [[DevPanel]], [[Fonts]], [[HudPrefabTool]], [[IgniteSequence]], [[Label]], [[MenuPrefabTool]], [[Spawn]], [[TutorialManager]], [[UiKit]]
+
+## Tested by
+[[FontsTests]]

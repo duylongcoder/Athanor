@@ -12,7 +12,7 @@ aliases: []
 # RulesData
 
 `public class RulesData`
-- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/ContentData.cs:41-72`
+- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/ContentData.cs:41-74`
 
 > The run's tuning numbers, read from the "rules" block of the content assets. Required: ContentDb throws without it.
 
@@ -33,6 +33,10 @@ aliases: []
 | field | `public int eventEvery` | 67 | Event cadence (owner 2026-12-04): 2 or more, an event comes only at the depths that are a multiple of it, and then always one (noEventWeight does not apply there). 0 or 1: every depth draws against noEventWeight, as before. |
 | field | `public long[] potencyByTier` | 69 | Base potency by material tier; index is the tier. |
 | field | `public RarityFloorData[] rarityFloor = new RarityFloorData[0]` | 71 | The recipe rarity floor, one row per result rarity; ContentDb refuses a recipe that breaks it. |
+| field | `public RiskData risk` | 73 | The risk rules; null: the content has none, and making the ultimate wins at once. |
+
+## Uses
+[[RiskData]]
 
 ## Used by
 [[ContentData]], [[ContentDb]], [[GameRules]]

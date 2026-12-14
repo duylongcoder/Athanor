@@ -12,21 +12,23 @@ aliases: []
 # JournalCell
 
 `public sealed class JournalCell` : `MonoBehaviour`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Ui/JournalCell.cs:8-12`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Ui/JournalCell.cs:8-26`
 
-> One cell of the journal's grid: the material's icon with its click. No star: a starter has no rarity, and the page's title band names it.
+> A material's picture that opens its page: a cell of the journal's grid, or one picture of a recipe (no face until pointed at, no band).
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public SpriteRenderer icon` | 10 |  |
+| field | `public SpriteRenderer face, band, icon` | 10 |  |
 | field | `public Clickable click` | 11 |  |
+| method | `public void Show(string id, bool known, Color silhouette, Color rarity)` | 15 | Shows a material: its picture (a silhouette until it is found) and, under it, its rarity's colour (clear: no band). |
+| method | `public void Point(bool on)` | 25 | Lights the cell while the pointer is on it. |
 
 ## Uses
-[[Clickable]]
+[[Art]], [[Clickable]]
 
 ## Used by
-[[JournalView]], [[TutorialManager]], [[TutorialRect]], [[TutorialRegion]]
+[[JournalPrefabTool]], [[JournalRow]], [[JournalView]], [[TutorialManager]], [[TutorialRect]], [[TutorialRegion]]
 
 ## Tested by
-[[JournalSeedPageTests]], [[JournalViewPagingTests]], [[PrefabBakeTests]]
+[[JournalGridTests]], [[PrefabBakeTests]]

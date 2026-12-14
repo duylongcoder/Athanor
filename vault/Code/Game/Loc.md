@@ -45,7 +45,7 @@ aliases: []
 [[ContentDb]], [[Kind]], [[Lang]], [[Rarities]]
 
 ## Used by
-[[BenchView]], [[CardView]], [[CatalystChoiceView]], [[EditorGlobals]], [[EventView]], [[Fonts]], [[GameManager]], [[GoalToast]], [[GoalsView]], [[GoldenShots]], [[HudView]], [[IgniteSequence]], [[JournalShots]], [[JournalView]], [[Label]], [[LocalizationManager]], [[PauseMenu]], [[ReactionCutscene]], [[RunOverView]], [[SettingsScrollTool]], [[SimpleCutscene]], [[StarShots]], [[TitleView]], [[TutorialManager]], [[Wording]]
+[[BenchView]], [[CardView]], [[CatalystChoiceView]], [[EditorGlobals]], [[EventView]], [[FxShots]], [[GameManager]], [[GoalRow]], [[GoalToast]], [[GoalsView]], [[GoldenShots]], [[HudShots]], [[HudView]], [[IgniteSequence]], [[JournalShots]], [[JournalView]], [[KitFit]], [[KitPart]], [[Label]], [[LocalizationManager]], [[MenuPrefabTool]], [[MenuShots]], [[PauseMenu]], [[ReactionCutscene]], [[RunOverView]], [[SettingsView]], [[SimpleCutscene]], [[StarShots]], [[TitleView]], [[TutorialManager]], [[UiKitBuilder]], [[UiKitShots]], [[Wording]]
 
 ## Tested by
-[[EndingLinesTests]], [[GoldenShotTests]], [[HandFanTests]], [[HotPathTests]], [[IntroPanelTests]], [[JournalSeedPageTests]], [[JournalViewPagingTests]], [[LabelLineBoxTests]], [[LocTests]], [[NoteTextTests]], [[PrefabBakeTests]], [[RunOverDepthTests]], [[StaticResetTests]], [[TierScaleTests]], [[TitleWeeklyTests]]
+[[EndingLinesTests]], [[FontsTests]], [[GoldenShotTests]], [[HandFanTests]], [[HotPathTests]], [[IntroPanelTests]], [[JournalGridTests]], [[JournalRecipeIconTests]], [[JournalSeedPageTests]], [[LocTests]], [[NoteTextTests]], [[PauseTests]], [[PrefabBakeTests]], [[RunOverDepthTests]], [[SettingsViewTests]], [[StaticResetTests]], [[TierScaleTests]], [[TitleWeeklyTests]]

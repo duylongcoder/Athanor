@@ -3,14 +3,14 @@ generated: true
 type: test
 file: Athanor/Assets/Tests/EditMode/ContentTests.cs
 tags: [test]
-count: 43
+count: 44
 ---
 
 # ContentTests
-`Athanor/Assets/Tests/EditMode/ContentTests.cs` — 43 tests
+`Athanor/Assets/Tests/EditMode/ContentTests.cs` — 44 tests
 
 ## Covers
-[[Bench]], [[ChainPlanner]], [[ContentData]], [[ContentDb]], [[Ops]], [[Rarities]]
+[[Bench]], [[ChainPlanner]], [[ContentData]], [[ContentDb]], [[JournalPages]], [[Ops]], [[Profile]], [[Rarities]]
 
 ## Tests
 - `Starters_InTheLoadedContent_Number13With8OfThemOpen`
@@ -24,6 +24,7 @@ count: 43
 - `DepthTargets_InTheLoadedContent_Are300To19893ThenGrowByTenPercentToTheLastDepth`
 - `Events_EveryDepthOfTheRun_HasAnEventWithAnEffectThatCanCome`
 - `DepthNames_InTheLoadedContent_AreOnePerDepthAndAllDifferent`
+- `Profile_FromTheHundredDepthGame_KeepsItsDeepestDepth`
 - `EveryRecipe_InTheLoadedContent_UsesItemsForm`
 - `EveryRecipe_CanFire_WithStartersForCompany`
 - `RequiredTotals_Bite_FromTierTwoUp`

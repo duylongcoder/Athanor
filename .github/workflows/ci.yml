@@ -49,14 +49,17 @@ jobs:
         with: { python-version: '3.12' }
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
-      - name: Build output, content ids, icons, en/vi parity, Core purity, .meta
+      - name: Build output, content ids, icons, en/vi parity, .meta
         run: tools/ci/run.sh repo
       - name: Rotate-device text in the WebGL template matches lang/en.json and lang/vi.json
         run: tools/ci/run.sh rotate
-      - name: Art and web scripts parse
+      - name: Every tool script parses (Python, Node ESM, shell)
         run: |
-          for f in tools/web/*.mjs tools/art/*.mjs; do [ -f "$f" ] && node --check "$f"; done
-          echo "scripts parse"
+          set -euo pipefail
+          git ls-files -z 'tools/*.py' | xargs -0 -r -n1 python3 -m py_compile
+          git ls-files -z 'tools/*.mjs' | xargs -0 -r -n1 node --check
+          git ls-files -z 'tools/*.sh' | xargs -0 -r -n1 bash -n
+          echo "tool scripts parse"
       - name: Vault is regenerated (CLAUDE.md "keep it true")
         run: |
           python3 tools/vault/build_vault.py

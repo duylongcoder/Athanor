@@ -12,37 +12,33 @@ aliases: []
 # TitleView
 
 `public sealed class TitleView` : `MonoBehaviour`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Ui/TitleView.cs:10-501`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Ui/TitleView.cs:13-147`
 
-> The title, shown over the candlelit workshop. Runs after PointerInput, so a press and a release are seen in their own frame.
+> The title, over the living workshop (GameManager puts the deepest depth reached in the window). One red button, Begin; the journal and the goals tell their progress; the run of the week is a note pinned to the wall. Runs after PointerInput, so a press and a release are seen in their own frame.
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| property | `public bool BeginPressed` | 13 |  |
-| property | `public bool HowToPressed` | 15 | How to play or Watch intro was pressed (GameManager reads them while the title waits). |
-| property | `public bool IntroPressed` | 16 |  |
-| method | `public void ClearBegin()` | 18 | Forgets a Begin that was answered by the skip question. |
-| method | `public void RequestBegin()` | 20 | Presses Begin as a click would (PlayMode tests). |
-| field | `public event Action JournalClicked, GoalsClicked, ResetConfirmed, SettingsClosed` | 21 |  |
-| property | `public bool Asking` | 23 | The Settings panel or the "erase progress?" question is up: the buttons under it do nothing. |
-| method | `public void Bind(Settings playerSettings, FxRefs effects)` | 99 | Takes the player's settings (the title edits them and raises SettingsClosed when the panel closes) and hooks every click. GameManager calls it once at start. |
-| method | `public void AskSkip(Action<bool> answer)` | 187 | Asks "Skip the tutorial?"; answer(true) = play it, answer(false) = skip. |
-| method | `public void AskWeekly(string code, Action<bool> answer)` | 195 | Offers the run of the week (WeeklyRun) with the dialog of the skip question; answer(true) = play it, answer(false) = a new run. |
-| property | `public struct PanelBox` | 221 | The panel's top-left corner and the value cells' left edge, width and height (art px), stored in Title.prefab. |
-| method | `public void StepSfx()` | 382 | One press of the Sound effects row: +1, 10 wraps to 0. Applies at once and clicks at the new level; saved when the panel closes. |
-| method | `public void StepMusic()` | 391 | One press of the Music row: +1, 10 wraps to 0. The music player reads Settings.music and fades to it; the click is the sound-effects level. |
-| property | `public int Scroll` | 403 | How far the rows are scrolled (0..the most the rows allow). |
-| method | `public void ScrollTo(int offset)` | 406 | Scrolls the rows to this offset (clamped), as the wheel or a drag does. |
-| method | `public void Open(int known, int total, int goalsDone, int goals, int level = 1)` | 442 | Shows the title with its progress line (level is the player's, Profile.Level). |
-| method | `public void Progress(int known, int total, int goalsDone, int goals, int level = 1)` | 453 | The line under the buttons: the player's level, and how much of the journal and of the goals is done. |
-| method | `public void Close()` | 460 |  |
+| property | `public bool BeginPressed` | 15 |  |
+| property | `public bool HowToPressed` | 17 | How to play, Watch intro or the run of the week was pressed (GameManager reads them while the title waits). |
+| property | `public bool IntroPressed` | 18 |  |
+| property | `public bool WeeklyPressed` | 19 |  |
+| method | `public void ClearBegin()` | 21 | Forgets a Begin that was answered by the skip question. |
+| method | `public void RequestBegin()` | 23 | Presses Begin as a click would (PlayMode tests). |
+| field | `public event Action JournalClicked, GoalsClicked, ResetConfirmed, SettingsChanged` | 24 |  |
+| property | `public bool Asking` | 26 | The settings or the "skip the tutorial?" question is up: the buttons under it do nothing. |
+| method | `public void Bind(Settings playerSettings, FxRefs effects)` | 58 | Takes the player's settings (the settings screen edits them) and hooks every click. GameManager calls it once at start. |
+| method | `public void AskSkip(Action<bool> answer)` | 92 | Asks "Skip the tutorial?"; answer(true) = play it, answer(false) = skip. |
+| method | `public void ShowWeekly(bool offered)` | 97 | Pins the run of the week to the wall, or takes it down (a player who has not finished the tutorial is not offered it). |
+| method | `public void Open(int known, int total, int goalsDone, int goalCount, int playerLevel = 1, int deepestDepth = 0, Func<string> depthName = null)` | 100 | Shows the title. The arguments are those of Progress. |
+| method | `public void Progress(int known, int total, int goalsDone, int goalCount, int playerLevel = 1, int deepestDepth = 0, Func<string> depthName = null)` | 111 | How much of the journal and of the goals is done (on their buttons), the player's level and the deepest depth reached (0: none yet) with its name. |
+| method | `public void Close()` | 128 |  |
 
 ## Uses
-[[Anim]], [[Art]], [[Clickable]], [[Cue]], [[Dev]], [[FxRefs]], [[Haptics]], [[Label]], [[Loc]], [[Palette]], [[PointerInput]], [[Px]], [[ScrollDrag]], [[ScrollRows]], [[Settings]], [[Sfx]], [[Sparks]], [[UiButton]]
+[[Anim]], [[Cue]], [[FxRefs]], [[KitLink]], [[KitRow]], [[Label]], [[Loc]], [[Px]], [[Settings]], [[SettingsView]], [[Sparks]], [[UiButton]]
 
 ## Used by
-[[GameManager]], [[GoldenShots]], [[SettingsScrollTool]]
+[[FxShots]], [[GameManager]], [[GoldenShots]], [[MenuPrefabTool]], [[MenuShots]]
 
 ## Tested by
-[[LayoutPinTests]], [[PrefabBakeTests]], [[SettingsScrollViewTests]], [[SettingsSoundTests]], [[TitleWeeklyTests]]
+[[LayoutPinTests]], [[PrefabBakeTests]], [[TitleWeeklyTests]]

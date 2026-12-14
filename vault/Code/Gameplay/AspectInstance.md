@@ -28,4 +28,4 @@ aliases: []
 [[Kind]]
 
 ## Used by
-[[CatalystChoiceView]], [[GoldenShots]], [[RunState]], [[Wording]]
+[[CatalystChoiceView]], [[GoldenShots]], [[HudShots]], [[RunState]], [[Wording]]

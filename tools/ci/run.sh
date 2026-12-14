@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The one rule set for CI. The workflow and a developer both call this, so "green locally" means "green in CI".
 #   tools/ci/run.sh lint      unity_lint (with baseline) + its own unit tests
-#   tools/ci/run.sh repo      tools/ci/check_repo.py (build output, content, icons, lang parity, Core purity, .meta)
+#   tools/ci/run.sh repo      tools/ci/check_repo.py (build output, content, icons, lang parity, .meta)
 #   tools/ci/run.sh unity     EditMode + PlayMode in Unity (local; CI uses game-ci)
 #   tools/ci/run.sh rotate    tools/web/rotate_sync.mjs (rotate-device text in the WebGL template = ui.rotate.* in en/vi.json)
 #   tools/ci/run.sh commits <range>   commit messages in a range, e.g. origin/main..HEAD

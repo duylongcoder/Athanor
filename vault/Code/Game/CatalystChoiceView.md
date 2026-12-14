@@ -34,7 +34,7 @@ aliases: []
 [[Art]], [[AspectEffects]], [[AspectInstance]], [[Bench]], [[BurstSpec]], [[ChoiceCard]], [[Clickable]], [[Cue]], [[Dev]], [[Fade]], [[FxRefs]], [[Label]], [[Loc]], [[Motion]], [[Palette]], [[Px]], [[Rarities]], [[RarityStars]], [[Sfx]], [[Sparks]], [[Wording]]
 
 ## Used by
-[[GameManager]], [[GoldenShots]]
+[[FontSwapTool]], [[GameManager]], [[GoldenShots]]
 
 ## Tested by
 [[ChoiceHookTests]], [[LayoutPinTests]], [[PrefabBakeTests]]

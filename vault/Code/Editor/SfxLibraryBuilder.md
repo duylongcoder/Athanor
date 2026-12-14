@@ -23,4 +23,4 @@ aliases: []
 | method | `public static AudioClip Import(string path, int quality, float rate, bool alwaysCompressed)` | 87 | Vorbis, mono; decompress on load up to 100 ms (never when ), compressed in memory above. 0 keeps the file's rate. |
 
 ## Uses
-[[AmbienceSpots]], [[Cue]], [[GameManager]], [[LoopPlayer]], [[LoopTrack]], [[SfxCueData]], [[SfxPlayer]], [[SoundDirector]]
+[[AmbienceSpots]], [[Cue]], [[GameManager]], [[LoopPlayer]], [[LoopTrack]], [[Scene]], [[SfxCueData]], [[SfxPlayer]], [[SoundDirector]]

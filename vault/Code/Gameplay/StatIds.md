@@ -12,15 +12,15 @@ aliases: []
 # StatIds
 
 `public static class StatIds`
-- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/ContentData.cs:181-190`
+- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/ContentData.cs:221-230`
 
 > The stats a goal can watch.
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public const string RunsStarted = "runsStarted", RunsWon = "runsWon", WonNoRedraw = "wonNoRedraw", DepthReached = "depthReached", Ignites = "ignites",` | 183 |  |
-| property | `public static readonly string[] All =` | 186 |  |
+| field | `public const string RunsStarted = "runsStarted", RunsWon = "runsWon", WonNoRedraw = "wonNoRedraw", DepthReached = "depthReached", Ignites = "ignites",` | 223 |  |
+| property | `public static readonly string[] All =` | 226 |  |
 
 ## Used by
 [[ContentDb]], [[ContentNames]], [[Profile]]

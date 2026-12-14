@@ -27,7 +27,7 @@ aliases: []
 [[ArtLibrary]], [[Palette]]
 
 ## Used by
-[[BenchView]], [[CardView]], [[CatalystChoiceView]], [[DevPanel]], [[EditorGlobals]], [[EventView]], [[Fonts]], [[Fx]], [[GameManager]], [[GoalToast]], [[GoalsView]], [[HudView]], [[JournalView]], [[Label]], [[LinkView]], [[Loop]], [[RarityStars]], [[ReactionCutscene]], [[SimpleCutscene]], [[SparkParticles]], [[Sparks]], [[Spawn]], [[TileView]], [[TitleView]], [[Tooltip]], [[UiButton]], [[WindowView]], [[Wording]]
+[[BenchView]], [[CardView]], [[CatalystChoiceView]], [[DevPanel]], [[EditorGlobals]], [[EventView]], [[Fonts]], [[Fx]], [[FxShots]], [[GameManager]], [[GoalRow]], [[GoalToast]], [[GoalsView]], [[HudPrefabTool]], [[HudView]], [[JournalCell]], [[JournalChapter]], [[JournalPrefabTool]], [[JournalView]], [[KitCard]], [[LinkView]], [[Loop]], [[MenuPrefabTool]], [[Part]], [[PauseMenu]], [[RarityStars]], [[ReactionCutscene]], [[SettingsView]], [[SimpleCutscene]], [[SparkParticles]], [[Sparks]], [[Spawn]], [[TileView]], [[Tooltip]], [[UiButton]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]], [[Wording]]
 
 ## Tested by
-[[HotPathTests]], [[SettingsScrollViewTests]], [[SparksTests]], [[StaticResetTests]]
+[[FontsTests]], [[HotPathTests]], [[SparksTests]], [[StaticResetTests]]

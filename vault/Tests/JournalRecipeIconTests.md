@@ -3,20 +3,18 @@ generated: true
 type: test
 file: Athanor/Assets/Tests/EditModeGame/JournalRecipeIconTests.cs
 tags: [test]
-count: 7
+count: 5
 ---
 
 # JournalRecipeIconTests
-`Athanor/Assets/Tests/EditModeGame/JournalRecipeIconTests.cs` — 7 tests
+`Athanor/Assets/Tests/EditModeGame/JournalRecipeIconTests.cs` — 5 tests
 
 ## Covers
-[[ContentAssets]], [[ContentDb]], [[Journal]], [[JournalPages]], [[JournalView]], [[Label]]
+[[Clickable]], [[ContentAssets]], [[ContentDb]], [[Journal]], [[JournalPages]], [[JournalRow]], [[JournalView]], [[Kind]], [[Loc]]
 
 ## Tests
-- `ReactionLine_HasOneIconPerMaterial_InOrder_OnOneLine`
-- `MadeFromLine_EveryIngredient_HasAnIcon`
-- `LockedStarter_InALine_GetsNoIcon`
-- `MadeFromLine_WorldSeedRecipe_ShowsNeitherNameNorIcon`
-- `WrappedLine_KeepsAnIconPerMaterial_AndEachIconIsBesideItsName`
-- `IconPool_ResetsOnANewSelection_AndOnAPageChange`
-- `Icon_LinePitch_IconFitsIt`
+- `KnownReaction_ShowsItemsThenResult_OnTheItemsPageAndOnTheResultsPage`
+- `Click_OnAPicture_OpensThatMaterialsPage`
+- `UnknownCells_CountWhatIsLeft_AndNoPictureGivesOneAway`
+- `EverythingFound_HasNoUnknownCells_AndThePagerReachesEveryReaction`
+- `OpenHints_FollowTheReactions_OnTheMaterialsPage`

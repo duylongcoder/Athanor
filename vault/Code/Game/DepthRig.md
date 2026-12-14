@@ -46,7 +46,7 @@ aliases: []
 [[DepthLayer]], [[DepthMath]], [[DepthTable]], [[Px]]
 
 ## Used by
-[[CameraSway]], [[DepthStage]], [[PointerInput]], [[ScreenFx]], [[SimpleCutscene]], [[ViewCapture]]
+[[CameraSway]], [[DepthStage]], [[FxShots]], [[HierarchyTool]], [[MenuShots]], [[PointerInput]], [[ScreenFx]], [[SimpleCutscene]], [[ViewCapture]]
 
 ## Tested by
 [[DepthClickTests]], [[DescentTimelineTests]], [[LayoutPinTests]], [[MainDepthTests]], [[StaticResetTests]]

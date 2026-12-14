@@ -12,19 +12,19 @@ aliases: []
 # RunStats
 
 `public sealed class RunStats`
-- Layer: **Editor** · Source: `Athanor/Assets/Editor/Simulation/Sim.cs:531-539` · Nested in [[Sim]]
+- Layer: **Editor** · Source: `Athanor/Assets/Editor/Simulation/Sim.cs:535-543` · Nested in [[Sim]]
 
 > What happened over one scripted run, for the balance report.
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public readonly int[] BySize = new int[ContentDb.MaxItems + 1]` | 533 |  |
-| field | `public int Ignites, LongestChain, Sputters, FirstTrialClears` | 534 |  |
-| field | `public bool UltimateByCombo` | 535 |  |
-| field | `public readonly HashSet<string> ComboMade = new HashSet<string>()` | 536 |  |
-| field | `public readonly Dictionary<string, int> Combos = new Dictionary<string, int>()` | 537 |  |
-| field | `public readonly List<string> ClearedIn = new List<string>()` | 538 |  |
+| field | `public readonly int[] BySize = new int[ContentDb.MaxItems + 1]` | 537 |  |
+| field | `public int Ignites, LongestChain, Sputters, FirstTrialClears` | 538 |  |
+| field | `public bool UltimateByCombo` | 539 |  |
+| field | `public readonly HashSet<string> ComboMade = new HashSet<string>()` | 540 |  |
+| field | `public readonly Dictionary<string, int> Combos = new Dictionary<string, int>()` | 541 |  |
+| field | `public readonly List<string> ClearedIn = new List<string>()` | 542 |  |
 
 ## Uses
 [[ContentDb]]

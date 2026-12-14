@@ -14,7 +14,7 @@ aliases: []
 `public struct RunAction`
 - Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/RunSave.cs:13-19`
 
-> One recorded move. a and b are its numbers (hand index and tile, option index, cheat), id its content id or the dealt ids, drop the held catalyst a swap gave up (null: none).
+> One recorded move. a and b are its numbers (hand index and tile, option index, cheat, overheat mode), id its content id or the dealt ids, drop the held catalyst a swap gave up (null: none).
 
 ## Members
 | Kind | Signature | Line | Note |

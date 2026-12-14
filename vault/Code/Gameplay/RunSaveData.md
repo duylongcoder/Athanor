@@ -22,7 +22,7 @@ aliases: []
 | field | `public int version = RunSave.Version` | 28 |  |
 | field | `public int seed` | 29 |  |
 | field | `public bool aspects, events` | 30 |  |
-| field | `public int quietBefore, pouchMode` | 31 |  |
+| field | `public int quietBefore, pouchMode, overheat` | 31 |  |
 | field | `public string lastLore` | 32 |  |
 | field | `public string[] firstOffer = new string[0]` | 33 |  |
 | field | `public string[] unlocks = new string[0]` | 34 |  |
@@ -36,4 +36,4 @@ aliases: []
 [[RunSave]]
 
 ## Tested by
-[[RunSaveTests]]
+[[RiskRulesTests]], [[RunSaveTests]]

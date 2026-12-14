@@ -23,7 +23,7 @@ aliases: []
 | field | `public string Item` | 11 |  |
 
 ## Used by
-[[GameManager]], [[GoalToast]], [[GoldenShots]], [[Profile]], [[ProgressManager]], [[RunOverView]]
+[[GameManager]], [[GoalToast]], [[GoldenShots]], [[JournalShots]], [[Profile]], [[ProgressManager]], [[RunOverView]]
 
 ## Tested by
 [[PrefabBakeTests]]

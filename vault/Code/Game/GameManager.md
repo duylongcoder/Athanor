@@ -12,7 +12,7 @@ aliases: []
 # GameManager
 
 `public sealed class GameManager` : `Singleton<GameManager>`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Boot/GameManager.cs:13-685`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Boot/GameManager.cs:13-698`
 
 > Owns the run and moves the game between its screens.
 
@@ -34,25 +34,24 @@ aliases: []
 | property | `public int SoundDepth` | 40 | The depth the sound follows: on a descent the new depth, which the run only reaches at the catalyst choice. |
 | property | `public bool SoundInRun` | 42 | Whether the Journal or Goals screen now up was opened in a run (they keep the depth music) and not from the Title or the run summary. |
 | property | `public int IntroScene` | 44 | The intro panel on screen (1..7; 0 before the first and outside the intro): the intro music follows it. |
-| property | `public int WindowPicture` | 46 | The window picture now showing (1..5; 0 the night sky): the ambience spots follow it. |
-| property | `public RunOverView RunOver` | 51 | The run summary (a prefab in Main.unity). |
-| field | `public bool Auto` | 53 | Debug: the scripted player plays and cutscenes skip themselves. F9 toggles it in the editor and in development builds. |
-| field | `public const string AutoHook =` | 56 | The development-build log line of the F9 toggle, followed by "on" or "off" (tools/web/descents.mjs reads it). |
-| method | `public void ToggleAuto()` | 59 | Turns the scripted player on or off (F9) and logs its new state in development builds. |
-| method | `public static int NextMood(int mood)` | 68 | The depth mood after in the F6 cycle 1..5. |
-| method | `public static string MoodLine(int mood)` | 69 |  |
-| method | `public static string EffectsLine(bool on)` | 70 |  |
-| property | `public JournalView JournalView` | 150 | The journal screen, for the tutorial to point at parts of a page. |
-| method | `protected override void OnAwake()` | 176 |  |
-| method | `public void RequestJournal()` | 271 | Opens the Journal as the bench's Journal button would (the tutorial's auto-drive). |
-| method | `protected override void OnDestroy()` | 273 |  |
-| method | `public void Ignite()` | 547 | Spends a trial and plays out what happened. Ignored unless the bench is waiting for the player. |
+| property | `public RunOverView RunOver` | 49 | The run summary (a prefab in Main.unity). |
+| field | `public bool Auto` | 51 | Debug: the scripted player plays and cutscenes skip themselves. F9 toggles it in the editor and in development builds. |
+| field | `public const string AutoHook =` | 54 | The development-build log line of the F9 toggle, followed by "on" or "off" (tools/web/descents.mjs reads it). |
+| method | `public void ToggleAuto()` | 57 | Turns the scripted player on or off (F9) and logs its new state in development builds. |
+| method | `public static int NextMood(int mood)` | 66 | The depth mood after in the F6 cycle 1..5. |
+| method | `public static string MoodLine(int mood)` | 67 |  |
+| method | `public static string EffectsLine(bool on)` | 68 |  |
+| property | `public JournalView JournalView` | 148 | The journal screen, for the tutorial to point at parts of a page. |
+| method | `protected override void OnAwake()` | 174 |  |
+| method | `public void RequestJournal()` | 278 | Opens the Journal as the bench's Journal button would (the tutorial's auto-drive). |
+| method | `protected override void OnDestroy()` | 280 |  |
+| method | `public void Ignite()` | 558 | Spends a trial and plays out what happened. Ignored unless the bench is waiting for the player. |
 
 ## Uses
-[[Anim]], [[Art]], [[ArtLibrary]], [[AudioMuteHook]], [[AutoMove]], [[AutoPlayer]], [[Bench]], [[BenchView]], [[CatalystChoiceView]], [[ContentDb]], [[ContentManager]], [[Cue]], [[DepthLook]], [[DepthMath]], [[DepthStage]], [[Dev]], [[DevCheat]], [[DevPanel]], [[EventView]], [[FlowState]], [[FxRefs]], [[GameClock]], [[GoalReward]], [[GoalToast]], [[GoalsView]], [[Haptics]], [[IgniteSequence]], [[Journal]], [[JournalPages]], [[JournalView]], [[Loc]], [[Motion]], [[Palette]], [[PauseMenu]], [[PointerInput]], [[Profile]], [[ProgressManager]], [[Px]], [[ReactionCutscene]], [[RunActionKind]], [[RunManager]], [[RunOptions]], [[RunOverView]], [[RunPhase]], [[RunState]], [[Save]], [[SaveManager]], [[ScreenFlow]], [[ScreenFx]], [[SeedCode]], [[Settings]], [[Sfx]], [[SimpleCutscene]], [[Singleton]], [[SoundDirector]], [[Sparks]], [[TitleView]], [[TutorialGate]], [[TutorialManager]], [[TutorialPlan]], [[TutorialRules]], [[Unlocks]], [[WeeklyRun]], [[WindowView]]
+[[Anim]], [[Art]], [[ArtLibrary]], [[AudioMuteHook]], [[AutoMove]], [[AutoPlayer]], [[Bench]], [[BenchView]], [[CatalystChoiceView]], [[ContentDb]], [[ContentManager]], [[Cue]], [[DepthLook]], [[DepthMath]], [[DepthStage]], [[Dev]], [[DevCheat]], [[DevPanel]], [[EventView]], [[FlowState]], [[FxRefs]], [[GameClock]], [[GoalReward]], [[GoalToast]], [[GoalsView]], [[Haptics]], [[IgniteSequence]], [[Journal]], [[JournalPages]], [[JournalView]], [[Loc]], [[Motion]], [[OverheatMode]], [[Palette]], [[PauseMenu]], [[PointerInput]], [[Profile]], [[ProgressManager]], [[Px]], [[ReactionCutscene]], [[RunActionKind]], [[RunManager]], [[RunOptions]], [[RunOverView]], [[RunPhase]], [[RunState]], [[SaveManager]], [[ScreenFlow]], [[ScreenFx]], [[SeedCode]], [[Settings]], [[Sfx]], [[SimpleCutscene]], [[Singleton]], [[SoundDirector]], [[Sparks]], [[TitleView]], [[TutorialGate]], [[TutorialManager]], [[TutorialPlan]], [[TutorialRules]], [[Unlocks]], [[WeeklyRun]], [[WindowView]]
 
 ## Used by
-[[SfxLibraryBuilder]], [[SoundDirector]], [[TutorialManager]]
+[[FxShots]], [[HierarchyTool]], [[HudShots]], [[MenuShots]], [[SfxLibraryBuilder]], [[SoundDirector]], [[TutorialManager]]
 
 ## Tested by
 [[AutoHookTests]], [[MainDepthTests]], [[MainDevHookTests]], [[ManagerBootTests]], [[SceneBakeTests]]

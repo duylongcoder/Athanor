@@ -12,11 +12,11 @@ aliases: []
 # ShakeTiming
 
 `public struct ShakeTiming`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Fx/ScreenFx.cs:17-20` · Nested in [[ScreenFx]]
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Fx/ScreenFx.cs:18-21` · Nested in [[ScreenFx]]
 
 > The camera shake's two frequencies (radians per second) and how much of the x travel the y axis gets; held by Main.unity.
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public float rateX, rateY, yScale` | 19 |  |
+| field | `public float rateX, rateY, yScale` | 20 |  |

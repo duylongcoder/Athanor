@@ -72,7 +72,7 @@ namespace Athanor.Tests
         }
 
         [Test]
-        public void EveryChapter_HasItsTextInBothLanguages()
+        public void JournalSeedPage_EveryChapter_HasTextInBothLanguages()
         {
             try
             {
@@ -86,7 +86,7 @@ namespace Athanor.Tests
         }
 
         [Test]
-        public void Reopening_StartsOnTheMaterialsPage()
+        public void JournalSeedPage_Reopening_StartsOnMaterialsPage()
         {
             using (Open(new Journal(), Planted(Seeds()[0], 12, 2), out var view, out _))
             {
@@ -98,7 +98,7 @@ namespace Athanor.Tests
         }
 
         [Test]
-        public void FoundCount_NeverCountsSeedRecipes()
+        public void JournalSeedPage_FoundCount_NeverCountsSeedRecipes()
         {
             var db0 = new ContentDb(ContentAssets.Data());
             var book = new Journal();

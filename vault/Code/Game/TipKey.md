@@ -12,13 +12,13 @@ aliases: []
 # TipKey
 
 `struct TipKey`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Bench/BenchView.cs:76-80` · Nested in [[BenchView]]
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Bench/BenchView.cs:80-84` · Nested in [[BenchView]]
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public TipKind kind` | 78 |  |
-| method | `public bool Equals(TipKey o)` | 79 |  |
+| field | `public TipKind kind` | 82 |  |
+| method | `public bool Equals(TipKey o)` | 83 |  |
 
 ## Uses
 [[TipKind]]

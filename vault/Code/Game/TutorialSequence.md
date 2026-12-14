@@ -27,13 +27,13 @@ aliases: []
 | method | `public TutorialTrial CatalystTrial(string catalystId)` | 39 | The trial after choosing this catalyst; null for a catalyst not in the list. |
 | method | `public TutorialTrialDef CatalystTrialDef(string catalystId)` | 41 |  |
 | method | `public string[] FirstOfferIds()` | 44 |  |
-| method | `public RunOptions Options(Unlocks unlocks)` | 47 | The run options of the tutorial run: the game's, with the quiet start and the fixed first offer. |
+| method | `public RunOptions Options(Unlocks unlocks)` | 47 | The run options of the tutorial run: the game's, with the quiet start, the fixed first offer and no Overheat until it is taught. |
 | method | `public static TutorialTrial ToTrial(TutorialTrialDef d)` | 52 |  |
 | method | `public static string[] Layout(TutorialTrial t)` | 60 | The bench of a trial, 9 tiles, null where empty. |
 | method | `public static string[] BrokenLayout(TutorialTrial t)` | 63 | The trial without its last lay: the broken chain that Broken compares against. |
 
 ## Uses
-[[Bench]], [[CatalystDefinition]], [[CatalystTrialDef]], [[RunOptions]], [[TutorialAction]], [[TutorialLay]], [[TutorialStepDef]], [[TutorialTrial]], [[TutorialTrialDef]], [[Unlocks]]
+[[Bench]], [[CatalystDefinition]], [[CatalystTrialDef]], [[OverheatMode]], [[RunOptions]], [[TutorialAction]], [[TutorialLay]], [[TutorialStepDef]], [[TutorialTrial]], [[TutorialTrialDef]], [[Unlocks]]
 
 ## Used by
 [[GoldenShots]], [[TutorialManager]], [[TutorialSequenceEditor]]

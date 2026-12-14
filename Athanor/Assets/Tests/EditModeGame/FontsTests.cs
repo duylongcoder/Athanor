@@ -27,7 +27,7 @@ namespace Athanor.Tests
         [TestCase(FontKind.Body, 8, 10)]   [TestCase(FontKind.Body, 16, 10)]  [TestCase(FontKind.Body, 32, 20)]
         [TestCase(FontKind.Name, 16, 10)]  [TestCase(FontKind.Tiny, 8, 10)]   [TestCase(FontKind.Tiny, 16, 10)]
         [TestCase(FontKind.Logo, 16, 16)]  [TestCase(FontKind.Logo, 48, 48)]
-        public void SizeFor_IsAWholeMultipleOfTheNativeSize(FontKind kind, int asked, int drawn)
+        public void Fonts_SizeFor_IsWholeMultipleOfNativeSize(FontKind kind, int asked, int drawn)
         {
             foreach (var lang in new[] { Loc.English, Loc.Vietnamese }) { Loc.Set(lang); Assert.AreEqual(drawn, Fonts.SizeFor(kind, asked)); }
         }
@@ -37,7 +37,7 @@ namespace Athanor.Tests
         public void Bias_KeepsCapitalsWhereTheOldFontsDrewThem(FontKind kind, int asked, int down) => Assert.AreEqual(down, Fonts.Bias(kind, asked));
 
         [TestCase("ArkPixel10")] [TestCase("ArkPixel12")]
-        public void Atlas_HasEveryVietnameseLetterAndEveryCharacterOfBothFiles(string name)
+        public void Fonts_Atlas_HasEveryVietnameseLetterAndBothFiles(string name)
         {
             var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Art/Fonts/" + name + ".asset");
             Assert.IsNotNull(font, "run Athanor > Build Fonts");

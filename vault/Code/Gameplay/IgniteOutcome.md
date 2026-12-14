@@ -12,7 +12,7 @@ aliases: []
 # IgniteOutcome
 
 `public sealed class IgniteOutcome`
-- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/RunState.cs:12-20`
+- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/RunState.cs:12-22`
 
 ## Members
 | Kind | Signature | Line | Note |
@@ -22,13 +22,15 @@ aliases: []
 | field | `public List<string> Dropped = new List<string>()` | 16 |  |
 | field | `public string[] Final` | 17 |  |
 | field | `public bool[] Made` | 18 |  |
-| field | `public RunPhase PhaseAfter` | 19 |  |
+| field | `public bool Exploded` | 19 |  |
+| field | `public string SeedMade` | 20 |  |
+| field | `public RunPhase PhaseAfter` | 21 |  |
 
 ## Uses
 [[ReactionEvent]], [[RunPhase]]
 
 ## Used by
-[[IgniteSequence]], [[Newcomer]], [[Profile]], [[RunInvariants]], [[RunManager]], [[RunState]], [[Sim]]
+[[FxShots]], [[IgniteSequence]], [[Newcomer]], [[Profile]], [[RunInvariants]], [[RunManager]], [[RunState]], [[Sim]]
 
 ## Tested by
-[[Phase3Tests]], [[RunInvariantsTests]], [[RunStateTests]], [[TutorialTests]]
+[[Phase3Tests]], [[RiskRulesTests]], [[RunInvariantsTests]], [[RunStateTests]], [[TutorialTests]]

@@ -14,7 +14,7 @@ aliases: []
 `public sealed class DevPanel` : `MonoBehaviour`
 - Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Ui/DevPanel.cs:12-97`
 
-> The dev-mode cheat menu: a small bar under the HUD's Catalyst panel that slides a list of cheats open row by row. Built in code, only when Dev.Available, so the shipped prefabs and a release build do not contain it. It shows while CanShow says so (dev mode on, the bench is being played) and reports a pick through Picked.
+> The dev-mode cheat menu: a small bar beside the HUD's depth panel that slides a list of cheats open row by row. Built in code, only when Dev.Available, so the shipped prefabs and a release build do not contain it. It shows while CanShow says so (dev mode on, the bench is being played) and reports a pick through Picked.
 
 ## Members
 | Kind | Signature | Line | Note |

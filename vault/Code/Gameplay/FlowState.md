@@ -15,7 +15,7 @@ aliases: []
 - Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/ScreenFlow.cs:6-6`
 
 ## Members
-`Boot`, `Title`, `Intro`, `Bench`, `Resolving`, `Journal`, `Descent`, `CatalystChoice`, `Ending`, `RunOver`, `AspectChoice`, `Event`, `Goals`
+`Boot`, `Title`, `Intro`, `Bench`, `Resolving`, `Journal`, `Descent`, `CatalystChoice`, `Ending`, `RunOver`, `AspectChoice`, `Event`, `Goals`, `SeedChoice`
 
 ## Uses
 [[Bench]], [[Journal]]

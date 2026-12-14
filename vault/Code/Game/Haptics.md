@@ -29,7 +29,7 @@ aliases: []
 | method | `public static void Pulse(int ms)` | 47 |  |
 
 ## Used by
-[[GameManager]], [[IgniteSequence]], [[PauseMenu]], [[SaveManager]], [[SettingsScrollTool]], [[TitleView]]
+[[GameManager]], [[IgniteSequence]], [[SaveManager]], [[SettingsView]]
 
 ## Tested by
-[[PauseTests]], [[SettingsHapticsTests]], [[SettingsScrollViewTests]], [[StaticResetTests]]
+[[PauseTests]], [[SettingsHapticsTests]], [[SettingsViewTests]], [[StaticResetTests]]

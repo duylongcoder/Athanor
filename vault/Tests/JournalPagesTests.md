@@ -3,22 +3,18 @@ generated: true
 type: test
 file: Athanor/Assets/Tests/EditMode/JournalPagesTests.cs
 tags: [test]
-count: 9
+count: 5
 ---
 
 # JournalPagesTests
-`Athanor/Assets/Tests/EditMode/JournalPagesTests.cs` — 9 tests
+`Athanor/Assets/Tests/EditMode/JournalPagesTests.cs` — 5 tests
 
 ## Covers
-[[ContentData]], [[ContentDb]], [[Journal]], [[JournalPages]], [[Profile]], [[Rarities]], [[StatIds]]
+[[ContentDb]], [[Journal]], [[JournalPages]], [[Profile]], [[Rarities]], [[StatIds]]
 
 ## Tests
-- `Build_RealContent_OneEnglishPagePerBandButNoWorldSeed`
-- `Build_WorldSeeds_AreNotListed`
+- `Materials_RealContent_FitTheGridAndLeaveOutTheWorldSeeds`
 - `RecipeTotal_IsEightyFive_AndKnownSeedRecipesAreNotFound`
 - `GoalStats_CountLikeTheJournal_SeedRecipesAddNothingAndEightyFiveComplete`
-- `Build_CommonBand_ListsStartersFirstThenTierOneAndNoStarterHasARarity`
-- `Build_AllPages_OrderIsRarityThenTierThenOrdinalId`
-- `PageOf_RealMaterials_AndIndexInPageFindThem`
-- `Build_BandOverCapacity_SplitsIntoContinuationPagesWithTheSameTitle`
-- `Build_TwiceOnTheSameContent_GivesSamePages`
+- `Materials_StartersFirst_ThenRarityThenTierThenOrdinalId`
+- `ReactionsOf_CountsWhatAMaterialMakesAndWhatMakesIt_ButNoSeedRecipe`

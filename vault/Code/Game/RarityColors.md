@@ -12,14 +12,14 @@ aliases: []
 # RarityColors
 
 `public struct RarityColors`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Support/Palette.cs:8-11`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Support/Palette.cs:9-12`
 
 > One colour per rarity, for code that switches on the rarity.
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public Color common, uncommon, rare, epic, legendary, mythic` | 10 |  |
+| field | `public Color common, uncommon, rare, epic, legendary, mythic` | 11 |  |
 
 ## Used by
-[[Palette]]
+[[KitColors]], [[Palette]], [[UiKitBuilder]]

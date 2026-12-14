@@ -12,7 +12,7 @@ aliases: []
 # WebBuild
 
 `public static class WebBuild`
-- Layer: **Editor** · Source: `Athanor/Assets/Editor/WebBuild.cs:10-57`
+- Layer: **Editor** · Source: `Athanor/Assets/Editor/WebBuild.cs:10-58`
 
 > Builds the game for the browser into Build/web. Also callable from the command line: unity build Athanor --target WebGL --execute-method WebBuild.Build
 

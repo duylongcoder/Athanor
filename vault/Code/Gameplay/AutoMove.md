@@ -15,7 +15,7 @@ aliases: []
 - Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/AutoPlayer.cs:11-11`
 
 ## Members
-`None`, `ChoseCatalyst`, `Redrew`, `ReadyToIgnite`, `ChoseAspect`, `ChoseEvent`
+`None`, `ChoseCatalyst`, `Redrew`, `ReadyToIgnite`, `ChoseAspect`, `ChoseEvent`, `ChoseSeed`
 
 ## Used by
 [[AutoPlayer]], [[GameManager]], [[Newcomer]], [[Sim]]

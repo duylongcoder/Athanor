@@ -3,11 +3,11 @@ generated: true
 type: test
 file: Athanor/Assets/Tests/EditModeGame/SoundPlanTests.cs
 tags: [test]
-count: 10
+count: 11
 ---
 
 # SoundPlanTests
-`Athanor/Assets/Tests/EditModeGame/SoundPlanTests.cs` — 10 tests
+`Athanor/Assets/Tests/EditModeGame/SoundPlanTests.cs` — 11 tests
 
 ## Covers
 [[Bench]], [[Fade]], [[FlowState]], [[Journal]], [[LoopCue]], [[SoundPlan]], [[Track]]
@@ -16,7 +16,8 @@ count: 10
 - `IntroMusic_ByScene_SilentOnlyInScene5`
 - `Music_ByState_FollowsTheMixTable`
 - `Bed_ByState_FollowsTheMixTable`
-- `Music_Depth5AndEndless_AreSilent`
+- `Music_LastTenDepths_KeepTheFourthTrackOnTheirOwnBed`
+- `Group_IsTenDepths`
 - `Journal_InAnyContext_KeepsIt`
 - `Modifiers_PausedOrCutscene_DuckMusicAndBed`
 - `Descent_AnyDepth_FadesMusicOutAndCrossfadesBed`

@@ -29,6 +29,7 @@ namespace Athanor.EditorTools
         static double giveUp;
 
         /// <summary>async void: the command line waits for it, so the Editor lives on through play mode.</summary>
+        // lint-ignore: UL006 -executeMethod entry point: the command line must wait on this void method, not a Task
         public static async void Run()
         {
             EditorSceneManager.OpenScene("Assets/Scenes/Main.unity");

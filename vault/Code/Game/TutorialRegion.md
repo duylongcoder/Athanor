@@ -23,7 +23,7 @@ aliases: []
 [[JournalCell]]
 
 ## Used by
-[[TutorialAreaDef]], [[TutorialHole]], [[TutorialManager]], [[TutorialRect]]
+[[HierarchyTool]], [[HudSceneTool]], [[TutorialAreaDef]], [[TutorialHole]], [[TutorialManager]], [[TutorialRect]]
 
 ## Tested by
 [[SceneBakeTests]], [[TutorialStepsBakeTests]]

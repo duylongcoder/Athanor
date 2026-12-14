@@ -324,7 +324,7 @@ namespace Athanor.Tests
         // ---- seeds and saves ------------------------------------------------------------------------
 
         [Test]
-        public void RiskDice_DoNotMoveTheHandsAndOffersOfASeed()
+        public void RiskDice_Seeded_DoesNotMoveHandsOrOffers()
         {
             // Arrange: the same seed with and without the risk rules, on a bench too cool to overheat
             var d = Content(new RiskData(), target: 1);

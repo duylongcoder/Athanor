@@ -23,4 +23,4 @@ aliases: []
 | method | `public static string Import()` | 27 |  |
 
 ## Uses
-[[ArtLibraryBuilder]], [[FlipbookSheet]]
+[[ArtLibraryBuilder]], [[FlipbookSheet]], [[Sheet]]

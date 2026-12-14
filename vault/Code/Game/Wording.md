@@ -41,7 +41,7 @@ aliases: []
 [[Art]], [[AspectEffects]], [[AspectInstance]], [[ContentDb]], [[EventNote]], [[Kind]], [[Lang]], [[Loc]], [[Ops]], [[Palette]], [[Rarities]]
 
 ## Used by
-[[BenchView]], [[CatalystChoiceView]], [[EventView]], [[GoalToast]], [[GoalsView]], [[JournalView]], [[RarityStars]], [[Tooltip]]
+[[BenchView]], [[CatalystChoiceView]], [[EventView]], [[GoalRow]], [[GoalToast]], [[GoalsView]], [[JournalShots]], [[JournalView]], [[KitCard]], [[RarityStars]], [[Tooltip]], [[UiKitShots]]
 
 ## Tested by
-[[JournalViewPagingTests]], [[NoteTextTests]], [[PrefabBakeTests]], [[RarityStarsTests]]
+[[NoteTextTests]], [[PrefabBakeTests]], [[RarityStarsTests]]

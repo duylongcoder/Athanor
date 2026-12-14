@@ -23,7 +23,4 @@ aliases: []
 | method | `public static void Hook(string line)` | 14 |  |
 
 ## Used by
-[[BenchView]], [[CatalystChoiceView]], [[EventView]], [[GameManager]], [[TitleView]], [[TutorialManager]]
-
-## Tested by
-[[SettingsScrollViewTests]]
+[[BenchView]], [[CatalystChoiceView]], [[EventView]], [[GameManager]], [[SettingsView]], [[TutorialManager]]

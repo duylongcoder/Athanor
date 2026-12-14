@@ -12,13 +12,13 @@ aliases: []
 # TitleView.Timing
 
 `public struct TitleView.Timing`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Ui/TitleView.cs:82-88` · Nested in [[TitleView]]
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Ui/TitleView.cs:42-47` · Nested in [[TitleView]]
 
-> The title's motion: logo fade-in, the sub-title's delay and fade, the glow's colour, base, swing and speed.
+> The title's motion. The lettering fades in while it comes down by logoDrop; its glow flickers; the table's glow and the rune rings pulse (each base + swing) at pulseSpeed; embers (a second, x range, start height, speeds, colour, seconds, order) rise from the table.
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public float fadeIn, subDelay, subFade, glowBase, glowSwing, glowSpeed` | 84 |  |
-| field | `public Color glow` | 85 |  |
-| field | `public float emberRate, emberY, emberSize, emberFall` | 87 | Embers: sparks a second, x range, start height, speed ranges, colour, size and the share that fall. |
+| field | `public float fadeIn, subDelay, subFade, logoDrop, logoGlow, logoFlicker, flickerSpeed` | 44 |  |
+| field | `public float pulseSpeed, tableGlow, tableSwing, runeGlow, runeSwing` | 45 |  |
+| field | `public float emberRate, emberY, emberLife` | 46 |  |

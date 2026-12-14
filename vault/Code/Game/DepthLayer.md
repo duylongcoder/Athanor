@@ -34,7 +34,7 @@ aliases: []
 [[DepthMath]]
 
 ## Used by
-[[DepthRig]], [[DepthStage]], [[WindowView]]
+[[DepthRig]], [[DepthStage]], [[WindowSetupTool]], [[WindowView]]
 
 ## Tested by
-[[DepthLayerTests]], [[MainDepthTests]]
+[[DepthLayerTests]], [[MainDepthTests]], [[SceneBakeTests]]

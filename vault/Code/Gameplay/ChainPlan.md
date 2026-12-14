@@ -12,14 +12,14 @@ aliases: []
 # ChainPlan
 
 `public sealed class ChainPlan`
-- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/Chain.cs:20-25`
+- Layer: **Gameplay** · Source: `Athanor/Assets/Scripts/Gameplay/Chain.cs:21-26`
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public readonly List<ChainStep> Steps = new List<ChainStep>()` | 22 |  |
-| field | `public string[] Final` | 23 |  |
-| field | `public bool[] Made` | 24 |  |
+| field | `public readonly List<ChainStep> Steps = new List<ChainStep>()` | 23 |  |
+| field | `public string[] Final` | 24 |  |
+| field | `public bool[] Made` | 25 |  |
 
 ## Uses
 [[ChainStep]]

@@ -3,14 +3,14 @@ generated: true
 type: test
 file: Athanor/Assets/Tests/EditModeGame/DepthLookTests.cs
 tags: [test]
-count: 14
+count: 8
 ---
 
 # DepthLookTests
-`Athanor/Assets/Tests/EditModeGame/DepthLookTests.cs` — 14 tests
+`Athanor/Assets/Tests/EditModeGame/DepthLookTests.cs` — 8 tests
 
 ## Covers
-[[DepthLook]], [[WindowView]]
+[[DepthLook]], [[Scene]]
 
 ## Tests
 - `IntroKey_IsTheDepthsKey`
@@ -18,12 +18,6 @@ count: 14
 - `View_EachDepthHasItsOwn`
 - `View_DeeperThanFive_KeepsTheLast`
 - `View_BelowOne_IsTheFirst`
-- `WindowSprite_AnyDepth_NamesTheArtSprite`
 - `ShowsRunIntro_OnlyDepthOneOfANormalRun_IsTrue`
-- `ThemedWindow_OutsideANormalRun_IsFalse`
-- `WindowView_SameSeedAndDepth_SamePicture`
-- `WindowView_AnyDepthUpTo120_IsOneToFive`
-- `WindowView_OneDepthAcrossSeeds_ShowsAllFivePictures`
-- `WindowView_ConsecutiveDepths_MayShowTheSamePicture`
-- `WindowView_DifferentSeeds_GiveDifferentTenDepthSequences`
-- `WindowView_TutorialAndSandbox_KeepTheNightSky`
+- `Scene_EachHalfOfTheRun_ShowsEverySceneOnce`
+- `Hue_OnlyTheSecondHalf_IsTurned_AndTheLastKeepsTheSeedsColours`

@@ -10,13 +10,13 @@ count: 7
 `Athanor/Assets/Tests/EditModeGame/JournalSeedPageTests.cs` — 7 tests
 
 ## Covers
-[[ContentAssets]], [[ContentDb]], [[Journal]], [[JournalCell]], [[JournalPages]], [[JournalView]], [[Label]], [[Loc]], [[RunOverView]]
+[[Clickable]], [[ContentAssets]], [[ContentDb]], [[Journal]], [[JournalPages]], [[JournalView]], [[KitTouch]], [[Loc]], [[Profile]], [[ProfileData]], [[RunOverView]]
 
 ## Tests
-- `Locked_NoPlantedSeed_HasNoSeedsButton`
-- `Unlocked_FirstPlanting_ShowsTheButton_AndOpeningPageListsOnlyThatSeed`
-- `SeedPage_ListsPlantedSeedsInPlantingOrder_EachWithItsRecipeIcons`
-- `SeedPage_NeverNamesOrDrawsAnUnplantedSeed_AndIgnoresUnknownIds`
-- `SeedPage_ClosesBackToTheMainJournal_AndAReopenStartsThere`
-- `SeedPage_CountsAndIconsOfTheMainJournal_NeverMentionSeeds`
+- `NothingPlanted_NamesNoSeed_AndEveryChapterIsMissing`
+- `PlantedSeed_IsNamedWithItsDepthAndChapters_AndTheOthersStayUnnamed`
+- `ClickOnAChapter_OpensItsWholeText_AndAnotherCardReturnsToTheList`
+- `JournalSeedPage_EveryChapter_HasTextInBothLanguages`
+- `JournalSeedPage_Reopening_StartsOnMaterialsPage`
+- `JournalSeedPage_FoundCount_NeverCountsSeedRecipes`
 - `EndingSeed_IsTheMadeSeed_ElseTheContentsUltimate`

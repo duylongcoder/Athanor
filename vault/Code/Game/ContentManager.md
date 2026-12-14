@@ -27,7 +27,7 @@ aliases: []
 [[ContentDatabase]], [[ContentDb]], [[Singleton]], [[Tooltip]]
 
 ## Used by
-[[GameManager]], [[ManagerSceneMigration]], [[ProgressManager]], [[RunManager]]
+[[GameManager]], [[HierarchyTool]], [[ManagerSceneMigration]], [[ProgressManager]], [[RunManager]]
 
 ## Tested by
 [[ManagerBootTests]]

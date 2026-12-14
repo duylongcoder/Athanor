@@ -18,7 +18,7 @@ aliases: []
 `Ore`, `Metal`, `Crystal`, `Powder`, `Potion`, `Plant`, `Beast`
 
 ## Used by
-[[AspectInstance]], [[BenchView]], [[CardView]], [[CatalystDefinition]], [[ContentDb]], [[ContentNames]], [[GoldenShots]], [[Journal]], [[JournalView]], [[Loc]], [[MaterialDefinition]], [[RunState]], [[Wording]]
+[[AspectInstance]], [[BenchView]], [[CardView]], [[CatalystDefinition]], [[ContentDb]], [[ContentNames]], [[GoldenShots]], [[Journal]], [[JournalShots]], [[JournalView]], [[Loc]], [[MaterialDefinition]], [[RunState]], [[Wording]]
 
 ## Tested by
-[[ContentDatabaseTests]], [[ContentEnumTests]], [[JournalTests]], [[NoteTextTests]], [[Phase3Tests]], [[SaveTests]]
+[[ContentDatabaseTests]], [[ContentEnumTests]], [[JournalRecipeIconTests]], [[JournalTests]], [[NoteTextTests]], [[Phase3Tests]], [[SaveTests]]

@@ -4,14 +4,14 @@ type: event
 id: cold_snap
 event_type: Hazard
 min_depth: 5
-max_depth: 100
+max_depth: 50
 weight: 1
 aliases: [Cold Snap]
 tags: [content/event, event/hazard]
 ---
 
 # Cold Snap
-_Hazard_ · depth 5–100 · weight 1
+_Hazard_ · depth 5–50 · weight 1
 
 The air turns sharp and the bench frosts over.
 

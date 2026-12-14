@@ -10,7 +10,7 @@ count: 9
 `Athanor/Assets/Tests/EditMode/TimedCatalystTests.cs` — 9 tests
 
 ## Covers
-[[AutoPlayer]], [[ContentData]], [[ContentDb]], [[Effects]], [[Journal]], [[Ops]], [[Rarities]], [[RunInvariants]], [[RunOptions]], [[RunPhase]], [[RunSave]], [[RunState]]
+[[AutoPlayer]], [[ContentData]], [[ContentDb]], [[Effects]], [[Journal]], [[Ops]], [[Option]], [[Rarities]], [[RunInvariants]], [[RunOptions]], [[RunPhase]], [[RunSave]], [[RunState]]
 
 ## Tests
 - `TimedCatalyst_TakenAfterDepthOne_LastsItsDepthsThenIsRemoved`

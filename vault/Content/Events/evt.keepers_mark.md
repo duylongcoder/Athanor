@@ -4,14 +4,14 @@ type: event
 id: keepers_mark
 event_type: Choice
 min_depth: 5
-max_depth: 100
+max_depth: 50
 weight: 2
 aliases: [A Keeper's Mark]
 tags: [content/event, event/choice]
 ---
 
 # A Keeper's Mark
-_Choice_ · depth 5–100 · weight 2
+_Choice_ · depth 5–50 · weight 2
 
 A Keeper's sign is cut into the bench, still sharp.
 

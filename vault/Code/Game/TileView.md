@@ -42,7 +42,7 @@ aliases: []
 [[Anim]], [[Art]], [[BurstSpec]], [[Fade]], [[FxRefs]], [[Motion]], [[Palette]], [[Px]], [[Sparks]]
 
 ## Used by
-[[BenchView]]
+[[BenchView]], [[HudPrefabTool]]
 
 ## Tested by
 [[DepthClickTests]], [[HotPathTests]], [[LayoutPinTests]], [[MainDepthTests]]

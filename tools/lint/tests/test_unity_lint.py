@@ -183,6 +183,15 @@ class EventTests(Base):
             }""")
         self.assertEqual(rules_of(v), ["UL005"])
 
+    def test_expression_bodied_teardown_is_paired(self):
+        v = self.lint("""
+            class A : MonoBehaviour {
+                void OnEnable() { Loc.Changed += Forget; }
+                void OnDisable() => Loc.Changed -= Forget;
+                void Forget() { }
+            }""")
+        self.assertEqual(v, [])
+
     def test_lambda_subscription(self):
         v = self.lint("class A : MonoBehaviour { void OnEnable() { Bus.OnWin += () => Foo(); } void OnDisable() { } }")
         self.assertEqual(rules_of(v), ["UL005"])
@@ -228,7 +237,7 @@ class MiscRuleTests(Base):
 
     def test_pure_logic(self):
         src = "using UnityEngine;\nclass Rules { }"
-        self.assertEqual(rules_of(self.lint(src, rel="Assets/_Game/Core/Rules.cs")), ["UL008"])
+        self.assertEqual(rules_of(self.lint(src, rel="Assets/_Game/Core/Rules.cs", pure_logic_paths=["Assets/_Game/Core"])), ["UL008"])
         self.assertEqual(self.lint(src, rel="Assets/_Game/View/Rules.cs"), [])
 
     def test_excluded_path_skipped(self):

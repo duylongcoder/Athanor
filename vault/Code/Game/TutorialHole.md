@@ -29,7 +29,7 @@ aliases: []
 [[Px]], [[TutorialRegion]]
 
 ## Used by
-[[TutorialManager]]
+[[HierarchyTool]], [[HudSceneTool]], [[TutorialManager]]
 
 ## Tested by
 [[LayoutPinTests]], [[SceneBakeTests]]

@@ -20,7 +20,7 @@ aliases: []
 | Kind | Signature | Line | Note |
 |---|---|---|---|
 | method | `public void Bind(LoopPlayer musicLayer, LoopPlayer bedLayer)` | 20 | Sets the two layers (the builder and tests; the scene serializes them). |
-| method | `public void SetVolumes(System.Func<int> musicVolume, System.Func<int> bedVolume)` | 23 | Hooks the volume settings (0..10) to the layers: music to Settings.music, the bed to Settings.sfx. |
+| method | `public void SetVolumes(System.Func<int> musicVolume, System.Func<int> bedVolume)` | 23 | Hooks the volume settings (0..10) to the layers: music to Settings.music, the bed to Settings.ambience. |
 | method | `public void Tick(FlowState state, int depth, bool inRun, bool paused, bool cutscene, int introScene = 0)` | 26 | Apply the plan for these inputs to both layers, unless they are the same as last time. |
 
 ## Uses
