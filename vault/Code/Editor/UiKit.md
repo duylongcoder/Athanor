@@ -46,4 +46,4 @@ aliases: []
 [[Align]], [[Art]], [[Clickable]], [[EditorGlobals]], [[FontKind]], [[Fonts]], [[KitCard]], [[KitCardBack]], [[KitChip]], [[KitFit]], [[KitGauge]], [[KitLink]], [[KitPart]], [[KitRow]], [[KitSlot]], [[KitTab]], [[Label]], [[Palette]], [[Px]], [[Save]], [[Spawn]], [[UiButton]], [[UiKitBuilder]]
 
 ## Used by
-[[HudPrefabTool]], [[JournalPrefabTool]], [[MenuPrefabTool]], [[Part]], [[UiKitBuilder]], [[UiKitShots]]
+[[ChoicePrefabTool]], [[HudPrefabTool]], [[JournalPrefabTool]], [[MenuPrefabTool]], [[Part]], [[UiKitBuilder]], [[UiKitShots]]

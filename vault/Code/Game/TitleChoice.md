@@ -12,7 +12,7 @@ aliases: []
 # TitleChoice
 
 `enum TitleChoice`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Boot/GameManager.cs:159-159` · Nested in [[GameManager]]
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Boot/GameManager.cs:161-161` · Nested in [[GameManager]]
 
 ## Members
 `Begin`, `HowToPlay`, `Intro`, `Weekly`

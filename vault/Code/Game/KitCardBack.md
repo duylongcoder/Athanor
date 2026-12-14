@@ -27,4 +27,4 @@ aliases: []
 [[KitTouch]], [[Label]]
 
 ## Used by
-[[UiKit]], [[UiKitBuilder]], [[UiKitShots]]
+[[CatalystChoiceView]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]]

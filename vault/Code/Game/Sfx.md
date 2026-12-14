@@ -31,7 +31,7 @@ aliases: []
 [[AudioMute]], [[Cue]], [[Mix]]
 
 ## Used by
-[[AmbienceSpots]], [[BenchView]], [[CatalystChoiceView]], [[Channel]], [[EventView]], [[GameManager]], [[GoalsView]], [[IgniteSequence]], [[JournalView]], [[KitTouch]], [[PauseMenu]], [[ReactionCutscene]], [[SettingsView]], [[SfxPlayer]], [[UiButton]]
+[[AmbienceSpots]], [[BenchView]], [[CatalystChoiceView]], [[Channel]], [[EventView]], [[GameManager]], [[GoalsView]], [[IgniteSequence]], [[JournalView]], [[KitTouch]], [[PauseMenu]], [[ReactionCutscene]], [[SeedChoiceView]], [[SettingsView]], [[SfxPlayer]], [[UiButton]]
 
 ## Tested by
 [[AmbienceSpotsTests]], [[PauseTests]], [[SettingsViewTests]], [[SfxPlayerTests]], [[SfxTests]], [[StaticResetTests]]

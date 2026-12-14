@@ -36,7 +36,7 @@ aliases: []
 [[OverheatMode]], [[Unlocks]]
 
 ## Used by
-[[BalanceReports]], [[FxShots]], [[GameManager]], [[GoldenShots]], [[RunManager]], [[RunSave]], [[RunState]], [[Sim]], [[TutorialSequence]]
+[[BalanceReports]], [[ChoiceShots]], [[FxShots]], [[GameManager]], [[GoldenShots]], [[RunManager]], [[RunSave]], [[RunState]], [[Sim]], [[TutorialSequence]]
 
 ## Tested by
 [[CatalystSwapTests]], [[EventCadenceTests]], [[HudTests]], [[LoreTests]], [[Phase3Tests]], [[PrefabBakeTests]], [[RarityReportTests]], [[RarityTests]], [[RiskRulesTests]], [[RoleSimTests]], [[RulesTests]], [[RunInvariantsTests]], [[RunSaveTests]], [[SeedCodeTests]], [[TimedAspectTests]], [[TimedCatalystTests]], [[TutorialFlowTests]], [[TutorialTests]]

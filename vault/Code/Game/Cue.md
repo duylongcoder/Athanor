@@ -28,7 +28,7 @@ aliases: []
 [[GoalToast]]
 
 ## Used by
-[[AmbienceSpots]], [[BenchView]], [[CatalystChoiceView]], [[EventView]], [[GameManager]], [[GoalsView]], [[IgniteSequence]], [[JournalView]], [[KitTouch]], [[PauseMenu]], [[ReactionCutscene]], [[SettingsView]], [[Sfx]], [[SfxLibraryBuilder]], [[TitleView]], [[UiButton]]
+[[AmbienceSpots]], [[BenchView]], [[CatalystChoiceView]], [[EventView]], [[GameManager]], [[GoalsView]], [[IgniteSequence]], [[JournalView]], [[KitTouch]], [[PauseMenu]], [[ReactionCutscene]], [[SeedChoiceView]], [[SettingsView]], [[Sfx]], [[SfxLibraryBuilder]], [[TitleView]], [[UiButton]]
 
 ## Tested by
 [[AmbienceSpotsTests]], [[PauseTests]], [[SfxBakeTests]], [[SfxPlayerTests]], [[SfxTests]]

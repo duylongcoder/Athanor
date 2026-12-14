@@ -35,7 +35,7 @@ aliases: []
 [[KitColors]], [[RarityColors]]
 
 ## Used by
-[[Art]], [[CatalystChoiceView]], [[DevPanel]], [[EditorGlobals]], [[GameManager]], [[GoalRow]], [[GoalsView]], [[HudPrefabTool]], [[HudView]], [[JournalChapter]], [[JournalPrefabTool]], [[JournalView]], [[KitCard]], [[MenuPrefabTool]], [[PauseMenu]], [[RarityStars]], [[ReactionCutscene]], [[SettingsView]], [[TileView]], [[UiButton]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]], [[Wording]]
+[[Art]], [[CatalystChoiceView]], [[ChoicePrefabTool]], [[DevPanel]], [[EditorGlobals]], [[EventView]], [[GameManager]], [[GoalRow]], [[GoalsView]], [[HudPrefabTool]], [[HudView]], [[JournalChapter]], [[JournalPrefabTool]], [[JournalView]], [[KitCard]], [[MenuPrefabTool]], [[PauseMenu]], [[RarityStars]], [[ReactionCutscene]], [[RunOverView]], [[SeedChoiceView]], [[SettingsView]], [[TileView]], [[UiButton]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]], [[Wording]]
 
 ## Tested by
 [[LayoutPinTests]], [[StaticResetTests]]

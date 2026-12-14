@@ -14,7 +14,7 @@ count: 6
 
 ## Tests
 - `ReactionsText_CountsLikeTheJournal_NoSeedRecipes`
-- `RunCode_SitsInsideTheFrame_BetweenTheButtonsAndTheEdge`
+- `RunCode_SitsInsideTheFrame_UnderTheNiche`
 - `Won_ShowsPlantedAtDepth_OnOneLine_WithNoValue`
 - `Lost_ShowsDepthReached_AndNOfFive`
 - `WonThenLost_OnTheSameView_RestoresTheLostRow`

@@ -39,7 +39,7 @@ aliases: []
 [[ChapterDraw]], [[Rarities]], [[RiskData]], [[Rng]]
 
 ## Used by
-[[AutoPlayer]], [[IgniteResolver]], [[JournalView]], [[Newcomer]], [[Profile]], [[RunState]], [[Sim]]
+[[AutoPlayer]], [[IgniteResolver]], [[JournalView]], [[Newcomer]], [[Profile]], [[RunState]], [[SeedChoiceView]], [[Sim]]
 
 ## Tested by
 [[RiskRulesTests]]

@@ -32,7 +32,7 @@ aliases: []
 [[ContentDb]], [[Profile]], [[Rarities]], [[Rng]]
 
 ## Used by
-[[BalanceReports]], [[GameManager]], [[GoldenShots]], [[MenuShots]], [[ProgressManager]], [[RunManager]], [[RunOptions]], [[RunSave]], [[RunState]], [[SeedCode]], [[Sim]], [[TutorialSequence]], [[WeeklyRun]]
+[[BalanceReports]], [[ChoiceShots]], [[GameManager]], [[GoldenShots]], [[MenuShots]], [[ProgressManager]], [[RunManager]], [[RunOptions]], [[RunSave]], [[RunState]], [[SeedCode]], [[Sim]], [[TutorialSequence]], [[WeeklyRun]]
 
 ## Tested by
 [[EventCadenceTests]], [[HudTests]], [[LoreTests]], [[PauseTests]], [[Phase3Tests]], [[PrefabBakeTests]], [[RarityReportTests]], [[RoleSimTests]], [[RulesTests]], [[RunInvariantsTests]], [[RunSaveTests]], [[SeedCodeTests]], [[TierScaleTests]], [[TutorialFlowTests]], [[TutorialTests]], [[WeeklyRunTests]]

@@ -38,7 +38,7 @@ aliases: []
 [[Anim]], [[Cue]], [[FxRefs]], [[KitLink]], [[KitRow]], [[Label]], [[Loc]], [[Px]], [[Settings]], [[SettingsView]], [[Sparks]], [[UiButton]]
 
 ## Used by
-[[FxShots]], [[GameManager]], [[GoldenShots]], [[MenuPrefabTool]], [[MenuShots]]
+[[FontSwapTool]], [[FxShots]], [[GameManager]], [[GoldenShots]], [[MenuPrefabTool]], [[MenuShots]]
 
 ## Tested by
 [[LayoutPinTests]], [[PrefabBakeTests]], [[TitleWeeklyTests]]

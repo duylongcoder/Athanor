@@ -27,7 +27,7 @@ aliases: []
 [[ArtLibrary]], [[Palette]]
 
 ## Used by
-[[BenchView]], [[CardView]], [[CatalystChoiceView]], [[DevPanel]], [[EditorGlobals]], [[EventView]], [[Fonts]], [[Fx]], [[FxShots]], [[GameManager]], [[GoalRow]], [[GoalToast]], [[GoalsView]], [[HudPrefabTool]], [[HudView]], [[JournalCell]], [[JournalChapter]], [[JournalPrefabTool]], [[JournalView]], [[KitCard]], [[LinkView]], [[Loop]], [[MenuPrefabTool]], [[Part]], [[PauseMenu]], [[RarityStars]], [[ReactionCutscene]], [[SettingsView]], [[SimpleCutscene]], [[SparkParticles]], [[Sparks]], [[Spawn]], [[TileView]], [[Tooltip]], [[UiButton]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]], [[Wording]]
+[[BenchView]], [[CardView]], [[CatalystChoiceView]], [[ChoicePrefabTool]], [[DevPanel]], [[EditorGlobals]], [[EventView]], [[Fonts]], [[Fx]], [[FxShots]], [[GameManager]], [[GoalRow]], [[GoalToast]], [[GoalsView]], [[HudPrefabTool]], [[HudView]], [[JournalCell]], [[JournalChapter]], [[JournalPrefabTool]], [[JournalView]], [[KitCard]], [[LinkView]], [[Loop]], [[MenuPrefabTool]], [[Part]], [[PauseMenu]], [[RarityStars]], [[ReactionCutscene]], [[RunOverView]], [[SeedChoiceView]], [[SettingsView]], [[SimpleCutscene]], [[SparkParticles]], [[Sparks]], [[Spawn]], [[TileView]], [[Tooltip]], [[UiButton]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]], [[Wording]]
 
 ## Tested by
 [[FontsTests]], [[HotPathTests]], [[SparksTests]], [[StaticResetTests]]

@@ -25,4 +25,4 @@ aliases: []
 [[Align]], [[KitPart]], [[Loc]]
 
 ## Used by
-[[HudShots]], [[JournalShots]], [[KitChip]], [[MenuShots]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]]
+[[ChoiceShots]], [[HudShots]], [[JournalShots]], [[KitChip]], [[MenuShots]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]]

@@ -18,7 +18,7 @@ aliases: []
 `ClearDepth`, `AddTrials`, `AddRedraws`
 
 ## Used by
-[[DevPanel]], [[GameManager]], [[RunSave]], [[RunState]]
+[[ChoiceShots]], [[DevPanel]], [[GameManager]], [[RunSave]], [[RunState]]
 
 ## Tested by
 [[EventCadenceTests]], [[Phase3Tests]], [[RunInvariantsTests]], [[RunSaveTests]], [[RunStateTests]], [[SeedCodeTests]]

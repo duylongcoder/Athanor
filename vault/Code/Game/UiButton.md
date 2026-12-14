@@ -32,7 +32,7 @@ aliases: []
 [[Art]], [[Clickable]], [[Cue]], [[Label]], [[Palette]], [[Sfx]]
 
 ## Used by
-[[EventView]], [[HudShots]], [[HudView]], [[KitRow]], [[MenuShots]], [[PauseMenu]], [[RunOverView]], [[SettingsView]], [[TitleView]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]]
+[[CatalystChoiceView]], [[ChoiceShots]], [[EventView]], [[HudShots]], [[HudView]], [[KitRow]], [[MenuShots]], [[PauseMenu]], [[RunOverView]], [[SeedChoiceView]], [[SettingsView]], [[TitleView]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]]
 
 ## Tested by
 [[FontsTests]], [[HotPathTests]], [[LayoutPinTests]], [[PauseTests]], [[PrefabBakeTests]]

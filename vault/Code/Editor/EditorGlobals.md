@@ -25,7 +25,7 @@ aliases: []
 [[Art]], [[ArtLibrary]], [[Loc]], [[Palette]], [[SparkMesh]]
 
 ## Used by
-[[FontSwapTool]], [[GoldenShots]], [[HudPrefabTool]], [[HudShots]], [[JournalPrefabTool]], [[JournalShots]], [[MenuPrefabTool]], [[MenuShots]], [[StarShots]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]]
+[[ChoicePrefabTool]], [[ChoiceShots]], [[FontSwapTool]], [[GoldenShots]], [[HudPrefabTool]], [[HudShots]], [[JournalPrefabTool]], [[JournalShots]], [[MenuPrefabTool]], [[MenuShots]], [[StarShots]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]]
 
 ## Tested by
 [[FontsTests]], [[IntroPanelTests]], [[LocTests]], [[NoteTextTests]], [[PrefabBakeTests]], [[StaticResetTests]]

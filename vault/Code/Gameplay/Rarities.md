@@ -26,7 +26,7 @@ aliases: []
 | method | `public static string RarityOf(MaterialData m)` | 168 | The rarity of a material: "" for a starter (it has none), else by tier. |
 
 ## Used by
-[[CardView]], [[CatalystChoiceView]], [[ContentDb]], [[GoalsView]], [[GoldenShots]], [[JournalPages]], [[JournalPrefabTool]], [[JournalView]], [[KitColors]], [[Loc]], [[MaterialDefinition]], [[Profile]], [[RarityStars]], [[RiskRules]], [[RunState]], [[Sim]], [[StarShots]], [[Unlocks]], [[Wording]]
+[[CardView]], [[CatalystChoiceView]], [[ChoiceShots]], [[ContentDb]], [[GoalsView]], [[GoldenShots]], [[JournalPages]], [[JournalPrefabTool]], [[JournalView]], [[KitColors]], [[Loc]], [[MaterialDefinition]], [[Profile]], [[RarityStars]], [[RiskRules]], [[RunState]], [[SeedChoiceView]], [[Sim]], [[StarShots]], [[Unlocks]], [[Wording]]
 
 ## Tested by
 [[ContentEnumTests]], [[ContentTests]], [[JournalPagesTests]], [[Phase3Tests]], [[PrefabBakeTests]], [[RarityFloorTests]], [[RarityReportTests]], [[RarityStarsTests]], [[RarityTests]], [[RiskRulesTests]], [[SaveTests]], [[TierThresholdTests]], [[TimedCatalystTests]]

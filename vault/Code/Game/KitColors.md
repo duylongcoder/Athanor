@@ -30,4 +30,4 @@ aliases: []
 [[Rarities]], [[RarityColors]]
 
 ## Used by
-[[JournalPrefabTool]], [[JournalView]], [[MenuPrefabTool]], [[Palette]], [[UiKitBuilder]], [[UiKitShots]]
+[[ChoicePrefabTool]], [[JournalPrefabTool]], [[JournalView]], [[MenuPrefabTool]], [[Palette]], [[UiKitBuilder]], [[UiKitShots]]

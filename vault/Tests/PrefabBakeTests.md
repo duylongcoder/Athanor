@@ -28,7 +28,7 @@ count: 40
 - `Add_GoalToastPrefab_ShowsTheGoalName`
 - `Click_ShowingGoalToastPrefab_SkipsToTheSlideOut`
 - `Show_CatalystChoicePrefab_FillsThreeCards`
-- `Show_CatalystChoicePrefabRareCard_DrawsThreeStars`
+- `Show_CatalystChoicePrefabRareCard_NamesItsRarityOnTheStrip`
 - `Click_CatalystChoicePrefabCardAfterTheDeal_PicksItsId`
 - `Open_PausePrefab_ShowsTheMenu`
 - `Click_PausePrefabResume_ClosesAndRestoresTime`

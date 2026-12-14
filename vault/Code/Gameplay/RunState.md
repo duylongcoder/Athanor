@@ -99,7 +99,7 @@ aliases: []
 [[AspectEffects]], [[AspectInstance]], [[Bench]], [[BenchRules]], [[ChainPlanner]], [[ContentDb]], [[DevCheat]], [[Effects]], [[EventNote]], [[EventResult]], [[HeatMark]], [[IgniteOutcome]], [[IgniteResolver]], [[Journal]], [[Kind]], [[LinkPair]], [[Ops]], [[OverheatMode]], [[Rarities]], [[ReactionEvent]], [[RiskData]], [[RiskRules]], [[Rng]], [[RunAction]], [[RunActionKind]], [[RunOptions]], [[RunPhase]], [[Satchel]], [[ScoreContext]], [[Unlocks]]
 
 ## Used by
-[[AutoPlayer]], [[BalanceReports]], [[BenchView]], [[EventView]], [[FxShots]], [[GameManager]], [[GoldenShots]], [[HudShots]], [[HudView]], [[IgniteSequence]], [[MenuShots]], [[Newcomer]], [[PauseMenu]], [[Profile]], [[RunInvariants]], [[RunManager]], [[RunOverView]], [[RunSave]], [[SeedCode]], [[Sim]]
+[[AutoPlayer]], [[BalanceReports]], [[BenchView]], [[CatalystChoiceView]], [[ChoiceShots]], [[EventView]], [[FxShots]], [[GameManager]], [[GoldenShots]], [[HudShots]], [[HudView]], [[IgniteSequence]], [[MenuShots]], [[Newcomer]], [[PauseMenu]], [[Profile]], [[RunInvariants]], [[RunManager]], [[RunOverView]], [[RunSave]], [[SeedChoiceView]], [[SeedCode]], [[Sim]]
 
 ## Tested by
 [[CatalystSwapTests]], [[EventCadenceTests]], [[HandFanTests]], [[HotPathTests]], [[HudTests]], [[LoreTests]], [[PauseTests]], [[Phase3Tests]], [[PrefabBakeTests]], [[RarityReportTests]], [[RarityTests]], [[RiskRulesTests]], [[RulesTests]], [[RunInvariantsTests]], [[RunSaveTests]], [[RunStateTests]], [[SeedCodeTests]], [[TimedAspectTests]], [[TimedCatalystTests]], [[TutorialFlowTests]], [[TutorialTests]]

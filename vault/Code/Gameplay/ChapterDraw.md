@@ -24,4 +24,4 @@ aliases: []
 | field | `public bool New` | 25 |  |
 
 ## Used by
-[[Profile]], [[RiskRules]]
+[[ChoiceShots]], [[GoldenShots]], [[Profile]], [[RiskRules]], [[RunOverView]]

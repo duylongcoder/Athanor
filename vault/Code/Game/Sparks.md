@@ -39,7 +39,7 @@ aliases: []
 [[Art]], [[SparkMesh]], [[SparkParticles]]
 
 ## Used by
-[[BurstSpec]], [[CatalystChoiceView]], [[FxRefs]], [[GameManager]], [[GoalToast]], [[GoldenShots]], [[HierarchyTool]], [[HudShots]], [[IgniteSequence]], [[MenuShots]], [[ReactionCutscene]], [[SimpleCutscene]], [[SparkParticles]], [[TileView]], [[TitleView]]
+[[BurstSpec]], [[CatalystChoiceView]], [[ChoiceShots]], [[FxRefs]], [[GameManager]], [[GoalToast]], [[GoldenShots]], [[HierarchyTool]], [[HudShots]], [[IgniteSequence]], [[MenuShots]], [[ReactionCutscene]], [[SeedChoiceView]], [[SimpleCutscene]], [[SparkParticles]], [[TileView]], [[TitleView]]
 
 ## Tested by
 [[DescentTimelineTests]], [[HotPathTests]], [[SceneBakeTests]], [[SparksTests]]

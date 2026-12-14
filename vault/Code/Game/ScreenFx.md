@@ -32,7 +32,7 @@ aliases: []
 [[CameraSway]], [[DepthRig]], [[Fade]], [[Motion]], [[Settings]]
 
 ## Used by
-[[FxRefs]], [[FxShots]], [[GameManager]], [[GoldenShots]], [[HierarchyTool]], [[HudShots]], [[MenuShots]]
+[[ChoiceShots]], [[FxRefs]], [[FxShots]], [[GameManager]], [[GoldenShots]], [[HierarchyTool]], [[HudShots]], [[MenuShots]]
 
 ## Tested by
 [[DescentTimelineTests]], [[HotPathTests]], [[LayoutPinTests]], [[SceneBakeTests]]

@@ -28,7 +28,7 @@ aliases: []
 [[KitTouch]]
 
 ## Used by
-[[HudView]], [[PauseMenu]], [[UiKit]], [[UiKitBuilder]]
+[[CatalystChoiceView]], [[HudView]], [[PauseMenu]], [[UiKit]], [[UiKitBuilder]]
 
 ## Tested by
 [[PrefabBakeTests]]

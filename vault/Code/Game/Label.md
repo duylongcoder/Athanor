@@ -37,7 +37,7 @@ aliases: []
 [[FontKind]], [[Fonts]], [[Loc]]
 
 ## Used by
-[[Card]], [[CardView]], [[CatalystChoiceView]], [[EventView]], [[FontSwapTool]], [[GoalRow]], [[GoalToast]], [[GoalsView]], [[HierarchyTool]], [[HudPrefabTool]], [[HudShots]], [[HudView]], [[IntroSceneTool]], [[JournalChapter]], [[JournalPrefabTool]], [[JournalRow]], [[JournalSeed]], [[JournalShots]], [[JournalView]], [[KitCard]], [[KitCardBack]], [[KitPart]], [[KitRow]], [[MenuPrefabTool]], [[MenuShots]], [[Motion]], [[OverheatMark]], [[Part]], [[PauseMenu]], [[ReactionCutscene]], [[Row]], [[RunOverView]], [[SettingsView]], [[SimpleCutscene]], [[Spawn]], [[TitleView]], [[Tooltip]], [[TutorialManager]], [[TutorialSequenceEditor]], [[UiButton]], [[UiKit]], [[UiKitBuilder]]
+[[CardView]], [[CatalystChoiceView]], [[ChoiceShots]], [[EventView]], [[FontSwapTool]], [[GoalRow]], [[GoalToast]], [[GoalsView]], [[HierarchyTool]], [[HudPrefabTool]], [[HudShots]], [[HudView]], [[IntroSceneTool]], [[JournalChapter]], [[JournalPrefabTool]], [[JournalRow]], [[JournalSeed]], [[JournalShots]], [[JournalView]], [[KitCard]], [[KitCardBack]], [[KitPart]], [[KitRow]], [[MenuPrefabTool]], [[MenuShots]], [[Motion]], [[OverheatMark]], [[Part]], [[PauseMenu]], [[ReactionCutscene]], [[RunOverView]], [[SeedChoiceView]], [[SettingsView]], [[SimpleCutscene]], [[Spawn]], [[TitleView]], [[Tooltip]], [[TutorialManager]], [[TutorialSequenceEditor]], [[UiButton]], [[UiKit]], [[UiKitBuilder]]
 
 ## Tested by
 [[FontsTests]], [[HandFanTests]], [[HotPathTests]], [[IntroPanelTests]], [[PauseTests]], [[PrefabBakeTests]], [[RunOverDepthTests]], [[SceneBakeTests]], [[SettingsViewTests]], [[TitleWeeklyTests]]

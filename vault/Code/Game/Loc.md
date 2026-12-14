@@ -45,7 +45,7 @@ aliases: []
 [[ContentDb]], [[Kind]], [[Lang]], [[Rarities]]
 
 ## Used by
-[[BenchView]], [[CardView]], [[CatalystChoiceView]], [[EditorGlobals]], [[EventView]], [[FxShots]], [[GameManager]], [[GoalRow]], [[GoalToast]], [[GoalsView]], [[GoldenShots]], [[HudShots]], [[HudView]], [[IgniteSequence]], [[JournalShots]], [[JournalView]], [[KitFit]], [[KitPart]], [[Label]], [[LocalizationManager]], [[MenuPrefabTool]], [[MenuShots]], [[PauseMenu]], [[ReactionCutscene]], [[RunOverView]], [[SettingsView]], [[SimpleCutscene]], [[StarShots]], [[TitleView]], [[TutorialManager]], [[UiKitBuilder]], [[UiKitShots]], [[Wording]]
+[[BenchView]], [[CardView]], [[CatalystChoiceView]], [[ChoicePrefabTool]], [[ChoiceShots]], [[EditorGlobals]], [[EventView]], [[FxShots]], [[GameManager]], [[GoalRow]], [[GoalToast]], [[GoalsView]], [[GoldenShots]], [[HudShots]], [[HudView]], [[IgniteSequence]], [[JournalShots]], [[JournalView]], [[KitFit]], [[KitPart]], [[Label]], [[LocalizationManager]], [[MenuPrefabTool]], [[MenuShots]], [[PauseMenu]], [[ReactionCutscene]], [[RunOverView]], [[SeedChoiceView]], [[SettingsView]], [[SimpleCutscene]], [[StarShots]], [[TitleView]], [[TutorialManager]], [[UiKitBuilder]], [[UiKitShots]], [[Wording]]
 
 ## Tested by
 [[EndingLinesTests]], [[FontsTests]], [[GoldenShotTests]], [[HandFanTests]], [[HotPathTests]], [[IntroPanelTests]], [[JournalGridTests]], [[JournalRecipeIconTests]], [[JournalSeedPageTests]], [[LocTests]], [[NoteTextTests]], [[PauseTests]], [[PrefabBakeTests]], [[RunOverDepthTests]], [[SettingsViewTests]], [[StaticResetTests]], [[TierScaleTests]], [[TitleWeeklyTests]]

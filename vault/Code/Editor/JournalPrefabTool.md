@@ -22,4 +22,4 @@ aliases: []
 | method | `public static void Run()` | 29 |  |
 
 ## Uses
-[[Align]], [[Art]], [[Clickable]], [[ContentDb]], [[EditorGlobals]], [[GoalRow]], [[GoalToast]], [[GoalsView]], [[JournalCell]], [[JournalChapter]], [[JournalRow]], [[JournalSeed]], [[JournalView]], [[KitColors]], [[KitLink]], [[Label]], [[Palette]], [[Px]], [[Rarities]], [[Row]], [[Save]], [[Spawn]], [[TextStyle]], [[UiKit]]
+[[Align]], [[Art]], [[Clickable]], [[ContentDb]], [[EditorGlobals]], [[GoalRow]], [[GoalToast]], [[GoalsView]], [[JournalCell]], [[JournalChapter]], [[JournalRow]], [[JournalSeed]], [[JournalView]], [[KitColors]], [[KitLink]], [[Label]], [[Palette]], [[Px]], [[Rarities]], [[Save]], [[Spawn]], [[TextStyle]], [[UiKit]]
