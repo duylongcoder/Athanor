@@ -13,7 +13,7 @@ namespace Athanor.Tests
         const string CardPrefab = "Assets/Prefabs/Parts/Card.prefab";
         static readonly string[] Prefabs =
         {
-            CardPrefab, "Assets/Prefabs/Views/Bench.prefab", "Assets/Prefabs/Views/CatalystChoice.prefab",
+            CardPrefab, "Assets/Prefabs/Views/Bench.prefab", "Assets/Prefabs/Views/CatalystChoice.prefab", "Assets/Prefabs/Views/Journal.prefab",
         };
 
         static float Hue(Color c) { Color.RGBToHSV(c, out var h, out _, out _); return h * 360f; }

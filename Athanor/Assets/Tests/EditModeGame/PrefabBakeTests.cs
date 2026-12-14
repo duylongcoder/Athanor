@@ -296,7 +296,7 @@ namespace Athanor.Tests
         }
 
         [Test]
-        public void Show_CatalystChoicePrefabRareCard_DrawsThreeStars()
+        public void Show_CatalystChoicePrefabRareCard_NamesItsRarityOnTheStrip()
         {
             var f = new PrefabFixture(ChoicePrefab);
             try
@@ -306,16 +306,8 @@ namespace Athanor.Tests
 
                 view.Choose("title", "line", ThreeCards(), _ => { }).MoveNext();
 
-                // each star is one fill sprite above four outline copies: 3 stars = 15 drawn sprites, every one the corner-pivot glyph
-                // (made at runtime, so not in the prefab; the baked centre-pivot "star" would sit on half pixels)
-                var drawn = new List<SpriteRenderer>();
-                foreach (var r in view.CornerStars(1).Root.GetComponentsInChildren<SpriteRenderer>(true)) if (r.enabled) drawn.Add(r);
-                Assert.AreEqual(3 * 5, drawn.Count);
-                foreach (var r in drawn)
-                {
-                    Assert.IsTrue(r.sprite != null, "a shown star has no sprite after the prefab round trip");
-                    Assert.AreEqual("star_corner", r.sprite.name);
-                }
+                var words = view.CardFace(1).GetComponentsInChildren<Label>(true).Select(l => l.Text);
+                CollectionAssert.Contains(words, Wording.RarityWord(Rarities.Rare));
             }
             finally { DOTween.KillAll(); f.Destroy(); }
         }
