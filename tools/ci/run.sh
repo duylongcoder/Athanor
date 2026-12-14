@@ -21,10 +21,13 @@ repo() { python3 tools/ci/check_repo.py; }
 
 rotate() { node tools/web/rotate_sync.mjs; }   # exit 1 = template and lang differ, 2 = a file could not be read
 
+sim() { dotnet run -c Release --project tools/sim -- test; }
+
 # Local only: needs the unity CLI and a closed Editor. CI runs the same suites through game-ci (job unity-tests).
 unitytests() {
-  unity test Athanor --mode EditMode
-  unity test Athanor --mode PlayMode
+  local project="$PWD/Athanor"
+  unity test "$project" --mode EditMode
+  unity test "$project" --mode PlayMode
 }
 
 commits() {
@@ -37,6 +40,7 @@ case "${1:-all}" in
   repo) repo ;;
   unity) unitytests ;;
   rotate) rotate ;;
+  sim) sim ;;
   commits) shift; commits "$@" ;;
   all) lint; repo; rotate ;;
   *) echo "unknown job: $1" >&2; exit 2 ;;

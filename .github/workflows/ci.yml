@@ -69,6 +69,17 @@ jobs:
             exit 1
           fi
 
+  sim:
+    name: sim
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '10.0.x' }
+      - name: Simulator self-check (rules and risk-rule checks, 50 depths)
+        run: tools/ci/run.sh sim
+
   # Rule and screen tests (EditMode + PlayMode). ADR-0001: needs a Unity licence on every PR;
   # without the secrets it fails on purpose, like the release gate.
   unity-tests:
@@ -110,7 +121,7 @@ jobs:
   ci-gate:
     name: ci-gate
     if: always()
-    needs: [lint, repo-guard, unity-tests]
+    needs: [lint, repo-guard, sim, unity-tests]
     runs-on: ubuntu-latest
     steps:
       - name: Every job must be `success`
