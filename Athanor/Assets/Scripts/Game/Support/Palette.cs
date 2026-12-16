@@ -1,4 +1,5 @@
 using System;
+using Athanor.Gameplay;
 using UnityEngine;
 
 namespace Athanor.Game
@@ -7,12 +8,42 @@ namespace Athanor.Game
     [Serializable]
     public struct RarityColors
     {
-        public Color common, uncommon, rare, legendary;
+        public Color common, uncommon, rare, epic, legendary, mythic;
+    }
+
+    /// <summary>The colours of the shared UI parts (Scripts/Game/Ui/Kit), from the 2026-12 mock: on wood first, then on paper.</summary>
+    [Serializable]
+    public struct KitColors
+    {
+        /// <summary>On wood: big titles, plain text, quiet text, section captions, the rule under a caption, live numbers.</summary>
+        public Color title, text, muted, caption, line, value;
+        /// <summary>The outline and text of something pointed at; the dark hole behind a gauge, an icon or a slot; the drop shadow of text on wood.</summary>
+        public Color hover, well, shadow;
+        /// <summary>On paper: small text, section captions, the rule under a caption, an empty cell. Names use Palette.ink.</summary>
+        public Color paperText, paperCaption, paperLine, paperCell;
+        /// <summary>Card and slot frames, chips and strips by rarity; starter is for a material without one.</summary>
+        public RarityColors rarity;
+        public Color starter;
+
+        /// <summary>The frame colour of a rarity; starter for null or "".</summary>
+        public Color Rarity(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return starter;
+            switch (Rarities.Of(name))
+            {
+                case Rarities.Uncommon: return rarity.uncommon;
+                case Rarities.Rare: return rarity.rare;
+                case Rarities.Epic: return rarity.epic;
+                case Rarities.Legendary: return rarity.legendary;
+                case Rarities.Mythic: return rarity.mythic;
+                default: return rarity.common;
+            }
+        }
     }
 
     /// <summary>
     /// The colours two or more files share, by role (Assets/Data/Palette.asset). A colour only one file uses stays on that file's view.
-    /// GameFlow publishes it as <see cref="Art.Palette"/>.
+    /// GameManager publishes it as <see cref="Art.Palette"/>.
     /// </summary>
     [CreateAssetMenu(menuName = "Athanor/Palette")]
     public sealed class Palette : ScriptableObject
@@ -40,5 +71,7 @@ namespace Athanor.Game
         public Color buttonText;
         /// <summary>The dark outline around the rarity stars.</summary>
         public Color starOutline;
+        /// <summary>The shared UI parts' colours.</summary>
+        public KitColors kit;
     }
 }

@@ -1124,7 +1124,7 @@
   }
  ],
  "meta": {
-  "app": "https://github.com/patch-gg/pixelfx",
+  "app": "beanfx",
   "version": "1",
   "image": "implosion.png",
   "format": "RGBA8888",
@@ -1141,9 +1141,57 @@
     "direction": "forward"
    }
   ],
+  "beanfx": {
+   "name": "implosion",
+   "fps": 30,
+   "loop": false,
+   "end": "remove",
+   "frames": 51,
+   "rows": 1,
+   "frameSize": [
+    169,
+    168
+   ],
+   "pivot": [
+    86,
+    86
+   ],
+   "columns": 8,
+   "blend_light": "add",
+   "light_gain": 1.0,
+   "act": {
+    "windup": 0.0,
+    "hits": [
+     {
+      "frame": 30,
+      "t": 1.0,
+      "freeze": 0.13,
+      "shake": 3,
+      "push": 4,
+      "react": "knockback",
+      "weight": "heavy",
+      "shake_time": 0.12,
+      "flash": 0.07,
+      "sound": "hit_heavy"
+     }
+    ]
+   },
+   "view": "side",
+   "directions": 1,
+   "facing": "east",
+   "mirror": true,
+   "mirror_pivot": [
+    83,
+    86
+   ],
+   "glow": "medium",
+   "sheet": "implosion.png",
+   "light": "implosion_light.png",
+   "color": "implosion_color.png"
+  },
   "pixelfx": {
-   "id": "explosions/implosion",
-   "name": "Implosion",
+   "id": "athanor/implosion",
+   "name": "implosion",
    "fps": 30,
    "loop": false,
    "frames": 51,

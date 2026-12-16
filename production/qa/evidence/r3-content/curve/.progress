@@ -1,0 +1,17 @@
+balance-matrix start 15:23:21
+balance-matrix exit 0 15:52:48
+events start 15:52:48
+events killed, reordered 15:56:27
+depths start 15:56:27
+depths exit 6 15:56:28
+roles start 15:56:28
+roles exit 6 15:56:29
+newcomer start 15:56:29
+newcomer exit 6 15:56:30
+events start 15:56:30
+events exit 6 15:56:32
+ALLDONE
+restart 15:56:41
+depths start 15:56:41
+depths exit 0 16:07:03
+roles start 16:07:03

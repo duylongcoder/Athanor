@@ -3,11 +3,11 @@ generated: true
 type: test
 file: Athanor/Assets/Tests/EditMode/IgniteTests.cs
 tags: [test]
-count: 34
+count: 36
 ---
 
 # IgniteTests
-`Athanor/Assets/Tests/EditMode/IgniteTests.cs` — 34 tests
+`Athanor/Assets/Tests/EditMode/IgniteTests.cs` — 36 tests
 
 ## Covers
 [[Bench]], [[ContentDb]], [[Effects]], [[IgniteResolver]], [[Journal]], [[ReactionEvent]]
@@ -35,6 +35,8 @@ count: 34
 - `EmptyTileBonus_Adds20PerEmptyTile`
 - `ChainPlus_CountsOneStepHigher`
 - `DiscoveryTriple_Triples`
+- `DiscoveryTriple_AmountFive_MultipliesByFive`
+- `ChainPlus_AmountTwo_CountsTwoStepsHigher`
 - `Diagonals_WithCornerAndCentre_LetCornersReactWithCentre`
 - `Reaction_Event_NamesHubTilesAndItems`
 - `ThreeItem_WithPQAndR_Scores240`

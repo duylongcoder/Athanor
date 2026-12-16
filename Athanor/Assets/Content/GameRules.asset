@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d9bd1ee6b31a45b088660a2e437e6b0, type: 3}
+  m_Name: GameRules
+  m_EditorClassIdentifier: Athanor.Gameplay::Athanor.Gameplay.GameRules
+  handMin: 3
+  handBase: 5
+  trials: 4
+  trialsFinalDepth: 6
+  redraws: 2
+  starterCopies: 2
+  offerSize: 3
+  catalystSlots: 6
+  rackSize: 12
+  pouchCards: 1
+  maxRi: 13
+  firstReactionMult: 2
+  potencyByTier: 00000000000000001000000000000000170000000000000021000000000000003000000000000000450000000000000063000000000000009000000000000000cf000000000000002b01000000000000e301000000000000b202000000000000dc05000000000000l
+  aspectDepths: 010000000300000005000000i
+  eventEvery: 5
+  risk:
+    heatFloor: 10
+    heatOver: 8
+    surgePer: 4
+    surgeCap: 40
+    surgeMult: 3
+    blastPer: 3
+    blastCap: 30
+    crackEvery: 5
+    crackBase: 5
+    crackStep: 7
+    crackCap: 60
+    carryPercent: 50
+    ash: 15
+    sealedLegendaryPer: 2
+    sealedLegendaryCap: 40
+    chapterEvery: 40
+    chapterMax: 3
+    chapterRareCap: 60
+    chapterLegendaryFrom: 20
+    chapterLegendaryCap: 20
+    chaptersCommon: 4
+    chaptersRare: 3
+    chaptersLegendary: 1
+  rarityFloor:
+  - result: 5
+    minInput: 3
+    noStarter: 1
+    needOne: 0
+    minItems: 0
+  - result: 6
+    minInput: 4
+    noStarter: 0
+    needOne: 5
+    minItems: 0
+  - result: 7
+    minInput: 6
+    noStarter: 0
+    needOne: 0
+    minItems: 3
+  depthTargets: 2c010000ef0100003003000043050000af080000760d0000de1400005820000022320000b54d0000i
+  targetGrowth: 1.1
+  depthNames:
+  - The Shallow Cellar
+  - The Dripping Stair
+  - The Humming Dark
+  - The Root of Stone
+  - The Quiet Below
+  - The Low Gallery
+  - The Moss Steps
+  - The Salt Seam
+  - The Cold Hearth
+  - The First Landing
+  - The Wide Bench
+  - The Ash Door
+  - The Lantern Well
+  - The Hollow Shelf
+  - The Thread of Water
+  - The Old Kiln
+  - The Bone Stair
+  - The Clay Rooms
+  - The Dim Orchard
+  - The Copper Vein
+  - The Sleeping Bellows
+  - The Green Dark
+  - The Mended Wall
+  - The Glass Cistern
+  - The Hanging Tools
+  - The Root Hall
+  - The Smoke Shaft
+  - The Quiet Forge
+  - The Long Drip
+  - The Second Landing
+  - The Iron Garden
+  - The Sunken Library
+  - The Fern Vault
+  - The Cracked Bell
+  - The Soot Hall
+  - The Amber Pool
+  - The Narrow Way
+  - The Shrine of Jars
+  - The Breathing Rock
+  - The Old Seedbed
+  - The Rust Choir
+  - The Low Moon
+  - The Pale Stalks
+  - The Ember Floor
+  - The Pillar Wood
+  - The Dry Fountain
+  - The Winding Cellar
+  - The Hall of Scales
+  - The Folded Stair
+  - The Planting Floor
+  ultimate: {fileID: 11400000, guid: e52dad2a12f204c94829a585d2f82fa6, type: 2}
+  noEventWeight: 3
+  rarityWeights: 

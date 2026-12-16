@@ -18,4 +18,4 @@ aliases: []
 `Left`, `Centre`, `Right`
 
 ## Used by
-[[BenchView]], [[Spawn]], [[TutorialController]]
+[[BenchView]], [[ChoicePrefabTool]], [[DevPanel]], [[HudPrefabTool]], [[IgniteSequence]], [[JournalPrefabTool]], [[KitFit]], [[MenuPrefabTool]], [[Part]], [[Spawn]], [[TutorialManager]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]]

@@ -103,14 +103,14 @@ try {
 
   // To the bench: the scripted player on at the title skips the tutorial, then through the intro, the aspect and the event.
   await click(20, 20, 300);
-  if (process.env.SWAY_OFF) {                            // 'rest' mode: Settings > Camera sway row (no vibration row in a desktop browser) to Off
-    await click(320, 317, 600); await shot('settings-open-' + vp);
-    await click(375, 146, 400); await shot('settings-sway-off-' + vp);
+  if (process.env.SWAY_OFF) {                            // 'rest' mode: Settings > Camera sway row to Off
+    await click(118, 222, 600); await shot('settings-open-' + vp);
+    await click(400, 160, 400); await shot('settings-sway-off-' + vp);
     await click(8, 200, 500);                            // a click outside closes the panel
   }
   await setAuto(true);
   const from0 = logs.length;
-  await click(320, 227, 1500);
+  await click(118, 122, 1500);
   for (let i = 0; i < 22 && count(/\[start\] (aspects|ready)/, from0) === 0; i++) await click(60, 180, 450);
   if (!await waitLog(/\[start\] (aspects|ready)/, from0, 20000)) throw new Error('neither the aspect offer nor the bench appeared');
   if (count(/\[start\] aspects/, from0) > 0) {        // later runs offer aspects first; the first run goes straight to the bench
@@ -156,7 +156,7 @@ try {
         return bufs;
       };
       // pixels that differ between two PNG captures are counted by the size/bytes of the base64 only as a coarse signal; the
-      // pictures are the evidence (compare them by eye or with tools/web/depthshimmer.py)
+      // pictures are the evidence (compare them by eye)
       if (sc === 'sway') {
         report.sway = { note: 'bursts of 4 pictures 250 ms apart; sway is on by default; the Settings toggle is on the title screen' };
         await burst('on');

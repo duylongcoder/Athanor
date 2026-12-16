@@ -1,0 +1,282 @@
+{
+ "url": "http://localhost:8080/",
+ "viewport": "640x360",
+ "scale": 1,
+ "canvas": "640x360 css 640x360",
+ "load_seconds": 0.5,
+ "hudShot": "hud-bench-640x360.png",
+ "tiles_sway": "27/27",
+ "tiles_shake": "16/27",
+ "checks": [
+  {
+   "name": "sway tile 0 point 0",
+   "ok": true,
+   "detail": "art 218.1,165.9"
+  },
+  {
+   "name": "sway tile 0 point 3",
+   "ok": true,
+   "detail": "art 281.1,147.1"
+  },
+  {
+   "name": "sway tile 0 point 4",
+   "ok": true,
+   "detail": "art 249.3,156.4"
+  },
+  {
+   "name": "sway tile 1 point 0",
+   "ok": true,
+   "detail": "art 290.1,166.1"
+  },
+  {
+   "name": "sway tile 1 point 3",
+   "ok": true,
+   "detail": "art 350.1,147.0"
+  },
+  {
+   "name": "sway tile 1 point 4",
+   "ok": true,
+   "detail": "art 319.8,156.5"
+  },
+  {
+   "name": "sway tile 2 point 0",
+   "ok": true,
+   "detail": "art 359.0,166.0"
+  },
+  {
+   "name": "sway tile 2 point 3",
+   "ok": true,
+   "detail": "art 422.1,147.0"
+  },
+  {
+   "name": "sway tile 2 point 4",
+   "ok": true,
+   "detail": "art 390.3,156.6"
+  },
+  {
+   "name": "sway tile 3 point 0",
+   "ok": true,
+   "detail": "art 207.0,197.0"
+  },
+  {
+   "name": "sway tile 3 point 3",
+   "ok": true,
+   "detail": "art 277.0,179.0"
+  },
+  {
+   "name": "sway tile 3 point 4",
+   "ok": true,
+   "detail": "art 242.0,188.0"
+  },
+  {
+   "name": "sway tile 4 point 0",
+   "ok": true,
+   "detail": "art 287.0,197.0"
+  },
+  {
+   "name": "sway tile 4 point 3",
+   "ok": true,
+   "detail": "art 353.0,179.0"
+  },
+  {
+   "name": "sway tile 4 point 4",
+   "ok": true,
+   "detail": "art 320.0,188.0"
+  },
+  {
+   "name": "sway tile 5 point 0",
+   "ok": true,
+   "detail": "art 363.0,197.0"
+  },
+  {
+   "name": "sway tile 5 point 3",
+   "ok": true,
+   "detail": "art 433.0,179.0"
+  },
+  {
+   "name": "sway tile 5 point 4",
+   "ok": true,
+   "detail": "art 398.0,188.0"
+  },
+  {
+   "name": "sway tile 6 point 0",
+   "ok": true,
+   "detail": "art 196.1,229.1"
+  },
+  {
+   "name": "sway tile 6 point 3",
+   "ok": true,
+   "detail": "art 272.8,209.9"
+  },
+  {
+   "name": "sway tile 6 point 4",
+   "ok": true,
+   "detail": "art 234.6,219.6"
+  },
+  {
+   "name": "sway tile 7 point 0",
+   "ok": true,
+   "detail": "art 283.1,228.9"
+  },
+  {
+   "name": "sway tile 7 point 3",
+   "ok": true,
+   "detail": "art 356.8,210.1"
+  },
+  {
+   "name": "sway tile 7 point 4",
+   "ok": true,
+   "detail": "art 320.0,219.4"
+  },
+  {
+   "name": "sway tile 8 point 0",
+   "ok": true,
+   "detail": "art 367.2,229.1"
+  },
+  {
+   "name": "sway tile 8 point 3",
+   "ok": true,
+   "detail": "art 443.9,209.9"
+  },
+  {
+   "name": "sway tile 8 point 4",
+   "ok": true,
+   "detail": "art 405.4,219.5"
+  },
+  {
+   "name": "shake tile 0 point 0",
+   "ok": true,
+   "detail": "art 220.9,164.1"
+  },
+  {
+   "name": "shake tile 0 point 3",
+   "ok": false,
+   "detail": "art 282.0,144.9 pre-inside=false post-inside=false drift=4.2px"
+  },
+  {
+   "name": "shake tile 0 point 4",
+   "ok": false,
+   "detail": "art 247.3,156.6 pre-inside=false post-inside=false drift=5.4px"
+  },
+  {
+   "name": "shake tile 1 point 0",
+   "ok": true,
+   "detail": "art 288.9,163.9"
+  },
+  {
+   "name": "shake tile 1 point 3",
+   "ok": true,
+   "detail": "art 348.2,146.1"
+  },
+  {
+   "name": "shake tile 1 point 4",
+   "ok": false,
+   "detail": "art 318.1,158.6 pre-inside=false post-inside=false drift=4.7px"
+  },
+  {
+   "name": "shake tile 2 point 0",
+   "ok": true,
+   "detail": "art 360.1,165.9"
+  },
+  {
+   "name": "shake tile 2 point 3",
+   "ok": false,
+   "detail": "art 425.1,145.0 pre-inside=false post-inside=false drift=6.0px"
+  },
+  {
+   "name": "shake tile 2 point 4",
+   "ok": false,
+   "detail": "art 388.6,155.4 pre-inside=false post-inside=false drift=3.7px"
+  },
+  {
+   "name": "shake tile 3 point 0",
+   "ok": true,
+   "detail": "art 209.0,199.0"
+  },
+  {
+   "name": "shake tile 3 point 3",
+   "ok": false,
+   "detail": "art 278.0,178.0 pre-inside=false post-inside=false drift=3.2px"
+  },
+  {
+   "name": "shake tile 3 point 4",
+   "ok": true,
+   "detail": "art 240.0,189.0"
+  },
+  {
+   "name": "shake tile 4 point 0",
+   "ok": true,
+   "detail": "art 290.0,196.0"
+  },
+  {
+   "name": "shake tile 4 point 3",
+   "ok": false,
+   "detail": "art 356.0,180.0 pre-inside=false post-inside=false drift=6.7px"
+  },
+  {
+   "name": "shake tile 4 point 4",
+   "ok": false,
+   "detail": "art 317.0,187.0 pre-inside=false post-inside=false drift=3.2px"
+  },
+  {
+   "name": "shake tile 5 point 0",
+   "ok": true,
+   "detail": "art 365.0,195.0"
+  },
+  {
+   "name": "shake tile 5 point 3",
+   "ok": false,
+   "detail": "art 433.0,179.0 pre-inside=false post-inside=false drift=2.2px"
+  },
+  {
+   "name": "shake tile 5 point 4",
+   "ok": true,
+   "detail": "art 400.0,186.0"
+  },
+  {
+   "name": "shake tile 6 point 0",
+   "ok": true,
+   "detail": "art 197.2,230.1"
+  },
+  {
+   "name": "shake tile 6 point 3",
+   "ok": true,
+   "detail": "art 276.0,207.9"
+  },
+  {
+   "name": "shake tile 6 point 4",
+   "ok": true,
+   "detail": "art 234.3,217.6"
+  },
+  {
+   "name": "shake tile 7 point 0",
+   "ok": true,
+   "detail": "art 285.8,230.9"
+  },
+  {
+   "name": "shake tile 7 point 3",
+   "ok": true,
+   "detail": "art 357.2,211.1"
+  },
+  {
+   "name": "shake tile 7 point 4",
+   "ok": true,
+   "detail": "art 317.0,219.4"
+  },
+  {
+   "name": "shake tile 8 point 0",
+   "ok": true,
+   "detail": "art 370.0,229.1"
+  },
+  {
+   "name": "shake tile 8 point 3",
+   "ok": false,
+   "detail": "art 447.1,211.0 pre-inside=false post-inside=false drift=5.7px"
+  },
+  {
+   "name": "shake tile 8 point 4",
+   "ok": false,
+   "detail": "art 403.3,217.5 pre-inside=false post-inside=false drift=3.2px"
+  }
+ ]
+}

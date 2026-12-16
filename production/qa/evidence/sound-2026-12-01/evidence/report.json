@@ -1,0 +1,26 @@
+{
+  "mode": "evidence",
+  "url": "http://127.0.0.1:8765/web-dev/",
+  "checks": [
+    {
+      "name": "the Language row is at (375,142)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Quit at (244,210) reaches the game",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "at least three Ignites filmed",
+      "ok": true,
+      "detail": "3 (last with a result: 2)"
+    },
+    {
+      "name": "no console errors",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

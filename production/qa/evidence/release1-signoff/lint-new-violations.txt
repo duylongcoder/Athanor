@@ -1,0 +1,21 @@
+Tests/EditMode/JournalPagesTests.cs:12:28: error[UL100] tên test `OneEnglishPagePerBandButNoWorldSeed` không t
+Tests/EditMode/JournalPagesTests.cs:20:28: error[UL100] tên test `WorldSeedsAreNotListed` không theo Method_Co
+Tests/EditMode/JournalPagesTests.cs:46:28: error[UL100] tên test `CommonListsStartersFirstThenTierOneAndNoStar
+Tests/EditMode/JournalPagesTests.cs:58:28: error[UL100] tên test `OrderIsRarityThenTierThenOrdinalId` không th
+Tests/EditMode/JournalPagesTests.cs:71:28: error[UL100] tên test `PageOfAndIndexInPageFindRealMaterials` không
+Tests/EditMode/JournalPagesTests.cs:83:28: error[UL100] tên test `ABandOverCapacitySplitsIntoContinuationPages
+Tests/EditMode/JournalPagesTests.cs:97:28: error[UL100] tên test `SamePagesEveryTime` không theo Method_Condit
+Tests/EditMode/RarityTests.cs:262:21: error[UL100] tên test `Constructor_FlagsEveryTierZeroMaterialAsAStarter`
+Tests/EditMode/RunStateTests.cs:348:28: error[UL100] tên test `Profile_PlantedKeepsTheOrderOfFirstPlanting` kh
+Tests/EditModeGame/DepthLookTests.cs:80:21: error[UL100] tên test `WindowView_ConsecutiveDepthsMayShowTheSameP
+Tests/EditModeGame/DescentTimelineTests.cs:27:21: error[UL100] tên test `TotalDurationIsTheOldOne` không theo 
+Tests/EditModeGame/DescentTimelineTests.cs:37:21: error[UL100] tên test `NightComesBeforeTheNewPictureWithABea
+Tests/EditModeGame/DescentTimelineTests.cs:49:21: error[UL100] tên test `SlideAndCloseLeaveEverythingAtRest` k
+Tests/EditModeGame/IntroPanelTests.cs:21:21: error[UL100] tên test `SevenPanelsInOrder_EveryFrameIsInTheArtLib
+Tests/EditModeGame/JournalRecipeIconTests.cs:50:21: error[UL100] tên test `MadeFromLine_HasAnIconForEveryIngre
+Tests/EditModeGame/JournalRecipeIconTests.cs:79:21: error[UL100] tên test `WorldSeedRecipe_ShowsNeitherNameNor
+Tests/EditModeGame/JournalRecipeIconTests.cs:139:21: error[UL100] tên test `Icon_FitsTheLinePitch` không theo 
+Tests/PlayMode/DescentTests.cs:63:31: error[UL104] test không xác định: Time.time thời gian thực
+Tests/PlayMode/DescentTests.cs:73:66: error[UL104] test không xác định: Time.time thời gian thực
+Tests/PlayMode/IntroTests.cs:36:57: error[UL101] test `WatchIntro_English_PlaysToTheEnd_AndBackToTheTitle` khô
+Tests/PlayMode/IntroTests.cs:37:57: error[UL101] test `WatchIntro_Vietnamese_PlaysToTheEnd_AndBackToTheTitle` 

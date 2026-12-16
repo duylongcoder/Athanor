@@ -12,7 +12,7 @@ aliases: []
 # Flame
 
 `public sealed class Flame` : `MonoBehaviour`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Fx/Flame.cs:7-22`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Fx/Flame.cs:7-29`
 
 > A flickering flame: cycles its frames and wavers the light and halo that go with it.
 
@@ -23,9 +23,10 @@ aliases: []
 | field | `public SpriteRenderer body, halo` | 10 |  |
 | field | `public Light2D glowLight` | 11 |  |
 | field | `public float lightIntensity = 1, haloAlpha = 0.5f, framesPerSecond = 11, phase` | 12 |  |
+| method | `public static void Flare(float amount)` | 16 | Every flame flares by heat (0..1.6) and settles within about a second: the bench's big moments. |
 
 ## Used by
-[[DepthSwitch]], [[FlameSwap]]
+[[DepthSwitch]], [[FlameSwap]], [[IgniteSequence]]
 
 ## Tested by
 [[HotPathTests]]

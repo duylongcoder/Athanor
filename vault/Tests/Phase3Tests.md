@@ -3,22 +3,22 @@ generated: true
 type: test
 file: Athanor/Assets/Tests/EditMode/Phase3Tests.cs
 tags: [test]
-count: 98
+count: 100
 ---
 
 # Phase3Tests
-`Athanor/Assets/Tests/EditMode/Phase3Tests.cs` — 98 tests
+`Athanor/Assets/Tests/EditMode/Phase3Tests.cs` — 100 tests
 
 ## Covers
-[[AspectEffects]], [[AutoMove]], [[AutoPlayer]], [[Bench]], [[BenchRules]], [[ChainPlanner]], [[ContentData]], [[ContentDb]], [[Effects]], [[Fx]], [[IgniteOutcome]], [[IgniteResolver]], [[Journal]], [[Kind]], [[LinkPair]], [[Ops]], [[Profile]], [[ProfileData]], [[Rarities]], [[Rng]], [[RunOptions]], [[RunPhase]], [[RunState]], [[ScoreContext]], [[StatIds]], [[Unlocks]]
+[[AspectEffects]], [[AutoMove]], [[AutoPlayer]], [[Bench]], [[BenchRules]], [[ChainPlanner]], [[ContentData]], [[ContentDb]], [[DevCheat]], [[Effects]], [[Fx]], [[IgniteOutcome]], [[IgniteResolver]], [[Journal]], [[Kind]], [[LinkPair]], [[Ops]], [[Option]], [[Profile]], [[ProfileData]], [[Rarities]], [[Rng]], [[RunOptions]], [[RunPhase]], [[RunState]], [[ScoreContext]], [[StatIds]], [[Unlocks]]
 
 ## Tests
-- `Phase2Recipes_AreAllStillThere_Unchanged`
-- `Phase3_Adds28Recipes_EachWithANewMaterial`
-- `FreshProfile_WithNothingUnlocked_ReachesOnlyThePhase2Recipes`
+- `FreshRecipes_AreAllStillThere_Unchanged`
+- `TheOtherRecipes_Number37_EachWithAMaterialBeyondTheFreshOnes`
+- `FreshProfile_WithNothingUnlocked_ReachesOnlyThePinnedRecipes`
 - `Phase2Content_WithNoPhase3Fields_LoadsWithEmptyGoalsAspectsAndEvents`
-- `Content_Has22Goals_16Aspects_16Events`
-- `Catalysts_ByRarity_4_10_8_4`
+- `Content_Has22Goals_16Aspects_27Events`
+- `Catalysts_ByRarity_5_13_11_0_5`
 - `GoalBudget_EveryBucket_HasExactlyAsManyGoalsAsLockedItems`
 - `Constructor_Accepts_OneGoalForOneLockedItem`
 - `Constructor_Throws_WhenGoalsOutnumberLockedItems`
@@ -42,7 +42,7 @@ count: 98
 - `Goals_AllDone_UnlockEverything_EachItemOnce`
 - `Goals_AJournalThatIsAlreadyFull_PaysOnTheFirstLook`
 - `Goals_AnEmptyBucket_CompletesWithNoItem`
-- `Unlocks_Fresh_Has9CatalystsAnd8Starters_AllHasEverything`
+- `Unlocks_Fresh_Has17CatalystsAnd8Starters_AllHasEverything`
 - `CatalystOffer_ForAFreshProfile_HoldsOnlyOpenCatalysts`
 - `AFreshRun_WithFreshUnlocks_Draws5CardsFrom16`
 - `AnUnlockedStarter_ComesFromThePouch_OneAHand`
@@ -100,14 +100,16 @@ count: 98
 - `Event_GiveDiscovery_PutsOneOfThatTierOnTheRack`
 - `Event_ACostThatCannotBePaid_IsNeverOffered`
 - `Event_NeedsATrialToSpare_OrARedraw`
+- `Event_ThatLeavesTheHandSizeAlone_KeepsTheCardsCarriedOverIt`
 - `Event_Hint_WritesOneInTheJournal`
 - `Event_LoseCard_ThinsTheSatchel_ButNeverBelowAHand`
 - `Event_BlockTile_NeverShutsMoreThanTwo`
 - `Event_BlockTile_NeverShutsTheCentre`
 - `Event_BlockTile_FallsOnACornerTwiceAsOftenAsOnAnEdge`
 - `Event_CatalystGift_AndUpgrade`
+- `Event_CatalystGift_WithEverySlotHeld_IsASwapNotASecondCatalyst`
 - `Event_Upgrade_IsNotOffered_WithNothingToTradeUp`
 - `RealEvents_RespectTheirDepths_AndNeverOfferWhatCannotBePaid`
 - `AForcedEvent_IsMetAtEveryDepthItMayComeTo_AndAtNoOther`
-- `InformedPlayer_FreshProfile_WithAspectsAndEvents_WinsSixInTen`
+- `InformedPlayer_FreshProfile_WithAspectsAndEvents_EndsEveryRun`
 - `InformedPlayer_FullProfile_WithAspectsAndEvents_WinsEightInTen`

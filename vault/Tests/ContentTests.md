@@ -3,14 +3,14 @@ generated: true
 type: test
 file: Athanor/Assets/Tests/EditMode/ContentTests.cs
 tags: [test]
-count: 41
+count: 44
 ---
 
 # ContentTests
-`Athanor/Assets/Tests/EditMode/ContentTests.cs` — 41 tests
+`Athanor/Assets/Tests/EditMode/ContentTests.cs` — 44 tests
 
 ## Covers
-[[Bench]], [[ChainPlanner]], [[ContentData]], [[ContentDb]], [[Ops]]
+[[Bench]], [[ChainPlanner]], [[ContentData]], [[ContentDb]], [[JournalPages]], [[Ops]], [[Profile]], [[Rarities]]
 
 ## Tests
 - `Starters_InTheLoadedContent_Number13With8OfThemOpen`
@@ -19,19 +19,22 @@ count: 41
 - `EveryMaterialFitsTheJournalGrid`
 - `ComboRecipes_ByItemCount_FallInTheExpectedRanges`
 - `Ultimate_TracedBackThroughRecipes_IsReachableViaAtLeastOneCombo`
-- `EveryDiscovery_ExceptKnownDeadEnds_IsUsedOrIsTheUltimate`
-- `Catalysts_InTheLoadedContent_Number26With9OfThemOpen`
-- `DepthTargetsAre_300_1500_7500_37500`
+- `EveryDiscovery_ExceptKnownDeadEnds_IsUsedOrIsAWorldSeed`
+- `Catalysts_InTheLoadedContent_Number34With17OfThemOpen`
+- `DepthTargets_InTheLoadedContent_Are300To19893ThenGrowByTenPercentToTheLastDepth`
+- `Events_EveryDepthOfTheRun_HasAnEventWithAnEffectThatCanCome`
+- `DepthNames_InTheLoadedContent_AreOnePerDepthAndAllDifferent`
+- `Profile_FromTheHundredDepthGame_KeepsItsDeepestDepth`
 - `EveryRecipe_InTheLoadedContent_UsesItemsForm`
 - `EveryRecipe_CanFire_WithStartersForCompany`
 - `RequiredTotals_Bite_FromTierTwoUp`
 - `Company_ForARecipeAskingMoreThanItsOwnHeat_IsWhatItLacksOnItsOwn`
 - `Constructor_Throws_WhenNoCompanyCouldEverBeEnough`
-- `BasePotency_ForTiersOneToFive_MatchesTheTable`
+- `BasePotency_ForAllTiers_MatchesTheTable`
 - `TryReact_WithThePairInEitherOrder_GivesTheSameResult`
 - `TryReact_False_ForUnknownPair`
-- `EveryRecipe_ResultTier_IsMaxInputTierPlus1`
-- `Ultimate_AndItsRecipes_IsTier5FromTier4Inputs`
+- `EveryRecipe_ResultTier_IsAboveEveryInputTier`
+- `EveryWorldSeed_AndItsRecipes_IsTier12AboveEveryInput`
 - `EveryMaterial_FollowingRecipesFromStarters_IsReachable`
 - `EveryStarter_CountingPartners_HasAtLeast3`
 - `Constructor_Throws_OnUnknownMaterialInRecipe`
@@ -48,7 +51,7 @@ count: 41
 - `Constructor_Throws_OnDuplicateItemSet`
 - `Constructor_Throws_OnReactivityMissingOrOutOf1To10`
 - `Constructor_Throws_OnNegativeMinReactivity`
-- `Reactivity_OfMaterialsInEachTier_HasBothLowAndHighValues`
+- `Reactivity_OfMaterialsInEachRarity_HasBothLowAndHighValues`
 - `Reactivity_OfBestStarterAndWorstTier4_IsNotMonotonicInTier`
 - `ComboKey_IsOrderIndependent`
 - `PairKey_IsOrderIndependent`

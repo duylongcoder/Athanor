@@ -29,4 +29,7 @@ aliases: []
 [[DepthRig]], [[Px]], [[Save]]
 
 ## Used by
-[[GoldenShots]]
+[[ChoiceShots]], [[FxShots]], [[GoldenShots]], [[HudShots]], [[JournalShots]], [[MenuShots]], [[StarShots]], [[UiKitShots]]
+
+## Tested by
+[[GoldenShotTests]]

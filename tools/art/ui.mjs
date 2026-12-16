@@ -55,7 +55,7 @@ function card(sel) {
     for (let yy = 3; yy < h - 3; yy++) for (let xx = 3; xx < w - 3; xx++) { const n = hsh(xx, yy, 31); g.fillStyle = n > 0.9 ? '#ecd8a6' : n < 0.08 ? '#c8ac74' : '#dcc48c'; g.fillRect(xx, yy, 1, 1); }
     g.fillStyle = '#3a2416'; g.fillRect(6, 5, w - 12, 30); g.fillStyle = '#1a1220'; g.fillRect(7, 6, w - 14, 28);
     g.fillStyle = '#2a1e34'; g.fillRect(8, 7, w - 16, 13); g.fillStyle = '#221830'; g.fillRect(8, 20, w - 16, 13);
-    g.fillStyle = '#3a2416'; g.fillRect(10, 58, 54, 9);
+    g.fillStyle = '#3a2416'; g.fillRect(5, 52, 64, 15);      // the kind's plate: DƯỢC THỦY is 54 wide
   });
 }
 
@@ -69,7 +69,7 @@ export function uiSprites() {
   out.bar_fill = make(4, 5, (g) => { g.fillStyle = R.orange[2]; g.fillRect(0, 0, 4, 5); g.fillStyle = R.gold[3]; g.fillRect(0, 0, 4, 2); });
   out.hud_right = make(152, 76, (g) => { panel(g, 0, 0, 152, 76); for (let i = 0; i < 4; i++) socket(g, 8 + i * 35, 16, false); });
   out.socket_filled = make(30, 30, (g) => socket(g, 0, 0, true));
-  out.note = make(124, 93, (g) => { parchment(g, 0, 0, 122, 90); g.fillStyle = '#b89860'; g.fillRect(5, 53, 112, 1); });
+  out.note = make(124, 115, (g) => { parchment(g, 0, 0, 122, 112); g.fillStyle = '#b89860'; g.fillRect(5, 64, 112, 1); });   // four rows of reaction, three of hint
   out.corner = make(122, 68, (g) => panel(g, 0, 0, 122, 68));
   for (const s of ['up', 'down', 'off']) out['ignite_' + s] = make(112, 36, (g) => button(g, 0, 0, 112, 36, s));
   for (const s of ['up', 'down']) out['button_' + s] = make(120, 26, (g) => button(g, 0, 0, 120, 26, s));
@@ -109,6 +109,13 @@ export function uiSprites() {
   out.star = make(7, 7, (g) => { const rows = ['...#...', '..###..', '#######', '.#####.', '..###..', '.##.##.', '.#...#.']; rows.forEach((r, y) => [...r].forEach((c, x) => { if (c !== '#') return; g.fillStyle = x + y < 7 ? '#ffffff' : '#c8c8c8'; g.fillRect(x, y, 1, 1); })); });
   out.mark = make(11, 9, (g) => { for (let y = 0; y < 9; y++) for (let x = 0; x < 11; x++) { const d = Math.abs(x - 5) / 5 + Math.abs(y - 4) / 4; if (d > 1.01) continue; g.fillStyle = d > 0.78 ? '#1a1220' : x + y < 8 ? '#ffffff' : '#bcbcbc'; g.fillRect(x, y, 1, 1); } });
   out.cross = make(13, 9, (g) => { for (let k = 0; k < 9; k++) { const x = Math.round(k * 10 / 8); g.fillStyle = '#ffffff'; g.fillRect(x, k, 3, 1); g.fillRect(10 - x, k, 3, 1); } });
+  // Overheat: the chances on a hot tile, and what a Blast does to a thing on the bench (lost, or back to the pouch)
+  const K = { o: '#1a0d08', r: '#c8301c', f: '#ff8a3c', y: '#ffe27a', w: '#fff4d8', t: '#6ee6c8', d: '#2a7a6a' };
+  const pixels = (rows) => make(rows[0].length, rows.length, (g) => rows.forEach((r, y) => [...r].forEach((c, x) => { if (c !== '.') { g.fillStyle = K[c]; g.fillRect(x, y, 1, 1); } })));
+  out.risk_surge = pixels(['...f...', '..ff...', '..fff.f', 'f.fyfff', 'ffyyyff', 'ffywyff', '.fyyyf.', '..fff..']);
+  out.risk_blast = pixels(['r..r..r', '.rfrfr.', '.fyyyf.', 'rrywyrr', '.fyyyf.', '.rfrfr.', 'r..r..r', '.......']);
+  out.risk_lost = pixels(['ooo...ooo', 'orro.orro', 'orrrorrro', '.orrrrro.', '..orrro..', '.orrrrro.', 'orrrorrro', 'orro.orro', 'ooo...ooo']);
+  out.risk_returns = pixels(['...oo....', '..oto....', '.ottoooo.', 'ottttttto', '.ottoootto', '..oto.otto', '...oo.otto', '..oooootto', '..ottttto.', '..oooooo..'].map((r) => r.padEnd(10, '.')));
   out.mini_tile = make(6, 5, (g) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, 6, 5); g.fillStyle = '#b0b0b0'; g.fillRect(0, 4, 6, 1); });
   out.aspect_socket = make(26, 26, (g) => socket(g, 0, 0, true, 26));
   return out;

@@ -3,11 +3,11 @@ generated: true
 type: test
 file: Athanor/Assets/Tests/EditMode/RarityTests.cs
 tags: [test]
-count: 10
+count: 20
 ---
 
 # RarityTests
-`Athanor/Assets/Tests/EditMode/RarityTests.cs` — 10 tests
+`Athanor/Assets/Tests/EditMode/RarityTests.cs` — 20 tests
 
 ## Covers
 [[ContentData]], [[ContentDb]], [[Effects]], [[Journal]], [[Ops]], [[Rarities]], [[RunOptions]], [[RunPhase]], [[RunState]]
@@ -23,3 +23,13 @@ count: 10
 - `Validation_BadWeights_AreRejected`
 - `RealContent_RarityWeights_AbsentIsUniformOrPresentIsValid`
 - `Rarities_All_HasSevenEntries`
+- `RarityOf_Tier_FollowsTheTable`
+- `RarityOf_TierOutsideZeroToTwelve_Throws`
+- `RarityOf_Starter_IsEmptyWhateverTheTier`
+- `Constructor_TierZeroMaterials_AreFlaggedAsStarters`
+- `Validation_StarterAboveTierZero_IsRejected`
+- `Validation_UnlockedStarterWithARarity_IsRejected`
+- `Validation_TierOutsideZeroToTwelve_IsRejected`
+- `Validation_WorldSeedTier_OnlyTwelveIsWorldSeed`
+- `RealContent_TierZeroAndStarterFlag_GoTogether`
+- `RealContent_ThreeWorldSeeds_AtTierTwelve_EachMadeByExactlyOneRecipe`

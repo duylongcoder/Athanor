@@ -1,0 +1,16 @@
+{
+  "mode": "evidence",
+  "url": "http://127.0.0.1:8765/web-dev/",
+  "checks": [
+    {
+      "name": "at least three Ignites filmed",
+      "ok": false,
+      "detail": "2 (last with a result: 2)"
+    },
+    {
+      "name": "no console errors",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

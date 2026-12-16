@@ -10,9 +10,10 @@ count: 40
 `Athanor/Assets/Tests/EditModeGame/PrefabBakeTests.cs` — 40 tests
 
 ## Covers
-[[Bench]], [[BenchView]], [[CardView]], [[CatalystChoiceView]], [[ChoiceCard]], [[Clickable]], [[ContentData]], [[ContentDb]], [[EventView]], [[GoalReward]], [[GoalRow]], [[GoalToast]], [[GoalsView]], [[HudView]], [[Journal]], [[JournalCell]], [[JournalView]], [[Label]], [[Loc]], [[PauseMenu]], [[Profile]], [[Rarities]], [[RunOptions]], [[RunOverView]], [[RunPhase]], [[RunState]], [[Settings]], [[TitleView]], [[Tooltip]], [[UiButton]], [[Unlocks]], [[Wording]]
+[[Bench]], [[BenchView]], [[CardView]], [[CatalystChoiceView]], [[ChoiceCard]], [[Clickable]], [[ContentAssets]], [[ContentDb]], [[EditorGlobals]], [[EventView]], [[Fonts]], [[GoalReward]], [[GoalRow]], [[GoalToast]], [[GoalsView]], [[HudView]], [[Journal]], [[JournalCell]], [[JournalPages]], [[JournalView]], [[KitSlot]], [[Label]], [[Loc]], [[PauseMenu]], [[Profile]], [[Rarities]], [[RunOptions]], [[RunOverView]], [[RunPhase]], [[RunState]], [[Settings]], [[TitleView]], [[Tooltip]], [[UiButton]], [[Unlocks]], [[Wording]]
 
 ## Tests
+- `EveryText_InPrefabsAndScenes_UsesOneOfTheThreeFonts`
 - `Relabel_KeyedLabelInPrefab_FollowsTheLanguage`
 - `Relabel_PlainLabelInPrefab_KeepsItsText`
 - `Click_ButtonInPrefab_RaisesClicked`
@@ -27,7 +28,7 @@ count: 40
 - `Add_GoalToastPrefab_ShowsTheGoalName`
 - `Click_ShowingGoalToastPrefab_SkipsToTheSlideOut`
 - `Show_CatalystChoicePrefab_FillsThreeCards`
-- `Show_CatalystChoicePrefabRareCard_DrawsThreeStars`
+- `Show_CatalystChoicePrefabRareCard_NamesItsRarityOnTheStrip`
 - `Click_CatalystChoicePrefabCardAfterTheDeal_PicksItsId`
 - `Open_PausePrefab_ShowsTheMenu`
 - `Click_PausePrefabResume_ClosesAndRestoresTime`
@@ -38,7 +39,6 @@ count: 40
 - `Click_GoalsPrefabClose_ClosesAndTellsTheOwner`
 - `Bind_JournalPrefab_MakesOneCellPerMaterial`
 - `Click_JournalPrefabCell_ShowsThatMaterial`
-- `Click_JournalPrefabPageLabel_TurnsTheGridPage`
 - `Click_JournalPrefabClose_ClosesAndTellsTheOwner`
 - `Show_TooltipInBenchPrefab_HasItsSlicedPanel`
 - `Bind_TitlePrefab_ShowsTheLogoText`
@@ -52,4 +52,4 @@ count: 40
 - `Click_HudPrefabPauseJournalAndIgnite_RaiseTheirEvents`
 - `Refresh_BenchPrefab_HasNineTiles`
 - `Refresh_BenchPrefab_DealsOneCardPerStartingMaterialFromTheCardPrefab`
-- `Show_CardPrefab_OneWordNameHidesTheSecondLine`
+- `Show_CardPrefab_OnlyANameTooWideForOneLineHasASecond`

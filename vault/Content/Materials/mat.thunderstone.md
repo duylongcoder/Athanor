@@ -3,16 +3,16 @@ generated: true
 type: material
 id: thunderstone
 kind: Ore
-tier: 2
+tier: 6
 reactivity: 9
 rarity: -
 locked: false
 aliases: [Thunderstone]
-tags: [content/material, kind/Ore, tier/2]
+tags: [content/material, kind/Ore, tier/6]
 ---
 
 # Thunderstone
-`thunderstone` · **Ore** · tier 2 · reaction index 9 · glow `#7cc0f8`
+`thunderstone` · **Ore** · tier 6 · reaction index 9 · glow `#7cc0f8`
 
 ## Made by
 - [[mat.static_dust|Static Dust]] + [[mat.forge_slag|Forge Slag]] → [[mat.thunderstone|Thunderstone]] _(heat ≥ 10)_

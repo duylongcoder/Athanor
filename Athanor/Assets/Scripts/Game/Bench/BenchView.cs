@@ -1,8 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Athanor.Core;
-using PrimeTween;
+using Athanor.Gameplay;
+using DG.Tweening;
 using UnityEngine;
 
 namespace Athanor.Game
@@ -64,7 +64,11 @@ namespace Athanor.Game
         [SerializeField] CardView cardPrefab;
         [SerializeField] Transform handRoot;
         [SerializeField] SpriteRenderer ghost;
-        [SerializeField] Label rackFull;
+        [SerializeField] KitChip rackFull;
+        [SerializeField] Color rackFullFace, rackFullText;
+        [SerializeField] OverheatMark[] heatMarks = new OverheatMark[Bench.TileCount];
+        /// <summary>The groups what is made while playing goes under: the floating numbers, and the discoveries flying to the rack.</summary>
+        [SerializeField] Transform floatTexts, flyIns;
         [SerializeField] Layout layout;
         readonly List<CardView> cards = new List<CardView>();
         bool bound;
@@ -72,7 +76,7 @@ namespace Athanor.Game
         Pick press, selected; Vector2 pressAt; bool dragging;
         float hoverTime;
         // the tooltip: what the pointer rests on (a value, so an idle frame builds no key string), and what the shown tip was built from
-        enum TipKind { None, Catalyst, Aspect, Pause, Redraw, Material, TileNote }
+        enum TipKind { None, Catalyst, Aspect, Pause, Redraw, Seed, Overheat, Material, TileNote }
         struct TipKey
         {
             public TipKind kind; public string id; public int a, b;
@@ -118,6 +122,8 @@ namespace Athanor.Game
             s.icon.sprite = Art.Lib.Sprite(id); s.icon.color = Color.white; s.icon.enabled = true;
         }
         public TileView Tile(int i) => tiles[i];
+        /// <summary>The group for discoveries on their way to the rack (IgniteSequence).</summary>
+        public Transform FlyIns => flyIns;
 
         /// <summary>Redraws tiles, hand, rack, links and HUD from the run. deal slides the cards in from below.</summary>
         public void Refresh(bool deal = false)
@@ -160,7 +166,8 @@ namespace Athanor.Game
                 cards.Add(card);
             }
             int held = 0; foreach (var id in run.Hand) if (db.Material(id).tier > 0) held++;
-            rackFull.Text = held >= db.Rules.rackSize ? Loc.T("ui.bench.rack_full") : "";
+            rackFull.gameObject.SetActive(held >= db.Rules.rackSize);
+            if (held >= db.Rules.rackSize) rackFull.Show(Loc.T("ui.bench.rack_full"), rackFullFace, rackFullText);
 
             // links show what the bench will do, hub to neighbours, for as far as the player already knows the recipes
             var pairs = new List<(Vector3, Vector3)>();
@@ -174,7 +181,20 @@ namespace Athanor.Game
             if (selected.from == From.Hand && (selected.handIndex >= run.Hand.Count || run.Hand[selected.handIndex] != selected.id)) selected = default;
             if (selected.from == From.Tile) selected = default;
             Hud.Show(run, db, journal, inputEnabled);
+            ShowHeat(run.HeatPreview());
             ShowSelection();
+        }
+
+        /// <summary>The Overheat marks of this layout, and the legend beside the table while a tile is hot.</summary>
+        void ShowHeat(HeatMark[] heat)
+        {
+            bool endangered = Array.Exists(heat, OverheatMark.MayBlast), hot = Array.Exists(heat, m => m.Hot);
+            for (int i = 0; i < heatMarks.Length; i++)
+            {
+                var id = run.Bench.Tiles[i];
+                heatMarks[i].Show(heat[i], endangered, id == null ? -1 : db.Material(id).tier);
+            }
+            Hud.ShowOverheat(hot ? run.Risk.surgeMult : 0);
         }
 
         /// <summary>Markers for the tiles an aspect or this depth's event acts on, lids on the shut ones, lines between joined ones.</summary>
@@ -200,15 +220,19 @@ namespace Athanor.Game
             joins.Set(joined);
         }
 
-        /// <summary>Hides the hand-drawn links while reactions resolve, so the bench reads cleanly.</summary>
-        public void ClearLinks() => links.Set(new List<(Vector3, Vector3)>());
+        /// <summary>Hides the hand-drawn links and the Overheat marks while reactions resolve, so the bench reads cleanly. The next Refresh brings them back.</summary>
+        public void ClearLinks()
+        {
+            links.Set(new List<(Vector3, Vector3)>());
+            ShowHeat(new HeatMark[Bench.TileCount]);
+        }
 
         /// <summary>A number that rises from a point and fades.</summary>
         public IEnumerator FloatText(string text, Vector3 from, Color color, float seconds, bool small = false)
         {
-            var label = Spawn.Text(transform, text, 0, 0, small ? FontKind.Tiny : FontKind.Title, small ? 8 : 16, color, 170, Align.Centre, layout.floatShadow);
+            var label = Spawn.Text(floatTexts, text, 0, 0, small ? FontKind.Tiny : FontKind.Title, small ? 8 : 16, color, 170, Align.Centre, layout.floatShadow);
             // it rises the whole time and fades over the last 30 %
-            yield return Sequence.Create()
+            yield return Motion.Seq()
                 .Group(Motion.Move(label.transform, from + layout.floatLiftFrom, from + layout.floatLiftTo, seconds, Ease.OutCubic))
                 .Insert(0.7f * seconds, Motion.Fade(label, 1, 0, 0.3f * seconds))
                 .ToYieldInstruction();
@@ -261,6 +285,7 @@ namespace Athanor.Game
         {
             if (!run.Place(hand, tile)) return false;
             Dev.Hook(PlaceLine(tile));
+            Sfx.Play(Cue.BenchPlace);
             return true;
         }
 
@@ -268,6 +293,7 @@ namespace Athanor.Game
         {
             if (!run.Unplace(tile)) return false;
             Dev.Hook(UnplaceLine(tile));
+            Sfx.Play(Cue.BenchRemove);
             return true;
         }
 
@@ -362,6 +388,8 @@ namespace Athanor.Game
                 key = new TipKey { kind = TipKind.Aspect, a = Hud.HoveredAspect, id = run.Aspects[Hud.HoveredAspect].Data.id };
             else if (!dragging && Hud.PauseHovered && !Application.isMobilePlatform) key = new TipKey { kind = TipKind.Pause };
             else if (!dragging && Hud.RedrawHovered) key = new TipKey { kind = TipKind.Redraw };
+            else if (!dragging && Hud.SeedHovered && run.SeedHeld != null) key = new TipKey { kind = TipKind.Seed, id = run.SeedHeld };
+            else if (!dragging && Hud.OverheatHovered) key = new TipKey { kind = TipKind.Overheat };
             // a hand card of a starting material tells its rarity (SPEC 23), so it has a tip too; a made material in the rack always had one
             else if (!dragging && over.Is && (over.from == From.Tile || over.from == From.Hand || db.Material(over.id).tier > 0))
                 key = new TipKey { kind = TipKind.Material, id = over.id, a = over.tile, b = over.handIndex };
@@ -411,6 +439,15 @@ namespace Athanor.Game
                     title = Loc.T("ui.bench.redraw"); anchor = Hud.RedrawAnchor;
                     body = Loc.T(run.RedrawsLeft > 0 ? "ui.bench.redraw_text" : "ui.bench.redraw_none");
                     break;
+                case TipKind.Seed:
+                    title = db.Material(run.SeedHeld).name; anchor = Hud.SeedAnchor;
+                    body = Loc.T("ui.seed.carry_mult", ("n", HudView.Multiplier(run.CarryMult))) + "\n"
+                        + (run.NextCrackDepth > 0 ? Loc.T("ui.seed.crack_next", ("depth", run.NextCrackDepth), ("n", run.NextCrack)) : Loc.T("ui.hud.seed_safe_text"));
+                    break;
+                case TipKind.Overheat:
+                    title = Loc.T("ui.heat.title"); anchor = Hud.OverheatAnchor; clear = 40;
+                    body = Loc.T("ui.heat.tip", ("n", run.Risk.surgeMult));
+                    break;
                 case TipKind.Material:
                 {
                     var m = db.Material(over.id);
@@ -427,7 +464,7 @@ namespace Athanor.Game
                         foreach (var s in slots) if (s.handIndex == over.handIndex) anchor = s.pos;
                         foreach (var c in cards) if (c.handIndex == over.handIndex) anchor = c.home + layout.cardTipLift;   // above the card
                         clear = 16;
-                        if (m.tier == 0) rarity = Rarities.Of(m.rarity);
+                        // a starter has no rarity, so no rarity row in its tip
                     }
                     break;
                 }

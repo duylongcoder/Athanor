@@ -18,6 +18,8 @@ namespace Athanor.Game
         public struct Particle
         {
             public Vector2 pos, vel; public float life, maxLife, gravity, drag; public Color color; public bool sparkle;
+            /// <summary>A particle of <see cref="Stream"/>: it drifts from start and ends at home. Until life falls to maxLife it waits unseen.</summary>
+            public bool homes; public Vector2 start, home;
         }
 
         sealed class Lane
@@ -29,6 +31,9 @@ namespace Athanor.Game
         readonly List<Lane> lanes = new List<Lane>();
 
         [SerializeField] Material particleGlow;
+        [SerializeField] Transform group;
+        /// <summary>Where the lanes and the one-shot effect sheets of the bench are made: Main.unity's Effects/Spawned Effects, else this object.</summary>
+        public Transform Group => group != null ? group : transform;
 
         void Awake()
         {
@@ -99,6 +104,23 @@ namespace Athanor.Game
             }
         }
 
+        /// <summary>A burst that turns round and flies to a place: each particle arrives as its life ends and starts up to delay seconds late.</summary>
+        public void Stream(Vector2 pos, Vector2 to, int count, Color color, float speed, float life, int order, float delay = 0)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                float a = Random.value * Mathf.PI * 2, s = speed * (0.35f + Random.value * 0.65f), span = life * (0.5f + Random.value * 0.5f);
+#if ATHANOR_SPARK_PARTICLES
+                Emit(pos, (to - pos) / span, color, span, order, 0, i % 4 == 0);
+#else
+                Emit(pos, new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * s, color, span, order, 0, i % 4 == 0);
+                var l = LaneFor(order);
+                ref var p = ref l.ps[l.count - 1];
+                p.homes = true; p.start = pos; p.home = to; p.life += Random.value * delay;
+#endif
+            }
+        }
+
         public void Clear()
         {
 #if ATHANOR_SPARK_PARTICLES
@@ -112,19 +134,27 @@ namespace Athanor.Game
         {
             p.life -= dt;
             if (p.life <= 0) return false;
+            if (p.homes)
+            {
+                float t = 1 - p.life / p.maxLife;
+                if (t < 0) return true;
+                p.start += p.vel * (dt * (1 - t));
+                p.pos = Vector2.Lerp(p.start, p.home, t * t);
+                return true;
+            }
             p.vel.y -= p.gravity * dt;
             if (p.drag > 0) p.vel *= Mathf.Max(0, 1 - p.drag * dt);
             p.pos += p.vel * dt;
             return true;
         }
 
-        /// <summary>Its colour this frame: full until half its life is gone, then fading out.</summary>
-        public static Color Shade(in Particle p) => p.color.Alpha(p.color.a * Mathf.Clamp01(p.life / p.maxLife * 2));
+        /// <summary>Its colour this frame: full until half its life is gone, then fading out. One that flies home stays bright, and is clear while it waits.</summary>
+        public static Color Shade(in Particle p) => p.homes ? (p.life > p.maxLife ? Color.clear : p.color) : p.color.Alpha(p.color.a * Mathf.Clamp01(p.life / p.maxLife * 2));
 
         Lane LaneFor(int order)
         {
             if (laneByOrder.TryGetValue(order, out var l)) return l;
-            l = new Lane { order = order, mesh = SparkMesh.Create(transform, "sparks " + order, order, Art.Lib.Sprite("dot"), Art.Lib.Sprite("sparkle")) };
+            l = new Lane { order = order, mesh = SparkMesh.Create(Group, "sparks " + order, order, Art.Lib.Sprite("dot"), Art.Lib.Sprite("sparkle")) };
             laneByOrder[order] = l;
             lanes.Add(l);
             return l;

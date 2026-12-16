@@ -30,23 +30,22 @@ public static class ArtLibraryBuilder
         if (lib == null) { lib = ScriptableObject.CreateInstance<ArtLibrary>(); AssetDatabase.CreateAsset(lib, LibraryPath); }
         var sheets = AssetDatabase.FindAssets("t:FlipbookSheet", new[] { "Assets/Art" })
             .Select(g => AssetDatabase.LoadAssetAtPath<FlipbookSheet>(AssetDatabase.GUIDToAssetPath(g))).Where(s => s != null).ToArray();
-        var sheetTextures = new HashSet<Texture>(sheets.Where(s => s.frames.Length > 0 && s.frames[0] != null).Select(s => (Texture)s.frames[0].texture));
+        // by source path: a packed sprite's Sprite.texture is its atlas page, which can be shared with a sheet's frames
+        var sheetPaths = new HashSet<string>(sheets.Where(s => s.frames.Length > 0 && s.frames[0] != null).Select(s => AssetDatabase.GetAssetPath(s.frames[0])));
         // a texture can hold several sprites (the animation sheets made by AtlasBuilder), so load them all
         // Art/Depth (the HD-2D layers) is in the library too: the main scene is the HD-2D bench; each name occurs once
         lib.sprites = AssetDatabase.FindAssets("t:Sprite", new[] { "Assets/Art" }).Distinct()
-            .Select(AssetDatabase.GUIDToAssetPath)
+            .Select(AssetDatabase.GUIDToAssetPath).Where(p => !sheetPaths.Contains(p))
             .SelectMany(p => AssetDatabase.LoadAllAssetsAtPath(p).OfType<Sprite>())
-            .Where(s => s != null && !sheetTextures.Contains(s.texture)).OrderBy(s => s.name).ToArray();
+            .Where(s => s != null).OrderBy(s => s.name).ToArray();
         lib.sheets = sheets;
-        lib.title = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Art/Art/Fonts/Alagard.asset");
-        lib.body = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Art/Art/Fonts/BitPotion.asset");
-        lib.label = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Art/Art/Fonts/PixelOperator-Bold.asset");
-        lib.tiny = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Art/Art/Fonts/PixelOperator8.asset");
-        lib.crux = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Art/Art/Fonts/Crux.asset");
+        lib.title = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Art/Fonts/Alagard.asset");
+        lib.head = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Art/Fonts/ArkPixel12.asset");
+        lib.text = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Art/Fonts/ArkPixel10.asset");
         lib.lit = AssetDatabase.LoadAssetAtPath<Material>(UrpMaterials + "Sprite-Lit-Default.mat");
         lib.unlit = AssetDatabase.LoadAssetAtPath<Material>(UrpMaterials + "Sprite-Unlit-Default.mat");
-        var glow = AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/ParticleGlow.mat");
-        lib.glow = glow;
+        // not Resources/ParticleGlow.mat: that one is for meshes and reads vertex colours only, so a SpriteRenderer's colour is lost (all white)
+        lib.glow = AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Shaders/Glow.mat");
         EditorUtility.SetDirty(lib);
         return lib;
     }

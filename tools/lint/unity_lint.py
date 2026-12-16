@@ -85,7 +85,7 @@ DEFAULT_CONFIG: dict = {
     "catch_ok_patterns": [r"\bthrow\b", r"\bDebug\s*\.\s*Log\w*", r"\bDebug\s*\.\s*unityLogger\b"],
     "catch_allow_types": ["OperationCanceledException", "TaskCanceledException"],
     "unity_object_types": [],
-    "pure_logic_paths": ["Assets/_Game/Core"],
+    "pure_logic_paths": [],   # ADR-0001: Athanor.Gameplay is a Unity assembly; no pure-logic path is enforced
     "test_path_regex": r"(^|/)(Tests?|EditMode|PlayMode)(/|$)",
     "test_name_regex": r"^[A-Za-z0-9]+(?:_[A-Za-z0-9]+){2,}$",
     "assertion_regex": r"\b(?:Assert|CollectionAssert|StringAssert|LogAssert|Assume)\b|\b(?:Assert|Verify|Expect|Should)\w*\s*\(",
@@ -452,7 +452,8 @@ def check_events(s: Src, emit):
     norm = lambda x: re.sub(r"\s+|\bthis\.", "", x)
     pairs = [("OnEnable", "OnDisable"), ("Awake", "OnDestroy"), ("Start", "OnDestroy")]
     for setup, tear in pairs:
-        tear_body = "".join(norm(text[a:b]) for a, b in bodies.get(tear, []))
+        # ";" per body: an expression-bodied `=> X -= Y` has none in the slice, so `X-=Y;` must match with it added
+        tear_body = "".join(norm(text[a:b]) + ";" for a, b in bodies.get(tear, []))
         for a, b in bodies.get(setup, []):
             body = text[a:b]
             for m in re.finditer(r"([\w.]+(?:\[[^\]]*\])?)\s*\+=\s*([^;]+);", body):

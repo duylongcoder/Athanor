@@ -83,6 +83,17 @@ function emberCoal() {
   s.px(8, 11, O[2]); s.px(17, 18, O[2]); s.px(15, 9, O[4]); s.px(18, 7, O[3]); s.px(12, 6, O[3]);
   return s.outline();
 }
+/** A broken slab of cooled slag: a flat, pale, pitted crust over a thick edge of green glass (Ember Coal is round, dark and orange). */
+function forgeSlag() {
+  const s = spr(), K = R.ash, G = R.teal;
+  s.poly([[2, 11], [8, 15], [8, 21], [3, 17]], (x, y) => (y < 14 + x * 0.3 ? G[3] : G[2]));
+  s.poly([[8, 15], [17, 14], [16, 20], [8, 21]], (x, y) => (x + y < 27 ? G[2] : x + y < 33 ? G[1] : G[0]));
+  s.poly([[17, 14], [22, 8], [21, 14], [16, 20]], G[0]);
+  s.poly([[2, 11], [7, 5], [13, 6], [16, 3], [22, 8], [17, 14], [8, 15]], (x, y) => (x + y * 1.4 < 18 ? K[4] : x + y < 27 ? K[3] : K[2]));
+  for (const [x, y] of [[7, 9], [12, 11], [16, 7], [10, 7], [18, 10]]) { s.px(x, y, K[1]); s.px(x + 1, y, K[2]); }
+  s.line(8, 15, 17, 14, K[4]); s.line(4, 13, 4, 15, G[4]); s.line(10, 17, 12, 17, G[4]); s.px(10, 18, '#ffffff'); s.px(19, 15, G[2]);
+  return s.outline();
+}
 function crystals(M) {
   const s = spr();
   s.ell(12, 21, 9, 2.4, (nx) => R.stone[nx < -0.3 ? 2 : 1]);
@@ -389,15 +400,16 @@ function azoth() {
   s.px(12, 16, R.gold[4]); sparkle(s, 19, 5, '#ffffff'); s.px(4, 7, '#c8fff4'); s.px(20, 12, '#7cdcd4');
   return s;
 }
-function worldseed() {
-  const s = spr(), M = ['#7a6a3a', '#d4c080', '#fff0b0', '#ffffff', '#ffffff'], G = R.green;
-  const ring = (front) => { for (let a = 0; a < 6.283; a += 0.03) { const x = 12 + Math.cos(a) * 10.5, y = 15 + Math.sin(a) * 3.6; if ((Math.sin(a) > 0) === front) s.px(x, y, Math.cos(a) < -0.3 ? R.teal[4] : Math.cos(a) < 0.5 ? R.teal[3] : R.blue[3]); } };
+/** The three world seeds share one silhouette; the ring and the sprout carry the colour (rc: [far, mid, near] palettes, sprout: palette). */
+function worldseed(rc = [R.teal[4], R.teal[3], R.blue[3]], G = R.green) {
+  const s = spr(), M = ['#7a6a3a', '#d4c080', '#fff0b0', '#ffffff', '#ffffff'];
+  const ring = (front) => { for (let a = 0; a < 6.283; a += 0.03) { const x = 12 + Math.cos(a) * 10.5, y = 15 + Math.sin(a) * 3.6; if ((Math.sin(a) > 0) === front) s.px(x, y, Math.cos(a) < -0.3 ? rc[0] : Math.cos(a) < 0.5 ? rc[1] : rc[2]); } };
   ring(false);
   s.ell(12, 13.5, 5.6, 7.6, (nx, ny) => { const l = -nx * 0.6 - ny * 0.55 + 0.25; return ny < -0.75 && Math.abs(nx) > 0.55 ? null : M[l > 0.75 ? 4 : l > 0.35 ? 3 : l > -0.1 ? 2 : l > -0.5 ? 1 : 0]; });
   s.line(12, 8, 12, 19, M[1]); s.px(12, 13, R.gold[3]); s.px(12, 14, R.gold[3]);
   ring(true);
   s.line(12, 6, 12, 2, G[3]); s.poly([[12, 4], [8, 1], [7, 4], [10, 5]], G[4]); s.poly([[12, 3], [16, 0], [17, 3], [14, 4]], G[3]);
-  sparkle(s, 4, 6, '#ffffff'); sparkle(s, 20, 21, R.teal[4]); s.px(20, 5, '#ffffff'); s.px(3, 20, R.gold[4]);
+  sparkle(s, 4, 6, '#ffffff'); sparkle(s, 20, 21, rc[0]); s.px(20, 5, '#ffffff'); s.px(3, 20, R.gold[4]);
   return s.outline();
 }
 
@@ -442,8 +454,8 @@ function catMirror() {
   s.px(4, 10, R.gold[4]); s.px(19, 12, R.gold[1]); s.rect(9, 22, 8, 1, R.wood[1]);
   return s.outline();
 }
-function catHourglass() {
-  const s = spr(), M = R.gold;
+function catHourglass(M = R.gold) {
+  const s = spr();
   s.rect(5, 2, 14, 3, (x, y) => M[y === 2 ? 4 : x < 9 ? 3 : 1]); s.rect(5, 19, 14, 3, (x, y) => M[y === 19 ? 3 : x < 9 ? 2 : 1]);
   s.poly([[6, 5], [18, 5], [13, 12], [18, 19], [6, 19], [11, 12]], (x, y) => (y < 9 ? HOLLOW : y < 12.5 ? R.gold[3] : y < 15 ? (Math.abs(x - 12) < 0.8 ? R.gold[3] : HOLLOW) : R.gold[x < 12 ? 4 : 2]));
   s.line(6, 5, 11, 12, GLASS[3]); s.line(11, 12, 6, 19, GLASS[3]); s.line(17, 5, 12, 12, GLASS[1]); s.line(12, 12, 17, 19, GLASS[1]);
@@ -478,6 +490,59 @@ function catMoon() {
   return s.outline();
 }
 
+// ---- 0.7.0: timed catalysts -------------------------------------------------------------------
+function catVial() {
+  const s = spr(), L = R.orange;
+  s.tube((t) => [6 + t * 10, 20 - t * 12], () => 3.6, (t, nx, ny) => (t > 0.72 ? GLASS[nx < 0 ? 3 : 1] : L[nx + ny < -0.3 ? 4 : nx + ny < 0.4 ? 3 : 1]), 30);
+  s.rect(15, 4, 4, 4, (x, y) => R.cork[x + y < 21 ? 3 : 1]); sparkle(s, 5, 6, R.gold[4]); sparkle(s, 19, 17, '#ffffff'); s.px(7, 18, '#ffffff'); s.px(9, 3, R.gold[3]);
+  return s.outline();
+}
+function catBorrowedGlass() { const s = catHourglass(R.iron); s.rect(2, 8, 1, 7, R.green[3]); s.px(1, 10, R.green[4]); s.px(3, 10, R.green[2]); return s; }
+function catSpill() {
+  const s = spr(), C = R.wood;
+  s.ball(9, 11, 8, 6.5, [C[0], C[1], C[2], C[3], C[4]]);
+  s.poly([[13, 6], [18, 10], [16, 16], [11, 17]], (x, y) => C[y < 10 ? 4 : 2]); s.poly([[14, 9], [16, 11], [15, 14], [13, 14]], INK);
+  for (const [x, y, c] of [[17, 18, R.gold], [20, 16, R.green], [14, 20, R.blue], [20, 21, R.red]]) s.ball(x, y, 1.9, 1.9, c);
+  s.px(5, 8, '#ffffff'); s.line(3, 7, 8, 4, C[4]);
+  return s.outline();
+}
+function catLoan() {
+  const s = spr(), M = R.gold;
+  for (const [x, y] of [[9, 19], [9, 16], [9, 13]]) { s.ell(x, y, 7, 2.8, M[1]); s.ell(x, y - 1, 7, 2.6, (nx) => M[nx < -0.3 ? 4 : nx < 0.4 ? 3 : 2]); }
+  s.ball(16, 8, 5.5, 5.5, M, { bias: 0.15 }); s.ell(16, 7, 1.6, 1.6, INK); s.rect(15, 8, 2, 4, INK); s.px(13, 5, '#ffffff'); sparkle(s, 5, 6, M[4]);
+  return s.outline();
+}
+function catFirstLight() {
+  const s = spr();
+  s.tube((t) => [14 + t * 7, 14 + t * 7], () => 1.8, (t, nx) => R.iron[nx < 0 ? 4 : 1], 14);
+  s.ell(10, 10, 8.6, 8.6, (nx, ny) => { const d = Math.hypot(nx, ny); return d > 0.76 ? R.iron[nx + ny < -0.3 ? 4 : nx + ny < 0.5 ? 2 : 1] : ny > 0.35 ? R.red[3] : ny > -0.05 ? R.orange[3] : R.gold[nx + ny < -0.6 ? 4 : 3]; });
+  s.ell(10, 12, 3.2, 2.6, '#fff6d8'); for (const [x, y] of [[10, 6], [6, 8], [14, 8]]) s.px(x, y, '#ffffff');
+  return s.outline();
+}
+function catRollingEmber() {
+  const s = spr(), O = R.orange;
+  s.ball(14.5, 13, 7, 7, R.dark, { facet: 2 });
+  for (const [a, b, c, d] of [[11, 14, 14, 12], [14, 12, 18, 14], [14, 12, 15, 17], [15, 8, 17, 11]]) s.line(a, b, c, d, O[3]);
+  s.px(14, 12, R.gold[4]); s.px(15, 17, R.gold[4]); s.px(18, 14, R.gold[4]);
+  for (const [x, y, w] of [[2, 8, 5], [1, 13, 5], [3, 18, 5]]) s.rect(x, y, w, 1, (xx) => O[xx < x + 2 ? 2 : 4]);
+  s.rect(8, 22, 13, 1, R.wood[1]); s.px(8, 5, O[3]); s.px(11, 3, R.gold[4]);
+  return s.outline();
+}
+function catShard() {
+  const s = spr(), V = R.violet;
+  s.poly([[19, 2], [15, 12], [5, 21], [9, 11]], (x, y) => V[x + y < 22 ? 4 : x > y ? 2 : 3]);
+  s.line(18, 3, 9, 15, '#ffffff'); s.line(9, 15, 6, 20, V[1]); s.line(12, 10, 15, 12, V[0]);
+  for (const [x, y] of [[4, 4], [20, 20]]) sparkle(s, x, y, V[4]); s.px(7, 7, V[3]); s.px(17, 17, V[3]);
+  return s.outline();
+}
+function catBrightCoal() {
+  const s = spr(), G = R.gold;
+  for (const [a, b, c, d] of [[12, 1, 12, 4], [3, 4, 6, 7], [21, 4, 18, 7], [1, 13, 3, 13], [23, 13, 21, 13]]) s.line(a, b, c, d, G[4]);
+  s.ball(12, 14, 7.5, 7, R.orange, { facet: 2, bias: 0.1 }); s.ball(12, 14, 4, 3.6, G, { bias: 0.35 }); s.ell(11, 13, 1.8, 1.6, '#ffffff');
+  s.line(6, 17, 9, 15, R.dark[1]); s.line(18, 12, 15, 14, R.dark[1]); s.line(13, 20, 13, 17, R.dark[1]);
+  return s.outline();
+}
+
 /** A round pearl lit from the upper left. */
 function pearl(P, glint = '#ffffff') {
   const s = spr();
@@ -506,11 +571,14 @@ function bone(P, band) {
 const withSparks = (s, c = '#ffffff') => { sparkle(s, 18, 5, c); s.px(5, 6, c); s.px(20, 12, c); return s; };
 
 const pale = ['#3a4a6a', '#8fa8d0', '#c8d8f0', '#e8f4ff', '#ffffff'];
-/** Material id (as in content.json) => builder returning a 24x24 Spr. */
+/** Material id (as in Assets/Content/Materials) => builder returning a 24x24 Spr. */
 const ICONS = {
   ember_coal: emberCoal, iron_ore: () => ore(R.stone, R.iron, R.orange[2]), starmetal_ore: () => ore(R.dark, R.blue, '#ffffff'),
   gold_ingot: () => ingot(R.gold), sky_iron: () => ingot(R.iron, R.blue[3]), quicksilver, sun_amalgam: sunAmalgam, living_gold: livingGold,
-  humstone: () => crystals(R.violet), frost_salt: () => cubes(R.blue), cinnabar, storm_glass: stormGlass, star_shard: starShard, seer_s_orb: seerOrb, worldseed,
+  humstone: () => crystals(R.violet), frost_salt: () => cubes(R.blue), cinnabar, storm_glass: stormGlass, star_shard: starShard, seer_s_orb: seerOrb,
+  worldseed_flowing: () => worldseed(),
+  worldseed_burning: () => worldseed([R.orange[4], R.orange[3], R.red[3]], R.orange),
+  worldseed_keeping: () => worldseed([R.gold[4], R.gold[3], R.green[3]], R.green),
   sulfur: () => bowlPowder(R.gold), moondust: () => pouch(R.blue, R.wood), bone_ash: () => ashPile(R.ash), aurora_dust: auroraDust,
   heaven_s_ash: () => { const s = ashPile(pale, false); sparkle(s, 12, 8, '#ffffff'); s.px(6, 12, '#ffffff'); s.px(18, 13, '#e8f4ff'); s.px(4, 16, '#c8d8f0'); return s; },
   deep_tear: () => potionRound(R.teal), dragon_blood: () => potionTall(R.red), verdant_tonic: () => potionFlask(R.green), lifewater,
@@ -518,7 +586,7 @@ const ICONS = {
   glowmoss: moss, moonpetal: () => flowerRound(R.blue, R.gold), sunbloom: () => flowerSun(R.orange, R.wood), dusk_cap: () => mushroom(R.violet, R.teal[4]), mandrake,
   phoenix_feather: feather, dragon_scale: () => scale(R.teal), wyrm_fang: fang, basilisk_eye: eye, unicorn_horn: horn, pixie_wing: wing, steam_wisp: steamWisp,
   // Phase 2: combo materials
-  hearth_glass: () => cubes(R.orange), wyrm_ichor: () => potionTall(R.green), forge_slag: () => ore(R.dark, R.orange, R.red[3]),
+  hearth_glass: () => cubes(R.orange), wyrm_ichor: () => potionTall(R.green), forge_slag: forgeSlag,
   primal_bloom: () => flowerRound(R.pink, R.gold), thunder_ingot: () => ingot(R.blue, '#ffffff'), witch_salve: () => potionRound(R.violet),
   chimera_hide: () => scale(R.orange), void_pearl: () => pearl(voidDark, '#f4dcff'), titan_alloy: () => ingot(R.stone, R.orange[3]),
   dream_spore: () => mushroom(R.pink, R.blue[4]), philosopher_s_salt: () => bowlPowder(R.red), chrysopoeia: () => ingot(R.gold, R.red[3]),
@@ -546,6 +614,9 @@ const CATALYST_ICONS = {
   tier_seeker: () => crystals(R.gold), hearth_habit: emberCoal, second_wind: steamWisp, warm_bench: () => cubes(R.red),
   salvage: () => pouch(R.green, R.wood), cascade: starShard, descent: horn, tinkers_eye: eye,
   bottomless_satchel: () => pouch(R.violet, R.gold), philosophers_fire: everflame, last_breath: () => potionRound(R.pink),
+  // 0.7.0: timed catalysts
+  spark_vial: catVial, borrowed_hourglass: catBorrowedGlass, spilled_satchel: catSpill, keepers_loan: catLoan,
+  lens_of_first_light: catFirstLight, rolling_ember: catRollingEmber, crooked_shard: catShard, bright_coal: catBrightCoal,
 };
 // ---- Phase 3: aspects (a bench tile with a sign on it) and event types ----
 /** The slanted bench tile every aspect icon stands on. */

@@ -1,0 +1,14 @@
+Thứ sáu, 04 Tháng 12 năm 2026 09:51:41 +07
+Linux nccadminhn1pc96-MS-7D23 6.8.0-149-generic #149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC  x86_64 x86_64 x86_64 GNU/Linux
+ 09:51:41 up  1:05,  1 user,  load average: 1,50, 0,72, 0,69
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       5,5Gi       2,4Gi       850Mi       7,6Gi       8,8Gi
+Swap:          2,0Gi          0B       2,0Gi
+Google Chrome 158.0.8127.36 
+v24.15.0
+1.0.1
+b8efac83eb8b1e7d98086da09043299c80e98031
+/bin/bash: line 1: nvidia-smi: command not found
+00:02.0 VGA compatible controller: Intel Corporation CometLake-S GT2 [UHD Graphics 630] (rev 03)
+00:17.0 SATA controller: Intel Corporation Device 43d2 (rev 11)
+DISPLAY=:0

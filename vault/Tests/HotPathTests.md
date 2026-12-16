@@ -10,7 +10,7 @@ count: 18
 `Athanor/Assets/Tests/EditModeGame/HotPathTests.cs` — 18 tests
 
 ## Covers
-[[Art]], [[BenchView]], [[CardView]], [[Clickable]], [[ContentData]], [[ContentDb]], [[Dust]], [[EventView]], [[Flame]], [[FogSheet]], [[HudView]], [[Journal]], [[Label]], [[LinkView]], [[Loc]], [[PointerInput]], [[RunState]], [[ScreenFx]], [[Sparks]], [[TileView]], [[Tooltip]], [[UiButton]]
+[[Art]], [[BenchView]], [[CardView]], [[Clickable]], [[ContentAssets]], [[ContentDb]], [[Dust]], [[EventView]], [[Flame]], [[FogSheet]], [[HudView]], [[Journal]], [[Label]], [[LinkView]], [[Loc]], [[PointerInput]], [[RunState]], [[ScreenFx]], [[Sparks]], [[TileView]], [[Tooltip]], [[UiButton]]
 
 ## Tests
 - `Tick_IdleHud_AllocatesNothing`
@@ -23,7 +23,7 @@ count: 18
 - `Tick_TileHoverStartsAndStops_DrawsAndClearsTheFace`
 - `Tick_TileAndTileWithMaterial_AllocateNothing`
 - `Tick_IdleCard_AllocatesNothing`
-- `Tick_IdleEventView_AllocatesNothing`
+- `Tick_EventNiche_AllocatesNothing`
 - `Tick_IdleUiButton_AllocatesNothing`
 - `Tick_FogSheet_AllocatesNothingWithinATexelAndWhenOneIsCrossed`
 - `Tick_FogSheet_WritesTheNewTexelOffsetAndOnlyThen`

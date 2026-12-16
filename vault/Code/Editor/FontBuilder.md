@@ -12,7 +12,7 @@ aliases: []
 # FontBuilder
 
 `public static class FontBuilder`
-- Layer: **Editor** · Source: `Athanor/Assets/Editor/FontBuilder.cs:10-85`
+- Layer: **Editor** · Source: `Athanor/Assets/Editor/FontBuilder.cs:10-84`
 
 > Bakes the pixel fonts into TextMeshPro bitmap font assets at their native size (crisp, point-filtered).
 

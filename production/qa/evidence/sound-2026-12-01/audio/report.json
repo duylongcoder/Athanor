@@ -1,0 +1,36 @@
+{
+  "mode": "audio",
+  "url": "http://127.0.0.1:8765/web/",
+  "checks": [
+    {
+      "name": "no \"AudioContext was not allowed to start\" after the first click",
+      "ok": true,
+      "detail": "(0 before it)"
+    },
+    {
+      "name": "an AudioContext runs after the first click",
+      "ok": true,
+      "detail": "[\"running\"]"
+    },
+    {
+      "name": "the title plays something (live sources)",
+      "ok": true,
+      "detail": "{\"states\":[\"running\"],\"started\":2,\"stopped\":1,\"live\":1}"
+    },
+    {
+      "name": "a hidden tab stops every playing source",
+      "ok": true,
+      "detail": "{\"states\":[\"running\"],\"started\":2,\"stopped\":2,\"live\":0}"
+    },
+    {
+      "name": "a shown tab starts sound again",
+      "ok": true,
+      "detail": "{\"states\":[\"running\"],\"started\":3,\"stopped\":2,\"live\":1}"
+    },
+    {
+      "name": "no console errors",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

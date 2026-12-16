@@ -6,8 +6,9 @@ using UnityEngine.Rendering.Universal;
 namespace Athanor.Game
 {
     /// <summary>
-    /// The five depth presets of the HD-2D test scene (HD-2D mockup SPEC, "Depth presets", with the URP conversions
-    /// of "Mapping mockup values to Unity"): ambient light, moonbeam, bloom, vignette, the fog sheets and the window view.
+    /// The five depth presets of the HD-2D bench (HD-2D mockup SPEC, "Depth presets", with the URP conversions
+    /// of "Mapping mockup values to Unity"): ambient light, moonbeam, bloom, vignette and the fog sheets. Deeper depths keep the last.
+    /// In a run the window's scene colours the ambient light, the beam, the fog and the dust (<see cref="DepthLook.Light"/>).
     /// Depth 0 is today's look (the main scene's single setting).
     /// </summary>
     public sealed class DepthMood : MonoBehaviour
@@ -27,55 +28,46 @@ namespace Athanor.Game
             public float vignette;
             /// <summary>Alpha of the back and the front fog sheet, and how far the fog's white is tinted toward the ambient colour.</summary>
             public float backFog, frontFog, fogMix;
-
-            /// <summary>The fog sheets' colour: lerp(white, ambient, fogMix).</summary>
-            public Color FogTint => Color.Lerp(Color.white, ambient, fogMix);
         }
 
-        /// <summary>Depth 1..5 (index 0..4), set in Main.unity: ambient, moon and accent of GameFlow's old arrays, bloom threshold 1.0 + (bth - 0.80), bloom intensity 1.1 * bin / 0.55, vignette 0.34 * vi / 0.30 (HD-2D SPEC).</summary>
+        /// <summary>Depth 1..5 (index 0..4), set in Main.unity: ambient, moon and accent of GameManager's old arrays, bloom threshold 1.0 + (bth - 0.80), bloom intensity 1.1 * bin / 0.55, vignette 0.34 * vi / 0.30 (HD-2D SPEC).</summary>
         public Preset[] presets;
-        /// <summary>The depth showing: 0 is today's look, 1..5 a preset.</summary>
+        /// <summary>The depth showing: 0 is today's look.</summary>
         public int depth;
         public Light2D ambient, moon;
         public Volume volume;
         public SpriteRenderer backFog, frontFog;
-        /// <summary>The effects switch whose sprite swap at <see cref="windowSwap"/> is the window view.</summary>
-        public DepthSwitch effects;
-        public int windowSwap;
-        /// <summary>The flat window of today's game (depth 0), and the five depth views, sharp and pre-blurred.</summary>
-        public Sprite windowNight;
-        /// <summary>When set (the main scene), the window view is this one's job, not the sprite swap above.</summary>
-        public WindowView window;
-        public Sprite[] windowSharp = new Sprite[0], windowSoft = new Sprite[0];
+        /// <summary>The dust in the moonbeam.</summary>
+        public Dust dust;
+        // how much of the preset's ambient colour the window's light replaces, and how much darker the last depth is than the first
+        const float WindowShare = 0.75f, DeepDark = 0.35f;
+        Color? moonRest, dustRest;
 
-        /// <summary>Shows depth d (0: today's look; 1..5: a preset).</summary>
-        public void Set(int d) => Set(d, true);
-
-        /// <summary>Shows depth d; themedWindow false keeps the night-sky window (title, tutorials) while lights, post and fog follow d.</summary>
-        public void Set(int d, bool themedWindow)
+        /// <summary>Shows depth d (0: today's look). window: the window shows the depth's scene and its light fills the room; false keeps the moonlight (the title).</summary>
+        public void Set(int d, bool window)
         {
-            depth = Mathf.Clamp(d, 0, presets.Length);
+            depth = Mathf.Max(0, d);
             // today's single setting (the Main.unity volume as authored) and depth 1's lights, with depth 1's fog
-            var p = depth == 0 ? presets[0] : presets[depth - 1];
+            var p = presets[Mathf.Clamp(depth, 1, presets.Length) - 1];
             float threshold = depth == 0 ? 1.0f : p.bloomThreshold, intensity = depth == 0 ? 1.1f : p.bloomIntensity, vig = depth == 0 ? 0.34f : p.vignette;
-            if (ambient != null) ambient.color = p.ambient;
-            if (moon != null) moon.intensity = p.moon;
+            var light = DepthLook.Light(depth);
+            var room = window ? Color.Lerp(p.ambient, light, WindowShare).Times(1 - DeepDark * DepthLook.Deep(depth)) : p.ambient;
+            if (ambient != null) ambient.color = room;
+            if (moon != null) { moonRest ??= moon.color; moon.intensity = p.moon; moon.color = window ? light : moonRest.Value; }
+            if (dust != null)
+            {
+                dustRest ??= dust.tint; dust.tint = window ? DepthLook.Dust(depth) : dustRest.Value;
+                dust.falls = window && DepthLook.AirFalls(depth); dust.drops = window && DepthLook.DripsWater(depth);
+            }
             var profile = volume == null ? null : Application.isPlaying ? volume.profile : volume.sharedProfile;
             if (profile != null)
             {
                 if (profile.TryGet(out Bloom bloom)) { bloom.threshold.Override(threshold); bloom.intensity.Override(intensity); }
                 if (profile.TryGet(out Vignette v)) v.intensity.Override(vig);
             }
-            Color tint = p.FogTint;
-            if (backFog != null) backFog.color = tint.Alpha(p.backFog);
-            if (frontFog != null) frontFog.color = tint.Alpha(p.frontFog);
-            if (effects != null && windowSwap >= 0 && windowSwap < effects.sprites.Length)
-            {
-                bool view = themedWindow && depth > 0 && depth <= windowSharp.Length;
-                effects.sprites[windowSwap].sharp = view ? windowSharp[depth - 1] : windowNight;
-                effects.sprites[windowSwap].soft = view && depth <= windowSoft.Length ? windowSoft[depth - 1] : windowNight;
-                effects.Set(effects.effectsOn);
-            }
+            Color fog = Color.Lerp(Color.white, room, p.fogMix);
+            if (backFog != null) backFog.color = fog.Alpha(p.backFog);
+            if (frontFog != null) frontFog.color = fog.Alpha(p.frontFog);
         }
     }
 }

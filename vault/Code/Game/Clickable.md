@@ -29,7 +29,7 @@ aliases: []
 [[PointerInput]]
 
 ## Used by
-[[Card]], [[CatalystChoiceView]], [[EventView]], [[GoalToast]], [[GoalsView]], [[GoldenShots]], [[HudView]], [[JournalCell]], [[JournalView]], [[PauseMenu]], [[PointerInput]], [[Row]], [[RunOverView]], [[Spawn]], [[TitleView]], [[TutorialController]], [[UiButton]]
+[[ChoiceShots]], [[GoalToast]], [[GoalsView]], [[GoldenShots]], [[HudPrefabTool]], [[HudShots]], [[HudView]], [[JournalCell]], [[JournalChapter]], [[JournalPrefabTool]], [[JournalSeed]], [[JournalShots]], [[JournalView]], [[KitPart]], [[KitTouch]], [[MenuPrefabTool]], [[MenuShots]], [[PauseMenu]], [[PointerInput]], [[RunOverView]], [[SettingsView]], [[Spawn]], [[TutorialManager]], [[UiButton]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]]
 
 ## Tested by
-[[HotPathTests]], [[PauseTests]], [[PrefabBakeTests]], [[SceneBakeTests]]
+[[HotPathTests]], [[JournalRecipeIconTests]], [[JournalSeedPageTests]], [[PauseTests]], [[PrefabBakeTests]], [[SceneBakeTests]], [[SettingsViewTests]], [[TitleWeeklyTests]]

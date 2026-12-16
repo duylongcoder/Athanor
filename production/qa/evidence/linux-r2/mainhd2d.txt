@@ -1,0 +1,68 @@
+Thứ sáu, 04 Tháng 12 năm 2026 10:33:47 +07
+ 10:33:47 up 4 min,  1 user,  load average: 3,21, 1,99, 0,84
+loaded in 1.0 s, viewport 640x360, scale 1
+canvas 640x360 css 640x360
+on the bench
+shot hud-bench-640x360
+shot tiles-cleared-640x360
+cleared: 0 cards taken back
+shot tiles-card-selected-640x360
+ok   sway tile 0 point 0 art 218.1,166.1
+ok   sway tile 0 point 3 art 281.0,147.0
+ok   sway tile 0 point 4 art 249.3,156.4
+ok   sway tile 1 point 0 art 289.8,166.0
+ok   sway tile 1 point 3 art 349.9,147.1
+ok   sway tile 1 point 4 art 320.1,156.5
+ok   sway tile 2 point 0 art 359.1,165.9
+ok   sway tile 2 point 3 art 422.2,147.0
+ok   sway tile 2 point 4 art 390.5,156.6
+ok   sway tile 3 point 0 art 207.0,197.0
+ok   sway tile 3 point 3 art 277.0,179.0
+ok   sway tile 3 point 4 art 242.0,188.0
+ok   sway tile 4 point 0 art 287.0,197.0
+ok   sway tile 4 point 3 art 353.0,179.0
+ok   sway tile 4 point 4 art 320.0,188.0
+ok   sway tile 5 point 0 art 363.0,197.0
+ok   sway tile 5 point 3 art 433.0,179.0
+ok   sway tile 5 point 4 art 398.0,188.0
+ok   sway tile 6 point 0 art 196.0,228.9
+ok   sway tile 6 point 3 art 272.8,209.9
+ok   sway tile 6 point 4 art 234.4,219.5
+ok   sway tile 7 point 0 art 282.9,229.0
+ok   sway tile 7 point 3 art 357.1,209.9
+ok   sway tile 7 point 4 art 320.2,219.4
+ok   sway tile 8 point 0 art 367.2,229.1
+ok   sway tile 8 point 3 art 444.1,210.1
+ok   sway tile 8 point 4 art 405.3,219.5
+tiles sway: 27/27
+ok   shake tile 0 point 0 art 218.0,165.9
+ok   shake tile 0 point 3 art 281.0,147.0
+ok   shake tile 0 point 4 art 249.5,156.6
+ok   shake tile 1 point 0 art 290.2,166.1
+ok   shake tile 1 point 3 art 349.9,147.0
+ok   shake tile 1 point 4 art 320.1,156.5
+ok   shake tile 2 point 0 art 359.2,165.9
+ok   shake tile 2 point 3 art 421.8,147.1
+ok   shake tile 2 point 4 art 390.7,156.5
+ok   shake tile 3 point 0 art 207.0,197.0
+ok   shake tile 3 point 3 art 277.0,179.0
+ok   shake tile 3 point 4 art 242.0,188.0
+ok   shake tile 4 point 0 art 287.0,197.0
+ok   shake tile 4 point 3 art 353.0,179.0
+ok   shake tile 4 point 4 art 320.0,188.0
+ok   shake tile 5 point 0 art 363.0,197.0
+ok   shake tile 5 point 3 art 433.0,179.0
+ok   shake tile 5 point 4 art 398.0,188.0
+ok   shake tile 6 point 0 art 196.1,229.0
+ok   shake tile 6 point 3 art 272.9,210.0
+ok   shake tile 6 point 4 art 234.7,219.6
+ok   shake tile 7 point 0 art 282.9,229.1
+ok   shake tile 7 point 3 art 357.0,210.0
+ok   shake tile 7 point 4 art 320.0,219.4
+ok   shake tile 8 point 0 art 366.8,228.9
+ok   shake tile 8 point 3 art 444.2,210.0
+ok   shake tile 8 point 4 art 405.3,219.6
+tiles shake: 27/27
+console: 1926 messages, 0 errors; checks 54/54
+exit 0
+ 10:47:48 up 18 min,  1 user,  load average: 11,34, 9,41, 6,12

@@ -3,15 +3,15 @@ generated: true
 type: event
 id: pinned_note
 event_type: Lore
-min_depth: 5
-max_depth: 5
+min_depth: 15
+max_depth: 15
 weight: 1
 aliases: [A Pinned Note]
 tags: [content/event, event/lore]
 ---
 
 # A Pinned Note
-_Lore_ · depth 5–5 · weight 1
+_Lore_ · depth 15–15 · weight 1
 
 A note pinned to a bench: 'Plant it. Do not climb back.'
 

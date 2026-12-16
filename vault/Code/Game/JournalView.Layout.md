@@ -12,13 +12,13 @@ aliases: []
 # JournalView.Layout
 
 `public struct JournalView.Layout`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Ui/JournalView.cs:22-30` · Nested in [[JournalView]]
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Ui/JournalView.cs:19-28` · Nested in [[JournalView]]
 
-> The numbers of the book that are not its grid (art px, y down), stored in Journal.prefab.
+> The numbers of the page that code needs (art px, y down), stored in Journal.prefab by JournalPrefabTool.
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public Rect indexRect, recipesRect, hintsRect` | 25 | What the tutorial lights: the page's reactivity line and pips, its recipe lines, the hints under the grid. |
-| field | `public float titleTop, titleTopLong` | 27 | The title's top on the page for a short and a long name, the length that counts as long, and its two sizes. |
-| field | `public Color hint, unknown` | 29 | Hint ink, and the tint of a silhouette (a material not found yet). |
+| field | `public int gridX, gridY, pitch, cell` | 22 | The first cell of the grid, the step from cell to cell and a cell's side. |
+| field | `public int rowX, rowStep, nameGap, pageRight, oneLine, upperLine, lowerLine` | 25 | Recipe lines: the first picture's centre, the step between pictures, the gap from the result to its name, where the page ends; and from a line's centre to the baseline of one text, or of the name over the heat and of the heat. |
+| field | `public Rect indexRect, recipesRect, hintsRect` | 27 | What the tutorial lights: the reactivity line, the recipe lines, the latest hints. |

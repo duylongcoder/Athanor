@@ -12,7 +12,7 @@ aliases: []
 # Save
 
 `public static class Save`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Boot/Save.cs:8-82`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Boot/Save.cs:8-89`
 
 > Keeps the journal and the profile between sessions in PlayerPrefs (browser storage in a web build).
 
@@ -27,16 +27,17 @@ aliases: []
 | method | `public static void ResetProfile()` | 52 | Forgets goals, unlocks and stats. The journal is kept. |
 | method | `public static Settings LoadSettings()` | 59 | The saved settings; defaults when nothing is saved or what is saved cannot be read (Settings.FromJson never throws). |
 | method | `public static void StoreSettings(Settings settings)` | 64 |  |
-| property | `public static bool IntroSeen` | 76 |  |
-| method | `public static void SetIntroSeen(bool v)` | 77 |  |
-| property | `public static bool TutorialDone` | 80 | The tutorial was played to its end (or skipped). See TutorialScript.ShouldRun. |
-| method | `public static void SetTutorialDone(bool v)` | 81 |  |
+| property | `public static int WeekAsked` | 77 | The week (WeeklyRun.WeekOf) the run of the week was last offered; int.MinValue when never. |
+| property | `public static bool IntroSeen` | 83 |  |
+| method | `public static void SetIntroSeen(bool v)` | 84 |  |
+| property | `public static bool TutorialDone` | 87 | The tutorial was played to its end (or skipped). See TutorialGate.ShouldRun. |
+| method | `public static void SetTutorialDone(bool v)` | 88 |  |
 
 ## Uses
 [[ContentDb]], [[Journal]], [[Profile]], [[ProfileData]], [[Settings]]
 
 ## Used by
-[[AtlasBuilder]], [[GameFlow]], [[GoldenShots]], [[TutorialRules]], [[ViewCapture]]
+[[AtlasBuilder]], [[ChoicePrefabTool]], [[ChoiceShots]], [[FxShots]], [[GoldenShots]], [[HudPrefabTool]], [[HudShots]], [[JournalPrefabTool]], [[JournalShots]], [[MenuPrefabTool]], [[MenuShots]], [[ProgressManager]], [[RunManager]], [[SaveManager]], [[Sheet]], [[StarShots]], [[TutorialRules]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]], [[ViewCapture]]
 
 ## Tested by
 [[PauseTests]], [[SaveTests]], [[SettingsHapticsTests]], [[TutorialFlowTests]]

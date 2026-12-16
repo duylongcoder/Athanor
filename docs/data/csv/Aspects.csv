@@ -1,0 +1,17 @@
+id,name,group,scope,effect,amount,trade_off,offered_at_depths,duration,text_en,text_vi
+doubled_tile,Doubled Tile,Cheap,Tile,Doubled,0.0,False,1 3 5,whole run,A reaction whose hub is on this tile scores double.,Phản ứng có tâm ở ô này được điểm gấp đôi.
+anchor_tile,Anchor Tile,Cheap,Tile,Anchor,0.0,False,1 3 5,whole run,A discovery placed here comes back to the rack after the Ignite.,Phát hiện đặt ở đây trở về giá sau khi Đốt lửa.
+heated_tile,Heated Tile,Cheap,Tile,Heated,3.0,False,1 3 5,whole run,A material on this tile counts 3 more Reaction Index.,Nguyên liệu ở ô này được thêm 3 Chỉ số Phản ứng.
+echo_tile,Echo Tile,Cheap,Tile,Echo,0.0,False,1 3 5,whole run,What a hub on this tile makes also goes to the rack as a copy.,Món do tâm ở ô này tạo ra cũng có một bản sao về giá.
+attuned_tile,Attuned Tile,Cheap,Tile,Attuned,3.0,False,1 3 5,whole run,A hub here whose recipe uses the attuned kind scores as three tiers higher.,"Tâm ở đây, nếu công thức dùng loại đã hòa hợp, được tính như cao hơn ba bậc."
+seed_tile,Seed Tile,Cheap,Tile,Seed,40.0,False,1 3 5,whole run,"Left empty, it gives 40 potency to every reaction whose hub touches it.","Để trống, nó cho 40 dược lực mỗi phản ứng có tâm chạm vào nó."
+fallow_tile,Fallow Tile,Cheap,Tile,Fallow,0.0,False,1 3 5,whole run,"Left empty at Ignite, it draws you one more material.","Để trống khi Đốt lửa, nó rút thêm cho bạn một nguyên liệu."
+heavy_tile,Heavy Tile,Cheap,Tile,Heavy,0.0,False,1 3 5,whole run,A reaction whose hub is on this tile counts one chain step higher.,Phản ứng có tâm ở ô này tính cao hơn một bậc chuỗi.
+cold_tile,Cold Tile,Cheap,Tile,Cold,0.0,True,1 3 5,whole run,One more trial at every depth. COST: this tile is shut for the run.,Thêm một lượt ở mỗi tầng. GIÁ: ô này bị chặn cả chuyến.
+volatile_tile,Volatile Tile,Cheap,Tile,Volatile,0.0,True,1 3 5,whole run,A hub here scores triple. COST: a starting material placed here is lost for the run.,Tâm ở đây được điểm gấp ba. GIÁ: nguyên liệu khởi đầu đặt ở đây sẽ mất cả chuyến.
+greedy_bench,Greedy Bench,Cheap,Bench,Greedy,0.0,True,1 3 5,whole run,Draw one more material each trial. COST: one redraw fewer at every depth.,Rút thêm một nguyên liệu mỗi lượt. GIÁ: bớt một lần đổi bài mỗi tầng.
+bridge,Bridge,Engine,Link,Bridge,0.0,False,1 3 5,whole run,Two tiles that do not touch count as neighbours.,Hai ô không chạm nhau được tính là kề nhau.
+open_bench,Open Bench,Engine,Link,OpenBench,0.0,False,1 3 5,whole run,A corner tile also touches the centre tile.,Một ô góc cũng chạm ô giữa.
+kiln_tile,Kiln Tile,Engine,Tile,Kiln,0.0,False,1 3 5,whole run,A hub on this tile needs no heat: its recipe fires in any company.,Tâm ở ô này không cần nhiệt: công thức nổ ra dù bên cạnh là gì.
+crossroads,Crossroads,Engine,Tile,Crossroads,0.0,False,1 3 5,whole run,A hub on this tile also reaches its diagonal neighbours.,Tâm ở ô này với tới cả các ô kề chéo.
+pivot_tile,Pivot Tile,Engine,Tile,Pivot,0.0,False,1 3 5,whole run,"If the material here can react, it goes first whatever its Reaction Index.","Nếu nguyên liệu ở đây phản ứng được, nó đi trước bất kể Chỉ số Phản ứng."

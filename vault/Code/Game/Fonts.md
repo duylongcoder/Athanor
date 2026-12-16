@@ -12,22 +12,22 @@ aliases: []
 # Fonts
 
 `public static class Fonts`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Support/Fonts.cs:10-33`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Support/Fonts.cs:10-30`
 
-> Which font a FontKind uses in the language showing, and the size and line box that go with it.
+> Which font a FontKind uses, at what size, and how far it is moved; the same in every language.
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| method | `public static TMP_FontAsset FontFor(FontKind kind)` | 13 | The font of a kind in the language showing. Vietnamese uses SVN-Coder's Crux for all four kinds, never for the logo. |
-| method | `public static float SizeFor(FontKind kind, int size)` | 21 | The point size for a kind: Tiny 8 is Crux 16 in Vietnamese (the marks need the height); the rest keep their size. |
-| method | `public static int HalfLeading(UnityEngine.TextCore.FaceInfo face, float size)` | 28 | The half-leading of a font at a point size, in whole pixels (rounded up): how far below the top of a line box as tall as the size (the mockup's CSS, line-height = size) the font's ascent line sits. TMP puts the ascent line at the box top instead. Crux (ascent 7, descent -2 at 16): 11 px at 48, 7 at 32. |
+| method | `public static TMP_FontAsset FontFor(FontKind kind)` | 15 | The font of a kind. |
+| method | `public static int SizeFor(FontKind kind, int size)` | 19 | The point size drawn for a label's size (its step of 16): a whole multiple of the font's native size. The logo keeps its size. |
+| method | `public static int Bias(FontKind kind, int size)` | 25 | Whole pixels the text moves down (negative: up), so that its capitals stay centred where the fonts before Ark Pixel drew them and the labels keep the positions they were laid out with. |
 
 ## Uses
-[[Art]], [[FontKind]], [[Loc]]
+[[Art]], [[FontKind]]
 
 ## Used by
-[[Label]], [[Spawn]]
+[[FontSwapTool]], [[KitPart]], [[Label]], [[Spawn]], [[UiKit]]
 
 ## Tested by
-[[LabelLineBoxTests]]
+[[FontsTests]], [[PrefabBakeTests]]

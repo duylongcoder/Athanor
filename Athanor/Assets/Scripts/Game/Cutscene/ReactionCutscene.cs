@@ -1,6 +1,6 @@
 using System;
 using System.Collections;
-using Athanor.Core;
+using Athanor.Gameplay;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using Random = UnityEngine.Random;
@@ -126,6 +126,8 @@ namespace Athanor.Game
         [SerializeField] Sprite[] liquidFrames;
         [SerializeField] Label headerLeft, headerRight, skipHint, banner, title, plus, times, total;
         [SerializeField] Transform ui;
+        /// <summary>The room's group for the effect sheets of the burst, made at run time.</summary>
+        [SerializeField] Transform bursts;
 
         ReactionEvent ev; ContentDb db;
         Color colRes;
@@ -192,7 +194,12 @@ namespace Athanor.Game
                 if (Skipped)
                 {
                     ClearSkip();
-                    if (T < closing.settled) { T = closing.settled; burst = true; } else break;
+                    if (T < closing.settled)
+                    {
+                        if (!burst) Sfx.Play(Cue.DiscoverStinger);      // the skip jumps over the implosion that would have played it
+                        T = closing.settled; burst = true;
+                    }
+                    else break;
                 }
                 float before = T;
                 T += Time.deltaTime * (T < gathering.end ? gatherSpeed : 1);
@@ -203,8 +210,9 @@ namespace Athanor.Game
                     var rim = Px.At(CX, layout.rimY);
                     var spark = bursting.burst; spark.color = Mul(colRes, spark.color);
                     spark.Play(fx.Sparks, rim);
-                    Fx.Spawn("implosion", rim, room.transform, bursting.implosionOrder);
-                    Fx.Spawn("holy-pillar", rim, room.transform, O + 6);
+                    Fx.Spawn("implosion", rim, bursts, bursting.implosionOrder);
+                    Sfx.Play(Cue.DiscoverStinger);      // same frame as the implosion: its hit lands at the sheet's peak
+                    Fx.Spawn("holy-pillar", rim, bursts, O + 6);
                 }
                 Emit(before, T);
                 Draw(T);

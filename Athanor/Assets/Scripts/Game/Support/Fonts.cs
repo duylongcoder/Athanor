@@ -3,32 +3,29 @@ using UnityEngine;
 
 namespace Athanor.Game
 {
-    /// <summary>Logo is the "Athanor" lettering: Alagard in every language. The other kinds follow the language (Loc).</summary>
+    /// <summary>Logo is the "Athanor" lettering (Alagard). Title and Numeral are Ark Pixel 12; Body, Name and Tiny are Ark Pixel 10.</summary>
     public enum FontKind { Title, Body, Name, Tiny, Logo, Numeral }
 
-    /// <summary>Which font a <see cref="FontKind"/> uses in the language showing, and the size and line box that go with it.</summary>
+    /// <summary>Which font a <see cref="FontKind"/> uses, at what size, and how far it is moved; the same in every language.</summary>
     public static class Fonts
     {
-        /// <summary>The font of a kind in the language showing. Vietnamese uses SVN-Coder's Crux for all four kinds, never for the logo.</summary>
-        public static TMP_FontAsset FontFor(FontKind kind)
-        {
-            if (kind == FontKind.Logo || kind == FontKind.Numeral) return Art.Lib.title;   // Numeral: digits only, so the English face and size in every language
-            if (Loc.Vi && Art.Lib.crux != null) return Art.Lib.crux;
-            return kind == FontKind.Title ? Art.Lib.title : kind == FontKind.Body ? Art.Lib.body : kind == FontKind.Name ? Art.Lib.label : Art.Lib.tiny;
-        }
+        const int HeadSize = 12, TextSize = 10;      // the native sizes of Ark Pixel 12 and 10: only whole multiples are crisp
 
-        /// <summary>The point size for a kind: Tiny 8 is Crux 16 in Vietnamese (the marks need the height); the rest keep their size.</summary>
-        public static float SizeFor(FontKind kind, int size) => kind == FontKind.Tiny && Loc.Vi && Art.Lib.crux != null ? size * 2 : size;
+        /// <summary>The font of a kind.</summary>
+        public static TMP_FontAsset FontFor(FontKind kind) =>
+            Art.Lib == null ? null : kind == FontKind.Logo ? Art.Lib.title : IsHead(kind) ? Art.Lib.head : Art.Lib.text;
+
+        /// <summary>The point size drawn for a label's size (its step of 16): a whole multiple of the font's native size. The logo keeps its size.</summary>
+        public static int SizeFor(FontKind kind, int size) => kind == FontKind.Logo ? size : (IsHead(kind) ? HeadSize : TextSize) * Steps(size);
 
         /// <summary>
-        /// The half-leading of a font at a point size, in whole pixels (rounded up): how far below the top of a line box as
-        /// tall as the size (the mockup's CSS, line-height = size) the font's ascent line sits. TMP puts the ascent line at
-        /// the box top instead. Crux (ascent 7, descent -2 at 16): 11 px at 48, 7 at 32.
+        /// Whole pixels the text moves down (negative: up), so that its capitals stay centred where the fonts before Ark Pixel drew them
+        /// and the labels keep the positions they were laid out with.
         /// </summary>
-        public static int HalfLeading(UnityEngine.TextCore.FaceInfo face, float size)
-        {
-            float scale = size / face.pointSize;
-            return Mathf.Max(0, Mathf.CeilToInt((size - (face.ascentLine - face.descentLine) * scale) / 2 - 0.001f));
-        }
+        public static int Bias(FontKind kind, int size) =>
+            Steps(size) * (IsHead(kind) ? -2 : kind == FontKind.Name ? 1 : kind == FontKind.Tiny ? -4 : 0);
+
+        static bool IsHead(FontKind kind) => kind == FontKind.Title || kind == FontKind.Numeral;
+        static int Steps(int size) => Mathf.Max(1, Mathf.RoundToInt(size / 16f));
     }
 }

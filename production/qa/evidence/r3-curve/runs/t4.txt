@@ -1,0 +1,7 @@
+=== two: head 300 g=1.8 late=1.1; targets 1..12 300/540/972/1749/3149/4566/6621/9600/13921/20186/22204/24425
+  FREE    (random, fresh)  reach>=3 2% >=5 0% >=6 0% >=7 0% >=10 0% avg 1.1
+  EXPERT fresh reach>=10 54% >=15 0% >=20 0% avg 9.6; seed 75% (<10 37%, =10 28%, >10 10%)
+  EXPERT full  reach>=10 67% >=15 5% >=20 1% avg 10.5; seed 99% (<10 32%, =10 29%, >10 39%)
+  LEARNER (60 x 30) reached 10 once by run 10: 30%, 20: 75%, 30: 97%; first fastest 5 median 16
+          first reach 10 quartiles 10/16/19, never 2; runs 1-3 avg depth 3.1, >=6 11%, >=8 2%
+          runs 1-10 avg 5.1 r10 4% | 11-20 avg 7.8 r10 19% | 21-30 avg 9.0 r10 35%; seed in 0% of runs

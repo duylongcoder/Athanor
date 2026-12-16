@@ -66,6 +66,9 @@ try {
     await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 });
     await pump(wait);
   };
+  // The title (the mock's numbers): Begin, Journal, Goals and Settings down the left; the settings window's two language buttons and Done.
+  const begin = (wait = 1500) => click(118, 122, wait);
+  const VI = [136, 239], EN = [254, 239], DONE = [509, 277];
   const load = async (how) => {
     const t0 = Date.now();
     await (how === 'reload' ? send('Page.reload') : send('Page.navigate', { url }));
@@ -163,15 +166,17 @@ try {
     await step('3_3_ignite', ignite);
     await step('3_3b_step1', read); await step('3_3c_step2', read);
     await step('3_4_chain', read); await step('3_5_parts', read); await step('3_6_without_moondust', read);
-    let offerFrom = 0;                                  // the cards are dealt after 5.2 is read: wait for them to take a click
-    await step('5_1_offer', read); await step('5_2_offer', async () => { offerFrom = logs.length; await read(); });
+    // the cards can open while 5.1 or 5.2 is still up: count "[cards] open" from before 5.1, or an early open is missed
+    let offerFrom = 0;
+    await step('5_1_offer', async () => { offerFrom = logs.length; await read(); }); await step('5_2_offer', read);
     await step('5_3_take_one', async () => { await waitCards(offerFrom, t + '_5_3'); await click(320, 200, 2500); });
     await step('5_4_lay_catalyst_pair', async () => { await lay(169, 4); await lay(207, 5); });
     await step('5_4b_ignite', ignite);
     await step('5_4c_catalyst_parts', read);
     await step('5_5_done', read);
     const all = lines.join('\n');
-    for (const need of t === 'a' ? ['Base 20', 'x2', '40', '240'] : ['40', '240']) if (!all.includes(need)) throw new Error('tutorial popups lack ' + need);
+    // the numbers of Athanor/Assets/Tests/PlayMode/Baselines/tutorial_trace.txt (12-tier scale): Steam Wisp 33 x2 = 66, chain step 2 = 276
+    for (const need of t === 'a' ? ['Base 33', 'x2', '66', '276'] : ['66', '276']) if (!all.includes(need)) throw new Error('tutorial popups lack ' + need);
     console.log(`tutorial ${t}: ${lines.length} steps`);
   };
 
@@ -183,7 +188,7 @@ try {
   await size(1000, 700); console.log('canvas 1000x700:', await canvas());
   await shot('a02_title_1000x700');
   await size(1280, 720);
-  await click(320, 227, 1500);                       // Begin
+  await begin(1500);                                 // Begin
   await shot('a03_intro');
   for (let i = 0; i < 40 && tutLogs().length === 0; i++) await click(60, 180, 450);  // through the intro, up to the first tutorial step
   await playTutorial('a');
@@ -204,57 +209,55 @@ try {
   await sleep(1500);
   await load('reload');
   await shot('b01_title_again');
-  await click(320, 257, 900);                        // Journal, from the title
+  await click(118, 162, 900);                        // Journal, from the title
   await shot('b02_journal_kept');
   await click(8, 200, 700);
-  await click(320, 287, 900);                        // Goals, from the title
+  await click(118, 192, 900);                        // Goals, from the title
   await shot('b03_goals');
   await click(8, 200, 700);
-  await click(320, 317, 800);                        // Settings (260,304 120x26); Reset progress lives inside it
-  await click(320, 213, 700);                        // Reset progress: it asks first
+  await click(118, 222, 800);                        // Settings; Reset progress lives inside it
+  await click(100, 276, 700);                        // Reset progress: it asks first
   await shot('b04_reset_asks');
-  await click(392, 238, 900);                        // Erase
+  await click(390, 216, 900);                        // Erase
   await shot('b05_after_reset');
-  await click(320, 244, 700);                        // Back
+  await click(...DONE, 700);
   console.log('errors after B:', errorsSoFar());
 
   // ---- D: the Settings panel: language VI and back (desktop: no Vibration row), saved on close ----
-  await click(320, 317, 800);                        // Settings
+  await click(118, 222, 800);                        // Settings
   await shot('d01_settings_en');
-  await click(375, 178, 900);                        // the whole Language cell switches to Vietnamese at once
+  await click(...VI, 900);                           // Vietnamese, at once
   await shot('d02_settings_vi');
   await size(640, 360);                              // 1x: the panel at its true pixel size, VI then EN
   await shot('d02_settings_vi_1x');
-  await click(375, 178, 900);
+  await click(...EN, 900);
   await shot('d02_settings_en_1x');
-  await click(375, 178, 900);                        // back to Vietnamese for the rest of D
+  await click(...VI, 900);                           // back to Vietnamese for the rest of D
   await size(1280, 720);
-  await click(320, 244, 900);                        // Back writes the file
+  await click(...DONE, 900);
   await shot('d03_title_vi');
-  await click(320, 257, 900);                        // Journal has not moved
+  await click(118, 162, 900);                        // Journal has not moved
   await shot('d04_journal_vi');
   await click(8, 200, 700);
   await load('reload');                              // the choice is kept
   await shot('d05_title_vi_after_reload');
-  await click(320, 317, 800);
-  await click(375, 178, 900);                        // and back to English
+  await click(118, 222, 800);
+  await click(...EN, 900);                           // and back to English
   await shot('d06_settings_en_again');
   await click(8, 20, 700);                           // a click outside closes
   await shot('d07_title_en_again');
-  await click(320, 257, 900);                        // Journal still at (320,257)
+  await click(118, 162, 900);                        // Journal still at (118,162)
   await shot('d08_journal_en');
   await click(8, 200, 700);
   console.log('errors after D:', errorsSoFar());
 
   // ---- T: How to play in Vietnamese, from the title, on a throwaway journal ----
   const langs = () => logs.filter((l) => l.includes('[loc]'));
-  const before = langs().length;
-  await click(320, 317, 800);                        // Settings
-  await click(375, 178, 900);                        // the language cell
-  if (!langs().slice(before).some((l) => l.includes('[loc] vi'))) await click(375, 178, 900);   // it was Vietnamese: switch back to it
+  await click(118, 222, 800);                        // Settings
+  await click(...VI, 900);
   if (!langs().at(-1).includes('[loc] vi')) throw new Error('language is not Vietnamese: ' + langs().at(-1));
-  await click(320, 244, 900);                        // Back
-  await click(190, 317, 1500);                       // How to play
+  await click(...DONE, 900);
+  await click(45, 254, 1500);                       // How to play
   await playTutorial('vi');
   if (!tutLogs().slice(-30).some((l) => /Bấm|Bước/.test(l))) throw new Error('no Vietnamese tutorial line in the log');
   await sleep(2500); await shot('vi_back_on_title');
@@ -295,14 +298,14 @@ try {
   console.log('damage:', JSON.stringify(damage));
   await load('reload');
   await shot('c01_title_after_damage');
-  await click(320, 257, 900);
+  await click(118, 162, 900);
   await shot('c02_journal_after_damage');
   await click(8, 200, 700);
-  await click(320, 287, 900);
+  await click(118, 192, 900);
   await shot('c03_goals_after_damage');
   await click(8, 200, 700);
   const c04From = logs.length;
-  await click(320, 227, 1000);                       // Begin: the intro has been seen, so straight to the first depth
+  await begin(1000);                                 // Begin: the intro has been seen, so straight to the first depth
   await startOfDepth('c04', c04From);
   await shot('c05_bench_after_damage');
   console.log('errors after C:', errorsSoFar());
@@ -310,7 +313,7 @@ try {
   // ---- E: the pause menu (5a-13). Button picture (12,152) 28x20, hit box 44x44 at (4,140); desktop menu has no Vibration row ----
   const quits = () => logs.filter((l) => l.includes('[pause] quit')).length;
   const esc = async (wait = 600) => { for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27, nativeVirtualKeyCode: 27 }); await sleep(wait); };
-  const PAUSE = [26, 162], RESUME = [320, 138], QUIT = [320, 210], QUIT_YES = [392, 238], QUIT_NO = [248, 238];
+  const PAUSE = [26, 162], RESUME = [145, 113], QUIT = [145, 214], QUIT_YES = [145, 200], QUIT_NO = [145, 163];
   // Waiting by condition: the Quit hook is the only log line, so a screen is "settled" when two screenshots 700 ms apart are
   // byte-identical (the game's own fades have finished); the pause button is checked by eye in the shots.
   const settled = async (maxMs = 15000) => {
@@ -330,17 +333,13 @@ try {
     await click(...QUIT, 800); await shot(tag + '_confirm');
     await doQuit(tag);
   };
-  const beginRun = async (tag) => { const from = logs.length; await click(320, 227, 1500); await sleep(5000); await startOfDepth(tag, from); await settled(); };   // Begin: intro seen, so the aspect offer
+  const beginRun = async (tag) => { const from = logs.length; await begin(1500); await sleep(5000); await startOfDepth(tag, from); await settled(); };   // Begin: intro seen, so the aspect offer
   // the language survives a damaged save (the choice is its own file): read it from the [loc] hook, else from the first shot
   const setLang = async (want) => {
-    for (let k = 0; k < 2; k++) {
-      const n = langs().length;
-      await click(320, 317, 800); await click(375, 178, 900);
-      const now = langs().length > n ? langs().at(-1) : '';
-      await click(320, 244, 800);
-      if (now.includes('[loc] ' + want)) return;
-    }
-    throw new Error('could not switch language to ' + want);
+    await click(118, 222, 800);
+    await click(...(want === 'vi' ? EN : VI), 900); await click(...(want === 'vi' ? VI : EN), 900);      // the one in use logs nothing: leave it, then come back
+    await click(...DONE, 800);
+    if (!langs().at(-1)?.includes('[loc] ' + want)) throw new Error('could not switch language to ' + want);
   };
   await pauseAndQuit('e00_vi');                      // C's bench is a Vietnamese run: leave it by Quit, then switch to English
   await setLang('en');
@@ -351,19 +350,19 @@ try {
   await click(...PAUSE, 800);                        // open again
   await click(...QUIT, 800); await shot('e03_quit_confirm_en');
   await size(500, 300); await shot('e04_quit_confirm_narrow_500x300'); await size(1280, 720);
-  await click(...QUIT_NO, 800); await shot('e04b_cancel_back_to_menu');       // Cancel: back to the menu
+  await click(...QUIT_NO, 800); await shot('e04b_cancel_back_to_menu');       // Stay: back to the menu
   await esc(); await shot('e05_esc_closed');         // Esc closes the menu
   await esc(); await shot('e05b_esc_opens');         // and opens it again
   await click(...RESUME, 800);
   await click(...PAUSE, 800);
   await click(...QUIT, 800); await shot('e05c_confirm_again'); await doQuit('e05'); await shot('e05d_after_yes');
   await shot('e06_title_after_quit');
-  await click(320, 257, 900); await shot('e07_journal_from_title'); await click(8, 200, 700);   // Journal still at (320,257)
+  await click(118, 162, 900); await shot('e07_journal_from_title'); await click(8, 200, 700);   // Journal still at (320,257)
   await beginRun('e08'); await shot('e09_new_run_begins');       // Begin works
   await pauseAndQuit('e10');
   // pause inside the tutorial: How to play, step 1.1, pause, nothing advances, Esc, pause, Quit
   tutSeen = tutLogs().length;
-  await click(190, 317, 1500);
+  await click(45, 254, 1500);
   const first = await waitStep('e', 'tut_before_pause');
   await click(...PAUSE, 800); await shot('e11_tutorial_paused');
   const tutBefore = tutLogs().length; await pump(3500); await click(60, 180, 600);   // a click outside the menu closes it: this one proves the step does not advance on the way out, and does it after 3.5 s paused

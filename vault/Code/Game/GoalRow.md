@@ -12,21 +12,21 @@ aliases: []
 # GoalRow
 
 `public sealed class GoalRow` : `MonoBehaviour`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Ui/GoalRow.cs:6-10`
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Ui/GoalRow.cs:10-31`
 
-> One row of the Goals page: the goal and its count, then the reward and its progress bar.
+> One line of the Goals page: a box that is ticked when done, the goal, what it gives (a chip naming the kind, or the item once it is won), its count and a thin bar, all in the rarity's colour.
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public Label text, count, reward` | 8 |  |
-| field | `public SpriteRenderer track, fill, icon` | 9 |  |
+| field | `public Label text, count, reward` | 12 |  |
+| method | `public void Show(GoalData goal, long progress, bool done, string item, Color color)` | 20 | Writes the line; item is the name of what the goal gave, used only when it is done. |
 
 ## Uses
-[[Label]]
+[[Art]], [[KitChip]], [[KitGauge]], [[Label]], [[Loc]], [[Palette]], [[Wording]]
 
 ## Used by
-[[GoalsView]]
+[[GoalsView]], [[JournalPrefabTool]], [[JournalShots]]
 
 ## Tested by
 [[PrefabBakeTests]]

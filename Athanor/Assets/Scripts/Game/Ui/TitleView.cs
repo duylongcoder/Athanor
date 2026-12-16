@@ -1,255 +1,127 @@
 using System;
-using Athanor.Core;
+using Athanor.Gameplay;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Athanor.Game
 {
-    /// <summary>The title, shown over the candlelit workshop.</summary>
+    /// <summary>
+    /// The title, over the living workshop (GameManager puts the deepest depth reached in the window). One red button, Begin; the journal and the goals tell
+    /// their progress; the run of the week is a note pinned to the wall. Runs after PointerInput, so a press and a release are seen in their own frame.
+    /// </summary>
+    [DefaultExecutionOrder(10)]
     public sealed class TitleView : MonoBehaviour
     {
-        const int O = 420;
         public bool BeginPressed { get; private set; }
-        /// <summary>How to play or Watch intro was pressed (GameFlow reads them while the title waits).</summary>
+        /// <summary>How to play, Watch intro or the run of the week was pressed (GameManager reads them while the title waits).</summary>
         public bool HowToPressed { get; private set; }
         public bool IntroPressed { get; private set; }
+        public bool WeeklyPressed { get; private set; }
         /// <summary>Forgets a Begin that was answered by the skip question.</summary>
         public void ClearBegin() => BeginPressed = false;
-        public event Action JournalClicked, GoalsClicked, ResetConfirmed, SettingsClosed;
-        /// <summary>The Settings panel or the "erase progress?" question is up: the buttons under it do nothing.</summary>
-        public bool Asking => (confirm != null && confirm.gameObject.activeSelf) || (skip != null && skip.gameObject.activeSelf) || (panel != null && panel.gameObject.activeSelf);
+        /// <summary>Presses Begin as a click would (PlayMode tests).</summary>
+        public void RequestBegin() => PressBegin();
+        public event Action JournalClicked, GoalsClicked, ResetConfirmed, SettingsChanged;
+        /// <summary>The settings or the "skip the tutorial?" question is up: the buttons under it do nothing.</summary>
+        public bool Asking => skip.activeSelf || settingsView.IsOpen;
 
-        [SerializeField] Label logo, sub, progress, credit;
-        [SerializeField] Transform confirm, panel, skip;
-        Action<bool> skipAnswer;
-        Settings settings;
-        bool wired;
-        // the six buttons under the logo (tools/web/webtest.mjs clicks them by position), then the two dialogs' buttons
-        [SerializeField] UiButton begin, journal, goals, howTo, settingsButton, watchIntro;
-        [SerializeField] UiButton eraseNo, eraseYes, skipTutorial, skipPlay, back;
-        // Settings panel parts
-        [SerializeField] Label langValue, vibValue, swayLabel, swayValue, resetLabel, vibLabel, langLabel;
-        [SerializeField] SpriteRenderer divider2, swayBox, swayFill, vibFill, vibBox;
-        [SerializeField] SpriteRenderer[] cellEdge = new SpriteRenderer[3], cellFill = new SpriteRenderer[3];
-        [SerializeField] Transform[] cell = new Transform[3];
-        [SerializeField] Clickable[] cellHit = new Clickable[3];       // 0 Vibration, 1 Language, 2 Sway
-        [SerializeField] Clickable settingsOutside, resetLink;
-        readonly bool[] cellOver = new bool[3];
-        [SerializeField] Label[] outline = new Label[4];
-        /// <summary>The title's positions and colours (art px, y down), stored in Title.prefab.</summary>
-        [Serializable]
-        public struct Layout
-        {
-            /// <summary>The screen's centre line, the logo's rest height and how far it rises from, and how far the four outline copies sit from it.</summary>
-            public float centerX, logoY, logoRise, outlineSpread;
-            /// <summary>The line under the buttons and the credit line, English and Vietnamese (the 12 px rows leave 2 px at the 360 px edge).</summary>
-            public float progressY, progressYVi, creditY, creditYVi;
-            /// <summary>The erase link's colour at rest and pointed at; the settings cells' fill at rest and pointed at, and how far the fill is inset.</summary>
-            public Color resetRest, resetOver, cellRest, cellOver; public float cellInset;
-            /// <summary>The settings rows: pitch and first row's drop with and without the Vibration row, the lower divider's left, width and height and its drop, the erase link's drop.</summary>
-            public float pitch, pitchNoVib, firstRow, firstRowNoVib, dividerX, dividerW, dividerH, dividerY, dividerYNoVib, resetY, resetYNoVib;
-            /// <summary>Inside a row: label left, label and value drops, value left, check box inset and size, its fill's inset and size.</summary>
-            public float labelX, labelDy, valueDy, valueDx, boxInset, boxSize, fillInset, fillSize;
-        }
-        /// <summary>The title's motion: logo fade-in, the sub-title's delay and fade, the glow's colour, base, swing and speed.</summary>
+        [SerializeField] Label logo, logoShadow, sub, progress;
+        [SerializeField] UiButton begin, weekly, skipTutorial, skipPlay;
+        [SerializeField] KitRow journal, goals, settingsRow;
+        [SerializeField] KitLink howTo, watchIntro, quit;
+        [SerializeField] GameObject weeklyNote, skip;
+        [SerializeField] SettingsView settingsView;
+        [SerializeField] SpriteRenderer logoGlow, tableGlow;
+        [SerializeField] SpriteRenderer[] runes = new SpriteRenderer[0];
+
+        /// <summary>
+        /// The title's motion. The lettering fades in while it comes down by logoDrop; its glow flickers; the table's glow and the rune rings pulse
+        /// (each base + swing) at pulseSpeed; embers (a second, x range, start height, speeds, colour, seconds, order) rise from the table.
+        /// </summary>
         [Serializable]
         public struct Timing
         {
-            public float fadeIn, subDelay, subFade, glowBase, glowSwing, glowSpeed;
-            public Color glow;
-            /// <summary>Embers: sparks a second, x range, start height, speed ranges, colour, size and the share that fall.</summary>
-            public float emberRate, emberY, emberSize, emberFall; public Vector2 emberX, emberVx, emberVy; public Color ember;
+            public float fadeIn, subDelay, subFade, logoDrop, logoGlow, logoFlicker, flickerSpeed;
+            public float pulseSpeed, tableGlow, tableSwing, runeGlow, runeSwing;
+            public float emberRate, emberY, emberLife; public int emberOrder; public Vector2 emberX, emberVx, emberVy; public Color ember;
         }
-        [SerializeField] Layout layout;
         [SerializeField] Timing timing;
-        Vector3 Edge(int i) => i == 0 ? new Vector3(-layout.outlineSpread, 0, 0) : i == 1 ? new Vector3(layout.outlineSpread, 0, 0) : i == 2 ? new Vector3(0, layout.outlineSpread, 0) : new Vector3(0, -layout.outlineSpread, 0);
-        [SerializeField] SpriteRenderer glow, shade;
+        Vector3 logoRest, shadowRest;
         float age;
-
+        bool wired;
         FxRefs fx;
+        Action<bool> skipAnswer;
+        // what the line at the foot says, written again when the language changes
+        int level, deepest; Func<string> deepestName; bool played;
 
-        /// <summary>Takes the player's settings (the title edits them and raises SettingsClosed when the panel closes) and hooks every
-        /// click. GameFlow calls it once at start.</summary>
+        /// <summary>Takes the player's settings (the settings screen edits them) and hooks every click. GameManager calls it once at start.</summary>
         public void Bind(Settings playerSettings, FxRefs effects)
         {
-            if (effects == null) throw new System.ArgumentNullException(nameof(effects));
+            if (effects == null) throw new ArgumentNullException(nameof(effects));
             fx = effects;
-            settings = playerSettings;
+            settingsView.Bind(playerSettings);
             if (wired) return;
             wired = true;
-            // their Awake runs only when a hidden dialog first opens
-            begin.Bind(); journal.Bind(); goals.Bind(); howTo.Bind(); settingsButton.Bind(); watchIntro.Bind();
-            eraseNo.Bind(); eraseYes.Bind(); skipTutorial.Bind(); skipPlay.Bind(); back.Bind();
+            logoRest = logo.transform.localPosition; shadowRest = logoShadow.transform.localPosition;
+            // their Awake runs only when a hidden group first shows
+            foreach (var b in new[] { begin, weekly, skipTutorial, skipPlay, journal.Button, goals.Button, settingsRow.Button }) b.Bind();
+            foreach (var l in new[] { howTo, watchIntro, quit }) l.Bind();
+            journal.Button.ClickCue = goals.Button.ClickCue = null;      // those screens play ui.open
+            settingsRow.Button.ClickCue = Cue.UiOpen;
             begin.Clicked += PressBegin;
-            journal.Clicked += PressJournal;
-            goals.Clicked += PressGoals;
-            howTo.Clicked += PressHowTo;
-            settingsButton.Clicked += OpenSettings;
+            weekly.Clicked += () => { if (!Asking) WeeklyPressed = true; };
+            journal.Button.Clicked += () => JournalClicked?.Invoke();
+            goals.Button.Clicked += () => GoalsClicked?.Invoke();
+            settingsRow.Button.Clicked += () => settingsView.Open(true);
+            howTo.Clicked += () => { if (!Asking) HowToPressed = true; };
             watchIntro.Clicked += PressIntro;
-            eraseNo.Clicked += CancelErase;
-            eraseYes.Clicked += ConfirmErase;
-            skipTutorial.Clicked += SkipTutorial;
-            skipPlay.Clicked += PlayTutorial;
-            back.Clicked += CloseSettings;
-            settingsOutside.onClick = CloseSettings;                        // a click outside closes
-            cellHit[0].onClick = ToggleVibration;
-            cellHit[1].onClick = ToggleLanguage;
-            cellHit[2].onClick = ToggleSway;
-            for (int i = 0; i < cellHit.Length; i++)
-            {
-                int k = i;
-                cellHit[k].onEnter = () => { cellOver[k] = true; PaintCell(k); };
-                cellHit[k].onExit = () => { cellOver[k] = false; PaintCell(k); };
-            }
-            resetLink.onClick = AskErase;
-            resetLink.onEnter = () => resetLabel.Color = layout.resetOver;
-            resetLink.onExit = () => resetLabel.Color = layout.resetRest;
-            Loc.Changed += Relayout;
+            quit.Clicked += Application.Quit;
+            skipTutorial.Clicked += () => AnswerSkip(false);
+            skipPlay.Clicked += () => AnswerSkip(true);
+            settingsView.Changed += () => SettingsChanged?.Invoke();
+            settingsView.EraseConfirmed += () => ResetConfirmed?.Invoke();
+            Loc.Changed += WriteProgress;
         }
 
-        void OnDestroy()
-        {
-            Loc.Changed -= Relayout;
-            if (!wired) return;
-            begin.Clicked -= PressBegin;
-            journal.Clicked -= PressJournal;
-            goals.Clicked -= PressGoals;
-            howTo.Clicked -= PressHowTo;
-            settingsButton.Clicked -= OpenSettings;
-            watchIntro.Clicked -= PressIntro;
-            eraseNo.Clicked -= CancelErase;
-            eraseYes.Clicked -= ConfirmErase;
-            skipTutorial.Clicked -= SkipTutorial;
-            skipPlay.Clicked -= PlayTutorial;
-            back.Clicked -= CloseSettings;
-        }
+        void OnDestroy() => Loc.Changed -= WriteProgress;
 
         void PressBegin() { if (!Asking) BeginPressed = true; }
-        void PressJournal() => JournalClicked?.Invoke();
-        void PressGoals() => GoalsClicked?.Invoke();
-        void PressHowTo() { if (!Asking) HowToPressed = true; }
         void PressIntro() { if (!Asking) IntroPressed = true; }
-        void AskErase() => confirm.gameObject.SetActive(true);
-        void CancelErase() => confirm.gameObject.SetActive(false);
-        void ConfirmErase() { confirm.gameObject.SetActive(false); ResetConfirmed?.Invoke(); }
-        void SkipTutorial() => AnswerSkip(false);
-        void PlayTutorial() => AnswerSkip(true);
 
         /// <summary>Asks "Skip the tutorial?"; answer(true) = play it, answer(false) = skip.</summary>
-        public void AskSkip(Action<bool> answer) { skipAnswer = answer; skip.gameObject.SetActive(true); }
+        public void AskSkip(Action<bool> answer) { skipAnswer = answer; skip.SetActive(true); }
 
-        void AnswerSkip(bool play) { skip.gameObject.SetActive(false); var a = skipAnswer; skipAnswer = null; a?.Invoke(play); }
+        void AnswerSkip(bool play) { skip.SetActive(false); var a = skipAnswer; skipAnswer = null; a?.Invoke(play); }
 
-        // Vietnamese rows are 12 px, so the lines under the buttons sit 2 px higher (the 360 px edge leaves 2 px).
-        float ProgressY => Loc.Vi ? layout.progressYVi : layout.progressY;
-        float CreditY => Loc.Vi ? layout.creditYVi : layout.creditY;
+        /// <summary>Pins the run of the week to the wall, or takes it down (a player who has not finished the tutorial is not offered it).</summary>
+        public void ShowWeekly(bool offered) => weeklyNote.SetActive(offered);
 
-        /// <summary>The language changed: move what depends on it and rewrite the Settings values.</summary>
-        void Relayout()
+        /// <summary>Shows the title. The arguments are those of <see cref="Progress"/>.</summary>
+        public void Open(int known, int total, int goalsDone, int goalCount, int playerLevel = 1, int deepestDepth = 0, Func<string> depthName = null)
         {
-            progress.transform.position = Px.At(layout.centerX, ProgressY);
-            credit.transform.position = Px.At(layout.centerX, CreditY);
-            RefreshSettings();
-        }
-
-        // ---- Settings panel ----------------------------------------------------------------------
-
-        const int P = O + 20, PX = 160, PY = 75, CellX = 300, CellW = 150, CellH = 26;
-        const float CellMid = CellX + CellW / 2f;
-
-        void PaintCell(int i)
-        {
-            cellEdge[i].color = cellOver[i] ? Art.Palette.gold : Art.Palette.edge;
-            cellFill[i].color = cellOver[i] ? layout.cellOver : layout.cellRest;
-        }
-
-        void PlaceCell(int i, float rowY)
-        {
-            cellEdge[i].transform.position = Px.Mid(CellX, rowY, CellW, CellH);
-            float fillW = CellW - 2 * layout.cellInset, fillH = CellH - 2 * layout.cellInset;
-            cellFill[i].transform.position = Px.Mid(CellX + layout.cellInset, rowY + layout.cellInset, fillW, fillH);
-            cellHit[i].transform.position = Px.Mid(CellX, rowY, CellW, CellH);
-        }
-
-        /// <summary>Lays out the rows (Camera sway, Vibration where the device can, Language) and writes the values.</summary>
-        void RefreshSettings()
-        {
-            if (panel == null) return;
-            bool vib = Haptics.Supported;
-            float pitch = vib ? layout.pitch : layout.pitchNoVib, row = PY + (vib ? layout.firstRow : layout.firstRowNoVib);
-            // the third row pushes the lower divider and the erase link down
-            divider2.transform.position = Px.Mid(PX + layout.dividerX, PY + (vib ? layout.dividerY : layout.dividerYNoVib), layout.dividerW, layout.dividerH);
-            resetLabel.transform.position = Px.At(layout.centerX, PY + (vib ? layout.resetY : layout.resetYNoVib));
-            PlaceRow(2, row, swayLabel, swayBox, swayFill, swayValue, settings.sway);
-            row += pitch;
-            cell[0].gameObject.SetActive(vib); vibLabel.gameObject.SetActive(vib); vibBox.gameObject.SetActive(vib);
-            vibFill.gameObject.SetActive(vib && settings.haptics); vibValue.gameObject.SetActive(vib);
-            if (vib)
-            {
-                PlaceRow(0, row, vibLabel, vibBox, vibFill, vibValue, settings.haptics);
-                row += pitch;
-            }
-            langLabel.transform.position = Px.At(layout.labelX, row + layout.labelDy);
-            PlaceCell(1, row);
-            langValue.transform.position = Px.At(CellMid, row + layout.valueDy);
-            langValue.Text = Loc.NativeName;
-            for (int i = 0; i < 3; i++) PaintCell(i);
-        }
-
-        /// <summary>One on/off row: label, cell, check box and its On or Off word.</summary>
-        void PlaceRow(int i, float row, Label label, SpriteRenderer box, SpriteRenderer fill, Label value, bool on)
-        {
-            label.transform.position = Px.At(layout.labelX, row + layout.labelDy);
-            PlaceCell(i, row);
-            box.transform.position = Px.Mid(CellX + layout.boxInset, row + layout.boxInset, layout.boxSize, layout.boxSize);
-            fill.transform.position = Px.Mid(CellX + layout.fillInset, row + layout.fillInset, layout.fillSize, layout.fillSize);
-            fill.gameObject.SetActive(on);
-            value.transform.position = Px.At(CellX + layout.valueDx, row + layout.valueDy);
-            value.SetKey(on ? "ui.settings.on" : "ui.settings.off");
-        }
-
-        void ToggleSway() { settings.sway = !settings.sway; RefreshSettings(); }
-
-        void OpenSettings() { RefreshSettings(); panel.gameObject.SetActive(true); }
-
-        void CloseSettings()
-        {
-            if (confirm.gameObject.activeSelf) return;
-            panel.gameObject.SetActive(false);
-            SettingsClosed?.Invoke();
-        }
-
-        void ToggleVibration()
-        {
-            settings.haptics = !settings.haptics;
-            Haptics.Enabled = settings.haptics;
-            if (settings.haptics) Haptics.Pulse(Haptics.Discovery);      // the toggle pulses once when turned on
-            RefreshSettings();
-        }
-
-        /// <summary>A tap anywhere on the value: English and Vietnamese take turns. Applies at once.</summary>
-        void ToggleLanguage()
-        {
-            string next = Loc.Vi ? Loc.English : Loc.Vietnamese;
-            settings.language = next;
-            Dev.Hook("[loc] " + next);
-            Loc.Set(next);                  // Relayout (a Loc.Changed handler) refreshes the panel
-        }
-
-        public void Open(int known, int total, int goalsDone, int goals)
-        {
-            BeginPressed = HowToPressed = IntroPressed = false; age = 0;
-            skip.gameObject.SetActive(false);
-            confirm.gameObject.SetActive(false); panel.gameObject.SetActive(false);
-            Progress(known, total, goalsDone, goals);
+            BeginPressed = HowToPressed = IntroPressed = WeeklyPressed = false; age = 0;
+            skip.SetActive(false); settingsView.Hide();
+            quit.gameObject.SetActive(settingsView.Standalone);
+            Progress(known, total, goalsDone, goalCount, playerLevel, deepestDepth, depthName);
             gameObject.SetActive(true);
             Update();
         }
 
-        /// <summary>The line under the buttons: how much of the journal and of the goals is done.</summary>
-        public void Progress(int known, int total, int goalsDone, int goals)
+        /// <summary>How much of the journal and of the goals is done (on their buttons), the player's level and the deepest depth reached (0: none yet) with its name.</summary>
+        public void Progress(int known, int total, int goalsDone, int goalCount, int playerLevel = 1, int deepestDepth = 0, Func<string> depthName = null)
         {
-            // bound to its key, so a language switch rewrites it after the font swap (an unbound label kept Vietnamese text under the English font)
-            if (known > 0 || goalsDone > 0) progress.SetKey("ui.title.progress", ("known", known), ("total", total), ("done", goalsDone), ("goals", goals));
+            journal.Detail.Text = known + "/" + total;
+            goals.Detail.Text = goalsDone + "/" + goalCount;
+            level = playerLevel; deepest = deepestDepth; deepestName = depthName;
+            played = known > 0 || goalsDone > 0;
+            WriteProgress();
+        }
+
+        // bound to its key, so a language switch rewrites it; the depth's name is an argument and is asked for again
+        void WriteProgress()
+        {
+            if (deepest > 0) progress.SetKey("ui.title.progress", ("level", level), ("n", deepest), ("name", deepestName?.Invoke()));
+            else if (played) progress.SetKey("ui.title.level", ("level", level));
             else { progress.Bind(null); progress.Text = ""; }
         }
 
@@ -257,17 +129,20 @@ namespace Athanor.Game
 
         void Update()
         {
+            var kb = Keyboard.current;
+            if (kb != null && kb.escapeKey.wasPressedThisFrame && settingsView.IsOpen) settingsView.Back();
             age += Time.deltaTime;
-            float k = Mathf.Clamp01(age / timing.fadeIn), pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * timing.glowSpeed);
-            logo.Alpha = k; sub.Alpha = Mathf.Clamp01((age - timing.subDelay) / timing.subFade);
-            var at = Px.At(layout.centerX, layout.logoY + Mathf.Round((1 - Anim.OutCubic(k)) * layout.logoRise));
-            logo.transform.position = at;
-            for (int i = 0; i < outline.Length; i++) { outline[i].transform.position = at + Edge(i); outline[i].Alpha = k; }
-            glow.color = new Color(timing.glow.r, timing.glow.g, timing.glow.b, k * (timing.glowBase + timing.glowSwing * pulse));
-            // embers drifting up past the title
+            float k = Mathf.Clamp01(age / timing.fadeIn), pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * timing.pulseSpeed);
+            logo.Alpha = logoShadow.Alpha = k; sub.Alpha = Mathf.Clamp01((age - timing.subDelay) / timing.subFade);
+            var drop = new Vector3(0, Mathf.Round((1 - Anim.OutCubic(k)) * timing.logoDrop), 0);
+            logo.transform.localPosition = logoRest + drop; logoShadow.transform.localPosition = shadowRest + drop;
+            logoGlow.color = logoGlow.color.Alpha(k * timing.logoGlow + timing.logoFlicker * Mathf.Sin(Time.time * timing.flickerSpeed));
+            tableGlow.color = tableGlow.color.Alpha(timing.tableGlow + timing.tableSwing * pulse);
+            foreach (var r in runes) r.color = r.color.Alpha(timing.runeGlow + timing.runeSwing * pulse);
             if (fx != null && UnityEngine.Random.value < timing.emberRate * Time.deltaTime)
-                fx.Sparks.Emit(Px.At(UnityEngine.Random.Range(timing.emberX.x, timing.emberX.y), timing.emberY), new Vector2(UnityEngine.Random.Range(timing.emberVx.x, timing.emberVx.y), UnityEngine.Random.Range(timing.emberVy.x, timing.emberVy.y)),
-                    timing.ember, timing.emberSize, O + 2, -2, UnityEngine.Random.value < timing.emberFall);
+                fx.Sparks.Emit(Px.At(Between(timing.emberX), timing.emberY), new Vector2(Between(timing.emberVx), Between(timing.emberVy)), timing.ember, timing.emberLife, timing.emberOrder);
         }
+
+        static float Between(Vector2 range) => UnityEngine.Random.Range(range.x, range.y);
     }
 }

@@ -8,6 +8,9 @@ namespace Athanor.Game
     /// </summary>
     public static class Dev
     {
+        /// <summary>The editor and development builds: the only places the dev-mode switch and its cheats exist.</summary>
+        public static bool Available => UnityEngine.Application.isEditor || UnityEngine.Debug.isDebugBuild;
+
         public static void Hook(string line) => UnityEngine.Debug.Log(line);
     }
 }

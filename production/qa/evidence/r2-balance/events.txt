@@ -1,0 +1,22 @@
+EVENT no event           wins 136/200
+EVENT cracked_altar      Choice  at every depth 1 to 4: 161/200 (118%)
+EVENT tilted_workbench   Choice  at every depth 1 to 100: 156/200 (114%)
+EVENT old_ledger         Choice  at every depth 2 to 100: 135/200 (99%)
+EVENT hungry_furnace     Choice  at every depth 2 to 100: 111/200 (81%)
+EVENT dripping_well      Gamble  at every depth 1 to 100: 136/200 (100%); once, at d1 145/200 (106%), d2 141/200 (103%), d3 149/200 (109%), d4 144/200 (105%), d5 136/200 (100%), d6 136/200 (100%), d7 136/200 (100%), d8-100 no run reaches them
+EVENT shifting_bench     Gamble  at every depth 2 to 100: 135/200 (99%); once, at d2 135/200 (99%), d3 135/200 (99%), d4 136/200 (100%), d5 136/200 (100%), d6 136/200 (100%), d7 136/200 (100%), d8-100 no run reaches them
+EVENT smugglers_crate    Gamble  at every depth 3 to 100: 150/200 (110%); once, at d3 152/200 (111%), d4 132/200 (97%), d5 132/200 (97%), d6 136/200 (100%), d7 136/200 (100%), d8-100 no run reaches them
+EVENT forgotten_satchel  Find    at every depth 1 to 3: 162/200 (119%)
+EVENT glinting_seam      Find    at every depth 3 to 100: 146/200 (107%)
+EVENT sealed_shrine      Shrine  at every depth 2 to 100: 137/200 (100%)
+EVENT quiet_shrine       Shrine  at every depth 3 to 100: 135/200 (99%)
+EVENT damp_air           Hazard  at every depth 2 to 100: 126/200 (92%); once, at d2 139/200 (102%), d3 142/200 (104%), d4 116/200 (85%), d5 129/200 (94%), d6 136/200 (100%), d7 136/200 (100%), d8-100 no run reaches them
+EVENT falling_grit       Hazard  at every depth 2 to 100: 111/200 (81%); once, at d2 151/200 (111%), d3 130/200 (95%), d4 113/200 (83%), d5 131/200 (96%), d6 136/200 (100%), d7 136/200 (100%), d8-100 no run reaches them
+EVENT cold_draft         Hazard  at every depth 3 to 100: 77/200 (56%); once, at d3 105/200 (77%), d4 100/200 (73%), d5 133/200 (97%), d6 136/200 (100%), d7 136/200 (100%), d8-100 no run reaches them
+EVENT warm_stone         Boon    at every depth 1 to 100: 148/200 (108%)
+EVENT quiet_room         Lore    at every depth 1 to 100: 135/200 (99%)
+EVENT names_in_wall      Lore    at every depth 1 to 2: 135/200 (99%)
+EVENT warm_roots         Lore    at every depth 3 to 4: 135/200 (99%)
+EVENT pinned_note        Lore    at every depth 5 to 5: 136/200 (100%)
+RANDOM fresh  wins 0/200, ended at depth 1..2: 178 22
+RANDOM full   wins 0/200, ended at depth 1..2: 176 24

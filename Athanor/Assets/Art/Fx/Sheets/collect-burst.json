@@ -926,7 +926,7 @@
   }
  ],
  "meta": {
-  "app": "https://github.com/patch-gg/pixelfx",
+  "app": "beanfx",
   "version": "1",
   "image": "collect-burst.png",
   "format": "RGBA8888",
@@ -943,9 +943,57 @@
     "direction": "forward"
    }
   ],
+  "beanfx": {
+   "name": "collect-burst",
+   "fps": 30,
+   "loop": false,
+   "end": "remove",
+   "frames": 42,
+   "rows": 1,
+   "frameSize": [
+    78,
+    88
+   ],
+   "pivot": [
+    36,
+    81
+   ],
+   "columns": 7,
+   "blend_light": "add",
+   "light_gain": 1.0,
+   "act": {
+    "windup": 0.0,
+    "hits": [
+     {
+      "frame": 1,
+      "t": 0.0333,
+      "freeze": 0.05,
+      "shake": 1,
+      "push": 1,
+      "react": "flinch",
+      "weight": "light",
+      "shake_time": 0.07,
+      "flash": 0.03,
+      "sound": "hit_light"
+     }
+    ]
+   },
+   "view": "side",
+   "directions": 1,
+   "facing": "east",
+   "mirror": true,
+   "mirror_pivot": [
+    42,
+    81
+   ],
+   "glow": "medium",
+   "sheet": "collect-burst.png",
+   "light": "collect-burst_light.png",
+   "color": "collect-burst_color.png"
+  },
   "pixelfx": {
-   "id": "pickups/collect-burst",
-   "name": "Collect burst",
+   "id": "athanor/collect-burst",
+   "name": "collect-burst",
    "fps": 30,
    "loop": false,
    "frames": 42,

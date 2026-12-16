@@ -1,16 +1,27 @@
-using System;
 using UnityEngine;
 
 namespace Athanor.Game
 {
     /// <summary>
-    /// One cell of the journal's grid: the material's icon with its click. An Uncommon or better starting material also gets a
-    /// star at the cell's corner; that row is made when the cell is set up (5 of the 81 cells), not baked into every cell.
+    /// A material's picture that opens its page: a cell of the journal's grid, or one picture of a recipe (no face until pointed at, no band).
     /// </summary>
     public sealed class JournalCell : MonoBehaviour
     {
-        public SpriteRenderer icon;
+        public SpriteRenderer face, band, icon;
         public Clickable click;
-        [NonSerialized] public RarityStars stars;
+        [SerializeField] Color rest, lit;
+
+        /// <summary>Shows a material: its picture (a silhouette until it is found) and, under it, its rarity's colour (clear: no band).</summary>
+        public void Show(string id, bool known, Color silhouette, Color rarity)
+        {
+            icon.name = id;
+            icon.sprite = Art.Lib.Sprite(id);
+            icon.color = known ? Color.white : silhouette;
+            band.color = rarity;
+            Point(false);
+        }
+
+        /// <summary>Lights the cell while the pointer is on it.</summary>
+        public void Point(bool on) => face.color = on ? lit : rest;
     }
 }

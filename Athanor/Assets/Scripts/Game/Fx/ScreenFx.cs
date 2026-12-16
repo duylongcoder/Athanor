@@ -1,10 +1,11 @@
 using System;
 using System.Collections;
+using Athanor.Gameplay;
 using UnityEngine;
 
 namespace Athanor.Game
 {
-    /// <summary>Whole-screen effects: a white flash, camera shake, and fading to and from black.</summary>
+    /// <summary>Whole-screen effects: a flash, camera shake, and fading to and from black.</summary>
     public sealed class ScreenFx : MonoBehaviour
     {
         /// <summary>Stops what this component started so nothing runs on into the next Play (domain reload off).</summary>
@@ -23,19 +24,35 @@ namespace Athanor.Game
         Vector3 camHome;
         CameraSway world;
         DepthRig rig;
+        /// <summary>A softer flash keeps this much of its strength; flashes are this far apart at least (never more than three a second).</summary>
+        const float SoftFlash = 0.3f, FlashGap = 1 / 3f;
+        Settings settings;
+        Color flashColor = Color.white;
+        float nextFlash = float.NegativeInfinity;
         float flashLeft, flashTime, flashPeak, shakeLeft, shakeTime, shakeSize;
         bool flashLit = true;          // the flash may be showing: written clear once when it ends, then left alone
 
         /// <summary>camera is the camera the shake moves, unless a depth rig is given: then the shake moves the world only
-        /// (owner gate G2 #6), except in a cutscene, which is flat and shakes with its camera.</summary>
-        public void Bind(Camera camera, CameraSway worldSway = null)
+        /// (owner gate G2 #6), except in a cutscene, which is flat and shakes with its camera.
+        /// The player's settings are read every frame: no shake, softer flashes.</summary>
+        public void Bind(Camera camera, CameraSway worldSway = null, Settings playerSettings = null)
         {
+            settings = playerSettings;
             world = worldSway;
             rig = worldSway != null ? worldSway.GetComponent<DepthRig>() : null;
             cam = camera.transform; camHome = cam.position;
         }
 
-        public void Flash(float peak, float seconds) { flashPeak = peak; flashLeft = flashTime = seconds; }
+        /// <summary>How far the camera is slid from home, whole pixels; the descent's UI slide. Written here because <see cref="Tick"/> puts the camera at home plus this every frame.</summary>
+        public Vector2 Slide;
+
+        /// <summary>A flash of the whole screen, white unless a colour is given. One that comes too soon after the last is left out.</summary>
+        public void Flash(float peak, float seconds, Color? color = null)
+        {
+            if (Time.time < nextFlash) return;
+            nextFlash = Time.time + FlashGap;
+            flashPeak = peak; flashLeft = flashTime = seconds; flashColor = color ?? Color.white;
+        }
         public void Shake(float pixels, float seconds) { shakeSize = pixels; shakeLeft = shakeTime = seconds; }
 
         public IEnumerator FadeOut(float seconds) => Motion.Fade(black, 0, 1, seconds).ToYieldInstruction();
@@ -52,7 +69,7 @@ namespace Athanor.Game
             {
                 flashLeft -= deltaTime;
                 float k = Mathf.Clamp01(flashLeft / flashTime);
-                flash.color = Color.white.Alpha(flashPeak * k * k);
+                flash.color = flashColor.Alpha(flashPeak * k * k * (settings != null && settings.lessFlash ? SoftFlash : 1));
                 flashLit = true;
             }
             else if (flashLit) { flash.color = Color.clear; flashLit = false; }
@@ -60,14 +77,14 @@ namespace Athanor.Game
             if (shakeLeft > 0)
             {
                 shakeLeft -= deltaTime;
-                float k = Mathf.Clamp01(shakeLeft / shakeTime), t = Time.time;
+                float k = settings != null && !settings.shake ? 0 : Mathf.Clamp01(shakeLeft / shakeTime), t = Time.time;
                 float x = Mathf.Round(Mathf.Sin(t * shake.rateX) * shakeSize * k);
                 float y = Mathf.Round(Mathf.Cos(t * shake.rateY) * shakeSize * shake.yScale * k);
                 offset = new Vector3(x, y, 0);
             }
             bool onWorld = world != null && !rig.Flat;
             if (world != null) world.external = onWorld ? (Vector2)offset : Vector2.zero;
-            cam.position = camHome + (onWorld ? Vector3.zero : offset);
+            cam.position = camHome + (Vector3)Slide + (onWorld ? Vector3.zero : offset);
         }
     }
 }

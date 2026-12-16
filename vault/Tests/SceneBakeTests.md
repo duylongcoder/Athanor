@@ -10,13 +10,13 @@ count: 7
 `Athanor/Assets/Tests/EditModeGame/SceneBakeTests.cs` — 7 tests
 
 ## Covers
-[[Bench]], [[Clickable]], [[ContentData]], [[ContentDb]], [[GameFlow]], [[JournalView]], [[Label]], [[ReactionCutscene]], [[ScreenFx]], [[SimpleCutscene]], [[Sparks]], [[TutorialController]], [[TutorialHole]], [[WindowView]]
+[[Bench]], [[Clickable]], [[ContentAssets]], [[ContentDb]], [[DepthLayer]], [[DepthLook]], [[Dust]], [[GameManager]], [[JournalView]], [[Label]], [[ReactionCutscene]], [[ScreenFx]], [[SimpleCutscene]], [[Sparks]], [[TutorialHole]], [[TutorialManager]], [[TutorialRegion]], [[WindowView]]
 
 ## Tests
 - `TutorialSteps_RedrawAndJournalSteps_MatchTheViews`
 - `GameFlow_Baked_HasSparksField`
 - `ScreenFx_Baked_HasFlashAndFadeSprites`
-- `Window_Baked_HasPaneAndEveryEffectSprite_AndShowStartsAnEffect`
+- `Window_Baked_ShowsTheDepthsScene_AndTheRoomTakesItsLight`
 - `Tutorial_Baked_HasItsBoxArrowAndCellRoot_ClosedUntilAStepShows`
 - `Reaction_Baked_HasEveryPart_AndBindHidesTheStageAndSwitchesTheOthers`
 - `Story_Baked_HasEveryPart_AndTheRayFacesAreTheRaySprites`

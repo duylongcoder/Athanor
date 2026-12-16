@@ -10,7 +10,7 @@ count: 8
 `Athanor/Assets/Tests/EditModeGame/DepthLookTests.cs` — 8 tests
 
 ## Covers
-[[DepthLook]]
+[[DepthLook]], [[Scene]]
 
 ## Tests
 - `IntroKey_IsTheDepthsKey`
@@ -18,6 +18,6 @@ count: 8
 - `View_EachDepthHasItsOwn`
 - `View_DeeperThanFive_KeepsTheLast`
 - `View_BelowOne_IsTheFirst`
-- `WindowSprite_AnyDepth_NamesTheArtSprite`
 - `ShowsRunIntro_OnlyDepthOneOfANormalRun_IsTrue`
-- `ThemedWindow_OutsideANormalRun_IsFalse`
+- `Scene_EachHalfOfTheRun_ShowsEverySceneOnce`
+- `Hue_OnlyTheSecondHalf_IsTurned_AndTheLastKeepsTheSeedsColours`

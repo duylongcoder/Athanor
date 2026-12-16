@@ -1,0 +1,23 @@
+{
+    "name": "Athanor.Title.Tests",
+    "rootNamespace": "Athanor.Game.Tests.Title",
+    "references": [
+        "Athanor.Game",
+        "Athanor.Gameplay",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "autoReferenced": false
+}

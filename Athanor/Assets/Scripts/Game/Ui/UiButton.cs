@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Athanor.Game
 {
-    /// <summary>A 120x26 red button with a label: brightens under the pointer, sinks when pressed.</summary>
+    /// <summary>A button with a label: brightens under the pointer, sinks when pressed. Without a <see cref="Skin"/> it is the 120x26 red one.</summary>
     public sealed class UiButton : MonoBehaviour
     {
         public const int W = 120, H = 26;
@@ -20,14 +20,30 @@ namespace Athanor.Game
             public float labelUp, labelDown;
         }
         [SerializeField] Look look;
+        /// <summary>The shared kit's buttons (Prefabs/Parts/Kit): one picture per state instead of a tint, at any size. Empty: button_up and button_down.</summary>
+        [Serializable]
+        public struct Skin
+        {
+            public Sprite normal, hover, pressed, disabled;
+            public Color text, hoverText;
+            /// <summary>The label's local y while pointed at.</summary>
+            public float labelHover;
+            /// <summary>Shown only while pointed at; may be empty.</summary>
+            public GameObject hoverGlow;
+        }
+        [SerializeField] Skin skin;
         bool over, down;
         int shownLook = -1;     // what Update last wrote: sprite, tint and label height
+        /// <summary>The cue a click plays (null or empty: none, when the handler's own action already has one).</summary>
+        public string ClickCue { get; set; } = Cue.UiClick;
         /// <summary>Raised on a click while the button is enabled.</summary>
         public event Action Clicked;
+        /// <summary>Raised with true when the pointer comes onto the button and false when it leaves, disabled or not (tooltips).</summary>
+        public event Action<bool> Hovered;
         /// <summary>The button's label, for text that carries an argument.</summary>
         public Label Text => label;
         /// <summary>A greyed button: no hover, no press, and a click does nothing.</summary>
-        public bool Disabled { get => disabled; set { disabled = value; if (value) over = down = false; if (label != null) label.Color = value ? look.disabledText : Art.Palette.buttonText; } }
+        public bool Disabled { get => disabled; set { disabled = value; if (value) over = down = false; if (label != null) label.Color = value ? look.disabledText : skin.normal != null ? skin.text : Art.Palette.buttonText; } }
 
         void Awake() { if (GetComponent<Clickable>() != null) Bind(); }
 
@@ -35,9 +51,9 @@ namespace Athanor.Game
         public void Bind()
         {
             var c = GetComponent<Clickable>();
-            c.onClick = () => { if (!disabled) Clicked?.Invoke(); };
-            c.onEnter = () => over = !disabled;
-            c.onExit = () => { over = false; down = false; };
+            c.onClick = () => { if (disabled) return; if (!string.IsNullOrEmpty(ClickCue)) Sfx.Play(ClickCue); Clicked?.Invoke(); };
+            c.onEnter = () => { over = !disabled; Hovered?.Invoke(true); };
+            c.onExit = () => { over = false; down = false; Hovered?.Invoke(false); };
             c.onDown = () => down = !disabled;
             c.onUp = () => down = false;
         }
@@ -52,9 +68,18 @@ namespace Athanor.Game
             int now = (down ? 4 : 0) + (disabled ? 0 : over && !down ? 1 : 2);
             if (now == shownLook) return;
             shownLook = now;
+            if (skin.normal != null) { ShowSkin(over && !down && !disabled); return; }
             body.sprite = Art.Lib.Sprite(down ? "button_down" : "button_up");
             body.color = disabled ? look.disabledTint : over && !down ? look.overTint : Color.white;
             label.transform.localPosition = new Vector3(0, down ? look.labelDown : look.labelUp, 0);
+        }
+
+        void ShowSkin(bool pointed)
+        {
+            body.sprite = disabled ? skin.disabled : down ? skin.pressed : pointed ? skin.hover : skin.normal;
+            label.Color = disabled ? look.disabledText : pointed ? skin.hoverText : skin.text;
+            label.transform.localPosition = new Vector3(0, down ? look.labelDown : pointed ? skin.labelHover : look.labelUp, 0);
+            if (skin.hoverGlow != null) skin.hoverGlow.SetActive(pointed);
         }
     }
 }

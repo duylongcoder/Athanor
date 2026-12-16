@@ -1,0 +1,30 @@
+EVENT no event           wins 167/200
+EVENT cracked_altar      Choice  at every depth 5 to 100: 172/200 (102%)
+EVENT tilted_workbench   Choice  at every depth 1 to 100: 171/200 (102%)
+EVENT old_ledger         Choice  at every depth 2 to 100: 167/200 (100%)
+EVENT hungry_furnace     Choice  at every depth 2 to 100: 153/200 (91%)
+EVENT dripping_well      Gamble  at every depth 1 to 100: 84/200 (50%); once, at d1 137/200 (82%), d2 154/200 (92%), d3 149/200 (89%), d4 153/200 (91%), d5 159/200 (95%), d6 155/200 (92%), d7 154/200 (92%), d8 158/200 (94%), d9 167/200 (100%), d10 162/200 (97%), d11 167/200 (100%), d12 169/200 (101%), d13 168/200 (100%), d14 167/200 (100%), d15-100 no run reaches them
+EVENT shifting_bench     Gamble  at every depth 2 to 100: 167/200 (100%); once, at d2 167/200 (100%), d3 167/200 (100%), d4 167/200 (100%), d5 167/200 (100%), d6 167/200 (100%), d7 167/200 (100%), d8 167/200 (100%), d9 167/200 (100%), d10 167/200 (100%), d11 167/200 (100%), d12 167/200 (100%), d13 167/200 (100%), d14 167/200 (100%), d15-100 no run reaches them
+EVENT smugglers_crate    Gamble  at every depth 3 to 100: 155/200 (92%); once, at d3 168/200 (100%), d4 157/200 (94%), d5 166/200 (99%), d6 167/200 (100%), d7 168/200 (100%), d8 160/200 (95%), d9 163/200 (97%), d10 168/200 (100%), d11 161/200 (96%), d12 167/200 (100%), d13 167/200 (100%), d14 167/200 (100%), d15-100 no run reaches them
+EVENT forgotten_satchel  Find    at every depth 5 to 100: 157/200 (94%)
+EVENT glinting_seam      Find    at every depth 3 to 100: 169/200 (101%)
+EVENT sealed_shrine      Shrine  at every depth 2 to 100: 171/200 (102%)
+EVENT quiet_shrine       Shrine  at every depth 3 to 100: 167/200 (100%)
+EVENT damp_air           Hazard  at every depth 2 to 100: 98/200 (58%); once, at d2 170/200 (101%), d3 165/200 (98%), d4 167/200 (100%), d5 159/200 (95%), d6 166/200 (99%), d7 165/200 (98%), d8 165/200 (98%), d9 153/200 (91%), d10 142/200 (85%), d11 151/200 (90%), d12 161/200 (96%), d13 167/200 (100%), d14 167/200 (100%), d15-100 no run reaches them
+EVENT falling_grit       Hazard  at every depth 2 to 100: 142/200 (85%); once, at d2 164/200 (98%), d3 167/200 (100%), d4 157/200 (94%), d5 168/200 (100%), d6 171/200 (102%), d7 171/200 (102%), d8 167/200 (100%), d9 155/200 (92%), d10 157/200 (94%), d11 156/200 (93%), d12 165/200 (98%), d13 167/200 (100%), d14 167/200 (100%), d15-100 no run reaches them
+EVENT cold_draft         Hazard  at every depth 3 to 100: 88/200 (52%); once, at d3 172/200 (102%), d4 165/200 (98%), d5 171/200 (102%), d6 156/200 (93%), d7 153/200 (91%), d8 161/200 (96%), d9 141/200 (84%), d10 145/200 (86%), d11 151/200 (90%), d12 163/200 (97%), d13 167/200 (100%), d14 167/200 (100%), d15-100 no run reaches them
+EVENT warm_stone         Boon    at every depth 1 to 100: 167/200 (100%)
+EVENT quiet_room         Lore    at every depth 1 to 100: 167/200 (100%)
+EVENT names_in_wall      Lore    at every depth 5 to 5: 167/200 (100%)
+EVENT warm_roots         Lore    at every depth 10 to 10: 167/200 (100%)
+EVENT pinned_note        Lore    at every depth 15 to 15: 167/200 (100%)
+EVENT kindled_brazier    Boon    at every depth 5 to 100: 189/200 (113%)
+EVENT echoing_vault      Choice  at every depth 5 to 100: 167/200 (100%)
+EVENT mirror_pool        Gamble  at every depth 5 to 100: 69/200 (41%); once, at d5 141/200 (84%), d6 138/200 (82%), d7 143/200 (85%), d8 142/200 (85%), d9 145/200 (86%), d10 158/200 (94%), d11 162/200 (97%), d12 165/200 (98%), d13 167/200 (100%), d14 167/200 (100%), d15-100 no run reaches them
+EVENT roots_across_floor Boon    at every depth 5 to 100: 166/200 (99%)
+EVENT cleared_floor      Choice  at every depth 5 to 100: 167/200 (100%)
+EVENT keepers_mark       Choice  at every depth 5 to 100: 167/200 (100%)
+EVENT cold_snap          Hazard  at every depth 5 to 100: 146/200 (87%); once, at d5 173/200 (103%), d6 163/200 (97%), d7 175/200 (104%), d8 164/200 (98%), d9 160/200 (95%), d10 152/200 (91%), d11 157/200 (94%), d12 161/200 (96%), d13 167/200 (100%), d14 167/200 (100%), d15-100 no run reaches them
+EVENT heavy_air          Hazard  at every depth 5 to 100: 166/200 (99%); once, at d5 164/200 (98%), d6 166/200 (99%), d7 165/200 (98%), d8 167/200 (100%), d9 161/200 (96%), d10 163/200 (97%), d11 167/200 (100%), d12 168/200 (100%), d13 167/200 (100%), d14 167/200 (100%), d15-100 no run reaches them
+RANDOM fresh  wins 0/200, ended at depth 1..4: 182 15 2 1
+RANDOM full   wins 0/200, ended at depth 1..4: 176 18 4 2
