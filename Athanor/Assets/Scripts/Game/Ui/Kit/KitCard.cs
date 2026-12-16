@@ -11,10 +11,12 @@ namespace Athanor.Game
         [SerializeField] Vector2 glowAlpha;
 
         /// <summary>Writes the card; rarity is a Rarities name. Call it again when the language changes.</summary>
-        public void Show(string title, string text, string rarity, Sprite sprite)
+        public void Show(string title, string text, string rarity, Sprite sprite) => Show(title, text, Wording.RarityWord(rarity), Art.Palette.kit.Rarity(rarity), sprite);
+
+        /// <summary>The same for a card without a rarity (an aspect): the words of its strip, and its colour.</summary>
+        public void Show(string title, string text, string stripWords, Color color, Sprite sprite)
         {
-            var color = Art.Palette.kit.Rarity(rarity);
-            Text.Text = title; body.Text = text; strip.Text = Wording.RarityWord(rarity);
+            Text.Text = title; body.Text = text; strip.Text = stripWords;
             Centre(icon, sprite, Size.x / 2, iconY, 2);
             glow.color = stripFace.color = frame.color = hoverFrame.color = color;
             Layout(); Look();

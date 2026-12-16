@@ -52,7 +52,7 @@ aliases: []
 [[ChapterDraw]], [[ContentDb]], [[GoalReward]], [[IgniteOutcome]], [[Journal]], [[JournalPages]], [[ProfileData]], [[Rarities]], [[RiskRules]], [[Rng]], [[RunPhase]], [[RunState]], [[StatIds]]
 
 ## Used by
-[[GameManager]], [[GoalsView]], [[GoldenShots]], [[JournalShots]], [[JournalView]], [[ProgressManager]], [[ProgressManagerEditor]], [[Save]], [[Sim]], [[Unlocks]]
+[[ChoiceShots]], [[GameManager]], [[GoalsView]], [[GoldenShots]], [[JournalShots]], [[JournalView]], [[ProgressManager]], [[ProgressManagerEditor]], [[RunOverView]], [[Save]], [[Sim]], [[Unlocks]]
 
 ## Tested by
 [[ContentTests]], [[JournalPagesTests]], [[JournalSeedPageTests]], [[LoreTests]], [[ManagerBootTests]], [[PauseTests]], [[Phase3Tests]], [[PrefabBakeTests]], [[RiskRulesTests]], [[RulesTests]], [[RunStateTests]], [[SaveTests]], [[TutorialFlowTests]], [[WeeklyRunTests]]

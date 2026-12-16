@@ -18,7 +18,7 @@ aliases: []
 `None`, `ChoseCatalyst`, `Redrew`, `ReadyToIgnite`, `ChoseAspect`, `ChoseEvent`, `ChoseSeed`
 
 ## Used by
-[[AutoPlayer]], [[GameManager]], [[Newcomer]], [[Sim]]
+[[AutoPlayer]], [[ChoiceShots]], [[GameManager]], [[Newcomer]], [[Sim]]
 
 ## Tested by
 [[LoreTests]], [[Phase3Tests]], [[RarityReportTests]], [[RunInvariantsTests]], [[RunStateTests]]

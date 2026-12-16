@@ -25,4 +25,4 @@ aliases: []
 [[KitFit]], [[KitPart]]
 
 ## Used by
-[[BenchView]], [[GoalRow]], [[JournalShots]], [[JournalView]], [[UiKit]], [[UiKitBuilder]]
+[[BenchView]], [[EventView]], [[GoalRow]], [[JournalShots]], [[JournalView]], [[RunOverView]], [[SeedChoiceView]], [[UiKit]], [[UiKitBuilder]]

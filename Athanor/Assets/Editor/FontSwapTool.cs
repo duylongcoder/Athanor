@@ -31,6 +31,14 @@ namespace Athanor.EditorTools
             (typeof(CatalystChoiceView), "cards.Array.data[0].text", "m_lineSpacing", -30, 0),
             (typeof(CatalystChoiceView), "cards.Array.data[1].text", "m_lineSpacing", -30, 0),
             (typeof(CatalystChoiceView), "cards.Array.data[2].text", "m_lineSpacing", -30, 0),
+            (typeof(HudView), "depth", "m_LocalPosition.y", 171, 168),              // the marks stay inside the panel
+            (typeof(HudView), "igniteText", "m_LocalPosition.y", -126, -133),       // centred on the button's face
+            (typeof(HudView), "trials", "m_LocalPosition.y", 132, 127),             // clear of the sockets above
+            (typeof(HudView), "redraws", "m_LocalPosition.y", 132, 127),
+            (typeof(TitleView), "resetLabel", "m_LocalPosition.y", -29, -31),         // the same place as resetY
+            (typeof(TitleView), "layout.resetY", null, 144, 146),                   // clear of the divider
+            (typeof(TitleView), "layout.progressYVi", null, 332, 334),              // Vietnamese sits where English does
+            (typeof(TitleView), "layout.creditYVi", null, 346, 348),
             (typeof(Tooltip), "size.width", null, 176, 204),                        // "Borrowed Hourglass (Uncommon)" on one line
             (typeof(Tooltip), "body", "m_SizeDelta.x", 162, 190),
             (typeof(Tooltip), "layout.tightSpacing", null, -30, -10),               // three lines at 11 px

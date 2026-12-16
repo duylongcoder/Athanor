@@ -37,7 +37,7 @@ aliases: []
 [[ContentDb]], [[Kind]]
 
 ## Used by
-[[BenchView]], [[Career]], [[ChainPlanner]], [[FlowState]], [[FxShots]], [[GameManager]], [[GoalsView]], [[GoldenShots]], [[HudShots]], [[HudView]], [[IgniteResolver]], [[JournalPages]], [[JournalShots]], [[JournalView]], [[MenuShots]], [[Newcomer]], [[Profile]], [[ProgressManager]], [[ProgressManagerEditor]], [[RunManager]], [[RunOverView]], [[RunSave]], [[RunState]], [[Save]], [[ScreenFlow]], [[Sim]], [[SoundPlan]], [[TutorialManager]]
+[[BenchView]], [[Career]], [[ChainPlanner]], [[ChoiceShots]], [[FlowState]], [[FxShots]], [[GameManager]], [[GoalsView]], [[GoldenShots]], [[HudShots]], [[HudView]], [[IgniteResolver]], [[JournalPages]], [[JournalShots]], [[JournalView]], [[MenuShots]], [[Newcomer]], [[Profile]], [[ProgressManager]], [[ProgressManagerEditor]], [[RunManager]], [[RunOverView]], [[RunSave]], [[RunState]], [[Save]], [[ScreenFlow]], [[Sim]], [[SoundPlan]], [[TutorialManager]]
 
 ## Tested by
 [[CatalystSwapTests]], [[EventCadenceTests]], [[HandFanTests]], [[HotPathTests]], [[HudTests]], [[IgniteTests]], [[JournalGridTests]], [[JournalPagesTests]], [[JournalRecipeIconTests]], [[JournalSeedPageTests]], [[JournalTests]], [[LoreTests]], [[ManagerBootTests]], [[PauseTests]], [[Phase3Tests]], [[PrefabBakeTests]], [[RarityReportTests]], [[RarityTests]], [[RiskRulesTests]], [[RoleSimTests]], [[RulesTests]], [[RunInvariantsTests]], [[RunOverDepthTests]], [[RunSaveTests]], [[RunStateTests]], [[SaveTests]], [[ScreenFlowTests]], [[SeedCodeTests]], [[SoundPlanTests]], [[TimedAspectTests]], [[TimedCatalystTests]], [[TutorialFlowTests]], [[TutorialTests]], [[WeeklyRunTests]]

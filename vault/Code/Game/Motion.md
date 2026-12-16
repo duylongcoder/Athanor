@@ -37,7 +37,7 @@ aliases: []
 [[Anim]], [[Fade]], [[Label]], [[Px]]
 
 ## Used by
-[[BenchView]], [[CatalystChoiceView]], [[EventView]], [[GameManager]], [[IgniteSequence]], [[KitPart]], [[RunOverView]], [[ScreenFx]], [[SimpleCutscene]], [[TileView]]
+[[BenchView]], [[CatalystChoiceView]], [[EventView]], [[GameManager]], [[IgniteSequence]], [[KitPart]], [[RunOverView]], [[ScreenFx]], [[SeedChoiceView]], [[SimpleCutscene]], [[TileView]]
 
 ## Tested by
 [[MotionTests]]

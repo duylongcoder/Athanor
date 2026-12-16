@@ -18,7 +18,7 @@ aliases: []
 `Playing`, `DepthCleared`, `Lost`, `Won`, `AspectOffer`, `EventOffer`, `GiftOffer`, `SeedChoice`
 
 ## Used by
-[[AutoPlayer]], [[BalanceReports]], [[GameManager]], [[GoldenShots]], [[HudView]], [[IgniteOutcome]], [[Newcomer]], [[Profile]], [[RunInvariants]], [[RunSave]], [[RunState]], [[Sim]], [[TutorialManager]]
+[[AutoPlayer]], [[BalanceReports]], [[CatalystChoiceView]], [[ChoiceShots]], [[GameManager]], [[GoldenShots]], [[HudView]], [[IgniteOutcome]], [[Newcomer]], [[Profile]], [[RunInvariants]], [[RunSave]], [[RunState]], [[Sim]], [[TutorialManager]]
 
 ## Tested by
 [[CatalystSwapTests]], [[EventCadenceTests]], [[HudTests]], [[LoreTests]], [[Phase3Tests]], [[PrefabBakeTests]], [[RarityReportTests]], [[RarityTests]], [[RiskRulesTests]], [[RulesTests]], [[RunInvariantsTests]], [[RunSaveTests]], [[RunStateTests]], [[SeedCodeTests]], [[TimedAspectTests]], [[TimedCatalystTests]], [[TutorialFlowTests]], [[TutorialTests]]

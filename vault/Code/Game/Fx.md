@@ -25,7 +25,7 @@ aliases: []
 [[Art]], [[Flipbook]], [[Sheet]], [[Spawn]]
 
 ## Used by
-[[GoldenShots]], [[IgniteSequence]], [[ReactionCutscene]]
+[[ChoiceShots]], [[GoldenShots]], [[IgniteSequence]], [[ReactionCutscene]]
 
 ## Tested by
 [[Phase3Tests]]

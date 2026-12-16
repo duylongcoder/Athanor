@@ -850,9 +850,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0
+    y: 0.125
     width: 1
-    height: 1
+    height: 0.75000006
   near clip plane: 0.1
   far clip plane: 50
   field of view: 60
@@ -9381,6 +9381,7 @@ MonoBehaviour:
   goalsView: {fileID: 1461145399}
   choice: {fileID: 866897250}
   eventView: {fileID: 480626881}
+  seedChoice: {fileID: 1273302437}
   toast: {fileID: 879152207}
   pause: {fileID: 899813775}
   bench: {fileID: 1154957226921165161}
@@ -10997,6 +10998,7 @@ Transform:
   - {fileID: 1154957226921165163}
   - {fileID: 480626882}
   - {fileID: 866897251}
+  - {fileID: 1273302436}
   - {fileID: 411300215}
   - {fileID: 899813776}
   - {fileID: 733251454}
@@ -23454,6 +23456,79 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2099928682}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1273302435
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 562179517}
+    m_Modifications:
+    - target: {fileID: 1334927003732865731, guid: 409b078a14fa646d6b3594265cb34dfe, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1334927003732865731, guid: 409b078a14fa646d6b3594265cb34dfe, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1334927003732865731, guid: 409b078a14fa646d6b3594265cb34dfe, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1334927003732865731, guid: 409b078a14fa646d6b3594265cb34dfe, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1334927003732865731, guid: 409b078a14fa646d6b3594265cb34dfe, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1334927003732865731, guid: 409b078a14fa646d6b3594265cb34dfe, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1334927003732865731, guid: 409b078a14fa646d6b3594265cb34dfe, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1334927003732865731, guid: 409b078a14fa646d6b3594265cb34dfe, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1334927003732865731, guid: 409b078a14fa646d6b3594265cb34dfe, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1334927003732865731, guid: 409b078a14fa646d6b3594265cb34dfe, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4482511674192375839, guid: 409b078a14fa646d6b3594265cb34dfe, type: 3}
+      propertyPath: m_Name
+      value: SeedChoice
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 409b078a14fa646d6b3594265cb34dfe, type: 3}
+--- !u!4 &1273302436 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1334927003732865731, guid: 409b078a14fa646d6b3594265cb34dfe, type: 3}
+  m_PrefabInstance: {fileID: 1273302435}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1273302437 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1447229894670027454, guid: 409b078a14fa646d6b3594265cb34dfe, type: 3}
+  m_PrefabInstance: {fileID: 1273302435}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a3513183f0714402aaf5a15ca495ebd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Athanor.Game::Athanor.Game.SeedChoiceView
 --- !u!1 &1273741751
 GameObject:
   m_ObjectHideFlags: 0

@@ -31,7 +31,7 @@ aliases: []
 [[Clickable]], [[Cue]], [[KitPart]], [[Sfx]]
 
 ## Used by
-[[JournalShots]], [[JournalView]], [[KitCard]], [[KitCardBack]], [[KitLink]], [[KitSlot]], [[KitTab]], [[UiKitShots]]
+[[CatalystChoiceView]], [[JournalShots]], [[JournalView]], [[KitCard]], [[KitCardBack]], [[KitLink]], [[KitSlot]], [[KitTab]], [[UiKitShots]]
 
 ## Tested by
 [[JournalSeedPageTests]]

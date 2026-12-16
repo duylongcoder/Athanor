@@ -10,7 +10,7 @@ count: 9
 `Athanor/Assets/Tests/EditMode/RarityFloorTests.cs` — 9 tests
 
 ## Covers
-[[ContentData]], [[ContentDb]], [[Rarities]], [[Row]]
+[[ContentData]], [[ContentDb]], [[Rarities]]
 
 ## Tests
 - `Strict_RecipesThatKeepTheFloor_Validate`

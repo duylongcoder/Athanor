@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Athanor.Gameplay;
 using UnityEngine;
 
@@ -116,30 +117,56 @@ namespace Athanor.Game
             }
         }
 
-        static string Join(EffectData[] list, ContentDb db, bool brief = false)
-        {
-            var parts = new List<string>();
-            foreach (var fx in list ?? new EffectData[0]) { var w = Effect(fx, db, brief); if (w != null) parts.Add(w); }
-            return string.Join(", ", parts);
-        }
+        /// <summary>One piece of what an option costs or gives: its words, whether it is a good thing, and its chance in percent in a gamble (0: certain).</summary>
+        public struct EffectChip { public string words; public bool good; public int percent; }
 
-        /// <summary>What an option costs and what it may give: "give up a discovery: +1 trial", "50% +1 trial / 50% lose a card".</summary>
-        public static string OptionSummary(EventOption o, ContentDb db)
+        /// <summary>An option in pieces: what it costs first, then what it gives; in a gamble every outcome with its chance.</summary>
+        public static List<EffectChip> OptionChips(EventOption o, ContentDb db)
         {
-            string cost = Join(o.cost, db);
+            var chips = new List<EffectChip>();
+            foreach (var fx in o.cost ?? new EffectData[0]) { var w = Effect(fx, db); if (w != null) chips.Add(new EffectChip { words = w }); }
             int total = 0;
             foreach (var x in o.outcomes) total += x.weight;
-            string nothing = Loc.T("effect.nothing");
-            var gains = new List<string>();
+            bool gamble = o.outcomes.Length > 1;
             foreach (var x in o.outcomes)
             {
-                string g = Join(x.gain, db, o.outcomes.Length > 1);     // a gamble's line holds two gains: names only
-                if (g.Length == 0) g = nothing;
-                gains.Add(o.outcomes.Length > 1 ? Loc.T("effect.chance", ("pct", Mathf.RoundToInt(100f * x.weight / total)), ("gain", g)) : g);
+                int percent = gamble ? Mathf.RoundToInt(100f * x.weight / total) : 0;
+                bool any = false;
+                foreach (var fx in x.gain ?? new EffectData[0])
+                {
+                    var w = Effect(fx, db, gamble);
+                    if (w == null) continue;
+                    chips.Add(new EffectChip { words = w, good = Good(fx.op, fx.amount, fx.arg, db), percent = percent }); any = true;
+                }
+                if (gamble && !any) chips.Add(new EffectChip { words = Loc.T("effect.nothing"), percent = percent });
             }
-            string gain = string.Join(" / ", gains);
-            if (cost.Length == 0) return gain == nothing ? "" : gain;
-            return Loc.T("effect.cost_gain", ("cost", cost), ("gain", gain));
+            return chips;
+        }
+
+        /// <summary>Whether an effect helps the player (green) or hurts (red).</summary>
+        static bool Good(string op, int n, string aspect, ContentDb db)
+        {
+            switch (op)
+            {
+                case Ops.Trials: case Ops.Hand: case Ops.Redraws: case Ops.RiShift: return n > 0;
+                case Ops.LoseRack: case Ops.LoseCard: case Ops.BlockTile: return false;
+                case Ops.TempAspect: return !Burden(db.Aspects.FirstOrDefault(a => a.id == aspect));
+                default: return true;
+            }
+        }
+
+        static bool Burden(AspectData a) => a != null && a.tradeOff;
+
+        /// <summary>Whether what an event did helped the player.</summary>
+        public static bool Good(EventNote note, ContentDb db)
+        {
+            switch (note.key)
+            {
+                case "note.gave_up": case "note.lost": case "note.block_tile": return false;
+                case "note.trials": case "note.hand": case "note.redraws": case "note.ri_shift": return note.n > 0;
+                case "note.temp_aspect": return !Burden(db.Aspects.FirstOrDefault(a => a.name == note.item));
+                default: return true;
+            }
         }
 
         /// <summary>A goal's text in this language.</summary>

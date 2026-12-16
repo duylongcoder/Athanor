@@ -37,7 +37,7 @@ aliases: []
 [[Art]], [[Palette]], [[Rarities]], [[Spawn]], [[Wording]]
 
 ## Used by
-[[Card]], [[CardView]], [[CatalystChoiceView]], [[RarityStarsTool]], [[StarShots]], [[Tooltip]]
+[[CardView]], [[RarityStarsTool]], [[StarShots]], [[Tooltip]]
 
 ## Tested by
 [[RarityStarsTests]], [[StaticResetTests]]

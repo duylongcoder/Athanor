@@ -126,7 +126,7 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | TileView.Layout | TileView.Layout | Game | struct | Athanor/Assets/Scripts/Game/Bench/TileView.cs | 33 | Colours and offsets of the tile, stored in Bench.prefab. |
 | GameManager | GameManager | Game | class | Athanor/Assets/Scripts/Game/Boot/GameManager.cs | 13 | Owns the run and moves the game between its screens. |
 | RunTiming | RunTiming | Game | struct | Athanor/Assets/Scripts/Game/Boot/GameManager.cs | 106 | Waits and shake of the descent and the end of a run, in seconds. |
-| TitleChoice | TitleChoice | Game | enum | Athanor/Assets/Scripts/Game/Boot/GameManager.cs | 159 |  |
+| TitleChoice | TitleChoice | Game | enum | Athanor/Assets/Scripts/Game/Boot/GameManager.cs | 161 |  |
 | IgniteSequence | IgniteSequence | Game | class | Athanor/Assets/Scripts/Game/Boot/IgniteSequence.cs | 18 | The choreography of one Ignite: the chain of reactions (pull in, squeeze, hold, burst, light into the potency bar, the number runs up; in three sizes, Tier), the moment the target is met, the discover |
 | IgniteSequence.Timing | IgniteSequence.Timing | Game | struct | Athanor/Assets/Scripts/Game/Boot/IgniteSequence.cs | 25 | Paces, waits and durations, in seconds unless the name says otherwise. |
 | IgniteSequence.Look | IgniteSequence.Look | Game | struct | Athanor/Assets/Scripts/Game/Boot/IgniteSequence.cs | 54 | Bursts, offsets, sizes and colours. |
@@ -230,7 +230,7 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | Fade | Fade | Game | class | Athanor/Assets/Scripts/Game/Support/SoundPlan.cs | 104 | The fade step used by both loop layers; runs on unscaled time at the call site. |
 | Spawn | Spawn | Game | class | Athanor/Assets/Scripts/Game/Support/Spawn.cs | 13 | Run-time spawners: the objects the game makes while it plays (float numbers, fly-in icons, tutorial rects, link motes, rarity stars). Everything that is on screen from the start is a scene object or a |
 | Align | Align | Game | enum | Athanor/Assets/Scripts/Game/Support/Spawn.cs | 7 |  |
-| Wording | Wording | Game | class | Athanor/Assets/Scripts/Game/Support/Wording.cs | 8 | The words and colours the Phase 3 screens share: rarities, aspects, event effects and goal rewards. |
+| Wording | Wording | Game | class | Athanor/Assets/Scripts/Game/Support/Wording.cs | 9 | The words and colours the Phase 3 screens share: rarities, aspects, event effects and goal rewards. |
 | TutorialHole | TutorialHole | Game | class | Athanor/Assets/Scripts/Game/Tutorial/TutorialHole.cs | 10 | One lit window of the tutorial overlay: a SpriteMask that cuts a hole in the dim (the dim draws "visible outside mask"), and the four gold rim pieces round it. TutorialManager keeps a few of these in  |
 | TutorialRules | TutorialRules | Game | class | Athanor/Assets/Scripts/Game/Tutorial/TutorialManager.cs | 12 | The decisions around the tutorial that need no scene, so they can be tested. What Begin does is the Core rule TutorialGate.Plan. |
 | TutorialManager | TutorialManager | Game | class | Athanor/Assets/Scripts/Game/Tutorial/TutorialManager.cs | 34 | Plays the scripted tutorial over the bench: a dark screen with lit holes and a pulsing gold rim, an arrow, a text box at the top, click locks, and popups held until read. It reads the game's state; it |
@@ -245,12 +245,11 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | TutorialLayDef | TutorialLayDef | Game | struct | Athanor/Assets/Scripts/Game/Tutorial/TutorialTypes.cs | 107 |  |
 | TutorialTrialDef | TutorialTrialDef | Game | class | Athanor/Assets/Scripts/Game/Tutorial/TutorialTypes.cs | 115 | One scripted trial and the lines it plays. |
 | CatalystTrialDef | CatalystTrialDef | Game | class | Athanor/Assets/Scripts/Game/Tutorial/TutorialTypes.cs | 129 |  |
-| ChoiceCard | ChoiceCard | Game | class | Athanor/Assets/Scripts/Game/Ui/CatalystChoiceView.cs | 11 | What one card of the chooser shows. |
-| CatalystChoiceView | CatalystChoiceView | Game | class | Athanor/Assets/Scripts/Game/Ui/CatalystChoiceView.cs | 23 | Three parchment cards, pick one: a catalyst after a depth is cleared, or an aspect at the start of a run and of depths 3 and 5. An aspect's card shows the tile it would land on. |
-| Card | Card | Game | class | Athanor/Assets/Scripts/Game/Ui/CatalystChoiceView.cs | 49 |  |
+| ChoiceCard | ChoiceCard | Game | class | Athanor/Assets/Scripts/Game/Ui/CatalystChoiceView.cs | 12 | What one card of the chooser shows. |
+| CatalystChoiceView | CatalystChoiceView | Game | class | Athanor/Assets/Scripts/Game/Ui/CatalystChoiceView.cs | 24 | Pick one card. After a depth: three catalysts face up and a sealed one, with the six slots held below; with every slot held the card taken replaces one of them, or none. At the start of a run and of d |
+| Card | Card | Game | class | Athanor/Assets/Scripts/Game/Ui/CatalystChoiceView.cs | 50 |  |
 | DevPanel | DevPanel | Game | class | Athanor/Assets/Scripts/Game/Ui/DevPanel.cs | 12 | The dev-mode cheat menu: a small bar beside the HUD's depth panel that slides a list of cheats open row by row. Built in code, only when Dev.Available, so the shipped prefabs and a release build do no |
-| EventView | EventView | Game | class | Athanor/Assets/Scripts/Game/Ui/EventView.cs | 13 | The event at the start of a depth: what was found, the options that can be taken (each with what it costs and may give), then what came of the one chosen. |
-| Row | Row | Game | class | Athanor/Assets/Scripts/Game/Ui/EventView.cs | 19 |  |
+| EventView | EventView | Game | class | Athanor/Assets/Scripts/Game/Ui/EventView.cs | 13 | The event at the start of a depth: the niche it was found in, the options that can be taken (each with what it costs in red and may give in green, a gamble with its chances), then what came of the one |
 | GoalRow | GoalRow | Game | class | Athanor/Assets/Scripts/Game/Ui/GoalRow.cs | 10 | One line of the Goals page: a box that is ticked when done, the goal, what it gives (a chip naming the kind, or the item once it is won), its count and a thin bar, all in the rarity's colour. |
 | GoalToast | GoalToast | Game | class | Athanor/Assets/Scripts/Game/Ui/GoalToast.cs | 11 | A small panel at the top of the screen that says a goal was completed and what it unlocked. Toasts queue; each stays 2.5 seconds or until clicked. It never blocks anything under it but itself. |
 | GoalsView | GoalsView | Game | class | Athanor/Assets/Scripts/Game/Ui/GoalsView.cs | 13 | The Goals page: every long-term goal with its progress, grouped by the rarity of what it unlocks. Before a goal is done its reward is named only by kind and rarity; afterwards the item it gave is show |
@@ -273,7 +272,8 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | KitTab | KitTab | Game | class | Athanor/Assets/Scripts/Game/Ui/Kit/KitTab.cs | 6 | A tab over a paper page: the open one is paper and stands taller, the others are wood. |
 | KitTouch | KitTouch | Game | class | Athanor/Assets/Scripts/Game/Ui/Kit/KitTouch.cs | 7 | A kit part that can be pointed at and clicked (tab, link, slot, card). Buttons are UiButton. |
 | PauseMenu | PauseMenu | Game | class | Athanor/Assets/Scripts/Game/Ui/PauseMenu.cs | 13 | The in-run pause: Resume, Journal, Settings (SettingsView, the title's own screen) and Leave run, which asks first; on the right, where the run stands and what each catalyst held does. Time.timeScale  |
-| RunOverView | RunOverView | Game | class | Athanor/Assets/Scripts/Game/Ui/RunOverView.cs | 10 | The summary at the end of a run, won or lost. |
+| RunOverView | RunOverView | Game | class | Athanor/Assets/Scripts/Game/Ui/RunOverView.cs | 10 | The summary at the end of a run: planted (with the chapters just read), out of trials, or the seed cracked. |
+| SeedChoiceView | SeedChoiceView | Game | class | Athanor/Assets/Scripts/Game/Ui/SeedChoiceView.cs | 13 | Plant or carry: what planting the WorldSeed here gives, what carrying it down gives and risks, and, when it is carried past a crack roll, how the roll fell. |
 | SettingsView | SettingsView | Game | class | Athanor/Assets/Scripts/Game/Ui/SettingsView.cs | 11 | The settings screen (Prefabs/Views/Settings.prefab), the same one over the title and over the pause menu: three volumes, the language, the switches and the "erase progress?" question, all in view. Eve |
 | SettingsView.Look | SettingsView.Look | Game | struct | Athanor/Assets/Scripts/Game/Ui/SettingsView.cs | 24 | The colours of the steps and switches; where the knob stands (art px from the row's left); the first switch row's top below the window's and the pitch, also when more than Roomy rows show. |
 | Channel | Channel | Game | enum | Athanor/Assets/Scripts/Game/Ui/SettingsView.cs | 14 |  |
@@ -285,10 +285,14 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | UiButton | UiButton | Game | class | Athanor/Assets/Scripts/Game/Ui/UiButton.cs | 7 | A button with a label: brightens under the pointer, sinks when pressed. Without a Skin it is the 120x26 red one. |
 | UiButton.Look | UiButton.Look | Game | struct | Athanor/Assets/Scripts/Game/Ui/UiButton.cs | 15 | The button's colours and label offsets, stored in each prefab that holds one. |
 | Skin | Skin | Game | struct | Athanor/Assets/Scripts/Game/Ui/UiButton.cs | 25 | The shared kit's buttons (Prefabs/Parts/Kit): one picture per state instead of a tint, at any size. Empty: button_up and button_down. |
+| WallNiche | WallNiche | Game | class | Athanor/Assets/Scripts/Game/Ui/WallNiche.cs | 9 | The niche in the workshop wall beside an event, the seed choice and the run summary: one thing on a pedestal in a light of its own. Each of the seven event types has its light (mock 2026-12, screens.j |
 | ArtLibraryBuilder | ArtLibraryBuilder | Editor | class | Athanor/Assets/Editor/ArtLibraryBuilder.cs | 12 | Collects the sprites, effect sheets, fonts and materials into Assets/Art/ArtLibrary.asset, the one lookup the game uses by name. Run it after new art or effect sheets are imported (the sprite and flip |
 | AtlasBuilder | AtlasBuilder | Editor | class | Athanor/Assets/Editor/AtlasBuilder.cs | 27 | Two art steps that run after tools/art/export.mjs, both idempotent: 1. Sprite sheets: the numbered frames of each animation (Background/flame_small_0..7.png ...) are merged into one Multiple-mode shee |
 | BalanceReports | BalanceReports | Editor | class | Athanor/Assets/Editor/Balance/BalanceReports.cs | 16 | The balance reports (Athanor > Balance, or BalanceReports.RunBatch). They print numbers and assert nothing. dotnet run --project tools/CoreReports -- balance-matrix \| events \| roles \| newcomer \| balan |
 | CheckSprites | CheckSprites | Editor | class | Athanor/Assets/Editor/CheckSprites.cs | 6 |  |
+| ChoicePrefabTool | ChoicePrefabTool | Editor | class | Athanor/Assets/Editor/ChoicePrefabTool.cs | 16 | Builds the event, the card choice, the seed choice and the run summary from the shared kit, at the numbers of the 2026-12 mock (screens.js eventView, cards, niche). Each prefab keeps its file and its  |
+| ChoiceShots | ChoiceShots | Editor | class | Athanor/Assets/Editor/ChoiceShots.cs | 21 | Pictures of the event, the card choice, the seed choice and the run summary for a look by eye, in English and Vietnamese, in results/shots (not golden files). The views are played through their own co |
+| Player | Player | Editor | class | Athanor/Assets/Editor/ChoiceShots.cs | 234 | Steps a coroutine, and those it waits for, outside play mode; every tween it starts ends at once. |
 | ContentDatabaseEditor | ContentDatabaseEditor | Editor | class | Athanor/Assets/Editor/Content/ContentInspectors.cs | 9 | ContentDatabase: counts, a Validate button, and a Write Snapshot button. |
 | MaterialDefinitionEditor | MaterialDefinitionEditor | Editor | class | Athanor/Assets/Editor/Content/ContentInspectors.cs | 32 | MaterialDefinition: warns when the asset name and the id differ, and when a non-starter has a rarity or a lock. |
 | FixCandleImport | FixCandleImport | Editor | class | Athanor/Assets/Editor/FixCandleImport.cs | 4 |  |
@@ -310,6 +314,7 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | MenuShots | MenuShots | Editor | class | Athanor/Assets/Editor/MenuShots.cs | 20 | Draws the title, the settings and the pause over the real workshop (Main.unity, opened and never saved), in both languages, to results/shots/. Batch: -executeMethod Athanor.EditorTools.MenuShots.Run |
 | ManagerSceneMigration | ManagerSceneMigration | Editor | class | Athanor/Assets/Editor/Migration/ManagerSceneMigration.cs | 15 | Creates Main.unity › Managers (under Systems once HierarchyTool has run) and its components, and fills their asset fields (database, english, vietnamese) from their asset paths when empty. Idempotent: |
 | RarityStarsTool | RarityStarsTool | Editor | class | Athanor/Assets/Editor/RarityStarsTool.cs | 11 | Gives every stored RarityStars row in the prefabs the slots up to RarityStars.Max (Epic 4, Legendary 5, Mythic 6 stars, owner 2026-11-28). New slots are copies of slot 0 (same sprite, order, scale) se |
+| SeedChoiceSetupTool | SeedChoiceSetupTool | Editor | class | Athanor/Assets/Editor/SeedChoiceSetupTool.cs | 13 | Puts SeedChoice.prefab under Screens in Main.unity, switched off like the other screens, and hands it to the GameManager. Idempotent. Batch: -executeMethod Athanor.EditorTools.SeedChoiceSetupTool.Run |
 | ContentAssets | ContentAssets | Editor | class | Athanor/Assets/Editor/Shared/ContentAssets.cs | 5 | The content assets for Editor tools and tests (no scene, no Resources). |
 | ContentSnapshot | ContentSnapshot | Editor | class | Athanor/Assets/Editor/Shared/ContentSnapshot.cs | 9 | Writes the content assets as tools/content/snapshot.json (the shape the content assets had) for the tools that are not Unity: tools/ci/check_repo.py, tools/vault/build_vault.py, tools/art/export.mjs.  |
 | EditorGlobals | EditorGlobals | Editor | class | Athanor/Assets/Editor/Shared/EditorGlobals.cs | 10 | Sets the globals GameManager and Sparks would set from their serialized fields at runtime (Art.Lib, Loc.Use, SparkMesh.BaseMaterial), loading the assets through the AssetDatabase. The batch tools (-ex |
@@ -1338,19 +1343,19 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | GameManager | method | NextMood | 66 | public static int NextMood(int mood) |
 | GameManager | method | MoodLine | 67 | public static string MoodLine(int mood) |
 | GameManager | method | EffectsLine | 68 | public static string EffectsLine(bool on) |
-| GameManager | property | JournalView | 148 | public JournalView JournalView |
-| GameManager | method | OnAwake | 174 | protected override void OnAwake() |
-| GameManager | method | RequestJournal | 278 | public void RequestJournal() |
-| GameManager | method | OnDestroy | 280 | protected override void OnDestroy() |
-| GameManager | method | Ignite | 558 | public void Ignite() |
+| GameManager | property | JournalView | 150 | public JournalView JournalView |
+| GameManager | method | OnAwake | 176 | protected override void OnAwake() |
+| GameManager | method | RequestJournal | 282 | public void RequestJournal() |
+| GameManager | method | OnDestroy | 284 | protected override void OnDestroy() |
+| GameManager | method | Ignite | 567 | public void Ignite() |
 | RunTiming | field | endingWait | 109 | public float descendWait, endingWait |
 | RunTiming | field | lossWait | 111 | public float lossShake, lossShakeSeconds, lossWait |
 | RunTiming | field | runFadeOut | 113 | public float titleFadeIn, titleFadeOut, runFadeIn, runFadeOut |
 | RunTiming | field | autoPace | 115 | public float autoChoiceWait, autoPace |
-| TitleChoice | value | Begin | 159 | Begin |
-| TitleChoice | value | HowToPlay | 159 | HowToPlay |
-| TitleChoice | value | Intro | 159 | Intro |
-| TitleChoice | value | Weekly | 159 | Weekly |
+| TitleChoice | value | Begin | 161 | Begin |
+| TitleChoice | value | HowToPlay | 161 | HowToPlay |
+| TitleChoice | value | Intro | 161 | Intro |
+| TitleChoice | value | Weekly | 161 | Weekly |
 | IgniteSequence | method | TierOf | 133 | public static int TierOf(ReactionEvent e, int chain, long target, float hugeShare, int bigSize, int bigChain) |
 | IgniteSequence | method | IsBig | 137 | public static bool IsBig(int size, int chain, int bigSize, int bigChain) |
 | IgniteSequence | method | CrossedTarget | 140 | public static bool CrossedTarget(long before, long after, long target, bool finalDepth) |
@@ -1990,23 +1995,25 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | Align | value | Left | 7 | Left |
 | Align | value | Centre | 7 | Centre |
 | Align | value | Right | 7 | Right |
-| Wording | method | RarityColor | 10 | public static Color RarityColor(string rarity) |
-| Wording | method | RarityTone | 24 | public static Color RarityTone(string rarity) |
-| Wording | method | RarityWord | 38 | public static string RarityWord(string rarity) |
-| Wording | method | AspectColor | 41 | public static Color AspectColor(string effect) |
-| Wording | property | Warm | 61 | public static Color Warm |
-| Wording | method | AspectRule | 64 | public static string AspectRule(AspectInstance a, bool cost = true) |
-| Wording | method | AspectCost | 86 | public static string AspectCost(AspectInstance a) |
-| Wording | method | Effect | 94 | public static string Effect(EffectData fx, ContentDb db, bool brief = false) |
-| Wording | method | OptionSummary | 127 | public static string OptionSummary(EventOption o, ContentDb db) |
-| Wording | method | GoalText | 146 | public static string GoalText(GoalData g) |
-| Wording | method | OptionLabel | 149 | public static string OptionLabel(EventData e, EventOption o) |
-| Wording | method | OutcomeText | 153 | public static string OutcomeText(EventData e, EventOption o, string english) |
-| Wording | method | NoteText | 161 | public static string NoteText(EventNote note) |
-| Wording | method | RewardLine | 168 | public static string RewardLine(GoalData g) |
-| Wording | method | ItemName | 172 | public static string ItemName(ContentDb db, string id) |
-| Wording | method | ItemSprite | 181 | public static string ItemSprite(ContentDb db, string id) |
-| Wording | method | Number | 183 | public static string Number(long n) |
+| Wording | method | RarityColor | 11 | public static Color RarityColor(string rarity) |
+| Wording | method | RarityTone | 25 | public static Color RarityTone(string rarity) |
+| Wording | method | RarityWord | 39 | public static string RarityWord(string rarity) |
+| Wording | method | AspectColor | 42 | public static Color AspectColor(string effect) |
+| Wording | property | Warm | 62 | public static Color Warm |
+| Wording | method | AspectRule | 65 | public static string AspectRule(AspectInstance a, bool cost = true) |
+| Wording | method | AspectCost | 87 | public static string AspectCost(AspectInstance a) |
+| Wording | method | Effect | 95 | public static string Effect(EffectData fx, ContentDb db, bool brief = false) |
+| Wording | property | EffectChip | 121 | public struct EffectChip |
+| Wording | method | OptionChips | 124 | public static List<EffectChip> OptionChips(EventOption o, ContentDb db) |
+| Wording | method | Good | 161 | public static bool Good(EventNote note, ContentDb db) |
+| Wording | method | GoalText | 173 | public static string GoalText(GoalData g) |
+| Wording | method | OptionLabel | 176 | public static string OptionLabel(EventData e, EventOption o) |
+| Wording | method | OutcomeText | 180 | public static string OutcomeText(EventData e, EventOption o, string english) |
+| Wording | method | NoteText | 188 | public static string NoteText(EventNote note) |
+| Wording | method | RewardLine | 195 | public static string RewardLine(GoalData g) |
+| Wording | method | ItemName | 199 | public static string ItemName(ContentDb db, string id) |
+| Wording | method | ItemSprite | 208 | public static string ItemSprite(ContentDb db, string id) |
+| Wording | method | Number | 210 | public static string Number(long n) |
 | TutorialHole | property | Region | 22 | public TutorialRegion Region |
 | TutorialHole | property | FixedRect | 25 | public Rect FixedRect |
 | TutorialHole | method | Open | 28 | public void Open(Rect r, bool showRim) |
@@ -2118,35 +2125,42 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | TutorialTrialDef | field | name | 117 | public string name = |
 | CatalystTrialDef | field | catalyst | 131 | public Athanor.Gameplay.CatalystDefinition catalyst |
 | CatalystTrialDef | field | trial | 132 | public TutorialTrialDef trial = new TutorialTrialDef() |
-| ChoiceCard | field | cost | 13 | public string id, sprite, name, text, kicker, cost |
-| ChoiceCard | field | rarity | 14 | public string rarity |
-| ChoiceCard | field | tiles | 15 | public int[] tiles |
-| ChoiceCard | field | dimTiles | 16 | public int[] dimTiles |
-| CatalystChoiceView | field | OpenHook | 32 | public const string OpenHook = |
+| ChoiceCard | field | cost | 14 | public string id, sprite, name, text, kicker, cost |
+| ChoiceCard | field | rarity | 15 | public string rarity |
+| ChoiceCard | field | tiles | 16 | public int[] tiles |
+| ChoiceCard | field | dimTiles | 17 | public int[] dimTiles |
+| CatalystChoiceView | field | OpenHook | 33 | public const string OpenHook = |
 | CatalystChoiceView | property | CardRow | 37 | public struct CardRow |
-| CatalystChoiceView | property | Timing | 41 | public struct Timing |
-| CatalystChoiceView | property | Layout | 44 | public struct Layout |
-| CatalystChoiceView | method | CardName | 71 | public Label CardName(int i) |
-| CatalystChoiceView | method | CornerStars | 73 | public RarityStars CornerStars(int i) |
-| CatalystChoiceView | method | Bind | 78 | public void Bind(FxRefs effects) |
-| CatalystChoiceView | method | Choose | 97 | public IEnumerator Choose(IReadOnlyList<CatalystData> offer, Action<string> done, float autoAfter = -1) |
-| CatalystChoiceView | method | Choose | 109 | public IEnumerator Choose(IReadOnlyList<AspectInstance> offer, Action<string> done, float autoAfter = -1) |
-| CatalystChoiceView | method | Choose | 123 | public IEnumerator Choose(string title, string line, IReadOnlyList<ChoiceCard> offer, Action<string> done, float autoAfter = -1) |
-| Card | field | root | 51 | public Transform root |
-| Card | field | click | 52 | public Clickable click |
-| Card | field | bench | 53 | public SpriteRenderer[] bench = new SpriteRenderer[Bench.TileCount] |
+| CatalystChoiceView | property | Timing | 42 | public struct Timing |
+| CatalystChoiceView | property | Layout | 45 | public struct Layout |
+| CatalystChoiceView | method | CardName | 90 | public Label CardName(int i) |
+| CatalystChoiceView | method | CardFace | 92 | public KitCard CardFace(int i) |
+| CatalystChoiceView | property | SealedBack | 94 | public KitCardBack SealedBack |
+| CatalystChoiceView | method | HeldSlot | 96 | public KitSlot HeldSlot(int i) |
+| CatalystChoiceView | property | Keep | 98 | public UiButton Keep |
+| CatalystChoiceView | property | Continue | 100 | public UiButton Continue |
+| CatalystChoiceView | method | Bind | 105 | public void Bind(FxRefs effects) |
+| CatalystChoiceView | method | Choose | 150 | public IEnumerator Choose(RunState run, Action<string, string> done, float autoAfter = -1) |
+| CatalystChoiceView | method | Choose | 210 | public IEnumerator Choose(IReadOnlyList<AspectInstance> offer, Action<string> done, float autoAfter = -1) |
+| CatalystChoiceView | method | Choose | 224 | public IEnumerator Choose(string title, string line, IReadOnlyList<ChoiceCard> offer, Action<string> done, float autoAfter = -1) |
+| Card | field | face | 52 | public KitCard face |
+| Card | field | bench | 53 | public GameObject bench |
+| Card | field | tiles | 54 | public SpriteRenderer[] tiles = new SpriteRenderer[Bench.TileCount] |
 | DevPanel | field | CanShow | 26 | public Func<bool> CanShow |
 | DevPanel | field | Picked | 28 | public event Action<DevCheat> Picked |
 | DevPanel | method | Create | 37 | public static DevPanel Create(Transform parent) |
 | DevPanel | method | OpenNow | 77 | public void OpenNow() |
-| EventView | property | Timing | 29 | public struct Timing |
-| EventView | property | Layout | 32 | public struct Layout |
-| EventView | method | OptionLabel | 45 | public Label OptionLabel(int i) |
-| EventView | property | Outcome | 47 | public Label Outcome |
-| EventView | method | Bind | 52 | public void Bind(FxRefs effects) |
-| EventView | method | Show | 82 | public IEnumerator Show(RunState run, Action changed) |
-| EventView | method | Tick | 127 | public void Tick(float deltaTime) |
-| Row | field | root | 21 | public Transform root |
+| EventView | property | Chip | 20 | sealed class Chip |
+| EventView | property | Row | 22 | sealed class Row |
+| EventView | property | TypeColor | 26 | public struct TypeColor |
+| EventView | property | Timing | 30 | public struct Timing |
+| EventView | property | Layout | 33 | public struct Layout |
+| EventView | property | ChipColors | 36 | public struct ChipColors |
+| EventView | method | OptionLabel | 53 | public Label OptionLabel(int i) |
+| EventView | property | Outcome | 55 | public Label Outcome |
+| EventView | property | Niche | 57 | public WallNiche Niche |
+| EventView | method | Bind | 62 | public void Bind(FxRefs effects) |
+| EventView | method | Show | 89 | public IEnumerator Show(RunState run, Action changed) |
 | GoalRow | field | reward | 12 | public Label text, count, reward |
 | GoalRow | method | Show | 20 | public void Show(GoalData goal, long progress, bool done, string item, Color color) |
 | GoalToast | property | Layout | 15 | public struct Layout |
@@ -2211,8 +2225,9 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | Colors | field | kinds | 39 | public Color[] kinds |
 | Colors | field | hotFrom | 41 | public int hotFrom |
 | KitCard | method | Show | 14 | public void Show(string title, string text, string rarity, Sprite sprite) |
-| KitCard | method | Layout | 24 | public override void Layout() |
-| KitCard | method | Look | 33 | protected override void Look() |
+| KitCard | method | Show | 17 | public void Show(string title, string text, string stripWords, Color color, Sprite sprite) |
+| KitCard | method | Layout | 26 | public override void Layout() |
+| KitCard | method | Look | 35 | protected override void Look() |
 | KitCardBack | method | Show | 14 | public void Show(string title, string promiseText, string warningText) |
 | KitCardBack | method | Layout | 17 | public override void Layout() |
 | KitCardBack | method | Look | 25 | protected override void Look() |
@@ -2270,15 +2285,23 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | RunOverView | property | Again | 13 | public bool Again |
 | RunOverView | field | GoalsClicked | 15 | public event System.Action GoalsClicked |
 | RunOverView | property | Timing | 19 | public struct Timing |
-| RunOverView | method | Bind | 34 | public void Bind() |
-| RunOverView | method | Pick | 64 | public void Pick(bool again) |
-| RunOverView | property | DepthName | 67 | public Label DepthName |
-| RunOverView | property | DepthValue | 69 | public Label DepthValue |
-| RunOverView | method | ShowDepth | 75 | public void ShowDepth(bool won, int depth, int finalDepth) |
-| RunOverView | method | ShowCode | 84 | public void ShowCode(string code) |
-| RunOverView | method | EndingSeed | 91 | public static string EndingSeed(string madeSeed, ContentDb db) |
-| RunOverView | method | ReactionsText | 94 | public static string ReactionsText(Journal journal, ContentDb db) |
-| RunOverView | method | Show | 96 | public IEnumerator Show(bool won, RunState run, Journal journal, ContentDb db, System.Collections.Generic.IReadOnlyList<GoalReward> goals) |
+| RunOverView | property | Chapter | 33 | sealed class Chapter |
+| RunOverView | property | Rows | 39 | public struct Rows |
+| RunOverView | method | Bind | 44 | public void Bind() |
+| RunOverView | method | Pick | 68 | public void Pick(bool again) |
+| RunOverView | property | DepthName | 71 | public Label DepthName |
+| RunOverView | property | DepthValue | 73 | public Label DepthValue |
+| RunOverView | method | ShowDepth | 79 | public void ShowDepth(bool won, int depth, int finalDepth) |
+| RunOverView | method | ShowCode | 88 | public void ShowCode(string code) |
+| RunOverView | method | ShowChapters | 106 | public void ShowChapters(System.Collections.Generic.IReadOnlyList<ChapterDraw> drawn, int bestDepth) |
+| RunOverView | method | EndingSeed | 129 | public static string EndingSeed(string madeSeed, ContentDb db) |
+| RunOverView | method | ReactionsText | 132 | public static string ReactionsText(Journal journal, ContentDb db) |
+| RunOverView | method | Show | 134 | public IEnumerator Show(bool won, RunState run, Journal journal, ContentDb db, Profile profile, System.Collections.Generic.IReadOnlyList<GoalReward> goals) |
+| SeedChoiceView | property | Timing | 17 | public struct Timing |
+| SeedChoiceView | property | Plant | 31 | public UiButton Plant |
+| SeedChoiceView | property | Carry | 33 | public UiButton Carry |
+| SeedChoiceView | method | Bind | 36 | public void Bind(FxRefs effects) |
+| SeedChoiceView | method | Show | 56 | public IEnumerator Show(RunState run, Action settled) |
 | SettingsView | field | Changed | 45 | public event Action Changed |
 | SettingsView | field | Closed | 47 | public event Action Closed |
 | SettingsView | field | EraseConfirmed | 49 | public event Action EraseConfirmed |
@@ -2342,6 +2365,12 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | Skin | field | hoverText | 28 | public Color text, hoverText |
 | Skin | field | labelHover | 30 | public float labelHover |
 | Skin | field | hoverGlow | 32 | public GameObject hoverGlow |
+| WallNiche | field | W | 12 | public const int W = 150, H = 240, LightX = 75, LightY = 132 |
+| WallNiche | property | Rays | 26 | public bool Rays |
+| WallNiche | property | Dim | 28 | public float Dim |
+| WallNiche | property | Icon | 30 | public SpriteRenderer Icon |
+| WallNiche | method | Show | 33 | public void Show(string type, Color color, Sprite sprite) |
+| WallNiche | method | Tick | 48 | public void Tick(float t) |
 | ArtLibraryBuilder | method | Refresh | 19 | public static void Refresh() |
 | ArtLibraryBuilder | method | RefreshBatch | 22 | public static void RefreshBatch() |
 | ArtLibraryBuilder | method | RefreshLibrary | 25 | public static ArtLibrary RefreshLibrary() |
@@ -2363,6 +2392,11 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | BalanceReports | method | Run | 23 | public static int Run(string report, TextWriter output) |
 | BalanceReports | method | RunBatch | 46 | public static void RunBatch() |
 | CheckSprites | method | Check | 9 | public static void Check() |
+| ChoicePrefabTool | method | Run | 24 | public static void Run() |
+| ChoiceShots | method | Run | 29 | public static void Run() |
+| Player | ctor | Player | 237 | public Player(IEnumerator first) |
+| Player | method | Step | 239 | public void Step() |
+| Player | method | Until | 247 | public void Until(Func<bool> done) |
 | ContentDatabaseEditor | method | OnInspectorGUI | 14 | public override void OnInspectorGUI() |
 | MaterialDefinitionEditor | method | OnInspectorGUI | 34 | public override void OnInspectorGUI() |
 | FixCandleImport | method | Fix | 7 | public static void Fix() |
@@ -2370,7 +2404,7 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | FlipbookImporter | method | Import | 27 | public static string Import() |
 | FontBuilder | method | BuildBatch | 15 | public static void BuildBatch() |
 | FontBuilder | method | Build | 18 | public static string Build() |
-| FontSwapTool | method | Run | 40 | public static void Run() |
+| FontSwapTool | method | Run | 48 | public static void Run() |
 | FxShots | method | Run | 33 | public static async void Run() |
 | HierarchyTool | method | Run | 27 | public static void Run() |
 | HierarchyTool | method | Report | 42 | public static void Report() |
@@ -2406,6 +2440,7 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | ManagerSceneMigration | method | RunBatch | 28 | public static void RunBatch() |
 | ManagerSceneMigration | method | Apply | 34 | public static void Apply(Scene scene) |
 | RarityStarsTool | method | Run | 20 | public static void Run() |
+| SeedChoiceSetupTool | method | Run | 16 | public static void Run() |
 | ContentAssets | field | Root | 7 | public const string Root = "Assets/Content", DatabasePath = Root + "/ContentDatabase.asset", RulesPath = Root + |
 | ContentAssets | method | Database | 10 | public static ContentDatabase Database() |
 | ContentAssets | method | Data | 18 | public static ContentData Data() |
@@ -2780,14 +2815,14 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | HotPathTests | method | Tick_TileHoverStartsAndStops_DrawsAndClearsTheFace | 167 | public void Tick_TileHoverStartsAndStops_DrawsAndClearsTheFace() |
 | HotPathTests | method | Tick_TileAndTileWithMaterial_AllocateNothing | 184 | public void Tick_TileAndTileWithMaterial_AllocateNothing() |
 | HotPathTests | method | Tick_IdleCard_AllocatesNothing | 197 | public void Tick_IdleCard_AllocatesNothing() |
-| HotPathTests | method | Tick_IdleEventView_AllocatesNothing | 210 | public void Tick_IdleEventView_AllocatesNothing() |
-| HotPathTests | method | Tick_IdleUiButton_AllocatesNothing | 220 | public void Tick_IdleUiButton_AllocatesNothing() |
-| HotPathTests | method | Tick_FogSheet_AllocatesNothingWithinATexelAndWhenOneIsCrossed | 229 | public void Tick_FogSheet_AllocatesNothingWithinATexelAndWhenOneIsCrossed() |
-| HotPathTests | method | Tick_FogSheet_WritesTheNewTexelOffsetAndOnlyThen | 240 | public void Tick_FogSheet_WritesTheNewTexelOffsetAndOnlyThen() |
-| HotPathTests | method | Tick_ScreenFxFlashEnds_ClearsTheFlashSprite | 257 | public void Tick_ScreenFxFlashEnds_ClearsTheFlashSprite() |
-| HotPathTests | method | Tick_IdleScreenFx_AllocatesNothing | 274 | public void Tick_IdleScreenFx_AllocatesNothing() |
-| HotPathTests | method | IdleBench_TenSecondsOfEveryUpdate_AllocatesZeroBytes | 291 | public void IdleBench_TenSecondsOfEveryUpdate_AllocatesZeroBytes() |
-| HotPathTests | method | Continuous_DustSparksAndFlame_AllocateNothingWhileRunning | 326 | public void Continuous_DustSparksAndFlame_AllocateNothingWhileRunning() |
+| HotPathTests | method | Tick_EventNiche_AllocatesNothing | 210 | public void Tick_EventNiche_AllocatesNothing() |
+| HotPathTests | method | Tick_IdleUiButton_AllocatesNothing | 219 | public void Tick_IdleUiButton_AllocatesNothing() |
+| HotPathTests | method | Tick_FogSheet_AllocatesNothingWithinATexelAndWhenOneIsCrossed | 228 | public void Tick_FogSheet_AllocatesNothingWithinATexelAndWhenOneIsCrossed() |
+| HotPathTests | method | Tick_FogSheet_WritesTheNewTexelOffsetAndOnlyThen | 239 | public void Tick_FogSheet_WritesTheNewTexelOffsetAndOnlyThen() |
+| HotPathTests | method | Tick_ScreenFxFlashEnds_ClearsTheFlashSprite | 256 | public void Tick_ScreenFxFlashEnds_ClearsTheFlashSprite() |
+| HotPathTests | method | Tick_IdleScreenFx_AllocatesNothing | 273 | public void Tick_IdleScreenFx_AllocatesNothing() |
+| HotPathTests | method | IdleBench_TenSecondsOfEveryUpdate_AllocatesZeroBytes | 290 | public void IdleBench_TenSecondsOfEveryUpdate_AllocatesZeroBytes() |
+| HotPathTests | method | Continuous_DustSparksAndFlame_AllocateNothingWhileRunning | 325 | public void Continuous_DustSparksAndFlame_AllocateNothingWhileRunning() |
 | HudTests | method | MaxCatalysts_ShippedRules_HasASocketForEveryCatalystSlot | 12 | public void MaxCatalysts_ShippedRules_HasASocketForEveryCatalystSlot() |
 | HudTests | method | CanRedraw_WhileRedrawsRemain_IsTrueUntilTheLastRedrawIsUsed | 23 | public void CanRedraw_WhileRedrawsRemain_IsTrueUntilTheLastRedrawIsUsed() |
 | HudTests | method | CanRedraw_IsFalse_OffTheBench_EvenWithRedrawsLeft | 38 | public void CanRedraw_IsFalse_OffTheBench_EvenWithRedrawsLeft() |
@@ -2825,8 +2860,8 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | LayoutPinTests | method | GoalsView_Prefab_KeepsTodaysLayout | 230 | public void GoalsView_Prefab_KeepsTodaysLayout() |
 | LayoutPinTests | method | CatalystChoiceView_Prefab_KeepsTodaysLayout | 237 | public void CatalystChoiceView_Prefab_KeepsTodaysLayout() |
 | LayoutPinTests | method | CatalystChoiceView_CardRow_HasTodaysNumbers | 254 | public void CatalystChoiceView_CardRow_HasTodaysNumbers() |
-| LayoutPinTests | method | RunOverView_GoalLineFits_HasTodaysNumber | 261 | public void RunOverView_GoalLineFits_HasTodaysNumber() |
-| LayoutPinTests | method | EventView_Prefab_KeepsTodaysLayout | 268 | public void EventView_Prefab_KeepsTodaysLayout() |
+| LayoutPinTests | method | RunOverView_GoalLineFits_HasTodaysNumber | 262 | public void RunOverView_GoalLineFits_HasTodaysNumber() |
+| LayoutPinTests | method | EventView_Prefab_KeepsTodaysLayout | 269 | public void EventView_Prefab_KeepsTodaysLayout() |
 | LayoutPinTests | method | RunOverView_Prefab_KeepsTodaysTiming | 278 | public void RunOverView_Prefab_KeepsTodaysTiming() |
 | LayoutPinTests | method | SettingsView_Prefab_KeepsTodaysLook | 285 | public void SettingsView_Prefab_KeepsTodaysLook() |
 | LayoutPinTests | method | TitleView_Prefab_KeepsTodaysTiming | 293 | public void TitleView_Prefab_KeepsTodaysTiming() |
@@ -2887,8 +2922,10 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | NoteTextTests | method | NoteText_FirstTriple_MatchesTheOldWording | 97 | public void NoteText_FirstTriple_MatchesTheOldWording(string lang, string expected) |
 | NoteTextTests | method | NoteText_BlockTile_MatchesTheOldWording | 102 | public void NoteText_BlockTile_MatchesTheOldWording(string lang, string expected) |
 | NoteTextTests | method | NoteText_TempAspect_NamesTheAspectAndHowLong | 108 | public void NoteText_TempAspect_NamesTheAspectAndHowLong(string lang, int n, string expected) |
-| NoteTextTests | method | OptionSummary_TimedAspect_NamesTheAspectAndHowLong | 112 | public void OptionSummary_TimedAspect_NamesTheAspectAndHowLong() |
-| NoteTextTests | method | OptionSummary_GambleOfTimedAspects_NamesThemOnly_SoTheLineFits | 124 | public void OptionSummary_GambleOfTimedAspects_NamesThemOnly_SoTheLineFits() |
+| NoteTextTests | method | OptionChips_TimedAspect_NamesTheAspectAndHowLong | 116 | public void OptionChips_TimedAspect_NamesTheAspectAndHowLong() |
+| NoteTextTests | method | OptionChips_GambleOfTimedAspects_NamesThemOnly_SoTheLineFits | 128 | public void OptionChips_GambleOfTimedAspects_NamesThemOnly_SoTheLineFits() |
+| NoteTextTests | method | OptionChips_CostThenGain_AreRedThenGreen | 140 | public void OptionChips_CostThenGain_AreRedThenGreen() |
+| NoteTextTests | method | Good_Note_TellsGainFromLoss | 156 | public void Good_Note_TellsGainFromLoss(string key, int n, bool good) |
 | OverheatMarkTests | method | MayBlast_HotTile_UnlessItsChanceIsKnownToBeZero | 11 | public void MayBlast_HotTile_UnlessItsChanceIsKnownToBeZero() |
 | PauseTests | method | Open_StopsTime_AndEveryExitRestoresIt | 39 | public void Open_StopsTime_AndEveryExitRestoresIt() |
 | PauseTests | method | Back_PlaysOnAPlayerClose_NotOnDisableOrQuit | 54 | public void Back_PlaysOnAPlayerClose_NotOnDisableOrQuit() |
@@ -2918,31 +2955,31 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | PrefabBakeTests | method | Add_GoalToastPrefab_ShowsTheGoalName | 234 | public void Add_GoalToastPrefab_ShowsTheGoalName() |
 | PrefabBakeTests | method | Click_ShowingGoalToastPrefab_SkipsToTheSlideOut | 252 | public void Click_ShowingGoalToastPrefab_SkipsToTheSlideOut() |
 | PrefabBakeTests | method | Show_CatalystChoicePrefab_FillsThreeCards | 281 | public void Show_CatalystChoicePrefab_FillsThreeCards() |
-| PrefabBakeTests | method | Show_CatalystChoicePrefabRareCard_DrawsThreeStars | 299 | public void Show_CatalystChoicePrefabRareCard_DrawsThreeStars() |
-| PrefabBakeTests | method | Click_CatalystChoicePrefabCardAfterTheDeal_PicksItsId | 324 | public void Click_CatalystChoicePrefabCardAfterTheDeal_PicksItsId() |
-| PrefabBakeTests | method | Open_PausePrefab_ShowsTheMenu | 347 | public void Open_PausePrefab_ShowsTheMenu() |
-| PrefabBakeTests | method | Click_PausePrefabResume_ClosesAndRestoresTime | 365 | public void Click_PausePrefabResume_ClosesAndRestoresTime() |
-| PrefabBakeTests | method | Click_PausePrefabCancelOnTheQuitQuestion_BacksOutToTheMenu | 383 | public void Click_PausePrefabCancelOnTheQuitQuestion_BacksOutToTheMenu() |
-| PrefabBakeTests | method | Click_PausePrefabOutsideTheDialog_Resumes | 403 | public void Click_PausePrefabOutsideTheDialog_Resumes() |
-| PrefabBakeTests | method | Bind_GoalsPrefab_MakesOneRowPerGoal | 427 | public void Bind_GoalsPrefab_MakesOneRowPerGoal() |
-| PrefabBakeTests | method | Open_GoalsPrefabFreshProfile_WritesEveryGoal | 443 | public void Open_GoalsPrefabFreshProfile_WritesEveryGoal() |
-| PrefabBakeTests | method | Click_GoalsPrefabClose_ClosesAndTellsTheOwner | 464 | public void Click_GoalsPrefabClose_ClosesAndTellsTheOwner() |
-| PrefabBakeTests | method | Bind_JournalPrefab_MakesOneCellPerMaterial | 486 | public void Bind_JournalPrefab_MakesOneCellPerMaterial() |
-| PrefabBakeTests | method | Click_JournalPrefabCell_ShowsThatMaterial | 502 | public void Click_JournalPrefabCell_ShowsThatMaterial() |
-| PrefabBakeTests | method | Click_JournalPrefabClose_ClosesAndTellsTheOwner | 523 | public void Click_JournalPrefabClose_ClosesAndTellsTheOwner() |
-| PrefabBakeTests | method | Show_TooltipInBenchPrefab_HasItsSlicedPanel | 544 | public void Show_TooltipInBenchPrefab_HasItsSlicedPanel() |
-| PrefabBakeTests | method | Bind_TitlePrefab_ShowsTheLogoText | 566 | public void Bind_TitlePrefab_ShowsTheLogoText() |
-| PrefabBakeTests | method | Click_TitlePrefabBegin_SetsBeginPressed | 583 | public void Click_TitlePrefabBegin_SetsBeginPressed() |
-| PrefabBakeTests | method | Click_TitlePrefabSettingsThenLanguage_SwitchesTheLanguageAndBackCloses | 600 | public void Click_TitlePrefabSettingsThenLanguage_SwitchesTheLanguageAndBackCloses() |
-| PrefabBakeTests | method | Click_TitlePrefabEraseLink_AsksThenConfirmingRaisesResetConfirmed | 628 | public void Click_TitlePrefabEraseLink_AsksThenConfirmingRaisesResetConfirmed() |
-| PrefabBakeTests | method | AskSkip_TitlePrefab_AnswersPlayFromTheSkipDialog | 651 | public void AskSkip_TitlePrefab_AnswersPlayFromTheSkipDialog() |
-| PrefabBakeTests | method | Bind_HudPrefab_ShowsTheDepthNumber | 678 | public void Bind_HudPrefab_ShowsTheDepthNumber() |
-| PrefabBakeTests | method | Hover_HudPrefabSocketAndAspect_SetsAndClearsTheHoveredIndex | 697 | public void Hover_HudPrefabSocketAndAspect_SetsAndClearsTheHoveredIndex() |
-| PrefabBakeTests | method | Click_HudPrefabRedraw_RaisesRedrawClickedOnlyWhileARedrawIsLeft | 723 | public void Click_HudPrefabRedraw_RaisesRedrawClickedOnlyWhileARedrawIsLeft() |
-| PrefabBakeTests | method | Click_HudPrefabPauseJournalAndIgnite_RaiseTheirEvents | 751 | public void Click_HudPrefabPauseJournalAndIgnite_RaiseTheirEvents() |
-| PrefabBakeTests | method | Refresh_BenchPrefab_HasNineTiles | 786 | public void Refresh_BenchPrefab_HasNineTiles() |
-| PrefabBakeTests | method | Refresh_BenchPrefab_DealsOneCardPerStartingMaterialFromTheCardPrefab | 812 | public void Refresh_BenchPrefab_DealsOneCardPerStartingMaterialFromTheCardPrefab() |
-| PrefabBakeTests | method | Show_CardPrefab_OnlyANameTooWideForOneLineHasASecond | 838 | public void Show_CardPrefab_OnlyANameTooWideForOneLineHasASecond() |
+| PrefabBakeTests | method | Show_CatalystChoicePrefabRareCard_NamesItsRarityOnTheStrip | 299 | public void Show_CatalystChoicePrefabRareCard_NamesItsRarityOnTheStrip() |
+| PrefabBakeTests | method | Click_CatalystChoicePrefabCardAfterTheDeal_PicksItsId | 316 | public void Click_CatalystChoicePrefabCardAfterTheDeal_PicksItsId() |
+| PrefabBakeTests | method | Open_PausePrefab_ShowsTheMenu | 339 | public void Open_PausePrefab_ShowsTheMenu() |
+| PrefabBakeTests | method | Click_PausePrefabResume_ClosesAndRestoresTime | 357 | public void Click_PausePrefabResume_ClosesAndRestoresTime() |
+| PrefabBakeTests | method | Click_PausePrefabCancelOnTheQuitQuestion_BacksOutToTheMenu | 375 | public void Click_PausePrefabCancelOnTheQuitQuestion_BacksOutToTheMenu() |
+| PrefabBakeTests | method | Click_PausePrefabOutsideTheDialog_Resumes | 395 | public void Click_PausePrefabOutsideTheDialog_Resumes() |
+| PrefabBakeTests | method | Bind_GoalsPrefab_MakesOneRowPerGoal | 419 | public void Bind_GoalsPrefab_MakesOneRowPerGoal() |
+| PrefabBakeTests | method | Open_GoalsPrefabFreshProfile_WritesEveryGoal | 435 | public void Open_GoalsPrefabFreshProfile_WritesEveryGoal() |
+| PrefabBakeTests | method | Click_GoalsPrefabClose_ClosesAndTellsTheOwner | 456 | public void Click_GoalsPrefabClose_ClosesAndTellsTheOwner() |
+| PrefabBakeTests | method | Bind_JournalPrefab_MakesOneCellPerMaterial | 478 | public void Bind_JournalPrefab_MakesOneCellPerMaterial() |
+| PrefabBakeTests | method | Click_JournalPrefabCell_ShowsThatMaterial | 494 | public void Click_JournalPrefabCell_ShowsThatMaterial() |
+| PrefabBakeTests | method | Click_JournalPrefabClose_ClosesAndTellsTheOwner | 515 | public void Click_JournalPrefabClose_ClosesAndTellsTheOwner() |
+| PrefabBakeTests | method | Show_TooltipInBenchPrefab_HasItsSlicedPanel | 536 | public void Show_TooltipInBenchPrefab_HasItsSlicedPanel() |
+| PrefabBakeTests | method | Bind_TitlePrefab_ShowsTheLogoText | 558 | public void Bind_TitlePrefab_ShowsTheLogoText() |
+| PrefabBakeTests | method | Click_TitlePrefabBegin_SetsBeginPressed | 575 | public void Click_TitlePrefabBegin_SetsBeginPressed() |
+| PrefabBakeTests | method | Click_TitlePrefabSettingsThenLanguage_SwitchesTheLanguageAndBackCloses | 592 | public void Click_TitlePrefabSettingsThenLanguage_SwitchesTheLanguageAndBackCloses() |
+| PrefabBakeTests | method | Click_TitlePrefabEraseLink_AsksThenConfirmingRaisesResetConfirmed | 620 | public void Click_TitlePrefabEraseLink_AsksThenConfirmingRaisesResetConfirmed() |
+| PrefabBakeTests | method | AskSkip_TitlePrefab_AnswersPlayFromTheSkipDialog | 643 | public void AskSkip_TitlePrefab_AnswersPlayFromTheSkipDialog() |
+| PrefabBakeTests | method | Bind_HudPrefab_ShowsTheDepthNumber | 670 | public void Bind_HudPrefab_ShowsTheDepthNumber() |
+| PrefabBakeTests | method | Hover_HudPrefabSocketAndAspect_SetsAndClearsTheHoveredIndex | 689 | public void Hover_HudPrefabSocketAndAspect_SetsAndClearsTheHoveredIndex() |
+| PrefabBakeTests | method | Click_HudPrefabRedraw_RaisesRedrawClickedOnlyWhileARedrawIsLeft | 715 | public void Click_HudPrefabRedraw_RaisesRedrawClickedOnlyWhileARedrawIsLeft() |
+| PrefabBakeTests | method | Click_HudPrefabPauseJournalAndIgnite_RaiseTheirEvents | 743 | public void Click_HudPrefabPauseJournalAndIgnite_RaiseTheirEvents() |
+| PrefabBakeTests | method | Refresh_BenchPrefab_HasNineTiles | 778 | public void Refresh_BenchPrefab_HasNineTiles() |
+| PrefabBakeTests | method | Refresh_BenchPrefab_DealsOneCardPerStartingMaterialFromTheCardPrefab | 804 | public void Refresh_BenchPrefab_DealsOneCardPerStartingMaterialFromTheCardPrefab() |
+| PrefabBakeTests | method | Show_CardPrefab_OnlyANameTooWideForOneLineHasASecond | 830 | public void Show_CardPrefab_OnlyANameTooWideForOneLineHasASecond() |
 | PrefabFixture | field | Root | 13 | public readonly GameObject Root |
 | PrefabFixture | ctor | PrefabFixture | 16 | public PrefabFixture(string prefabPath) |
 | PrefabFixture | method | Get | 24 | public T Get<T>() where T : Component |
@@ -2953,11 +2990,11 @@ Flat tables behind `tools/vault/q.py`. For browsing use the per-type notes in `C
 | RarityStarsTests | method | BandTitles_OnParchment_KeepThreeToOne | 47 | public void BandTitles_OnParchment_KeepThreeToOne() |
 | RarityStarsTests | method | Card_ShowsStarsByRarity_AndNoneForStarterOrWorldSeed | 65 | public void Card_ShowsStarsByRarity_AndNoneForStarterOrWorldSeed() |
 | RarityStarsTests | method | EveryStarRow_InThePrefabs_HasASlotForEveryStar | 81 | public void EveryStarRow_InThePrefabs_HasASlotForEveryStar() |
-| RunOverDepthTests | method | RunCode_SitsInsideTheFrame_BetweenTheButtonsAndTheEdge | 56 | public void RunCode_SitsInsideTheFrame_BetweenTheButtonsAndTheEdge() |
-| RunOverDepthTests | method | Won_ShowsPlantedAtDepth_OnOneLine_WithNoValue | 70 | public void Won_ShowsPlantedAtDepth_OnOneLine_WithNoValue() |
-| RunOverDepthTests | method | Lost_ShowsDepthReached_AndNOfFive | 78 | public void Lost_ShowsDepthReached_AndNOfFive() |
-| RunOverDepthTests | method | WonThenLost_OnTheSameView_RestoresTheLostRow | 86 | public void WonThenLost_OnTheSameView_RestoresTheLostRow() |
-| RunOverDepthTests | method | Relabel_AfterLanguageChange_KeepsEachPathsText | 98 | public void Relabel_AfterLanguageChange_KeepsEachPathsText() |
+| RunOverDepthTests | method | RunCode_SitsInsideTheFrame_UnderTheNiche | 54 | public void RunCode_SitsInsideTheFrame_UnderTheNiche() |
+| RunOverDepthTests | method | Won_ShowsPlantedAtDepth_OnOneLine_WithNoValue | 68 | public void Won_ShowsPlantedAtDepth_OnOneLine_WithNoValue() |
+| RunOverDepthTests | method | Lost_ShowsDepthReached_AndNOfFive | 76 | public void Lost_ShowsDepthReached_AndNOfFive() |
+| RunOverDepthTests | method | WonThenLost_OnTheSameView_RestoresTheLostRow | 84 | public void WonThenLost_OnTheSameView_RestoresTheLostRow() |
+| RunOverDepthTests | method | Relabel_AfterLanguageChange_KeepsEachPathsText | 96 | public void Relabel_AfterLanguageChange_KeepsEachPathsText() |
 | SaveTests | method | Restore | 23 | public void Restore() |
 | SaveTests | method | LoadProfile_WithNothingSaved_IsFresh_WithASeedOfItsOwn | 32 | public void LoadProfile_WithNothingSaved_IsFresh_WithASeedOfItsOwn() |
 | SaveTests | method | LoadProfile_WithGarbage_IsFresh | 41 | public void LoadProfile_WithGarbage_IsFresh() |

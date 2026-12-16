@@ -41,7 +41,7 @@ public sealed class Params
 
 public static class Simulation
 {
-    public static readonly int[] Marks = { 5, 10, 30, 60, 100 };
+    public static readonly int[] Marks = { 5, 10, 20, 35, 50 };
 
     public static string SnapshotPath;
 
@@ -70,7 +70,7 @@ public static class Simulation
         if (p.profiles == null || p.profiles.Length == 0 || p.profiles.Length > 5) throw new ArgumentException("profiles: 1 to 5 values");
         foreach (int pct in p.profiles) Range("profile", pct, 0, 100);
         if (p.types == null || p.types.Length == 0 || p.types.Any(t => t != "random" && t != "free" && t != "hardcore")) throw new ArgumentException("types: random, free, hardcore");
-        if (p.targets.Length < 1 || p.targets.Length >= d.depthNames.Length || p.targets.Any(t => t < 1)) throw new ArgumentException("targets: 1 to 99 positive values");
+        if (p.targets.Length < 1 || p.targets.Length >= d.depthNames.Length || p.targets.Any(t => t < 1)) throw new ArgumentException("targets: 1 to 49 positive values");
         if (p.potencyByTier.Length != r.potencyByTier.Length || p.potencyByTier.Any(v => v < 0)) throw new ArgumentException("potencyByTier: " + r.potencyByTier.Length + " values, none negative");
         Range("targetGrowth", p.targetGrowth.Value, 1, 3);
         Range("trials", p.trials.Value, 1, 20); Range("trialsFinalDepth", p.trialsFinalDepth.Value, 1, 30); Range("redraws", p.redraws.Value, 0, 20);

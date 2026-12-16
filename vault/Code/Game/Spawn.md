@@ -30,7 +30,7 @@ aliases: []
 [[Align]], [[Art]], [[Clickable]], [[FontKind]], [[Fonts]], [[Label]], [[Px]]
 
 ## Used by
-[[BenchView]], [[DevPanel]], [[Fx]], [[FxShots]], [[HudPrefabTool]], [[IgniteSequence]], [[JournalPrefabTool]], [[LinkView]], [[MenuPrefabTool]], [[Part]], [[RarityStars]], [[ReactionCutscene]], [[TutorialManager]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]]
+[[BenchView]], [[ChoicePrefabTool]], [[DevPanel]], [[Fx]], [[FxShots]], [[HudPrefabTool]], [[IgniteSequence]], [[JournalPrefabTool]], [[LinkView]], [[MenuPrefabTool]], [[Part]], [[RarityStars]], [[ReactionCutscene]], [[TutorialManager]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]]
 
 ## Tested by
 [[MainDepthTests]]

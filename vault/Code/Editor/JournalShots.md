@@ -22,4 +22,4 @@ aliases: []
 | method | `public static void Run()` | 22 |  |
 
 ## Uses
-[[Clickable]], [[ContentAssets]], [[ContentDb]], [[EditorGlobals]], [[GoalReward]], [[GoalRow]], [[GoalToast]], [[GoalsView]], [[Journal]], [[JournalPages]], [[JournalView]], [[Kind]], [[KitChip]], [[KitFit]], [[KitPart]], [[KitTouch]], [[Label]], [[Loc]], [[Profile]], [[ProfileData]], [[Px]], [[Save]], [[ViewCapture]], [[Wording]]
+[[Clickable]], [[ContentAssets]], [[ContentDb]], [[EditorGlobals]], [[GoalReward]], [[GoalRow]], [[GoalToast]], [[GoalsView]], [[Journal]], [[JournalPages]], [[JournalView]], [[Kind]], [[KitChip]], [[KitFit]], [[KitPart]], [[KitTouch]], [[Label]], [[Loc]], [[Player]], [[Profile]], [[ProfileData]], [[Px]], [[Save]], [[ViewCapture]], [[Wording]]

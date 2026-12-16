@@ -36,7 +36,7 @@ aliases: []
 [[AspectEffects]], [[AutoMove]], [[Bench]], [[BenchRules]], [[ChainPlanner]], [[ContentDb]], [[Effects]], [[IgniteResolver]], [[Ops]], [[RiskRules]], [[RunPhase]], [[RunState]], [[ScoreContext]]
 
 ## Used by
-[[GameManager]], [[Newcomer]], [[RunManager]], [[Sim]]
+[[ChoiceShots]], [[GameManager]], [[Newcomer]], [[RunManager]], [[Sim]]
 
 ## Tested by
 [[LoreTests]], [[Phase3Tests]], [[RarityReportTests]], [[RunInvariantsTests]], [[RunSaveTests]], [[RunStateTests]], [[TimedCatalystTests]], [[TutorialFlowTests]]

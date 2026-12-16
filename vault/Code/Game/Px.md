@@ -30,7 +30,7 @@ aliases: []
 | method | `public static Color Times(this Color c, float k)` | 43 |  |
 
 ## Used by
-[[BenchView]], [[CardView]], [[CatalystChoiceView]], [[DepthMath]], [[DepthRig]], [[DepthStage]], [[DepthTable]], [[Dust]], [[Fields]], [[FxShots]], [[GameManager]], [[GoalToast]], [[GoalsView]], [[HudPrefabTool]], [[HudShots]], [[HudView]], [[IgniteSequence]], [[JournalPrefabTool]], [[JournalShots]], [[JournalView]], [[LinkView]], [[Loop]], [[MenuPrefabTool]], [[MenuShots]], [[Motion]], [[PointerInput]], [[ReactionCutscene]], [[RunOverView]], [[Sheet]], [[SimpleCutscene]], [[Spawn]], [[StarShots]], [[TileView]], [[TitleView]], [[Tooltip]], [[TutorialHole]], [[TutorialManager]], [[TutorialRect]], [[TutorialSequenceEditor]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]], [[ViewCapture]]
+[[BenchView]], [[CardView]], [[CatalystChoiceView]], [[ChoicePrefabTool]], [[DepthMath]], [[DepthRig]], [[DepthStage]], [[DepthTable]], [[Dust]], [[Fields]], [[FxShots]], [[GameManager]], [[GoalToast]], [[GoalsView]], [[HudPrefabTool]], [[HudShots]], [[HudView]], [[IgniteSequence]], [[JournalPrefabTool]], [[JournalShots]], [[JournalView]], [[LinkView]], [[Loop]], [[MenuPrefabTool]], [[MenuShots]], [[Motion]], [[PointerInput]], [[ReactionCutscene]], [[RunOverView]], [[SeedChoiceView]], [[Sheet]], [[SimpleCutscene]], [[Spawn]], [[StarShots]], [[TileView]], [[TitleView]], [[Tooltip]], [[TutorialHole]], [[TutorialManager]], [[TutorialRect]], [[TutorialSequenceEditor]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]], [[ViewCapture]], [[WallNiche]]
 
 ## Tested by
 [[DepthClickTests]], [[DepthLayerTests]], [[LayoutPinTests]], [[MainDepthTests]], [[RunOverDepthTests]], [[TutorialFlowTests]]

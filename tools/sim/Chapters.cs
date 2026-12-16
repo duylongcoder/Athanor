@@ -10,13 +10,13 @@ public static class Chapters
     static readonly int[] PerSeed = { 4, 3, 1 };   // ordinary, rare, legendary
     const int Seeds = 3;
 
-    public static int Draws(int depth, int every = 15, int max = 5) => Math.Min(max, 1 + depth / every);
+    public static int Draws(int depth, int every = 40, int max = 3) => Math.Min(max, 1 + depth / every);
 
     public static (double rare, double legendary) Odds(int depth, int legendFrom) =>
         (Math.Min(.60, depth / 100.0), Math.Min(.20, Math.Max(0, depth - legendFrom) / 100.0));
 
     /// <summary>Won runs until every chapter is held, one number a trial; cap when it never comes. plantDepth: runs planted at depth 1, 2, 3...</summary>
-    public static int[] WinsToAll(int[] plantDepth, int legendFrom, int trials = 500, int cap = 1000, int every = 15, int max = 5)
+    public static int[] WinsToAll(int[] plantDepth, int legendFrom, int trials = 500, int cap = 1000, int every = 40, int max = 3)
     {
         var rng = new Random(1);
         int total = plantDepth.Sum();

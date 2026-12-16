@@ -37,4 +37,4 @@ aliases: []
 [[Clickable]], [[Fonts]], [[Label]], [[Loc]], [[Motion]]
 
 ## Used by
-[[GoalsView]], [[HudPrefabTool]], [[HudShots]], [[HudView]], [[JournalShots]], [[JournalView]], [[KitChip]], [[KitFit]], [[KitGauge]], [[KitRow]], [[KitTouch]], [[MenuPrefabTool]], [[MenuShots]], [[Part]], [[PauseMenu]], [[SettingsView]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]]
+[[ChoiceShots]], [[EventView]], [[GoalsView]], [[HudPrefabTool]], [[HudShots]], [[HudView]], [[JournalShots]], [[JournalView]], [[KitChip]], [[KitFit]], [[KitGauge]], [[KitRow]], [[KitTouch]], [[MenuPrefabTool]], [[MenuShots]], [[Part]], [[PauseMenu]], [[RunOverView]], [[SettingsView]], [[UiKit]], [[UiKitBuilder]], [[UiKitShots]]

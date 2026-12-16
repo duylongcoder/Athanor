@@ -23,7 +23,7 @@ count: 18
 - `Tick_TileHoverStartsAndStops_DrawsAndClearsTheFace`
 - `Tick_TileAndTileWithMaterial_AllocateNothing`
 - `Tick_IdleCard_AllocatesNothing`
-- `Tick_IdleEventView_AllocatesNothing`
+- `Tick_EventNiche_AllocatesNothing`
 - `Tick_IdleUiButton_AllocatesNothing`
 - `Tick_FogSheet_AllocatesNothingWithinATexelAndWhenOneIsCrossed`
 - `Tick_FogSheet_WritesTheNewTexelOffsetAndOnlyThen`

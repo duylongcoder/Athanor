@@ -340,6 +340,7 @@ namespace Athanor.EditorShared
         var view = go.GetComponent<RunOverView>();
         view.Bind();
         view.ShowDepth(won, 4, Db().FinalDepth);
+        view.ShowChapters(new ChapterDraw[0], 0);
         view.ShowCode(SampleCode);
         return go;
     }

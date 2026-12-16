@@ -12,17 +12,17 @@ aliases: []
 # Card
 
 `sealed class Card`
-- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Ui/CatalystChoiceView.cs:49-55` · Nested in [[CatalystChoiceView]]
+- Layer: **Game** · Source: `Athanor/Assets/Scripts/Game/Ui/CatalystChoiceView.cs:50-55` · Nested in [[CatalystChoiceView]]
 
 ## Members
 | Kind | Signature | Line | Note |
 |---|---|---|---|
-| field | `public Transform root` | 51 |  |
-| field | `public Clickable click` | 52 |  |
-| field | `public SpriteRenderer[] bench = new SpriteRenderer[Bench.TileCount]` | 53 |  |
+| field | `public KitCard face` | 52 |  |
+| field | `public GameObject bench` | 53 |  |
+| field | `public SpriteRenderer[] tiles = new SpriteRenderer[Bench.TileCount]` | 54 |  |
 
 ## Uses
-[[Bench]], [[Clickable]], [[Label]], [[RarityStars]]
+[[Bench]], [[KitCard]]
 
 ## Used by
 [[HudPrefabTool]], [[UiKitShots]]

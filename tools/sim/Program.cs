@@ -206,13 +206,13 @@ static class SelfCheck
             $"sealed cards come at the odds told ({legends / (double)(flips - ashes):0.000} legendary, told {told / flips:0.000}; ash {ashes / (double)flips:0.000})");
 
         // ---- the ending chapters
-        Check(Chapters.Draws(1) == 1 && Chapters.Draws(14) == 1 && Chapters.Draws(15) == 2 && Chapters.Draws(60) == 5 && Chapters.Draws(100) == 5, "1 chapter before depth 15, 5 from depth 60");
+        Check(Chapters.Draws(1) == 1 && Chapters.Draws(39) == 1 && Chapters.Draws(40) == 2 && Chapters.Draws(50) == 2, "1 chapter before depth 40, 2 from there to the last depth");
         Check(Chapters.Draws(39, 40, 3) == 1 && Chapters.Draws(40, 40, 3) == 2 && Chapters.Draws(100, 40, 3) == 3, "the pace of chapters can be set");
         bool Odds(int depth, double rare, double legendary) { var o = Chapters.Odds(depth, 20); return Math.Abs(o.rare - rare) < 1e-9 && Math.Abs(o.legendary - legendary) < 1e-9; }
         Check(Odds(20, .20, 0) && Odds(30, .30, .10) && Odds(80, .60, .20), "chapter odds by depth");
-        int[] At(int d) { var x = new int[100]; x[d - 1] = 1; return x; }
+        int[] At(int d) { var x = new int[50]; x[d - 1] = 1; return x; }
         Check(Chapters.WinsToAll(At(20), 20).All(n => n == 1000), "planted at 20 or above, the legendary chapter never comes");
-        Check(Chapters.WinsToAll(At(30), 20).OrderBy(n => n).ElementAt(250) is > 8 and < 25, "about 15 wins at depth 30");
+        Check(Chapters.WinsToAll(At(30), 20).OrderBy(n => n).ElementAt(250) is > 30 and < 55, "about 42 wins at depth 30");
 
         try { Go(new Params { runs = 0 }); Check(false, "runs 0 is refused"); } catch (ArgumentException) { Check(true, "runs 0 is refused"); }
         return failed == 0 ? 0 : 1;

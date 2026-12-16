@@ -57,7 +57,7 @@ aliases: []
 [[Art]], [[Clickable]], [[ContentDb]], [[Journal]], [[JournalPages]], [[KitGauge]], [[KitPart]], [[KitSlot]], [[Label]], [[Loc]], [[Palette]], [[Px]], [[ReactionEvent]], [[RunPhase]], [[RunState]], [[UiButton]]
 
 ## Used by
-[[BenchView]], [[GoldenShots]], [[HudPrefabTool]], [[IgniteSequence]], [[JournalView]], [[ReactionCutscene]], [[TutorialManager]]
+[[BenchView]], [[FontSwapTool]], [[GoldenShots]], [[HudPrefabTool]], [[IgniteSequence]], [[JournalView]], [[ReactionCutscene]], [[TutorialManager]]
 
 ## Tested by
 [[HotPathTests]], [[HudTests]], [[LayoutPinTests]], [[PrefabBakeTests]]
