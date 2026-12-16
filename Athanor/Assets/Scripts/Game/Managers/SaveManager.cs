@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Athanor.Game
 {
-    /// <summary>The player's settings and the small saved flags. Storage itself stays in Save (PlayerPrefs; browser storage on the web).</summary>
+    /// <summary>The player's settings and the small saved flags. Storage itself stays in Save (PlayerPrefs; localStorage too on the web).</summary>
     [DefaultExecutionOrder(-190)]
     public sealed class SaveManager : Singleton<SaveManager>
     {
@@ -25,8 +25,7 @@ namespace Athanor.Game
         [ContextMenu("Erase journal, profile, settings, intro and tutorial")]
         void EraseAll()
         {
-            foreach (var k in new[] { Save.Key, Save.ProfileKey, Save.SettingsKey, Save.IntroKey, Save.TutorialKey }) PlayerPrefs.DeleteKey(k);
-            PlayerPrefs.Save();
+            foreach (var k in new[] { Save.Key, Save.ProfileKey, Save.SettingsKey, Save.IntroKey, Save.TutorialKey }) Save.Delete(k);
             Debug.Log("[save] erased; restart Play to start fresh");
         }
 

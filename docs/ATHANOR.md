@@ -209,7 +209,7 @@ x = A sin(2 pi t / 6), y = A/2 sin(2 pi t / 9), A = 4 art px, re-aimed so the mi
 toggle turns it off. **Shake moves the world only.** Cutscenes stay flat at z = 0 (`SetFlat`). The depth groups are placed by
 `GameManager` at run time (`DepthStage.PlaceTiles`), not baked into the Bench prefab.
 
-**Save** (`Save`, PlayerPrefs; browser storage in a web build): `athanor.journal.v1`, `athanor.profile.v1`, `athanor.intro.v1`,
+**Save** (`Save`, PlayerPrefs; a web build also writes `localStorage` and reads it first, since PlayerPrefs' IndexedDB path hashes the page URL and itch.io changes it on every upload): `athanor.journal.v1`, `athanor.profile.v1`, `athanor.intro.v1`,
 `athanor.tutorial.v1`, `athanor.settings.v1`. A damaged journal or profile loads empty / fresh (`SaveTests`). Changing a shape
 means bumping the key version and keeping a reader for the old one. "Reset progress" (inside Settings) erases the profile and keeps
 the Journal.

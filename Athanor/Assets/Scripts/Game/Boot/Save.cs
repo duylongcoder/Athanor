@@ -1,10 +1,14 @@
 using System;
+using System.Runtime.InteropServices;
 using Athanor.Gameplay;
 using UnityEngine;
 
 namespace Athanor.Game
 {
-    /// <summary>Keeps the journal and the profile between sessions in PlayerPrefs (browser storage in a web build).</summary>
+    /// <summary>
+    /// Keeps the journal and the profile between sessions in PlayerPrefs; a web build also keeps them in localStorage and reads
+    /// that first, because PlayerPrefs' IndexedDB path hashes the page URL and itch.io gives every upload a new one.
+    /// </summary>
     public static class Save
     {
         public const string Key = "athanor.journal.v1", IntroKey = "athanor.intro.v1", ProfileKey = "athanor.profile.v1",
@@ -15,7 +19,7 @@ namespace Athanor.Game
         {
             try
             {
-                var text = PlayerPrefs.GetString(Key, "");
+                var text = Get(Key);
                 return string.IsNullOrEmpty(text) ? new Journal() : Journal.FromData(JsonUtility.FromJson<JournalData>(text));
             }
             catch (Exception e) { Debug.LogWarning("[save] journal unreadable, starting empty: " + e.Message); return new Journal(); }
@@ -23,8 +27,7 @@ namespace Athanor.Game
 
         public static void StoreJournal(Journal journal)
         {
-            PlayerPrefs.SetString(Key, JsonUtility.ToJson(journal.ToData()));
-            PlayerPrefs.Save();
+            Set(Key, JsonUtility.ToJson(journal.ToData()));
         }
 
         /// <summary>
@@ -36,7 +39,7 @@ namespace Athanor.Game
             int seed = FreshSeed();
             try
             {
-                var text = PlayerPrefs.GetString(ProfileKey, "");
+                var text = Get(ProfileKey);
                 return string.IsNullOrEmpty(text) ? new Profile(seed) : Profile.FromData(JsonUtility.FromJson<ProfileData>(text), db, seed);
             }
             catch (Exception e) { Debug.LogWarning("[save] profile unreadable, starting fresh: " + e.Message); return new Profile(seed); }
@@ -44,28 +47,76 @@ namespace Athanor.Game
 
         public static void StoreProfile(Profile profile)
         {
-            PlayerPrefs.SetString(ProfileKey, JsonUtility.ToJson(profile.ToData()));
-            PlayerPrefs.Save();
+            Set(ProfileKey, JsonUtility.ToJson(profile.ToData()));
         }
 
         /// <summary>Forgets goals, unlocks and stats. The journal is kept.</summary>
         public static void ResetProfile()
         {
-            PlayerPrefs.DeleteKey(ProfileKey);
-            PlayerPrefs.Save();
+            Delete(ProfileKey);
         }
 
         /// <summary>The saved settings; defaults when nothing is saved or what is saved cannot be read (Settings.FromJson never throws).</summary>
         public static Settings LoadSettings()
         {
-            return Settings.FromJson(PlayerPrefs.GetString(SettingsKey, ""));
+            return Settings.FromJson(Get(SettingsKey));
         }
 
         public static void StoreSettings(Settings settings)
         {
-            PlayerPrefs.SetString(SettingsKey, settings.ToJson());
+            Set(SettingsKey, settings.ToJson());
+        }
+
+        /// <summary>Forgets a key in every store (SaveManager's erase).</summary>
+        public static void Delete(string key)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            AthanorStoreDelete(key);
+#endif
+            PlayerPrefs.DeleteKey(key);
             PlayerPrefs.Save();
         }
+
+        static string Get(string key)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var local = AthanorStoreGet(key);
+            if (local != null) return local;
+#endif
+            return PlayerPrefs.GetString(key, "");     // also picks up a save written before localStorage was used
+        }
+
+        static void Set(string key, string value)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            AthanorStoreSet(key, value);
+#endif
+            PlayerPrefs.SetString(key, value);
+            PlayerPrefs.Save();
+        }
+
+        static int GetInt(string key, int fallback)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if (int.TryParse(AthanorStoreGet(key), out int local)) return local;
+#endif
+            return PlayerPrefs.GetInt(key, fallback);
+        }
+
+        static void Set(string key, int value)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            AthanorStoreSet(key, value.ToString());
+#endif
+            PlayerPrefs.SetInt(key, value);
+            PlayerPrefs.Save();
+        }
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal")] static extern string AthanorStoreGet(string key);
+        [DllImport("__Internal")] static extern void AthanorStoreSet(string key, string value);
+        [DllImport("__Internal")] static extern void AthanorStoreDelete(string key);
+#endif
 
         static int FreshSeed()
         {
@@ -76,15 +127,15 @@ namespace Athanor.Game
         /// <summary>The week (WeeklyRun.WeekOf) the run of the week was last offered; int.MinValue when never.</summary>
         public static int WeekAsked
         {
-            get => PlayerPrefs.GetInt(WeekKey, int.MinValue);
-            set { PlayerPrefs.SetInt(WeekKey, value); PlayerPrefs.Save(); }
+            get => GetInt(WeekKey, int.MinValue);
+            set => Set(WeekKey, value);
         }
 
-        public static bool IntroSeen => PlayerPrefs.GetInt(IntroKey, 0) == 1;
-        public static void SetIntroSeen(bool v) { PlayerPrefs.SetInt(IntroKey, v ? 1 : 0); PlayerPrefs.Save(); }
+        public static bool IntroSeen => GetInt(IntroKey, 0) == 1;
+        public static void SetIntroSeen(bool v) => Set(IntroKey, v ? 1 : 0);
 
         /// <summary>The tutorial was played to its end (or skipped). See TutorialGate.ShouldRun.</summary>
-        public static bool TutorialDone => PlayerPrefs.GetInt(TutorialKey, 0) == 1;
-        public static void SetTutorialDone(bool v) { PlayerPrefs.SetInt(TutorialKey, v ? 1 : 0); PlayerPrefs.Save(); }
+        public static bool TutorialDone => GetInt(TutorialKey, 0) == 1;
+        public static void SetTutorialDone(bool v) => Set(TutorialKey, v ? 1 : 0);
     }
 }
